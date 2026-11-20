@@ -21,7 +21,7 @@
 
 ### Correcciones
 
-- En móvil, la conversación de Pruebas desbordaba 31 px. La prueba de desbordes medía con `isMobile`, que aleja la vista y lo escondía; ahora mide a 390 px reales en las 12 vistas.
+- En móvil, la conversación de Pruebas desbordaba 31 px. La prueba de desbordes medía con `isMobile`, que aleja la vista y lo escondía; ahora mide a 390 px reales en las 12 vistas, también con una fuente ancha (DejaVu Sans, la de los servidores de la CI). El botón «Continuar» de Inicio puede partirse en dos líneas para no desbordar con esa fuente.
 
 ### Calidad
 
