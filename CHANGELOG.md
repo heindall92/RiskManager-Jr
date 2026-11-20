@@ -11,7 +11,7 @@
 ### Insignias para compartir
 
 - Cada insignia conseguida (los cinco módulos y «Tu primera semana») se descarga en PNG de 1200×630, el tamaño de LinkedIn. La tarjeta es clara y lleva tu nombre y la fecha.
-- Botón para copiar un texto listo para publicar junto a la imagen. Todo se genera en el navegador, sin conexión.
+- Botón para copiar un texto listo para publicar junto a la imagen. Si el navegador no deja usar el portapapeles (habitual al abrir el archivo en local), el texto aparece en un diálogo ya seleccionado. Todo se genera en el navegador, sin conexión.
 
 ### Cambios
 
@@ -20,7 +20,7 @@
 
 ### Calidad
 
-- 33 pruebas con `node:test` (la ruta completa ahora con 14 ejercicios, incluido el caso «separación corregida y la imagen sigue saliendo»), 132 comprobaciones e2e (con la descarga del PNG y su tamaño) y 39 pantallas revisadas en inglés.
+- 33 pruebas con `node:test` (la ruta completa ahora con 14 ejercicios, incluido el caso «separación corregida y la imagen sigue saliendo»), 134 comprobaciones e2e (con la descarga del PNG, su tamaño y el texto para LinkedIn sin portapapeles) y 40 pantallas revisadas en inglés.
 
 ## 1.1.0 · 20-11-2026
 

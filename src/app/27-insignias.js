@@ -50,5 +50,11 @@ async function descargarInsignia(id) {
 async function copiarLinkedIn(id) {
   const b = INSIGNIAS().find(x => x.id === id);
   try { await navigator.clipboard.writeText(textoLinkedIn(b)); toast(LG('Texto copiado: pégalo en LinkedIn junto a la imagen.', 'Text copied: paste it on LinkedIn with the image.'), 'ok'); }
-  catch (e) { toast(LG('No se pudo copiar. Selecciona el texto a mano.', 'Could not copy. Select the text by hand.'), 'bad'); }
+  catch (e) {
+    /* Sin portapapeles (habitual en file://): se enseña el texto ya seleccionado para copiarlo con Ctrl+C */
+    dialogo(LG('Texto para LinkedIn', 'Text for LinkedIn'), `<p class="muted">${LG('Tu navegador no deja copiar automáticamente. El texto ya está seleccionado: cópialo con Ctrl+C (⌘C en Mac).', 'Your browser does not allow automatic copying. The text is already selected: copy it with Ctrl+C (⌘C on Mac).')}</p>
+      <label class="lbl" for="txt-li">${LG('Texto de la publicación', 'Post text')}</label><textarea id="txt-li" class="inp" rows="6" readonly>${esc(textoLinkedIn(b))}</textarea>`,
+      `<button class="btn" data-act="perfil">${ic('chevL')}${LG('Volver al perfil', 'Back to profile')}</button><button class="btn primary" data-act="cerrarDlg">${LG('Hecho', 'Done')}</button>`, 'linkedin');
+    const t = $('#txt-li'); if (t) { t.focus(); t.select(); }
+  }
 }

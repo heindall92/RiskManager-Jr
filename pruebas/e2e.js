@@ -260,6 +260,12 @@ async function hallazgo(page, crits, evs, control) {
   const png = fs.readFileSync(await ins.path());
   ok(png.slice(1, 4).toString() === 'PNG' && png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630 && png.length > 20000, `la insignia se descarga como PNG de 1200×630 (${Math.round(png.length / 1024)} KB)`);
   fs.writeFileSync(`${SHOTS}/insignia-m2.png`, png);
+  // Sin portapapeles (file://): el texto para LinkedIn aparece en un diálogo, ya seleccionado
+  await page.evaluate(() => { Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('no')) } }); });
+  await page.click('#dlg [data-act="insTexto"][data-arg="m2"]'); await page.waitForTimeout(200);
+  ok(await page.evaluate(() => { const t = document.querySelector('#txt-li'); return !!t && document.activeElement === t && t.selectionEnd - t.selectionStart === t.value.length && /RiskManager-Jr/.test(t.value); }), 'sin portapapeles, el texto para LinkedIn se muestra ya seleccionado para copiarlo');
+  await axe(page, 'diálogo del texto para LinkedIn');
+  await page.click('#dlg [data-act="perfil"]'); await page.waitForTimeout(150);
   await page.evaluate(() => { cerrarDlg(); S.vista = 'semana'; render(); });
 
   // axe en todas las vistas, oscuro y claro, con datos
