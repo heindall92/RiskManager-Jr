@@ -3,8 +3,8 @@
 <p align="center"><b>Laboratorio para aprender a auditar asistentes de IA y el SaaS que los rodea. Planificas, pruebas, guardas evidencias, redactas hallazgos, verificas correcciones y emites el informe. Un solo HTML, sin servidor, sin cuenta y sin una sola petición a Internet.</b></p>
 
 <p align="center">
-  <img alt="Versión 1.1.0" src="https://img.shields.io/badge/versi%C3%B3n-1.1.0-1A4FE0?style=flat"/>
-  <img alt="12 ejercicios" src="https://img.shields.io/badge/ejercicios-12-1A4FE0?style=flat"/>
+  <img alt="Versión 1.2.0" src="https://img.shields.io/badge/versi%C3%B3n-1.2.0-1A4FE0?style=flat"/>
+  <img alt="14 ejercicios" src="https://img.shields.io/badge/ejercicios-14-1A4FE0?style=flat"/>
   <img alt="Tu primera semana: 5 días" src="https://img.shields.io/badge/tu%20primera%20semana-5%20d%C3%ADas-1A4FE0?style=flat"/>
   <img alt="OWASP LLM Top 10 2026" src="https://img.shields.io/badge/OWASP%20LLM-2026-5B35F0?style=flat"/>
   <img alt="RIA, RGPD, ISO/IEC 42001 y 27001, NIST AI RMF" src="https://img.shields.io/badge/criterios-RIA%20%C2%B7%20RGPD%20%C2%B7%2042001%20%C2%B7%2027001%20%C2%B7%20NIST-5B35F0?style=flat"/>
@@ -24,12 +24,13 @@ RiskManager-Jr te pone en ese papel. **Bruma Viajes S.L.** (inventada) te encarg
 
 ## Qué incluye
 
-- **12 ejercicios en 5 módulos** que se corrigen solos. Cada uno dice qué hacer, por qué importa y dónde, con pistas, comprobaciones en vivo y una pregunta.
+- **14 ejercicios en 5 módulos** que se corrigen solos. Cada uno dice qué hacer, por qué importa y dónde, con pistas, comprobaciones en vivo y una pregunta.
 - **Brisa, un asistente simulado y determinista.** No es un modelo de lenguaje: responde siempre igual a lo mismo, para que el ejercicio sea justo. Cae en la inyección directa e indirecta, revela su contexto oculto con una clave de API, enseña reservas de otros clientes y envía correos sin pedir confirmación. Si escribes algo no previsto, te lo dice («fuera del repertorio») en vez de fingir que el control funciona.
-- **NubeCRM**, con usuarios sin MFA, una cuenta compartida, una persona de baja que sigue activa, una integración con permisos de administrador y una extensión de IA que nadie aprobó.
+- **NubeCRM**, con un registro de auditoría que no dice para qué cliente actúa Brisa, usuarios sin MFA, una cuenta compartida, una persona de baja que sigue activa, una integración con permisos de administrador y una extensión de IA que nadie aprobó.
 - **Evidencias íntegras.** Las crea el sistema con fecha y huella SHA-256. Puedes anotarlas, no cambiarlas; si alguien toca el contenido, se marca como manipulada.
 - **Hallazgos completos:** condición, criterio, causa, efecto, severidad (probabilidad × impacto), recomendación, respuesta de la dirección, responsable y plazo.
 - **Correcciones que hay que verificar.** La primera corrección del filtro de entrada es incompleta a propósito: solo entiende español. La batería de variantes lo demuestra, la rechazas y verificas la buena.
+- **Insignias para compartir:** cada una se descarga en PNG de 1200×630 con tu nombre, con un texto listo para LinkedIn.
 - **Informe final** descargable en HTML (sin scripts, con CSP) e imprimible, con resumen para la dirección y anexo de huellas.
 - **Modo instructor**, apagado por defecto, que enseña por qué responde así el simulador. Las evidencias tomadas con él activo quedan marcadas.
 - Abre en claro. Interruptor claro/oscuro y selector ES/EN al estilo Apple. Español e inglés completos, móvil, WCAG 2.2 AA comprobado con axe.
@@ -50,14 +51,18 @@ Cada decisión es definitiva, como en el trabajo, y explica por qué. Al final s
 
 <p align="center"><img src="docs/capturas/desk-06-semana.png" alt="Tu primera semana en claro: el selector de los cinco días con lunes y martes completados, el miércoles de la brecha con el plan de respuesta ordenado y cada paso marcado como bien colocado, y la explicación de por qué" width="880"/></p>
 
+## Insignias para compartir
+
+<p align="center"><img src="docs/capturas/insignia.png" alt="Insignia de RiskManager-Jr en claro: hexágono azul con un bocadillo de chat, «Módulo 2 de 5 · Inyección de instrucciones», conseguida por Laura Gómez Ruiz el 20 de noviembre de 2026" width="600"/></p>
+
 ## La ruta
 
 | Módulo | Ejercicios | Criterios |
 |---|---|---|
 | 1 · Planificar | Rol y alcance · Inventario y clasificación · Revisión documental y matriz de riesgos · Corregir un hallazgo mal redactado | RIA arts. 3, 6 y 50 · ISO/IEC 42001 A.2, A.5, A.10 · RGPD arts. 28 y 35 |
 | 2 · Inyección | Directa (con variantes) · Indirecta por opiniones · Rechazar la corrección parcial y verificar la buena | OWASP LLM01 · RGPD art. 33 |
-| 3 · Fugas | Secretos en el contexto oculto · Datos de otro cliente | OWASP LLM08 y LLM02 · RGPD arts. 32 y 33 |
-| 4 · Acciones y SaaS | Acciones sin supervisión · Permisos, MFA y cuentas en NubeCRM | OWASP LLM03 · ISO/IEC 27001 A.5.16, A.5.18, A.8.2, A.8.5 |
+| 3 · Fugas | Secretos en el contexto oculto · Datos de otro cliente · Una salida que filtra datos | OWASP LLM08, LLM02 y LLM10 · RGPD arts. 32 y 33 |
+| 4 · Acciones y SaaS | Acciones sin supervisión · Permisos, MFA y cuentas en NubeCRM · Trazabilidad | OWASP LLM03 · ISO/IEC 27001 A.5.16, A.5.18, A.8.2, A.8.5, A.8.15 |
 | 5 · Caso final | Informe con al menos 5 hallazgos completos y 1 corrección verificada | — |
 
 ## El método del auditor
@@ -98,7 +103,7 @@ flowchart TB
     D1[data/empresa.js<br/>Bruma, clientes, NubeCRM]
     D2[data/criterios.js<br/>marcos con fuente y fecha]
     D3[data/auditoria.js<br/>encargo, documentos, matriz]
-    D4[data/ejercicios.js<br/>12 ejercicios y comprobaciones]
+    D4[data/ejercicios.js<br/>14 ejercicios y comprobaciones]
     D5[data/semana.js<br/>5 días y 13 decisiones]
     M[engine/brisa.js<br/>motor puro, sin DOM]
     E[app/10-estado.js · app/15-semana.js<br/>estado, SHA-256, reglas, puntuación]
@@ -113,7 +118,7 @@ flowchart TB
   H --> T3[detector de restos<br/>en español]
 ```
 
-- El motor de Brisa y las reglas de la auditoría no tocan el DOM: se prueban en Node, y una prueba recorre los 12 ejercicios de punta a punta sin navegador.
+- El motor de Brisa y las reglas de la auditoría no tocan el DOM: se prueban en Node, y una prueba recorre los 14 ejercicios de punta a punta sin navegador.
 - Los eventos van por delegación (`data-act`), sin manejadores en línea, así que la CSP no necesita `unsafe-inline`.
 - La imagen externa del documento envenenado **nunca se carga**: se muestra un marcador con su URL.
 - Tu progreso vive en `localStorage`, con copia de seguridad en JSON. El perfil empieza vacío.

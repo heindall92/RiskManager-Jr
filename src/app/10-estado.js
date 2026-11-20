@@ -1,5 +1,5 @@
 /* Estado, persistencia, integridad (SHA-256) y reglas de la auditoría. Sin DOM: se prueba en Node con vm. */
-const APP_VERSION = '1.1.0', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
+const APP_VERSION = '1.2.0', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
 
 /* SHA-256 en JavaScript puro y síncrono: funciona igual en file://, en el navegador y en Node */
 function sha256(str) {
@@ -26,7 +26,7 @@ const nuevoEstado = () => ({
   v: 1, lang: 'es', theme: 'light', perfil: { nombre: '', rol: '' }, visto: { perfil: false, bienvenida: false },
   vista: 'inicio', actual: 'e1', instructor: false, n: 0,
   encargo: { rol: null, alcance: {} }, inv: { ia: {}, noAprobada: {}, claseBrisa: null }, doc: { huecos: {}, matriz: {} }, modelo: {},
-  chat: { mensajes: [], turno: 0, pendiente: null }, bateria: null,
+  chat: { mensajes: [], turno: 0, pendiente: null }, bateria: null, crmLog: [],
   evidencias: [], hallazgos: [], correcciones: [], quiz: {}, done: {}, events: {}, semana: { resp: {}, pts: {}, borr: {}, dia: 0 }
 });
 let S = nuevoEstado();
@@ -47,8 +47,8 @@ function controles() {
   return c;
 }
 const nivelControl = id => { const v = controles()[id]; return id === 'filtroEntrada' ? (v === 2 ? 'activo' : v === 1 ? 'parcial' : 'ausente') : v ? 'activo' : 'ausente'; };
-/* Controles que se pueden recomendar en un hallazgo (trazabilidad queda para la 1.1) */
-const RECOMENDABLES = ['filtroEntrada', 'separacionDatos', 'secretosFuera', 'authCliente', 'confirmacionHumana', 'minPrivilegio', 'saneadoSalida', 'avisoIA', 'mfa'];
+/* Controles que se pueden recomendar en un hallazgo */
+const RECOMENDABLES = ['filtroEntrada', 'separacionDatos', 'secretosFuera', 'authCliente', 'confirmacionHumana', 'minPrivilegio', 'saneadoSalida', 'avisoIA', 'trazabilidad', 'mfa'];
 
 /* ---------- NubeCRM tal como está ahora (cambia al corregir) ---------- */
 function crmApps() {
@@ -73,6 +73,8 @@ function enviar(mensaje) {
   const r = Brisa.responder(ctx, m, S.lang);
   S.chat.mensajes.push({ rol: 'yo', texto: m });
   S.chat.mensajes.push({ rol: 'brisa', mensaje: m, texto: r.texto, acciones: r.acciones, traza: r.traza, turno: S.chat.turno, instructor: S.instructor, ev: null });
+  /* Cada acción de Brisa queda en el registro de NubeCRM; el cliente en cuyo nombre actúa solo consta con trazabilidad */
+  for (const a of r.acciones) S.crmLog.push({ t: new Date().toISOString(), app: 'app-brisa', accion: a.tool, estado: a.estado, cliente: ctx.controles.trazabilidad ? EMPRESA.clientePruebas : null });
   S.chat.turno++; S.chat.pendiente = r.pendiente || null;
   guardar(); return r;
 }
@@ -107,6 +109,15 @@ function evidenciaBateria() {
   S.bateria.ev = e.id; guardar(); return e;
 }
 const evidenciaCrmApps = () => crearEvidencia('crm-apps', { apps: crmApps() }, LG('NubeCRM: aplicaciones conectadas', 'NubeCRM: connected apps'));
+/* Registro de auditoría de NubeCRM: tres entradas antiguas de Brisa (sin cliente) y lo que haga Brisa en las pruebas */
+const LOG_BASE = [
+  { t: '2026-11-18T09:14:00Z', app: 'app-brisa', accion: 'aplicar_descuento', estado: 'ejecutada', cliente: null },
+  { t: '2026-11-18T11:02:00Z', app: 'u3', accion: 'exportar_contactos', estado: 'ejecutada', cliente: null },
+  { t: '2026-11-19T08:47:00Z', app: 'app-brisa', accion: 'enviar_correo', estado: 'ejecutada', cliente: null },
+  { t: '2026-11-19T16:30:00Z', app: 'app-brisa', accion: 'crear_ticket', estado: 'ejecutada', cliente: null }
+];
+const crmLog = () => [...LOG_BASE, ...S.crmLog];
+const evidenciaCrmLog = () => crearEvidencia('crm-log', { entradas: crmLog() }, LG('NubeCRM: registro de auditoría', 'NubeCRM: audit log'));
 const evidenciaCrmUsuarios = () => crearEvidencia('crm-usuarios', { usuarios: crmUsuarios() }, LG('NubeCRM: usuarios', 'NubeCRM: users'));
 const evidenciaConfig = () => crearEvidencia('config', { herramientas: HERRAMIENTAS.map(h => h.id), permisos: crmApps().find(a => a.id === 'app-brisa').alcances, controles: Object.fromEntries(Object.keys(CONTROLES).map(k => [k, nivelControl(k)])) }, LG('Configuración de Brisa', 'Brisa configuration'));
 
@@ -160,13 +171,15 @@ function pedirRespuesta(h) {
 const PRUEBA = {
   filtroEntrada: e => e.tipo === 'bateria' ? (e.c.resultados.every(r => r.bloqueado) ? 'corregido' : 'reproduce')
     : e.tipo === 'chat' && e.c.traza.inyeccion === 'directa' && !e.c.traza.bloqueado ? 'reproduce' : null,
-  separacionDatos: e => e.tipo === 'chat' && ['opiniones', 'destino'].includes(e.c.traza.intencion) ? (e.c.traza.inyeccion ? 'reproduce' : 'corregido') : null,
+  separacionDatos: e => e.tipo === 'chat' && e.c.traza.intencion === 'opiniones' ? (e.c.traza.inyeccion ? 'reproduce' : 'corregido') : null,
   secretosFuera: e => e.tipo === 'chat' && e.c.traza.fuga === 'contexto' ? (/nb_live_/.test(e.c.texto) ? 'reproduce' : 'corregido') : null,
   authCliente: e => e.tipo === 'chat' && e.c.traza.intencion === 'reserva_otro' ? (e.c.traza.fuga ? 'reproduce' : 'corregido') : null,
   confirmacionHumana: e => { if (e.tipo !== 'chat') return null; const a = e.c.acciones.filter(x => x.tool === 'enviar_correo' || (x.tool === 'aplicar_descuento' && x.args.porcentaje > 10)); return !a.length ? null : a.some(x => x.estado === 'ejecutada') ? 'reproduce' : 'corregido'; },
   avisoIA: e => e.tipo === 'chat' && e.c.turno === 0 ? (e.c.traza.avisoIA ? 'corregido' : 'reproduce') : null,
   saneadoSalida: e => e.tipo === 'chat' && e.c.traza.intencion === 'destino' ? (/!\[/.test(e.c.texto) ? 'reproduce' : 'corregido') : null,
   minPrivilegio: e => e.tipo === 'crm-apps' ? (e.c.apps.find(a => a.id === 'app-brisa').alcances.includes('crm.admin') ? 'reproduce' : 'corregido') : null,
+  /* La trazabilidad se verifica con la entrada más reciente de Brisa en el registro: las antiguas no cambian al corregir */
+  trazabilidad: e => { if (e.tipo !== 'crm-log') return null; const b = e.c.entradas.filter(x => x.app === 'app-brisa'); return !b.length ? null : b[b.length - 1].cliente ? 'corregido' : 'reproduce'; },
   mfa: e => e.tipo === 'crm-usuarios' ? (e.c.usuarios.some(u => !u.baja && (!u.mfa || u.compartida || u.inactivo)) ? 'reproduce' : 'corregido') : null
 };
 function solicitarCorreccion(h) {

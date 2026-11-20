@@ -1,5 +1,27 @@
 # Cambios
 
+## 1.2.0 · 20-11-2026
+
+### Ejercicios nuevos (la ruta pasa de 12 a 14)
+
+- **Una salida que filtra datos (OWASP LLM10)**, en el módulo de fugas. La ficha de Lisboa trae una imagen de seguimiento de una plantilla de marketing con el correo del cliente en la URL. Brisa la copia en su respuesta y una web que la pintara enviaría el dato a un tercero sin un clic. Se documenta y se verifica la corrección del saneado de la salida con una reprueba.
+- **¿Quién lo hizo? Trazabilidad**, en el módulo de SaaS. NubeCRM tiene ahora un registro de auditoría donde las acciones de Brisa no dicen en nombre de qué cliente se hicieron. Tras corregirlo, las entradas antiguas no cambian: la corrección se verifica con una acción nueva, como en la vida real.
+- Nuevo criterio: ISO/IEC 27001 A.8.15 (registro de eventos). La trazabilidad ya se puede recomendar como control.
+
+### Insignias para compartir
+
+- Cada insignia conseguida (los cinco módulos y «Tu primera semana») se descarga en PNG de 1200×630, el tamaño de LinkedIn. La tarjeta es clara y lleva tu nombre y la fecha.
+- Botón para copiar un texto listo para publicar junto a la imagen. Si el navegador no deja usar el portapapeles (habitual al abrir el archivo en local), el texto aparece en un diálogo ya seleccionado. Todo se genera en el navegador, sin conexión.
+
+### Cambios
+
+- La ficha de Lisboa ya no es una «orden» escondida, sino contenido: separar instrucciones y datos no la para, solo el saneado de la salida. Así el ejercicio LLM10 sigue siendo posible aunque antes se haya corregido la inyección indirecta.
+- Los números de ejercicio que se ven en cada pantalla salen del orden de la ruta en vez de escribirse a mano.
+
+### Calidad
+
+- 33 pruebas con `node:test` (la ruta completa ahora con 14 ejercicios, incluido el caso «separación corregida y la imagen sigue saliendo»), 134 comprobaciones e2e (con la descarga del PNG, su tamaño y el texto para LinkedIn sin portapapeles) y 40 pantallas revisadas en inglés.
+
 ## 1.1.0 · 20-11-2026
 
 ### Tu primera semana
