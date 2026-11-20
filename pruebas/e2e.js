@@ -280,7 +280,13 @@ async function hallazgo(page, crits, evs, control) {
   await axe(page, 'entrevista con la respuesta modelo abierta');
   for (const i of [0, 1, 2]) { await page.focus(`[data-entc="q10"][value="${i}"]`); await page.keyboard.press('Space'); }
   ok(await page.evaluate(() => entLista(preguntaEnt('q10')) && document.activeElement.getAttribute('data-entc') === 'q10'), 'con respuesta y autoevaluación completa la pregunta queda lista, y el foco no se pierde');
+  // Orden inverso: primero la autoevaluación y luego escribir hasta pasar el mínimo; la tarjeta se marca sin otra acción
   await page.click('[data-act="entCat"][data-arg="todas"]');
+  await page.click('[data-entd="q1"] > summary');
+  for (const i of [0, 1, 2]) await page.check(`[data-entc="q1"][value="${i}"]`);
+  await page.focus('#ent-q1'); await page.keyboard.type('El inherente es el riesgo sin controles; el residual, el que queda tras ellos. Lo acepta la dirección.', { delay: 2 });
+  await page.waitForTimeout(150);
+  ok(await page.evaluate(() => document.querySelector('[data-entd="q1"]').closest('.ent').classList.contains('is-done') && /2 de 15/.test(document.querySelector('#ent-cnt').textContent) && document.activeElement.id === 'ent-q1'), 'al pasar el mínimo escribiendo, la pregunta se marca lista y el contador sube sin perder el foco');
   await page.click('[data-act="entSim"]');
   ok(await page.evaluate(() => document.activeElement.id === 'h-simq' && /^[12]:\d\d$/.test(document.querySelector('#sim-reloj').textContent)), 'el simulacro empieza con el reloj en 2:00 y el foco en la pregunta');
   await page.waitForTimeout(1300);

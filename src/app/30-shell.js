@@ -290,7 +290,7 @@ function iniciarEventos() {
       if (t.dataset.f === 'titulo') { const s = t.closest('details')?.querySelector('.h-t'); if (s) s.textContent = t.value; }
       clearTimeout(UI.tCheck); UI.tCheck = setTimeout(refrescarLateral, 400);
     }
-    if (t.dataset.entr) { const e = entEstado(), id = t.dataset.entr; e.resp[id] = t.value; guardar(); const n = $(`#entn-${id}`); if (n) n.textContent = t.value.trim().length;
+    if (t.dataset.entr) { const e = entEstado(), id = t.dataset.entr; e.resp[id] = t.value; guardar(); const n = $(`#entn-${id}`); if (n) n.textContent = t.value.trim().length; refrescarEnt(id);
       clearTimeout(UI.tEnt); UI.tEnt = setTimeout(() => { $('#top').innerHTML = htmlTop(); }, 400); }
     if (t.dataset.semt) { const tid = t.dataset.semt; semEstado().borr[tid] = t.value; guardar();
       const c = $(`#cnt-${tid}`); if (c) c.textContent = t.value.trim().length; }

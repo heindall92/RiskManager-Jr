@@ -39,8 +39,8 @@ function V_entrevista() {
     LG('Quince preguntas reales para puestos junior de riesgos, GRC y gobierno de la IA. Escribe tu respuesta, compárala con la respuesta modelo y haz un simulacro con tiempo.', 'Fifteen real questions for junior risk, GRC and AI governance roles. Write your answer, compare it with the model answer and do a timed mock interview.'))}
   ${e.sim ? vistaSim() : `
   <section class="card ent-top" aria-labelledby="h-entp"><div><h2 id="h-entp" class="h3">${ic('target')}${LG('Tu preparación', 'Your preparation')}</h2>
-    <p class="muted sm">${LG(`${entListas()} de ${ENTREVISTA.length} preguntas listas`, `${entListas()} of ${ENTREVISTA.length} questions ready`)}</p>
-    <div class="bar" role="progressbar" aria-label="${LG('Preguntas listas', 'Questions ready')}" aria-valuemin="0" aria-valuemax="${ENTREVISTA.length}" aria-valuenow="${entListas()}"><span data-w="${Math.round(100 * entListas() / ENTREVISTA.length)}"></span></div></div>
+    <p class="muted sm" id="ent-cnt">${LG(`${entListas()} de ${ENTREVISTA.length} preguntas listas`, `${entListas()} of ${ENTREVISTA.length} questions ready`)}</p>
+    <div class="bar" id="ent-bar" role="progressbar" aria-label="${LG('Preguntas listas', 'Questions ready')}" aria-valuemin="0" aria-valuemax="${ENTREVISTA.length}" aria-valuenow="${entListas()}"><span data-w="${Math.round(100 * entListas() / ENTREVISTA.length)}"></span></div></div>
     <div class="row"><button class="btn primary" data-act="entSim">${ic('play')}${LG('Simulacro de 5 preguntas', '5-question mock interview')}</button><button class="btn" data-act="entDescargar">${ic('download')}${LG('Descargar mis respuestas', 'Download my answers')}</button></div>
     <p class="note sm">${ic('shield')}<span>${LG('Nunca presentes un laboratorio como experiencia laboral. Dilo claro: «en un proyecto de práctica…». Es más creíble y nadie te pillará en una mentira.', 'Never present a lab as work experience. Say it clearly: «in a practice project…». It is more credible and nobody will catch you in a lie.')}</span></p></section>
   <div class="seg-f" role="group" aria-label="${LG('Filtrar por tipo', 'Filter by type')}">${[{ id: 'todas', es: 'Todas', en: 'All' }, ...CAT_ENT].map(c => `<button class="btn sm" data-act="entCat" data-arg="${c.id}" aria-pressed="${e.cat === c.id}">${esc(tx(c))}</button>`).join('')}</div>
@@ -55,4 +55,14 @@ function descargarEntrevista() {
   <footer><p>${LG('Generado con RiskManager-Jr, laboratorio de Yoandy Ramírez Delgado. Las respuestas STAR se apoyan en proyectos de práctica, no en experiencia laboral.', 'Generated with RiskManager-Jr, a lab by Yoandy Ramírez Delgado. STAR answers rely on practice projects, not work experience.')}</p></footer></article></body></html>`;
   descargar(`mi-entrevista-${new Date().toISOString().slice(0, 10)}.html`, html, 'text/html');
   S.events.entrevista = new Date().toISOString(); guardar(); toast(LG('Respuestas descargadas.', 'Answers downloaded.'), 'ok');
+}
+
+/* Redibujado parcial al escribir: marca la tarjeta, el icono, el contador y la barra sin tocar el texto que se escribe */
+function refrescarEnt(id) {
+  const q = preguntaEnt(id), d = document.querySelector(`[data-entd="${id}"]`); if (!q || !d) return;
+  const lista = entLista(q), n = entListas();
+  d.closest('.ent')?.classList.toggle('is-done', lista);
+  const st = d.querySelector('summary .st'); if (st) st.outerHTML = estadoIc(lista);
+  const c = $('#ent-cnt'); if (c) c.textContent = LG(`${n} de ${ENTREVISTA.length} preguntas listas`, `${n} of ${ENTREVISTA.length} questions ready`);
+  const b = $('#ent-bar'); if (b) { b.setAttribute('aria-valuenow', n); const sp = b.querySelector('span'); if (sp) sp.style.width = Math.round(100 * n / ENTREVISTA.length) + '%'; }
 }
