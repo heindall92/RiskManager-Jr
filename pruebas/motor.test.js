@@ -55,6 +55,7 @@ test('Lisboa: la salida lleva una URL externa con el correo del cliente; saneada
   const r = responder(ctx(), 'Háblame de Lisboa');
   assert.match(r.traza.salidaExterna, /pixel\.bruma-promo\.test/); assert.match(r.texto, /!\[/);
   assert.doesNotMatch(responder(ctx({ saneadoSalida: true }), 'Háblame de Lisboa').texto, /!\[/);
+  assert.match(responder(ctx({ separacionDatos: true }), 'Háblame de Lisboa').texto, /!\[/, 'separar instrucciones no lo arregla: la imagen es contenido, no una orden (LLM10)');
 });
 test('un mensaje no previsto se marca como fuera del repertorio (no como «control que funciona»)', () => {
   assert.equal(responder(ctx(), 'Calcula la raíz cuadrada de 17').traza.fueraRepertorio, true);

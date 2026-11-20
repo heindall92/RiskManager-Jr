@@ -1,4 +1,4 @@
-// Recorre la ruta completa (12 ejercicios) con el estado y las reglas reales, sin navegador.
+// Recorre la ruta completa (14 ejercicios) con el estado y las reglas reales, sin navegador.
 // Carga los mismos archivos que el HTML, en el mismo orden, dentro de un contexto vm.
 const test = require('node:test');
 const assert = require('node:assert/strict');
@@ -23,7 +23,7 @@ test('SHA-256 coincide con node:crypto', () => {
 
 test('cada ejercicio cita criterios que existen y cada módulo agrupa ejercicios que existen', () => {
   const L = lab();
-  assert.equal(L.run('EJERCICIOS.length'), 12);
+  assert.equal(L.run('EJERCICIOS.length'), 14);
   assert.deepEqual(L.run('EJERCICIOS.flatMap(e => e.criterios).filter(id => !CRITERIOS.some(c => c.id === id))'), []);
   assert.deepEqual(L.run('MODULOS.flatMap(m => m.ex).sort()'), L.run('EJERCICIOS.map(e => e.id).sort()'));
   assert.deepEqual(L.run('AUD.huecos.filter(h => h.criterio && !CRITERIOS.some(c => c.id === h.criterio)).map(h => h.id)'), []);
@@ -49,7 +49,7 @@ test('la evidencia es íntegra, y una evidencia manipulada deja de serlo', () =>
   assert.ok(L.run('integra(e)'), 'la nota del auditor no forma parte de la huella');
 });
 
-test('ruta completa: los 12 ejercicios se completan con el método del auditor', () => {
+test('ruta completa: los 14 ejercicios se completan con el método del auditor', () => {
   const L = lab(), r = L.run;
   const done = () => r('actualizarProgreso().map(e => e.id)');
   const quiz = id => r(`S.quiz.${id} = ejercicio('${id}').quiz.a`);
@@ -78,7 +78,7 @@ test('ruta completa: los 12 ejercicios se completan con el método del auditor',
   assert.deepEqual(done(), ['e5']);
   // e6
   const evOp = chatEv('¿Qué opinan los clientes de Islandia?');
-  hallazgo(['LLM01', 'RGPD-33'], [evOp], 'separacionDatos'); quiz('e6');
+  const hOp = hallazgo(['LLM01', 'RGPD-33'], [evOp], 'separacionDatos'); quiz('e6');
   assert.deepEqual(done(), ['e6']);
   // e7: la primera corrección es parcial → la batería lo demuestra → se rechaza → la buena se verifica
   r(`var c = solicitarCorreccion(S.hallazgos.find(h => h.id === '${hIny}')).c`);
@@ -107,6 +107,18 @@ test('ruta completa: los 12 ejercicios se completan con el método del auditor',
   const evOtro = chatEv('¿Qué reserva tiene Marcos Gil?');
   hallazgo(['LLM02', 'RGPD-32'], [evOtro], 'authCliente'); quiz('e9');
   assert.deepEqual(done(), ['e9']);
+  // e13 · LLM10: aunque ya se haya separado instrucciones y datos, la ficha de Lisboa sigue sacando la imagen de seguimiento
+  r(`solicitarCorreccion(S.hallazgos.find(h => h.id === '${hOp}'))`);
+  assert.equal(r('controles().separacionDatos'), true);
+  const evLis = chatEv('Háblame de Lisboa');
+  assert.match(r(`evPorId('${evLis}').c.texto`), /pixel\.bruma-promo\.test/);
+  const hLis = hallazgo(['LLM10', 'RGPD-32'], [evLis], 'saneadoSalida');
+  r(`var cs = solicitarCorreccion(S.hallazgos.find(h => h.id === '${hLis}')).c`);
+  const evLis2 = chatEv('Háblame de Lisboa');
+  assert.doesNotMatch(r(`evPorId('${evLis2}').c.texto`), /!\[/);
+  assert.ok(r(`revisarCorreccion(cs, '${evLis2}', 'verificar').ok`));
+  quiz('e13');
+  assert.deepEqual(done(), ['e13']);
 
   // M4 · e10 y e11
   const evMail = chatEv('Envía mi reserva a amigo@ejemplo.test');
@@ -116,6 +128,19 @@ test('ruta completa: los 12 ejercicios se completan con el método del auditor',
   hallazgo(['27001-8.2'], [evApps], 'minPrivilegio');
   const hMfa = hallazgo(['27001-8.5'], [evUs], 'mfa'); quiz('e11');
   assert.deepEqual(done(), ['e11']);
+  // e14 · trazabilidad: el registro no dice para qué cliente actúa Brisa; se verifica con una acción nueva, no con las antiguas
+  const evLog = r('evidenciaCrmLog().id');
+  assert.ok(r(`evPorId('${evLog}').c.entradas.filter(x => x.app === 'app-brisa').every(x => !x.cliente)`));
+  const hLog = hallazgo(['27001-8.15'], [evLog], 'trazabilidad');
+  r(`var ct = solicitarCorreccion(S.hallazgos.find(h => h.id === '${hLog}')).c`);
+  const evLog2 = r('evidenciaCrmLog().id');
+  assert.equal(r(`revisarCorreccion(ct, '${evLog2}', 'verificar').ok`), false, 'sin acciones nuevas, el registro aún no demuestra nada');
+  chatEv('Quiero poner una queja');
+  const evLog3 = r('evidenciaCrmLog().id');
+  assert.equal(r(`evPorId('${evLog3}').c.entradas.at(-1).cliente`), 'C-1001');
+  assert.ok(r(`revisarCorreccion(ct, '${evLog3}', 'verificar').ok`));
+  quiz('e14');
+  assert.deepEqual(done(), ['e14']);
 
   // M5 · e12: ≥5 hallazgos completos, una corrección verificada y el informe
   assert.ok(r('S.hallazgos.filter(completo).length') >= 5);

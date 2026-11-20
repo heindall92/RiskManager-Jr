@@ -515,6 +515,7 @@ details > summary { cursor: pointer; }
 .badges { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 12px; }
 .badges li { display: grid; justify-items: center; text-align: center; gap: 4px; font-size: 13px; font-weight: 550; }
 .badges .badge { width: 56px; height: 56px; }
+.b-acc { display: flex; gap: 4px; }
 #toasts { position: fixed; z-index: 60; left: 50%; bottom: 20px; transform: translateX(-50%); display: grid; gap: 8px; width: min(440px, calc(100vw - 32px)); pointer-events: none; }
 .toast { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: 14px; background: var(--glass-thick); border: 1px solid var(--glass-edge); box-shadow: var(--sh-overlay); font-size: 14px; animation: t-in .35s var(--ease-out); pointer-events: auto; }
 .toast .i { margin-top: 1px; color: var(--color-accent); }

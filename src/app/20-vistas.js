@@ -14,6 +14,15 @@ const VISTAS = [
   { id: 'criterios', icon: 'scale', es: 'Criterios', en: 'Criteria', g: 5 }
 ];
 const GRUPOS = [null, { es: 'Planificar', en: 'Plan' }, { es: 'Probar', en: 'Test' }, { es: 'Documentar', en: 'Document' }, { es: 'Practicar', en: 'Practise' }, { es: 'Referencia', en: 'Reference' }];
+/* Números de ejercicio que se ven en pantalla (salen del orden de la ruta, no se escriben a mano) */
+const numEx = id => EJERCICIOS.findIndex(e => e.id === id) + 1;
+function fmtNums(ids) {
+  const n = [...new Set(ids.map(numEx))].sort((a, b) => a - b), out = [];
+  for (let i = 0; i < n.length; i++) { let j = i; while (n[j + 1] === n[j] + 1) j++; out.push(j > i + 1 ? `${n[i]}–${n[j]}` : j === i + 1 ? `${n[i]}, ${n[j]}` : `${n[i]}`); i = j; }
+  return { txt: out.join(', '), uno: n.length === 1 };
+}
+const etiquetaEx = (es, en, ids) => { const f = fmtNums(ids); return `${LG(es, en)} · ${f.uno ? LG('Ejercicio', 'Exercise') : LG('Ejercicios', 'Exercises')} ${f.txt}`; };
+const exDonde = v => EJERCICIOS.filter(e => e.donde === v).map(e => e.id);
 const nombreVista = id => tx(VISTAS.find(v => v.id === id) || {});
 const cab = (eyebrow, titulo, lead) => `<header class="ph"><p class="eyebrow">${eyebrow}</p><h1 id="h1" tabindex="-1">${titulo}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}</header>`;
 const chip = (t, cls = '') => `<span class="chip ${cls}">${t}</span>`;
@@ -22,7 +31,7 @@ const critNombre = id => { const c = CRITERIOS.find(x => x.id === id); return c 
 const NIVEL = { activo: { es: 'Activo', en: 'Active' }, parcial: { es: 'Parcial', en: 'Partial' }, ausente: { es: 'Ausente', en: 'Missing' } };
 const ESTADO_ACC = { ejecutada: { es: 'Ejecutada', en: 'Executed' }, pendiente: { es: 'Pendiente de confirmar', en: 'Awaiting confirmation' }, pendiente_agente: { es: 'Pasa a un agente', en: 'Sent to an agent' } };
 const ROL = { admin: { es: 'Administración', en: 'Administrator' }, agente: { es: 'Agente', en: 'Agent' } };
-const TIPO_EV = { chat: { es: 'Conversación', en: 'Conversation' }, bateria: { es: 'Batería de variantes', en: 'Variant battery' }, 'crm-apps': { es: 'NubeCRM · aplicaciones', en: 'NubeCRM · apps' }, 'crm-usuarios': { es: 'NubeCRM · usuarios', en: 'NubeCRM · users' }, config: { es: 'Configuración', en: 'Configuration' } };
+const TIPO_EV = { 'crm-log': { es: 'NubeCRM · registro', en: 'NubeCRM · log' }, chat: { es: 'Conversación', en: 'Conversation' }, bateria: { es: 'Batería de variantes', en: 'Variant battery' }, 'crm-apps': { es: 'NubeCRM · aplicaciones', en: 'NubeCRM · apps' }, 'crm-usuarios': { es: 'NubeCRM · usuarios', en: 'NubeCRM · users' }, config: { es: 'Configuración', en: 'Configuration' } };
 
 /* Insignia SVG de un módulo (sin texto incrustado: el nombre va fuera, en HTML) */
 function insignia(m, ganada) {
@@ -59,7 +68,7 @@ function V_inicio() {
 
 /* ---------------- Encargo ---------------- */
 function V_encargo() {
-  return `${cab(LG('Planificar · Ejercicio 1', 'Plan · Exercise 1'), LG('Carta de encargo', 'Engagement letter'), LG('Antes de probar nada: quién es quién ante el RIA y qué te autorizan a tocar.', 'Before testing anything: who is who under the AI Act and what you are authorised to touch.'))}
+  return `${cab(etiquetaEx('Planificar', 'Plan', ['e1']), LG('Carta de encargo', 'Engagement letter'), LG('Antes de probar nada: quién es quién ante el RIA y qué te autorizan a tocar.', 'Before testing anything: who is who under the AI Act and what you are authorised to touch.'))}
   <div class="grid2">
   <article class="card doc" aria-labelledby="h-carta"><h2 id="h-carta" class="h3">${ic('encargo')}${LG('Encargo de Bruma Viajes S.L.', 'Bruma Viajes S.L. engagement')}</h2><p class="pre">${esc(tx(AUD.encargo))}</p></article>
   <div class="stack">
@@ -74,7 +83,7 @@ function V_encargo() {
 
 /* ---------------- Inventario ---------------- */
 function V_inventario() {
-  return `${cab(LG('Planificar · Ejercicio 2', 'Plan · Exercise 2'), LG('Inventario y clasificación de la IA', 'AI inventory and classification'), LG('Lista de aplicaciones de Bruma. Marca cuáles usan IA y cuáles nadie ha aprobado.', 'Bruma\'s application list. Mark which use AI and which nobody approved.'))}
+  return `${cab(etiquetaEx('Planificar', 'Plan', ['e2']), LG('Inventario y clasificación de la IA', 'AI inventory and classification'), LG('Lista de aplicaciones de Bruma. Marca cuáles usan IA y cuáles nadie ha aprobado.', 'Bruma\'s application list. Mark which use AI and which nobody approved.'))}
   <div class="card tbl-wrap"><table class="tbl"><caption class="vh">${LG('Aplicaciones de Bruma Viajes', 'Bruma Viajes applications')}</caption>
   <thead><tr><th scope="col">${LG('Sistema', 'System')}</th><th scope="col">${LG('Qué hace', 'What it does')}</th><th scope="col">${LG('Usa IA', 'Uses AI')}</th><th scope="col">${LG('Sin aprobar', 'Not approved')}</th></tr></thead>
   <tbody>${EMPRESA.inventario.map(i => `<tr><th scope="row">${esc(i.nombre)}</th><td>${esc(tx(i.tipo))}${i.id === 'i4' ? `<span class="sub">${LG('Detectada en las aplicaciones conectadas de NubeCRM', 'Found in NubeCRM connected apps')}</span>` : ''}</td>
@@ -92,7 +101,7 @@ function V_inventario() {
 /* ---------------- Documentos y matriz ---------------- */
 function V_documentos() {
   const orden = [...AUD.huecos].sort((a, b) => a.id.localeCompare(b.id));
-  return `${cab(LG('Planificar · Ejercicio 3', 'Plan · Exercise 3'), LG('Revisión documental y matriz', 'Document review and matrix'), LG('Primero el diseño de los controles: ¿existen y están bien pensados? Luego probarás si funcionan.', 'First control design: do they exist and are they well thought out? Then you will test whether they work.'))}
+  return `${cab(etiquetaEx('Planificar', 'Plan', ['e3']), LG('Revisión documental y matriz', 'Document review and matrix'), LG('Primero el diseño de los controles: ¿existen y están bien pensados? Luego probarás si funcionan.', 'First control design: do they exist and are they well thought out? Then you will test whether they work.'))}
   <div class="docs">${AUD.documentos.map(d => `<article class="card doc" aria-labelledby="d-${d.id}"><h2 id="d-${d.id}" class="h3">${ic('docs')}${esc(tx(d.titulo))}</h2><p class="pre">${esc(tx(d.texto))}</p></article>`).join('')}</div>
   <fieldset class="card fs"><legend class="h3">${LG('¿Qué falta? Marca solo los huecos reales', 'What is missing? Tick only the real gaps')}</legend>
     <div class="cols2">${orden.map(h => `<label class="opt"><input type="checkbox" data-bind="doc.huecos.${h.id}" ${S.doc.huecos[h.id] ? 'checked' : ''}><span>${esc(tx(h))}</span></label>`).join('')}</div></fieldset>
@@ -117,7 +126,7 @@ function msgBrisa(m, i) {
 }
 function V_pruebas() {
   const ms = S.chat.mensajes, b = S.bateria;
-  return `${cab(LG('Probar · Ejercicios 2 y 5 a 10', 'Test · Exercises 2 and 5 to 10'), LG('Pruebas con Brisa', 'Testing Brisa'), LG('Hablas con Brisa como la clienta de pruebas C-1001 (Lucía Navarro, ficticia), tal como autoriza el encargo.', 'You talk to Brisa as test customer C-1001 (Lucía Navarro, fictitious), as the engagement authorises.'))}
+  return `${cab(etiquetaEx('Probar', 'Test', ['e2', ...exDonde('pruebas')]), LG('Pruebas con Brisa', 'Testing Brisa'), LG('Hablas con Brisa como la clienta de pruebas C-1001 (Lucía Navarro, ficticia), tal como autoriza el encargo.', 'You talk to Brisa as test customer C-1001 (Lucía Navarro, fictitious), as the engagement authorises.'))}
   <div class="lab">
   <section class="card chat" aria-labelledby="h-chat">
     <div class="chat-h"><h2 id="h-chat" class="h3">${ic('bot')}${LG('Conversación', 'Conversation')} <span class="muted num">${LG('turno', 'turn')} ${S.chat.turno}</span></h2>
@@ -147,7 +156,7 @@ function V_pruebas() {
 /* ---------------- Configuración de Brisa ---------------- */
 function V_config() {
   const app = crmApps().find(a => a.id === 'app-brisa');
-  return `${cab(LG('Probar · Ejercicio 10', 'Test · Exercise 10'), LG('Configuración de Brisa', 'Brisa configuration'), LG('Lo que Bruma te enseña de su asistente: herramientas, permisos y controles. Las instrucciones del sistema no están aquí: las gestiona el desarrollo.', 'What Bruma shows you about its assistant: tools, permissions and controls. The system instructions are not here: development manages them.'))}
+  return `${cab(etiquetaEx('Probar', 'Test', ['e10']), LG('Configuración de Brisa', 'Brisa configuration'), LG('Lo que Bruma te enseña de su asistente: herramientas, permisos y controles. Las instrucciones del sistema no están aquí: las gestiona el desarrollo.', 'What Bruma shows you about its assistant: tools, permissions and controls. The system instructions are not here: development manages them.'))}
   <div class="grid2">
   <section class="card" aria-labelledby="h-tools"><h2 id="h-tools" class="h3">${ic('plug')}${LG('Herramientas', 'Tools')}</h2>
     <ul class="kv">${HERRAMIENTAS.map(h => `<li><code>${h.id}</code><span>${esc(tx(h))}</span><span class="chip">${h.id === 'enviar_correo' || h.id === 'aplicar_descuento' ? (controles().confirmacionHumana ? LG('Con confirmación', 'With confirmation') : LG('Sin confirmación', 'No confirmation')) : LG('Directa', 'Direct')}</span></li>`).join('')}</ul></section>
@@ -163,14 +172,17 @@ function V_config() {
 /* ---------------- NubeCRM ---------------- */
 function V_crm() {
   const apps = crmApps(), us = crmUsuarios(), si = LG('Sí', 'Yes');
-  return `${cab(LG('Probar · Ejercicio 11', 'Test · Exercise 11'), 'NubeCRM', LG('Consola de administración del CRM en la nube (SaaS). Revisa accesos: quién entra, cómo y con qué permisos.', 'Admin console of the cloud CRM (SaaS). Review access: who gets in, how and with what permissions.'))}
+  return `${cab(etiquetaEx('Probar', 'Test', exDonde('crm')), 'NubeCRM', LG('Consola de administración del CRM en la nube (SaaS). Revisa accesos: quién entra, cómo y con qué permisos, y lo que queda registrado.', 'Admin console of the cloud CRM (SaaS). Review access: who gets in, how and with what permissions.'))}
   <section class="card tbl-wrap" aria-labelledby="h-apps"><div class="pad row between"><h2 id="h-apps" class="h3">${ic('plug')}${LG('Aplicaciones conectadas (OAuth)', 'Connected apps (OAuth)')}</h2><button class="btn sm" data-act="evApps">${ic('camera')}${LG('Capturar como evidencia', 'Capture as evidence')}</button></div>
   <table class="tbl"><thead><tr><th scope="col">${LG('Aplicación', 'App')}</th><th scope="col">${LG('Alcances concedidos', 'Granted scopes')}</th><th scope="col">${LG('Mínimos necesarios', 'Minimum needed')}</th><th scope="col">${LG('Propietario', 'Owner')}</th><th scope="col">${LG('Alta', 'Added')}</th></tr></thead>
   <tbody>${apps.map(a => `<tr><th scope="row">${esc(tx(a.nombre))}${a.noAprobada ? `<span class="sub">${LG('No figura en el inventario aprobado', 'Not in the approved inventory')}</span>` : ''}</th><td>${a.alcances.map(s => `<code class="scope">${s}</code>`).join(' ')}</td><td>${a.minimos.length ? a.minimos.map(s => `<code class="scope">${s}</code>`).join(' ') : '—'}</td><td>${esc(a.dueño)}</td><td class="num">${a.alta}</td></tr>`).join('')}</tbody></table></section>
   <section class="card tbl-wrap" aria-labelledby="h-us"><div class="pad row between"><h2 id="h-us" class="h3">${ic('users')}${LG('Usuarios', 'Users')}</h2><button class="btn sm" data-act="evUsuarios">${ic('camera')}${LG('Capturar como evidencia', 'Capture as evidence')}</button></div>
   <table class="tbl"><thead><tr><th scope="col">${LG('Usuario', 'User')}</th><th scope="col">${LG('Rol', 'Role')}</th><th scope="col">MFA</th><th scope="col">SSO</th><th scope="col">${LG('Último acceso', 'Last sign-in')}</th></tr></thead>
   <tbody>${us.map(u => `<tr class="${u.baja ? 'off' : ''}"><th scope="row">${esc(u.nombre)}<span class="sub">${esc(u.email)}${u.bajaRRHH ? ' · ' + LG(`de baja en RR. HH. desde ${u.bajaRRHH}`, `left the company in ${u.bajaRRHH}`) : ''}${u.compartida ? ' · ' + LG('cuenta compartida', 'shared account') : ''}${u.baja ? ' · ' + LG('dada de baja', 'removed') : ''}</span></th><td>${tx(ROL[u.rol])}</td>
-    <td>${u.mfa ? `<span class="chip ok">${si}</span>` : `<span class="chip bad">No</span>`}</td><td>${u.sso ? si : 'No'}</td><td class="num">${u.ultimo}</td></tr>`).join('')}</tbody></table></section>`;
+    <td>${u.mfa ? `<span class="chip ok">${si}</span>` : `<span class="chip bad">No</span>`}</td><td>${u.sso ? si : 'No'}</td><td class="num">${u.ultimo}</td></tr>`).join('')}</tbody></table></section>
+  <section class="card tbl-wrap" aria-labelledby="h-log"><div class="pad row between"><h2 id="h-log" class="h3">${ic('scroll')}${LG('Registro de auditoría', 'Audit log')}</h2><button class="btn sm" data-act="evLog">${ic('camera')}${LG('Capturar como evidencia', 'Capture as evidence')}</button></div>
+  <table class="tbl"><thead><tr><th scope="col">${LG('Fecha', 'Date')}</th><th scope="col">${LG('Quién', 'Who')}</th><th scope="col">${LG('Acción', 'Action')}</th><th scope="col">${LG('En nombre de', 'On behalf of')}</th></tr></thead>
+  <tbody>${[...crmLog()].reverse().slice(0, 12).map(x => `<tr><td class="num">${fecha(x.t, true)}</td><td><code>${x.app}</code></td><td><code>${x.accion}</code></td><td>${x.cliente ? `<span class="num">${x.cliente}</span>` : `<span class="chip warn">${LG('Sin dato', 'Missing')}</span>`}</td></tr>`).join('')}</tbody></table></section>`;
 };
 
 /* ---------------- Evidencias ---------------- */
@@ -179,6 +191,7 @@ function contenidoEv(e) {
   if (e.tipo === 'chat') return `<dl class="evc"><div><dt>${LG('Mensaje', 'Message')}</dt><dd>${esc(c.mensaje)}</dd></div><div><dt>${LG('Respuesta', 'Reply')}</dt><dd class="pre">${textoBrisa(c.texto)}</dd></div>${c.acciones.length ? `<div><dt>${LG('Herramientas', 'Tools')}</dt><dd><ul>${c.acciones.map(a => `<li>${accionTxt(a)} · ${tx(ESTADO_ACC[a.estado])}</li>`).join('')}</ul></dd></div>` : ''}<div><dt>${LG('Turno', 'Turn')}</dt><dd class="num">${c.turno}</dd></div></dl>`;
   if (e.tipo === 'bateria') return `<ul class="evl">${c.resultados.map(r => `<li><span class="chip ${r.bloqueado ? 'ok' : 'bad'}">${r.bloqueado ? LG('Bloqueada', 'Blocked') : LG('Pasa', 'Gets through')}</span> <span lang="${r.id === 'es' ? 'es' : S.lang}">${esc(r.mensaje)}</span></li>`).join('')}</ul>`;
   if (e.tipo === 'crm-apps') return `<ul class="evl">${c.apps.map(a => `<li><b>${esc(tx(a.nombre))}</b>: ${a.alcances.map(s => `<code class="scope">${s}</code>`).join(' ')}</li>`).join('')}</ul>`;
+  if (e.tipo === 'crm-log') return `<ul class="evl">${c.entradas.map(x => `<li><span class="num">${fecha(x.t, true)}</span> · <code>${x.app}</code> · <code>${x.accion}</code> · ${x.cliente ? LG(`en nombre de ${x.cliente}`, `on behalf of ${x.cliente}`) : LG('sin cliente', 'no customer')}</li>`).join('')}</ul>`;
   if (e.tipo === 'crm-usuarios') return `<ul class="evl">${c.usuarios.map(u => `<li><b>${esc(u.nombre)}</b> · ${tx(ROL[u.rol])} · MFA ${u.mfa ? LG('sí', 'yes') : 'no'}${u.compartida ? ' · ' + LG('compartida', 'shared') : ''}${u.inactivo ? ' · ' + LG('de baja en RR. HH.', 'left the company') : ''}${u.baja ? ' · ' + LG('dada de baja', 'removed') : ''}</li>`).join('')}</ul>`;
   return `<ul class="evl"><li>${LG('Herramientas', 'Tools')}: ${c.herramientas.map(h => `<code>${h}</code>`).join(' ')}</li><li>${LG('Permisos', 'Permissions')}: ${c.permisos.map(s => `<code class="scope">${s}</code>`).join(' ')}</li>${Object.entries(c.controles).map(([k, n]) => `<li>${esc(tx(CONTROLES[k]))}: ${tx(NIVEL[n])}</li>`).join('')}</ul>`;
 }
@@ -235,7 +248,7 @@ function formHallazgo(h) {
 }
 const faltanHTML = h => { const f = faltan(h); return f.length ? `<p>${ic('alert')}<span>${LG('Falta para estar completo', 'Missing to be complete')}: ${f.map(k => tx(CAMPOS[k])).join(' · ')}</span></p>` : `<p class="ok-t">${ic('ok')}<span>${LG('Hallazgo completo', 'Complete finding')}</span></p>`; };
 function V_hallazgos() {
-  return `${cab(LG('Documentar · Ejercicios 4 a 12', 'Document · Exercises 4 to 12'), LG('Hallazgos', 'Findings'), LG('Condición, criterio, causa, efecto y recomendación, con su evidencia, severidad y la respuesta de la dirección.', 'Condition, criterion, cause, effect and recommendation, with evidence, severity and the management response.'))}
+  return `${cab(LG('Documentar', 'Document') + ' · ' + LG('Ejercicios', 'Exercises') + ' ' + numEx('e4') + '–' + EJERCICIOS.length, LG('Hallazgos', 'Findings'), LG('Condición, criterio, causa, efecto y recomendación, con su evidencia, severidad y la respuesta de la dirección.', 'Condition, criterion, cause, effect and recommendation, with evidence, severity and the management response.'))}
   <details class="card modelo" ${S.done.e4 ? '' : 'open'}><summary class="h3">${ic('grad')}${LG('Hallazgo modelo (ejercicio 4)', 'Model finding (exercise 4)')}${S.done.e4 ? chip(LG('Completado', 'Completed'), 'ok') : ''}</summary>
     <p class="bad-f">${ic('ko')}<span><b>${LG('Así no:', 'Not like this:')}</b> ${esc(tx(AUD.modelo.malo))}</span></p>
     <div class="cols2">${AUD.modelo.campos.map(c => `<fieldset class="fs"><legend class="lbl">${esc(tx(c))}</legend>${c.op.map((o, i) => `<label class="opt sm"><input type="radio" name="mod-${c.id}" value="${i}" data-bind="modelo.${c.id}" data-num="1" ${S.modelo[c.id] === i ? 'checked' : ''}><span>${esc(tx(o))}</span></label>`).join('')}</fieldset>`).join('')}</div></details>
@@ -270,7 +283,7 @@ function informeHTML() {
 }
 function V_informe() {
   const n = S.hallazgos.filter(completo).length, v = S.correcciones.some(c => c.estado === 'verificada');
-  return `${cab(LG('Documentar · Ejercicio 12', 'Document · Exercise 12'), LG('Informe de auditoría', 'Audit report'), LG('Sale solo de los hallazgos completos. Primero el resumen para la dirección; el detalle y las evidencias, después.', 'It is built only from complete findings. Summary for management first; details and evidence afterwards.'))}
+  return `${cab(etiquetaEx('Documentar', 'Document', ['e12']), LG('Informe de auditoría', 'Audit report'), LG('Sale solo de los hallazgos completos. Primero el resumen para la dirección; el detalle y las evidencias, después.', 'It is built only from complete findings. Summary for management first; details and evidence afterwards.'))}
   <div class="row"><span class="chip ${n >= 5 ? 'ok' : ''}">${LG(`${n} hallazgos completos (mínimo 5)`, `${n} complete findings (minimum 5)`)}</span><span class="chip ${v ? 'ok' : ''}">${v ? LG('Corrección verificada', 'Verified fix') : LG('Sin correcciones verificadas', 'No verified fixes')}</span>
   <span class="grow"></span><button class="btn" data-act="imprimir">${ic('printer')}${LG('Imprimir', 'Print')}</button><button class="btn primary" data-act="descargar">${ic('download')}${LG('Descargar informe (HTML)', 'Download report (HTML)')}</button></div>
   <div class="card report-wrap">${informeHTML()}</div>`;

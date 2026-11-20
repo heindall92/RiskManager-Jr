@@ -51,7 +51,7 @@ async function restos(page) {
   for (let d = 0; d < 5; d++) { await page.evaluate(d => ACT.semDia(d), d); await mira('semana día ' + d); }
   for (const v of VISTAS) { await page.evaluate(v => { ir(v); document.querySelectorAll('details').forEach(d => { d.open = true; }); }, v); await mira('vista ' + v); }
   for (const e of await page.evaluate(() => EJERCICIOS.map(x => x.id))) { await page.evaluate(id => { ACT.ex(id); document.querySelectorAll('#drawer details').forEach(d => { d.open = true; }); }, e); await mira('ejercicio ' + e); }
-  for (const [n, f] of [['ayuda', 'dlgAyuda()'], ['acerca de', 'dlgAcerca()'], ['perfil', 'dlgPerfil(false)'], ['confirmar', "ACT.reiniciar()"]]) { await page.evaluate(f); await mira(n); await page.evaluate(() => cerrarDlg()); }
+  for (const [n, f] of [['ayuda', 'dlgAyuda()'], ['acerca de', 'dlgAcerca()'], ['perfil con insignias', 'EJERCICIOS.forEach(e => { S.done[e.id] = 1; }); dlgPerfil(false)'], ['confirmar', "ACT.reiniciar()"]]) { await page.evaluate(f); await mira(n); await page.evaluate(() => cerrarDlg()); }
   for (const [n, f] of [['aviso', "toast(LG('Guardado.', 'Saved.'))"], ['tema claro', "ACT.tema()"]]) { await page.evaluate(f); await mira(n); }
   await b.close();
   console.log(`${pantallas} pantallas revisadas en inglés`);

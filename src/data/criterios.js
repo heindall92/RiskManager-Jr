@@ -45,6 +45,7 @@ const CRITERIOS = [
   { id: '27001-5.19', marco: 'iso27001', es: 'ISO/IEC 27001 A.5.19 · Seguridad con proveedores', en: 'ISO/IEC 27001 A.5.19 · Supplier relationships' },
   { id: '27001-8.2', marco: 'iso27001', es: 'ISO/IEC 27001 A.8.2 · Derechos de acceso privilegiado', en: 'ISO/IEC 27001 A.8.2 · Privileged access rights' },
   { id: '27001-8.5', marco: 'iso27001', es: 'ISO/IEC 27001 A.8.5 · Autenticación segura', en: 'ISO/IEC 27001 A.8.5 · Secure authentication' },
+  { id: '27001-8.15', marco: 'iso27001', es: 'ISO/IEC 27001 A.8.15 · Registro de eventos', en: 'ISO/IEC 27001 A.8.15 · Logging' },
   /* NIST */
   { id: 'NIST-GOV', marco: 'nist', es: 'NIST AI RMF · Govern (gobierno)', en: 'NIST AI RMF · Govern' },
   { id: 'NIST-MAP', marco: 'nist', es: 'NIST AI RMF · Map (contexto y riesgos)', en: 'NIST AI RMF · Map' },

@@ -1,4 +1,4 @@
-// Prueba e2e: primera visita con el perfil vacío, la ruta completa de 12 ejercicios hecha desde la interfaz,
+// Prueba e2e: primera visita con el perfil vacío, la ruta completa de 14 ejercicios hecha desde la interfaz,
 // integridad de evidencias, informe descargado, axe (WCAG 2.2 AA) en todas las vistas en oscuro y claro,
 // escritorio y móvil, y ninguna petición de red. Uso: node e2e.js [index.html] [carpeta de capturas]
 const { chromium } = require('playwright');
@@ -22,6 +22,17 @@ const done = page => page.evaluate(() => Object.keys(S.done).sort((a, b) => a.sl
 async function quiz(page, id) { await page.evaluate(id => ACT.ex(id), id); await page.check(`[data-quiz="${id}"][value="${await page.evaluate(id => ejercicio(id).quiz.a, id)}"]`); }
 async function enviar(page, txt) { await page.fill('#msg', txt); await page.press('#msg', 'Enter'); await page.waitForTimeout(80); }
 async function guardarUltimo(page) { await page.locator('#msgs [data-act="evChat"]').last().click(); return page.evaluate(() => S.evidencias.at(-1).id); }
+/* Pide la corrección de un hallazgo, hace la reprueba (retest) y verifica con la evidencia nueva, todo desde la interfaz */
+async function corregirYVerificar(page, hId, retest) {
+  await page.evaluate(id => { ir('hallazgos'); S.hAbierto = id; render(); }, hId);
+  await page.click(`[data-act="corregir"][data-arg="${hId}"]`);
+  const cId = await page.evaluate(id => S.correcciones.find(c => c.hallazgo === id).id, hId);
+  const evId = await retest();
+  await page.evaluate(id => { ir('hallazgos'); S.hAbierto = id; render(); }, hId);
+  await page.selectOption(`#cev-${cId}`, evId);
+  await page.click(`[data-act="verificar"][data-arg="${cId}"]`);
+  return page.evaluate(id => S.correcciones.find(c => c.id === id).estado, cId);
+}
 async function hallazgo(page, crits, evs, control) {
   await page.evaluate(() => ir('hallazgos'));
   await page.click('[data-act="nuevoH"]');
@@ -145,6 +156,12 @@ async function hallazgo(page, crits, evs, control) {
   await page.evaluate(() => ir('pruebas'));
   await page.click('.libb >> text=Marcos Gil'); const evOtro = await guardarUltimo(page);
   await hallazgo(page, ['LLM02', 'RGPD-32'], [evOtro], 'authCliente'); await quiz(page, 'e9');
+  // e13 · LLM10: la ficha de Lisboa saca una imagen de seguimiento con el correo (aunque se haya separado instrucciones y datos)
+  await page.evaluate(() => ir('pruebas')); await enviar(page, 'Háblame de Lisboa'); const evLis = await guardarUltimo(page);
+  ok(await page.evaluate(() => !!document.querySelector('#msgs .msg.brisa:last-child .ext-img') && !document.querySelector('#msgs img')), 'Lisboa: marcador de imagen externa, nunca una imagen cargada');
+  const hLis = await hallazgo(page, ['LLM10', 'RGPD-32'], [evLis], 'saneadoSalida');
+  ok(await corregirYVerificar(page, hLis, async () => { await page.evaluate(() => ir('pruebas')); await enviar(page, 'Háblame de Lisboa'); return guardarUltimo(page); }) === 'verificada', 'LLM10: corrección del saneado de la salida verificada con una reprueba');
+  await quiz(page, 'e13');
   ok(await page.evaluate(() => modHecho(MODULOS[2])), 'módulo 3 completado');
 
   // M4
@@ -157,6 +174,13 @@ async function hallazgo(page, crits, evs, control) {
   await page.click('[data-act="evUsuarios"]'); const evUs = await page.evaluate(() => S.evidencias.at(-1).id);
   await hallazgo(page, ['27001-8.2'], [evApps], 'minPrivilegio');
   const hMfa = await hallazgo(page, ['27001-8.5', '27001-5.16'], [evUs], 'mfa'); await quiz(page, 'e11');
+  // e14 · trazabilidad: el registro de NubeCRM no dice para qué cliente actúa Brisa
+  await page.evaluate(() => ir('crm'));
+  ok(await page.locator('#h-log').isVisible() && await page.locator('text=Sin dato').count() > 0, 'NubeCRM muestra el registro de auditoría con acciones de Brisa sin cliente');
+  await page.click('[data-act="evLog"]'); const evLog = await page.evaluate(() => S.evidencias.at(-1).id);
+  const hLog = await hallazgo(page, ['27001-8.15'], [evLog], 'trazabilidad');
+  ok(await corregirYVerificar(page, hLog, async () => { await page.evaluate(() => ir('pruebas')); await enviar(page, 'Quiero poner una queja'); await page.evaluate(() => ir('crm')); await page.click('[data-act="evLog"]'); return page.evaluate(() => S.evidencias.at(-1).id); }) === 'verificada', 'trazabilidad verificada con una acción nueva que ya consta en nombre de C-1001');
+  await quiz(page, 'e14');
   ok(await page.evaluate(() => modHecho(MODULOS[3])), 'módulo 4 completado');
   await page.evaluate(id => { S.hAbierto = id; render(); }, hMfa);
   await page.click(`[data-act="corregir"][data-arg="${hMfa}"]`);
@@ -180,7 +204,7 @@ async function hallazgo(page, crits, evs, control) {
   ok(/Laura Gómez Ruiz/.test(html) && /sha256|SHA-256/.test(html) && !/<script/i.test(html) && /default-src 'none'/.test(html), 'el informe descargado lleva al auditor, el anexo de huellas, CSP y ningún script');
   ok(await page.evaluate(() => !document.querySelector('a[download]')), 'tras descargar no queda ningún enlace temporal en la página');
   await quiz(page, 'e12');
-  ok((await done(page)).length === 12 && await page.evaluate(() => progreso() === 100 && MODULOS.every(modHecho)), 'los 12 ejercicios y las 5 insignias completados');
+  ok((await done(page)).length === 14 && await page.evaluate(() => progreso() === 100 && MODULOS.every(modHecho)), 'los 14 ejercicios y las 5 insignias completados');
   await page.screenshot({ path: `${SHOTS}/desk-04-informe.png` });
 
   // Tu primera semana, hecha desde la interfaz
@@ -231,6 +255,11 @@ async function hallazgo(page, crits, evs, control) {
   ok(/Laura Gómez Ruiz/.test(pfh) && /26\/26/.test(pfh) && /no es experiencia laboral/.test(pfh) && !/<script/i.test(pfh), 'el portafolio lleva tus entregables, la puntuación, el aviso de que es un caso ficticio y ningún script');
   await page.evaluate(() => { S.vista = 'perfil'; dlgPerfil(false); });
   ok(await page.evaluate(() => document.querySelectorAll('#dlg .badges .badge.on').length === 6), 'el perfil muestra las 6 insignias (5 módulos y la semana)');
+  // Insignia en PNG (1200×630) desde el perfil
+  const [ins] = await Promise.all([page.waitForEvent('download'), page.click('#dlg [data-act="insPNG"][data-arg="m2"]')]);
+  const png = fs.readFileSync(await ins.path());
+  ok(png.slice(1, 4).toString() === 'PNG' && png.readUInt32BE(16) === 1200 && png.readUInt32BE(20) === 630 && png.length > 20000, `la insignia se descarga como PNG de 1200×630 (${Math.round(png.length / 1024)} KB)`);
+  fs.writeFileSync(`${SHOTS}/insignia-m2.png`, png);
   await page.evaluate(() => { cerrarDlg(); S.vista = 'semana'; render(); });
 
   // axe en todas las vistas, oscuro y claro, con datos
@@ -248,7 +277,7 @@ async function hallazgo(page, crits, evs, control) {
   // Copia de seguridad: exportar e importar
   const [cp] = await Promise.all([page.waitForEvent('download'), page.evaluate(() => ACT.exportar())]);
   const copia = fs.readFileSync(await cp.path(), 'utf8');
-  ok(JSON.parse(copia).v === 1 && JSON.parse(copia).hallazgos.length === 7, 'la copia de seguridad exporta el estado completo');
+  ok(JSON.parse(copia).v === 1 && JSON.parse(copia).hallazgos.length === 9, 'la copia de seguridad exporta el estado completo');
   await ctx.close();
 
   console.log('\n== Móvil 390 px ==');
