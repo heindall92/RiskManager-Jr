@@ -167,6 +167,7 @@ async function hallazgo(page, crits, evs, control) {
   const [dl] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="descargar"]')]);
   const html = fs.readFileSync(await dl.path(), 'utf8');
   ok(/Laura Gómez Ruiz/.test(html) && /sha256|SHA-256/.test(html) && !/<script/i.test(html) && /default-src 'none'/.test(html), 'el informe descargado lleva al auditor, el anexo de huellas, CSP y ningún script');
+  ok(await page.evaluate(() => !document.querySelector('a[download]')), 'tras descargar no queda ningún enlace temporal en la página');
   await quiz(page, 'e12');
   ok((await done(page)).length === 12 && await page.evaluate(() => progreso() === 100 && MODULOS.every(modHecho)), 'los 12 ejercicios y las 5 insignias completados');
   await page.screenshot({ path: `${SHOTS}/desk-04-informe.png` });

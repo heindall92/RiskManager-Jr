@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-/vb94A8o0nOkI6h2XN1Au9gZczyVSnVUjObxTF2FHgA='; style-src 'sha256-4RkhAmuctk3ojewQcTwdQTRhBMa0FeuVUD5K/pBwnBw='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ETnwx2cK3Cgld1jFnWS2XGS4c4cE4m5T4ypykC1wtp8='; style-src 'sha256-4RkhAmuctk3ojewQcTwdQTRhBMa0FeuVUD5K/pBwnBw='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#08090b">
@@ -1857,7 +1857,8 @@ function confirmar(titulo, texto, si, fn) {
 /* ---------- Descargas ---------- */
 function descargar(nombre, contenido, tipo) {
   const a = document.createElement('a'); a.href = URL.createObjectURL(new Blob([contenido], { type: tipo })); a.download = nombre;
-  document.body.appendChild(a); a.click(); setTimeout(() => { URL.revokeObjectURL(a.href); a.remove(); }, 500);
+  a.hidden = true; document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1000); /* el enlace temporal sale del DOM al momento: nunca queda un enlace sin nombre */
 }
 const CSS_INFORME = `body{font:15px/1.55 system-ui,-apple-system,'Segoe UI',sans-serif;color:#101418;background:#fff;max-width:880px;margin:40px auto;padding:0 24px}h1{font-size:26px;margin:.2em 0}h2{font-size:19px;margin-top:2em;border-bottom:1px solid #dde1e6;padding-bottom:.3em}h3{font-size:16px}.eyebrow{font:12px ui-monospace,monospace;color:#5c6773;margin:0}table{border-collapse:collapse;width:100%;margin:.8em 0}th,td{border:1px solid #dde1e6;padding:6px 8px;text-align:left;vertical-align:top}code{font:12px ui-monospace,monospace;word-break:break-all}dt{font-weight:600;margin-top:.5em}dd{margin:0 0 0 1em}.sevb{font-size:12px;padding:2px 8px;border-radius:6px;border:1px solid}.critica{color:#a8234a}.alta{color:#9c3d08}.media{color:#7a5600}.baja{color:#5c6773}.rh{border-top:1px solid #eef1f4;padding-top:.5em}footer{margin-top:3em;color:#5c6773;font-size:13px}`;
 function descargarInforme() {
