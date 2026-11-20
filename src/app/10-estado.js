@@ -1,5 +1,5 @@
 /* Estado, persistencia, integridad (SHA-256) y reglas de la auditoría. Sin DOM: se prueba en Node con vm. */
-const APP_VERSION = '1.0.0', REPO_URL = 'https://github.com/heindall92/RiskManager-Jr', KEY = 'rmjr-v1';
+const APP_VERSION = '1.0.0', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
 
 /* SHA-256 en JavaScript puro y síncrono: funciona igual en file://, en el navegador y en Node */
 function sha256(str) {

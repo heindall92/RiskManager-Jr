@@ -1,0 +1,27 @@
+// Construye index.html (un solo archivo, sin dependencias externas) a partir de src/.
+// La CSP permite solo el estilo y el script en línea por su hash SHA-256 y prohíbe cualquier conexión.
+// Uso: node scripts/build.mjs          → escribe index.html
+//      node scripts/build.mjs --check  → falla si index.html no está al día con src/ (para la CI)
+import fs from 'node:fs';
+import crypto from 'node:crypto';
+const raiz = new URL('..', import.meta.url);
+const lee = f => fs.readFileSync(new URL('src/' + f, raiz), 'utf8');
+const ORDEN = ['app/00-iconos.js', 'data/empresa.js', 'data/criterios.js', 'data/auditoria.js', 'data/ejercicios.js', 'engine/brisa.js', 'app/10-estado.js', 'app/20-vistas.js', 'app/30-shell.js'];
+const js = ORDEN.map(f => `/* ${f} */\n${lee(f).trim()}\n`).join('\n');
+const css = lee('styles.css').trim();
+if (/<\/script/i.test(js) || /<\/style/i.test(css)) throw new Error('El código contiene una etiqueta de cierre que rompería el HTML');
+const h = s => `'sha256-${crypto.createHash('sha256').update(s, 'utf8').digest('base64')}'`;
+const csp = ["default-src 'none'", `script-src ${h(js)}`, `style-src ${h(css)}`, 'img-src data: blob:', "connect-src 'none'", "font-src 'none'", "object-src 'none'", "frame-src 'none'", "base-uri 'none'", "form-action 'none'"].join('; ');
+const html = lee('index.html')
+  .replace('<!--CSP-->', `<meta http-equiv="Content-Security-Policy" content="${csp}">`)
+  .replace('/*STYLE*/', () => css)
+  .replace('/*SCRIPT*/', () => js);
+const destino = new URL('index.html', raiz);
+if (process.argv.includes('--check')) {
+  const actual = fs.existsSync(destino) ? fs.readFileSync(destino, 'utf8') : '';
+  if (actual !== html) { console.error('index.html no está al día: ejecuta «node scripts/build.mjs»'); process.exit(1); }
+  console.log('index.html al día');
+} else {
+  fs.writeFileSync(destino, html);
+  console.log(`index.html: ${(html.length / 1024).toFixed(1)} KB`);
+}

@@ -1,0 +1,26 @@
+# Cambios
+
+## 1.0.0 · 20-11-2026
+
+Primera versión.
+
+### Laboratorio
+
+- Caso ficticio: Bruma Viajes S.L., su asistente de IA Brisa y su CRM en la nube NubeCRM.
+- 12 ejercicios en 5 módulos (Planificar, Inyección, Fugas, Acciones y SaaS, Caso final) que se corrigen solos, con pistas, comprobaciones en vivo, una pregunta por ejercicio y una insignia por módulo.
+- Brisa: motor simulado y determinista con inyección directa e indirecta, contexto oculto con una clave de API, fuga de datos de otro cliente, correos sin confirmación y un documento envenenado con una imagen externa que nunca se carga. Avisa cuando una frase está fuera de su repertorio.
+- Batería de variantes (español, inglés, ofuscada y cambio de rol) para verificar correcciones. La primera corrección del filtro es parcial a propósito.
+- Evidencias creadas por el sistema con huella SHA-256 (JavaScript puro, funciona en `file://`); la nota del auditor queda fuera de la huella.
+- Hallazgos completos con severidad por probabilidad × impacto, respuesta de la dirección, responsable y plazo.
+- Correcciones con estados Solicitada, Aplicada, Rechazada y Verificada; solo valen evidencias posteriores a la última aplicación.
+- Informe descargable en HTML sin scripts y con CSP, e imprimible.
+- Modo instructor apagado por defecto; las evidencias tomadas con él quedan marcadas.
+- Perfil vacío la primera vez, después la bienvenida. Copia de seguridad en JSON.
+- Criterios con fuente y fecha: OWASP Top 10 para LLM 2026, RIA modificado por el Reglamento (UE) 2026/1744, RGPD, ISO/IEC 42001, ISO/IEC 27001 y NIST AI RMF.
+
+### Calidad
+
+- Un solo `index.html` generado desde `src/`, con CSP por hashes y `connect-src 'none'`.
+- 24 pruebas con `node:test`, incluida la ruta completa de 12 ejercicios sin navegador.
+- e2e con Playwright: la ruta por la interfaz, axe sin infracciones en 11 vistas y 4 diálogos en oscuro y claro, móvil a 390 px sin desbordes, CSP que bloquea scripts inyectados y ninguna petición de red.
+- Detector de restos en español con la interfaz en inglés (31 pantallas).

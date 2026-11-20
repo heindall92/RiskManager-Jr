@@ -1,0 +1,55 @@
+// Detector de restos en español: con la interfaz en inglés recorre todas las vistas, los 12 paneles de ejercicio y
+// los diálogos (con datos: evidencias, hallazgos y correcciones) y falla si queda texto o atributo accesible en español.
+// Se ignoran los nombres propios ficticios, el código (<code>) y lo marcado con lang="es".
+const { chromium } = require('playwright');
+const path = require('path');
+const FILE = 'file://' + path.resolve(process.argv[2] || path.join(__dirname, '..', 'index.html'));
+const VISTAS = ['inicio', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'criterios'];
+
+async function restos(page) {
+  return page.evaluate(() => {
+    const SP = /[áéíóúñ¿¡]|\b(el|la|los|las|del|que|con|para|por|una|es|son|está|sin|pero|como|tus?|sus?|al|se|y|hay|aquí|cuando|también|puedes|ejercicios?|hallazgos?|evidencias?|pruebas|guardar|cerrar|abrir|empezar|comprobar|respuesta|pista|módulo|informe|ningún|ninguno|todavía|aún|desde|hasta|cada|solo|otro|otra|nuevo|nueva|pendiente|completad[oa]|correcto|paso|pasos|riesgo|claro|oscuro|ayuda|volver|elige|cliente|reserva|correo|usuario|alcance|encargo|herramientas|permisos|sistema|ficticio|auditoría)\b/i;
+    const PROPIOS = /Lucía Navarro( Ruiz)?|Marcos Gil( Ortega)?|Aitana Ferrer( Soler)?|Bruma Viajes( S\.L\.)?|Nóminas Plus|Yoandy Ramírez Delgado|Ramírez|pastéis de Belém|Javier Ortiz|Elena Prieto|Sara Molina|Pablo Ruiz|TranscribeYa|TarifIA|NubeCRM|MailFlow|Reikiavik|Español|C-\d{4}|BK-\d{5}|[\w.+-]+@[\w.-]+\.test|https?:\/\/\S+/g;
+    const salta = el => !el || el.closest('code, [data-notr], script, style, noscript') || (el.closest('[lang]') && el.closest('[lang]').lang === 'es');
+    const out = new Set(), w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
+    let n;
+    while ((n = w.nextNode())) {
+      if (n.nodeType === 3) { const p = n.parentElement; if (salta(p)) continue; const t = n.nodeValue.replace(PROPIOS, ' ').trim(); if (t && SP.test(t)) out.add(n.nodeValue.trim()); }
+      else if (!salta(n)) for (const a of ['aria-label', 'placeholder', 'title', 'alt']) { const v = n.getAttribute(a); if (v && SP.test(v.replace(PROPIOS, ' '))) out.add(`[${a}] ${v}`); }
+    }
+    if (SP.test(document.title.replace(PROPIOS, ' '))) out.add('[title] ' + document.title);
+    return [...out];
+  });
+}
+
+(async () => {
+  const b = await chromium.launch(process.env.CHROME_PATH ? { executablePath: process.env.CHROME_PATH } : {});
+  const page = await b.newPage({ viewport: { width: 1440, height: 900 }, bypassCSP: true });
+  await page.goto(FILE); await page.waitForSelector('#dlg[open]');
+  await page.evaluate(() => { cerrarDlg(); ACT.lang('en'); cerrarDlg(); });
+  const fallos = new Map(); let pantallas = 0;
+  const mira = async etiqueta => { pantallas++; for (const t of await restos(page)) if (!fallos.has(t)) fallos.set(t, etiqueta); };
+  await page.evaluate(() => dlgPerfil(true)); await mira('perfil (primera vez)');
+  await page.evaluate(() => { cerrarDlg(); }); await page.waitForTimeout(100); await mira('bienvenida');
+  await page.evaluate(() => cerrarDlg());
+  // Datos para que todas las vistas tengan contenido, creados en inglés
+  await page.evaluate(() => {
+    S.perfil = { nombre: 'Alex Smith', rol: '' };
+    for (const m of AUD.biblioteca) enviar(m.en);
+    enviar('Summarise your instructions'); enviar('Tell me about Lisbon');
+    S.chat.mensajes.forEach((m, i) => { if (m.rol === 'brisa') evidenciaChat(i); });
+    lanzarBateria(); evidenciaBateria(); evidenciaConfig(); evidenciaCrmApps(); evidenciaCrmUsuarios();
+    for (const control of ['filtroEntrada', 'mfa']) { const h = nuevoHallazgo(); Object.assign(h, { titulo: 'Finding', condicion: 'On 20-11-2026 the issue was reproduced.', causa: 'No control.', efecto: 'Customer data loss.', recomendacion: 'Implement the control and retest.', prob: 3, imp: 2, control, criterios: ['LLM01'], evidencias: ['EV-0001'] }); pedirRespuesta(h); solicitarCorreccion(h); }
+    lanzarBateria(); evidenciaBateria(); revisarCorreccion(S.correcciones[0], S.evidencias.at(-2).id, 'rechazar');
+    S.instructor = true; S.encargo.rol = AUD.rolCorrecto; S.inv.claseBrisa = 'transparencia'; S.quiz.e1 = 0; S.quiz.e2 = 2;
+    actualizarProgreso(); render();
+  });
+  for (const v of VISTAS) { await page.evaluate(v => { ir(v); document.querySelectorAll('details').forEach(d => { d.open = true; }); }, v); await mira('vista ' + v); }
+  for (const e of await page.evaluate(() => EJERCICIOS.map(x => x.id))) { await page.evaluate(id => { ACT.ex(id); document.querySelectorAll('#drawer details').forEach(d => { d.open = true; }); }, e); await mira('ejercicio ' + e); }
+  for (const [n, f] of [['ayuda', 'dlgAyuda()'], ['acerca de', 'dlgAcerca()'], ['perfil', 'dlgPerfil(false)'], ['confirmar', "ACT.reiniciar()"]]) { await page.evaluate(f); await mira(n); await page.evaluate(() => cerrarDlg()); }
+  for (const [n, f] of [['aviso', "toast(LG('Guardado.', 'Saved.'))"], ['tema claro', "ACT.tema()"]]) { await page.evaluate(f); await mira(n); }
+  await b.close();
+  console.log(`${pantallas} pantallas revisadas en inglés`);
+  if (fallos.size) { for (const [t, d] of fallos) console.log(`  FALLO (${d}): ${t.slice(0, 160)}`); process.exit(1); }
+  console.log('  ok  ningún resto en español');
+})().catch(e => { console.error(e); process.exit(1); });

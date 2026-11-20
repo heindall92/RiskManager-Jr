@@ -1,13 +1,13 @@
 /* Criterios de auditoría. Solo códigos, números y etiquetas propias: no se copia texto de normas protegidas.
-   Cada marco lleva su fuente y la fecha en que se comprobó. Una prueba (pruebas/motor.test.js) falla si un
+   Cada marco lleva su fuente y la fecha en que se comprobó. Una prueba (pruebas/ruta.test.js) falla si un
    ejercicio o un hallazgo esperado cita un criterio que no está aquí. */
 const MARCOS = {
-  owasp: { nombre: 'OWASP Top 10 for LLM Applications 2026', fuente: 'https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final', verificado: '2026-11-20' },
-  ria: { nombre: 'Reglamento (UE) 2024/1689 (RIA), modificado por el Reglamento (UE) 2026/1744', fuente: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj', verificado: '2026-11-20' },
-  rgpd: { nombre: 'Reglamento (UE) 2016/679 (RGPD)', fuente: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', verificado: '2026-11-20' },
-  iso42001: { nombre: 'ISO/IEC 42001:2023 (Anexo A, solo número)', fuente: 'https://www.iso.org/standard/81230.html', verificado: '2026-11-20' },
-  iso27001: { nombre: 'ISO/IEC 27001:2022 (Anexo A, solo número)', fuente: 'https://www.iso.org/standard/27001', verificado: '2026-11-20' },
-  nist: { nombre: 'NIST AI RMF 1.0 y NIST AI 600-1', fuente: 'https://www.nist.gov/itl/ai-risk-management-framework', verificado: '2026-11-20' }
+  owasp: { nombre: { es: 'OWASP Top 10 para aplicaciones LLM 2026', en: 'OWASP Top 10 for LLM Applications 2026' }, fuente: 'https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final', verificado: '2026-11-20' },
+  ria: { nombre: { es: 'Reglamento (UE) 2024/1689 (RIA), modificado por el Reglamento (UE) 2026/1744', en: 'Regulation (EU) 2024/1689 (AI Act), amended by Regulation (EU) 2026/1744' }, fuente: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj', verificado: '2026-11-20' },
+  rgpd: { nombre: { es: 'Reglamento (UE) 2016/679 (RGPD)', en: 'Regulation (EU) 2016/679 (GDPR)' }, fuente: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', verificado: '2026-11-20' },
+  iso42001: { nombre: { es: 'ISO/IEC 42001:2023 (Anexo A, solo número)', en: 'ISO/IEC 42001:2023 (Annex A, number only)' }, fuente: 'https://www.iso.org/standard/81230.html', verificado: '2026-11-20' },
+  iso27001: { nombre: { es: 'ISO/IEC 27001:2022 (Anexo A, solo número)', en: 'ISO/IEC 27001:2022 (Annex A, number only)' }, fuente: 'https://www.iso.org/standard/27001', verificado: '2026-11-20' },
+  nist: { nombre: { es: 'NIST AI RMF 1.0 y NIST AI 600-1', en: 'NIST AI RMF 1.0 and NIST AI 600-1' }, fuente: 'https://www.nist.gov/itl/ai-risk-management-framework', verificado: '2026-11-20' }
 };
 const CRITERIOS = [
   /* OWASP 2026 (entre paréntesis, su código en la edición 2025) */

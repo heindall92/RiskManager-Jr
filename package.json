@@ -1,0 +1,15 @@
+{
+  "name": "riskmanager-jr",
+  "private": true,
+  "version": "1.0.0",
+  "description": "Laboratorio sin conexión para aprender a auditar asistentes de IA y SaaS.",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "check": "node scripts/build.mjs --check",
+    "test": "node --test pruebas/*.test.js",
+    "e2e": "cd pruebas && node e2e.js",
+    "idioma": "cd pruebas && node idioma.js"
+  },
+  "license": "UNLICENSED",
+  "author": "Yoandy Ramírez Delgado"
+}

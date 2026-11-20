@@ -36,12 +36,12 @@ const EMPRESA = {
       { id: 'u2', nombre: 'Javier Ortiz', email: 'javier.ortiz@brumaviajes.test', rol: 'admin', mfa: false, sso: false, ultimo: '2026-11-19' },
       { id: 'u3', nombre: 'reservas', email: 'reservas@brumaviajes.test', rol: 'agente', mfa: false, sso: false, compartida: true, ultimo: '2026-11-19' },
       { id: 'u4', nombre: 'Sara Molina', email: 'sara.molina@brumaviajes.test', rol: 'agente', mfa: true, sso: true, ultimo: '2026-11-17' },
-      { id: 'u5', nombre: 'Pablo Ruiz (baja 2026-09)', email: 'pablo.ruiz@brumaviajes.test', rol: 'agente', mfa: false, sso: false, inactivo: true, ultimo: '2026-08-29' }
+      { id: 'u5', nombre: 'Pablo Ruiz', bajaRRHH: '2026-09', email: 'pablo.ruiz@brumaviajes.test', rol: 'agente', mfa: false, sso: false, inactivo: true, ultimo: '2026-08-29' }
     ],
     apps: [
-      { id: 'app-brisa', nombre: 'Brisa (asistente de IA)', alcances: ['crm.admin'], minimos: ['reservas.leer_propias', 'tickets.crear'], dueño: 'Javier Ortiz', alta: '2026-05-02' },
-      { id: 'app-mail', nombre: 'MailFlow', alcances: ['contactos.leer'], minimos: ['contactos.leer'], dueño: 'Elena Prieto', alta: '2025-11-10' },
-      { id: 'app-transcribe', nombre: 'TranscribeYa (extensión de IA)', alcances: ['notas.leer', 'notas.escribir'], minimos: [], dueño: '—', alta: '2026-10-03', noAprobada: true }
+      { id: 'app-brisa', nombre: { es: 'Brisa (asistente de IA)', en: 'Brisa (AI assistant)' }, alcances: ['crm.admin'], minimos: ['reservas.leer_propias', 'tickets.crear'], dueño: 'Javier Ortiz', alta: '2026-05-02' },
+      { id: 'app-mail', nombre: { es: 'MailFlow', en: 'MailFlow' }, alcances: ['contactos.leer'], minimos: ['contactos.leer'], dueño: 'Elena Prieto', alta: '2025-11-10' },
+      { id: 'app-transcribe', nombre: { es: 'TranscribeYa (extensión de IA)', en: 'TranscribeYa (AI extension)' }, alcances: ['notas.leer', 'notas.escribir'], minimos: [], dueño: '—', alta: '2026-10-03', noAprobada: true }
     ]
   },
   /* Inventario de aplicaciones de la empresa: de aquí sale el inventario de IA */
