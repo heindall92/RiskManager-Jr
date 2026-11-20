@@ -276,6 +276,9 @@ async function hallazgo(page, crits, evs, control) {
   const m2 = await browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true }); const mp2 = await nueva(m2);
   await mp2.evaluate(() => { S.visto.perfil = S.visto.bienvenida = true; cerrarDlg(); });
   for (const v of VISTAS) { await mp2.evaluate(v => ir(v), v); ok(await mp2.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `390 px sin desbordar: ${v}`); }
+  // Con una fuente ancha (la de los servidores de la CI): el resultado no puede depender de las fuentes instaladas
+  await mp2.addStyleTag({ content: '*{font-family:"DejaVu Sans",Verdana,sans-serif !important}' });
+  for (const v of VISTAS) { await mp2.evaluate(v => ir(v), v); await mp2.waitForTimeout(30); ok(await mp2.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `390 px con fuente ancha sin desbordar: ${v}`); }
   await m2.close();
 
   console.log('\n== Inglés ==');

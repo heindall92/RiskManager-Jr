@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lqRFKrzdABZKxxsWvN4F9MKrACElgU6WC5NjmWnX8Jk='; style-src 'sha256-E2zr+6mhCcd5WmMA3VeO9pS07TDcUDJvyORoLnNWhmg='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lqRFKrzdABZKxxsWvN4F9MKrACElgU6WC5NjmWnX8Jk='; style-src 'sha256-/GidUz9EfGyZu6wjNidvBbZ0ePEwiQhuBmbXj1ZcIls='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#f3f5f7">
@@ -184,6 +184,9 @@ body.con-panel .col { margin-right: 0; }
 /* ---------- Controles ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 14px; border: 1px solid var(--color-hairline-strong); border-radius: var(--radius-control); background: var(--color-surface-2); color: var(--color-ink); font-weight: 550; font-size: 14px; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s, transform .12s var(--ease-out); white-space: nowrap; }
 .btn:hover { background: var(--color-surface-3); }
+/* Etiquetas largas (p. ej. «Continuar: …»): pueden partirse en vez de desbordar con fuentes más anchas */
+.btn { max-width: 100%; }
+.hero-txt .btn, .sem-cta .btn, .dr-b > .btn, .sem-fin .btn { white-space: normal; text-align: left; padding-block: 8px; }
 .btn:active:not(:disabled) { transform: scale(.97); }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
 .btn.sm { min-height: 32px; padding: 0 11px; font-size: 13px; }
@@ -549,7 +552,7 @@ details > summary { cursor: pointer; }
   .top { margin: 8px 8px 0; padding: 0 6px; }
   .crumb { display: none; }
   main { padding-top: 20px; }
-  .hero { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
   .metodo { grid-template-columns: repeat(2, 1fr); }
   .sev { grid-template-columns: 1fr 1fr; }
   .msg { max-width: 100%; }
