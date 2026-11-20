@@ -1,0 +1,4 @@
+node_modules/
+pruebas/node_modules
+pruebas/capturas/
+pruebas/package-lock.json
