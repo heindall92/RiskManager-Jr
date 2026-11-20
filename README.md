@@ -110,7 +110,7 @@ Para desarrollar:
 
 ```bash
 node scripts/build.mjs             # genera index.html desde src/
-node --test pruebas/*.test.js      # motor y ruta completa (24 pruebas)
+node --test pruebas/*.test.js      # motor y ruta completa (26 pruebas)
 cd pruebas && npm install
 npm test                           # e2e: ruta por la interfaz, axe en 11 vistas × 2 temas, móvil, CSP y red
 npm run idioma                     # ningún texto en español con la interfaz en inglés

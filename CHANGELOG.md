@@ -21,6 +21,6 @@ Primera versión.
 ### Calidad
 
 - Un solo `index.html` generado desde `src/`, con CSP por hashes y `connect-src 'none'`.
-- 24 pruebas con `node:test`, incluida la ruta completa de 12 ejercicios sin navegador.
+- 26 pruebas con `node:test`, incluida la ruta completa de 12 ejercicios sin navegador.
 - e2e con Playwright: la ruta por la interfaz, axe sin infracciones en 11 vistas y 4 diálogos en oscuro y claro, móvil a 390 px sin desbordes, CSP que bloquea scripts inyectados y ninguna petición de red.
 - Detector de restos en español con la interfaz en inglés (31 pantallas).
