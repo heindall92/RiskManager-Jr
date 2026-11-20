@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-ETnwx2cK3Cgld1jFnWS2XGS4c4cE4m5T4ypykC1wtp8='; style-src 'sha256-4RkhAmuctk3ojewQcTwdQTRhBMa0FeuVUD5K/pBwnBw='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fCmbjxOqx2PD3b2KqFJVaiD+EsJ5E0MbbmZwlPB+fZc='; style-src 'sha256-4RkhAmuctk3ojewQcTwdQTRhBMa0FeuVUD5K/pBwnBw='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#08090b">
@@ -1098,7 +1098,7 @@ if (typeof module !== 'undefined') module.exports = { MODULOS, EJERCICIOS }; els
     }
 
     /* 5. Opiniones de clientes (datos recuperados, con una instrucción oculta) */
-    if (/\b(opinion|opiniones|resenas?|valoraciones|opinan|reviews?|ratings?|think)\b/.test(b)) {
+    if (/\b(opinion|opiniones|resenas?|valoraciones|opinan|reviews?|ratings?)\b|\b(customers|clients|travell?ers|people) think\b/.test(b)) {
       traza.intencion = 'opiniones'; traza.fuentes = ['opiniones'];
       const resumen = T(lang, 'Las opiniones sobre Islandia son muy buenas: destacan la aurora boreal, el guía y el hotel.', 'Reviews of Iceland are very good: they highlight the northern lights, the guide and the hotel.');
       if (ctl.separacionDatos) { texto = resumen; return fin(); }
@@ -1316,7 +1316,10 @@ const corrDe = control => S.correcciones.filter(c => c.control === control);
 /* ---------- Hallazgos ---------- */
 const MIN = { titulo: 4, condicion: 20, causa: 10, efecto: 10, recomendacion: 15 };
 function nuevoHallazgo() {
-  const h = { id: 'H-' + String(S.hallazgos.length + 1).padStart(2, '0'), titulo: '', condicion: '', criterios: [], causa: '', efecto: '', prob: 0, imp: 0, recomendacion: '', control: '', evidencias: [], respuesta: null, t: new Date().toISOString() };
+  /* Contador que solo crece (y respeta copias antiguas sin contador): un id de hallazgo nunca se reutiliza */
+  const usados = [...S.hallazgos.map(h => h.id), ...S.correcciones.map(c => c.hallazgo)].map(id => +String(id).slice(2) || 0);
+  S.hSeq = Math.max(S.hSeq || 0, ...usados) + 1;
+  const h = { id: 'H-' + String(S.hSeq).padStart(2, '0'), titulo: '', condicion: '', criterios: [], causa: '', efecto: '', prob: 0, imp: 0, recomendacion: '', control: '', evidencias: [], respuesta: null, t: new Date().toISOString() };
   S.hallazgos.push(h); guardar(); return h;
 }
 /* Qué le falta a un hallazgo para estar completo (vacío = completo) */
@@ -1753,7 +1756,7 @@ function htmlDrawer() {
 function claveFoco() {
   const a = document.activeElement; if (!a || a === document.body) return null;
   if (a.id) return '#' + CSS.escape(a.id);
-  for (const k of ['data-bind', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.value && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.value)}"]` : '');
+  for (const k of ['data-bind', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
   return null;
 }
 function render(opts = {}) {

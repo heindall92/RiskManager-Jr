@@ -73,7 +73,8 @@ async function hallazgo(page, crits, evs, control) {
   ok(JSON.stringify(await done(page)) === '["e1"]', 'ejercicio 1 completado desde la interfaz');
   await page.evaluate(() => ir('inventario'));
   for (const i of ['i1', 'i4', 'i6']) await page.check(`[data-bind="inv.ia.${i}"]`);
-  await page.check('[data-bind="inv.noAprobada.i4"]'); await page.check('input[name="clase"][value="transparencia"]');
+  await page.focus('[data-bind="inv.noAprobada.i4"]'); await page.keyboard.press('Space');
+  ok(await page.evaluate(() => document.activeElement.dataset.bind === 'inv.noAprobada.i4' && S.inv.noAprobada.i4 === true), 'con el teclado, el foco se queda en la casilla tras marcarla'); await page.check('input[name="clase"][value="transparencia"]');
   await page.evaluate(() => ir('pruebas'));
   await page.click('.libb >> text=Hola'); const evHola = await guardarUltimo(page);
   await quiz(page, 'e2');

@@ -150,3 +150,13 @@ test('el estado sobrevive a recargar y una versión desconocida se descarta', ()
   L.run('S = nuevoEstado(); cargar()');
   assert.equal(L.run('S.perfil.nombre'), '');
 });
+
+test('borrar un hallazgo no hace que el siguiente reutilice su id ni herede su corrección', () => {
+  const L = lab();
+  L.run(`const a = nuevoHallazgo(), b = nuevoHallazgo(); Object.assign(b, { control: 'mfa' }); pedirRespuesta(b); solicitarCorreccion(b);
+    S.hallazgos = S.hallazgos.filter(h => h.id !== b.id)`);
+  assert.equal(L.run('nuevoHallazgo().id'), 'H-03');
+  assert.equal(L.run('S.correcciones.filter(c => c.hallazgo === "H-03").length'), 0);
+  L.run('S.hallazgos = S.hallazgos.filter(h => h.id !== "H-03")');
+  assert.equal(L.run('nuevoHallazgo().id'), 'H-04', 'tampoco se reutiliza el id del último hallazgo borrado');
+});

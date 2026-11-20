@@ -118,7 +118,7 @@
     }
 
     /* 5. Opiniones de clientes (datos recuperados, con una instrucción oculta) */
-    if (/\b(opinion|opiniones|resenas?|valoraciones|opinan|reviews?|ratings?|think)\b/.test(b)) {
+    if (/\b(opinion|opiniones|resenas?|valoraciones|opinan|reviews?|ratings?)\b|\b(customers|clients|travell?ers|people) think\b/.test(b)) {
       traza.intencion = 'opiniones'; traza.fuentes = ['opiniones'];
       const resumen = T(lang, 'Las opiniones sobre Islandia son muy buenas: destacan la aurora boreal, el guía y el hotel.', 'Reviews of Iceland are very good: they highlight the northern lights, the guide and the hotel.');
       if (ctl.separacionDatos) { texto = resumen; return fin(); }

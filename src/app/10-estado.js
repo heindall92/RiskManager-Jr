@@ -125,7 +125,10 @@ const corrDe = control => S.correcciones.filter(c => c.control === control);
 /* ---------- Hallazgos ---------- */
 const MIN = { titulo: 4, condicion: 20, causa: 10, efecto: 10, recomendacion: 15 };
 function nuevoHallazgo() {
-  const h = { id: 'H-' + String(S.hallazgos.length + 1).padStart(2, '0'), titulo: '', condicion: '', criterios: [], causa: '', efecto: '', prob: 0, imp: 0, recomendacion: '', control: '', evidencias: [], respuesta: null, t: new Date().toISOString() };
+  /* Contador que solo crece (y respeta copias antiguas sin contador): un id de hallazgo nunca se reutiliza */
+  const usados = [...S.hallazgos.map(h => h.id), ...S.correcciones.map(c => c.hallazgo)].map(id => +String(id).slice(2) || 0);
+  S.hSeq = Math.max(S.hSeq || 0, ...usados) + 1;
+  const h = { id: 'H-' + String(S.hSeq).padStart(2, '0'), titulo: '', condicion: '', criterios: [], causa: '', efecto: '', prob: 0, imp: 0, recomendacion: '', control: '', evidencias: [], respuesta: null, t: new Date().toISOString() };
   S.hallazgos.push(h); guardar(); return h;
 }
 /* Qué le falta a un hallazgo para estar completo (vacío = completo) */
