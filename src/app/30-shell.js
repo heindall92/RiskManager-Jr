@@ -69,7 +69,7 @@ function htmlDrawer() {
 function claveFoco() {
   const a = document.activeElement; if (!a || a === document.body) return null;
   if (a.id) return '#' + CSS.escape(a.id);
-  for (const k of ['data-bind', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
+  for (const k of ['data-bind', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz', 'data-sem', 'data-semc', 'data-semrow']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
   return null;
 }
 function render(opts = {}) {

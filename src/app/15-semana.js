@@ -51,8 +51,10 @@ function responderSemana(id) {
   const r = borrador(t), f = faltaSemana(t, r);
   if (f) return { ok: false, msg: f };
   st.resp[id] = JSON.parse(JSON.stringify(r)); st.pts[id] = puntuar(t, r).p;
-  const d = SEMANA.find(x => x.tareas.includes(t));
-  if (diaHecho(d)) st.dia = Math.min(SEMANA.length - 1, SEMANA.indexOf(d) + 1);
+  /* Se sigue viendo el día de la tarea (y su explicación) hasta que se pulse «Siguiente día» */
+  const d = SEMANA.find(x => x.tareas.includes(t)), i = SEMANA.indexOf(d);
+  st.ver = i;
+  if (diaHecho(d)) st.dia = Math.min(SEMANA.length - 1, i + 1);
   if (semanaHecha() && !st.fin) st.fin = new Date().toISOString();
   guardar(); return { ok: true, p: st.pts[id] };
 }

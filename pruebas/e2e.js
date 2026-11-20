@@ -185,6 +185,18 @@ async function hallazgo(page, crits, evs, control) {
 
   // Tu primera semana, hecha desde la interfaz
   await page.evaluate(() => ir('semana'));
+  // Sin tocar las pestañas de los días: responder el lunes entero deja ver la explicación de la última tarea
+  for (const id of ['t1', 't2', 't3']) {
+    if (id !== 't1') await page.check(`input[name="sem-${id}"][value="${await page.evaluate(id => tareaSemana(id).op.findIndex(o => o.p === 2), id)}"]`);
+    if (id === 't2') ok(await page.evaluate(() => document.activeElement.getAttribute('data-sem') === 't2'), 'semana: el foco se queda en la opción elegida');
+    await page.click(`[data-act="semResponder"][data-arg="${id}"]`);
+  }
+  ok(await page.evaluate(() => /Llegas|You arrive/.test(document.querySelector('#h-dia').textContent) && !!document.querySelector('#h-t3')?.closest('.tarea').querySelector('.why-o') && !!document.querySelector('[data-act="semDia"][data-arg="1"].btn')), 'semana: tras la última tarea del lunes sigues en el lunes, ves su explicación y el botón «Siguiente día»');
+  await page.click('.btn[data-act="semDia"][data-arg="1"]');
+  await page.focus('[data-semc="t5"][value="plazo"]'); await page.keyboard.press('Space');
+  ok(await page.evaluate(() => document.activeElement.getAttribute('data-semc') === 't5' && document.activeElement.value === 'plazo'), 'semana: el foco se queda en la casilla marcada');
+  await page.evaluate(() => repetirSemana()); await page.evaluate(() => { semEstado().ver = 3; render(); });
+  ok(await page.evaluate(() => /Llegas|You arrive/.test(document.querySelector('#h-dia').textContent)), 'semana: un día cerrado no se puede ver aunque se pida');
   ok(await page.evaluate(() => [...document.querySelectorAll('.dia')].map(b => b.disabled).join() === 'false,true,true,true,true'), 'semana: solo el lunes está abierto al empezar');
   await axe(page, 'semana: lunes sin responder');
   await page.click('[data-act="semResponder"][data-arg="t2"]');

@@ -128,7 +128,7 @@ Para desarrollar:
 
 ```bash
 node scripts/build.mjs             # genera index.html desde src/
-node --test pruebas/*.test.js      # motor, ruta completa y semana (32 pruebas)
+node --test pruebas/*.test.js      # motor, ruta completa y semana (33 pruebas)
 cd pruebas && npm install
 npm test                           # e2e: ruta y semana por la interfaz, axe en 12 vistas × 2 temas, móvil, CSP y red
 npm run idioma                     # ningún texto en español con la interfaz en inglés

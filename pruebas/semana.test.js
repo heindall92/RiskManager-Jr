@@ -77,3 +77,9 @@ test('la primera vez la app abre en claro y la semana empieza vacía', () => {
   assert.equal(r('S.theme'), 'light');
   assert.deepEqual(r('S.semana'), { resp: {}, pts: {}, borr: {}, dia: 0 });
 });
+
+test('al terminar un día se sigue viendo ese día (con su explicación); el siguiente queda abierto', () => {
+  const r = lab();
+  r(`for (const id of ['t1', 't2', 't3']) { const t = tareaSemana(id); S.semana.borr[id] = t.tipo === 'correo' ? 1 : t.correcto; responderSemana(id); }`);
+  assert.equal(r('S.semana.ver'), 0); assert.equal(r('S.semana.dia'), 1); assert.equal(r('diaAbierto(1)'), true);
+});

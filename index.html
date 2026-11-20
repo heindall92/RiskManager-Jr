@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-Xw8EpsL4d7yZJNCjViVY5IbR1E50dLqrIAxj2yzwXTM='; style-src 'sha256-E2zr+6mhCcd5WmMA3VeO9pS07TDcUDJvyORoLnNWhmg='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lqRFKrzdABZKxxsWvN4F9MKrACElgU6WC5NjmWnX8Jk='; style-src 'sha256-E2zr+6mhCcd5WmMA3VeO9pS07TDcUDJvyORoLnNWhmg='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#f3f5f7">
@@ -1700,8 +1700,10 @@ function responderSemana(id) {
   const r = borrador(t), f = faltaSemana(t, r);
   if (f) return { ok: false, msg: f };
   st.resp[id] = JSON.parse(JSON.stringify(r)); st.pts[id] = puntuar(t, r).p;
-  const d = SEMANA.find(x => x.tareas.includes(t));
-  if (diaHecho(d)) st.dia = Math.min(SEMANA.length - 1, SEMANA.indexOf(d) + 1);
+  /* Se sigue viendo el día de la tarea (y su explicación) hasta que se pulse «Siguiente día» */
+  const d = SEMANA.find(x => x.tareas.includes(t)), i = SEMANA.indexOf(d);
+  st.ver = i;
+  if (diaHecho(d)) st.dia = Math.min(SEMANA.length - 1, i + 1);
   if (semanaHecha() && !st.fin) st.fin = new Date().toISOString();
   guardar(); return { ok: true, p: st.pts[id] };
 }
@@ -2153,7 +2155,7 @@ function htmlDrawer() {
 function claveFoco() {
   const a = document.activeElement; if (!a || a === document.body) return null;
   if (a.id) return '#' + CSS.escape(a.id);
-  for (const k of ['data-bind', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
+  for (const k of ['data-bind', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz', 'data-sem', 'data-semc', 'data-semrow']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
   return null;
 }
 function render(opts = {}) {

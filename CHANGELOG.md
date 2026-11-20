@@ -25,7 +25,7 @@
 
 ### Calidad
 
-- 32 pruebas con `node:test` (6 nuevas de la semana), 111 comprobaciones e2e (la semana completa hecha desde la interfaz, con axe) y 37 pantallas revisadas en inglés.
+- 33 pruebas con `node:test` (7 nuevas de la semana), 115 comprobaciones e2e (la semana completa hecha desde la interfaz, con axe) y 37 pantallas revisadas en inglés.
 
 ## 1.0.0 · 20-11-2026
 
