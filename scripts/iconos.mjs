@@ -11,7 +11,7 @@ const MAPA = {
   trash: 'trash-2', flask: 'flask-conical', award: 'award', scale: 'scale', search: 'search', info: 'info', menu: 'menu', upload: 'upload',
   external: 'arrow-up-right', hash: 'hash', github: 'github', linkedin: 'linkedin', mail: 'mail', globe: 'globe', target: 'target', book: 'book-open',
   keyRound: 'key-round', users: 'users', plug: 'plug', scroll: 'scroll-text', gauge: 'gauge', layers: 'layers', panel: 'panel-right',
-  printer: 'printer', imageOff: 'image-off', ok: 'circle-check', ko: 'circle-x', pend: 'circle-dashed', lang: 'languages', camera: 'camera', note: 'notebook-pen', calendar: 'calendar-days', arrowUp: 'arrow-up', arrowDown: 'arrow-down'
+  printer: 'printer', imageOff: 'image-off', ok: 'circle-check', ko: 'circle-x', pend: 'circle-dashed', lang: 'languages', camera: 'camera', note: 'notebook-pen', calendar: 'calendar-days', arrowUp: 'arrow-up', arrowDown: 'arrow-down', sparkles: 'sparkles'
 };
 const ver = JSON.parse(fs.readFileSync(path.join(NM, 'lucide-static/package.json'), 'utf8')).version;
 const out = Object.entries(MAPA).map(([k, f]) => {

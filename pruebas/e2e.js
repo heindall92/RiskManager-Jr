@@ -74,6 +74,12 @@ async function hallazgo(page, crits, evs, control) {
   await page.reload(); await page.waitForTimeout(300);
   ok(!(await page.evaluate(() => document.querySelector('#dlg').open)), 'al recargar ya no se vuelve a pedir el perfil');
   await page.screenshot({ path: `${SHOTS}/desk-01-inicio.png` });
+  // Hero: el cielo de fondo y la nube flotando, con imágenes incrustadas (sin red)
+  ok(await page.evaluate(() => { const h = document.querySelector('.hx'), n = document.querySelector('.hx-nube'); const cs = getComputedStyle(n);
+    return getComputedStyle(h).backgroundImage.startsWith('url("data:image/webp') && cs.backgroundImage.startsWith('url("data:image/webp') && cs.animationName === 'flotar' && document.querySelector('.hx-fig').getAttribute('aria-hidden') === 'true'; }), 'hero: cielo de fondo y nube flotante incrustados, la imagen es decorativa para lectores de pantalla');
+  const y0 = await page.evaluate(() => document.querySelector('.hx-nube').getBoundingClientRect().top); await page.waitForTimeout(1500);
+  ok(Math.abs(await page.evaluate(() => document.querySelector('.hx-nube').getBoundingClientRect().top) - y0) > 1, 'la nube sube y baja');
+  await axe(page, 'inicio con el hero (claro)');
   // Interruptores al estilo Apple: tema (role=switch) e idioma (grupo con aria-pressed)
   ok(await page.evaluate(() => { const t = document.querySelector('.tsw'); return t.getAttribute('role') === 'switch' && t.getAttribute('aria-checked') === 'false'; }), 'interruptor de tema: role=switch y apagado (claro) al empezar');
   await page.focus('.tsw'); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
@@ -361,6 +367,13 @@ async function hallazgo(page, crits, evs, control) {
   await axe(ep, 'pruebas en inglés');
   await e.close();
 
+  console.log('\n== Movimiento reducido ==');
+  const rm = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); const rmp = await rm.newPage(); await rmp.goto(FILE);
+  await rmp.evaluate(() => { S.visto.perfil = S.visto.bienvenida = true; cerrarDlg(); });
+  const r0 = await rmp.evaluate(() => document.querySelector('.hx-nube').getBoundingClientRect().top); await rmp.waitForTimeout(1500);
+  ok(Math.abs(await rmp.evaluate(() => document.querySelector('.hx-nube').getBoundingClientRect().top) - r0) < 0.5, 'con movimiento reducido la nube no se mueve');
+  await rm.close();
+
   console.log('\n== CSP ==');
   const c = await browser.newContext(); const cp2 = await c.newPage(); await cp2.goto(FILE); // sin registrar errores: aquí el bloqueo es lo esperado
   const bloqueado = await cp2.addScriptTag({ content: 'window.__inyectado = 1' }).then(() => false, () => true);
@@ -370,7 +383,7 @@ async function hallazgo(page, crits, evs, control) {
   ok(external.length === 0, `ninguna petición de red (${external.length}: ${external.slice(0, 3).join(', ')})`);
   ok(errors.length === 0, `sin errores en la consola (${errors.slice(0, 3).join(' | ')})`);
   const kb = fs.statSync(path.resolve(FILE.replace('file://', ''))).size / 1024;
-  ok(kb < 400, `el archivo pesa ${kb.toFixed(0)} KB (< 400 KB)`);
+  ok(kb < 700, `el archivo pesa ${kb.toFixed(0)} KB (< 700 KB, con las dos imágenes del hero incrustadas)`);
   await browser.close();
   console.log(`\n${passes} correctas, ${fails} fallos`);
   process.exit(fails ? 1 : 0);

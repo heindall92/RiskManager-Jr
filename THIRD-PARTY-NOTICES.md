@@ -27,6 +27,10 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
+## Imágenes del hero
+
+- `src/assets/hero-cielo.webp` y `src/assets/hero-nube.webp`: aportadas por el autor para RiskManager-Jr, convertidas a WebP sin otros cambios que el recorte de la figura.
+
 ## Solo para las pruebas (no van dentro de la aplicación)
 
 - **Playwright** 1.63.0 (Apache-2.0), https://playwright.dev

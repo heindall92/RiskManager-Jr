@@ -14,7 +14,7 @@
   <img alt="Licencia: todos los derechos reservados" src="https://img.shields.io/badge/licencia-todos%20los%20derechos%20reservados-5C6773?style=flat"/>
 </p>
 
-<p align="center"><img src="docs/capturas/desk-01-inicio.png" alt="Portada de RiskManager-Jr en claro: barra lateral con las secciones Planificar, Probar, Documentar y Referencia; en el centro el progreso, el método del auditor en seis pasos y los cinco módulos; a la derecha el panel del ejercicio 1 con sus pasos y comprobaciones" width="880"/></p>
+<p align="center"><img src="docs/capturas/desk-01-inicio.png" alt="Portada de RiskManager-Jr: un cielo azul y violeta con una persona tumbada en una nube que flota, el título «Aprende a auditar IA y SaaS», cuatro accesos (ejercicios, tu primera semana, entrevista y sin conexión) y los botones Empezar y Cómo funciona" width="880"/></p>
 
 ## Por qué existe
 
@@ -141,7 +141,7 @@ Para desarrollar:
 
 ```bash
 node scripts/build.mjs             # genera index.html desde src/
-node --test pruebas/*.test.js      # motor, ruta, semana y entrevista (37 pruebas)
+node --test pruebas/*.test.js      # motor, ruta, semana, entrevista e iconos (38 pruebas)
 cd pruebas && npm install
 npm test                           # e2e: ruta y semana por la interfaz, axe en 12 vistas × 2 temas, móvil, CSP y red
 npm run idioma                     # ningún texto en español con la interfaz en inglés

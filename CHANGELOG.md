@@ -15,9 +15,22 @@
 - Descarga de tus respuestas junto a la respuesta modelo (HTML sin scripts) y una insignia nueva, también en PNG, al tener las 15 listas.
 - Honestidad: las respuestas STAR se apoyan en el laboratorio como proyecto de práctica y la app avisa de no presentarlo nunca como experiencia laboral. Una prueba lo comprueba en cada respuesta.
 
+### Hero nuevo en Inicio
+
+- Cielo de fondo y, superpuesta, una persona tumbada en una nube que flota arriba y abajo con un movimiento suave.
+- Dos tarjetas de cristal flotan a otro ritmo.
+- Se detiene si el sistema pide movimiento reducido.
+- Las dos imágenes van en WebP (24 KB y 103 KB) incrustadas en el HTML: sigue siendo un solo archivo sin conexión.
+- Un velo azul a la izquierda garantiza el contraste del texto.
+
+### Correcciones
+
+- El icono de «Pistas» salía en blanco desde la 1.0: faltaba en el mapa de iconos. Una prueba nueva comprueba que existe cada icono que usa la interfaz.
+- Al completar la autoevaluación y escribir después hasta pasar el mínimo, la pregunta se marca lista al momento, sin otra acción.
+
 ### Calidad
 
-- 37 pruebas con `node:test` (4 nuevas de la entrevista), 150 comprobaciones e2e y 43 pantallas revisadas en inglés.
+- 38 pruebas con `node:test` (4 de la entrevista y 1 de iconos), 155 comprobaciones e2e (con el hero y el movimiento reducido) y 43 pantallas revisadas en inglés.
 
 ## 1.2.0 · 20-11-2026
 

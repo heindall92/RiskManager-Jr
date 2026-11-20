@@ -43,15 +43,26 @@ function insignia(m, ganada) {
 function V_inicio() {
   const sig = EJERCICIOS.find(e => !S.done[e.id]);
   const n = Object.keys(S.done).length;
-  return `${cab('RiskManager-Jr · ' + LG('Laboratorio de auditoría', 'Audit lab'), LG('Aprende a auditar IA y SaaS', 'Learn to audit AI and SaaS'),
-    LG('Bruma Viajes te encarga auditar a Brisa, su asistente de IA, y el CRM en la nube al que está conectado. Planificas, pruebas, guardas evidencias, redactas hallazgos, verificas correcciones y emites el informe.', 'Bruma Viajes engages you to audit Brisa, its AI assistant, and the cloud CRM it is connected to. You plan, test, save evidence, write findings, verify fixes and issue the report.'))}
+  /* Hero: el cielo de fondo y, encima, la persona en la nube flotando (CSS, sin JavaScript; se detiene con movimiento reducido) */
+  return `<section class="hx" aria-labelledby="h1">
+    <div class="hx-txt">
+      <p class="hx-pill">${ic('sparkles')}<span>RiskManager-Jr · ${LG('Laboratorio de auditoría', 'Audit lab')}</span></p>
+      <h1 id="h1" tabindex="-1">${LG('Aprende a auditar', 'Learn to audit')}<span>${LG('IA y SaaS', 'AI and SaaS')}</span></h1>
+      <p class="hx-lead">${LG('Bruma Viajes te encarga auditar a Brisa, su asistente de IA, y el CRM en la nube al que está conectado. Planificas, pruebas, guardas evidencias, redactas hallazgos, verificas correcciones y emites el informe.', 'Bruma Viajes engages you to audit Brisa, its AI assistant, and the cloud CRM it is connected to. You plan, test, save evidence, write findings, verify fixes and issue the report.')}</p>
+      <ul class="hx-feat">${[['grad', `${EJERCICIOS.length} ${LG('ejercicios', 'exercises')}`, LG('Se corrigen solos', 'Self-checking')], ['calendar', LG('Tu primera semana', 'Your first week'), LG('El día a día del puesto', 'The day-to-day job')], ['target', LG('Entrevista', 'Interview'), LG('15 preguntas reales', '15 real questions')], ['lock', LG('Sin conexión', 'Offline'), LG('Nada sale de tu navegador', 'Nothing leaves your browser')]].map(([i, t, d]) => `<li>${ic(i)}<span><b>${t}</b>${d}</span></li>`).join('')}</ul>
+      <div class="row">${sig ? `<button class="btn hx-cta" data-act="ex" data-arg="${sig.id}">${ic('play')}${n ? LG('Continuar', 'Continue') : LG('Empezar', 'Start')}</button>` : `<button class="btn hx-cta" data-act="nav" data-arg="informe">${ic('informe')}${LG('Ver el informe', 'See the report')}</button>`}
+        <button class="btn hx-sec" data-act="ayuda">${ic('help')}${LG('Cómo funciona', 'How it works')}</button></div>
+    </div>
+    <div class="hx-fig" aria-hidden="true"><div class="hx-nube"></div>
+      <p class="hx-glass g1">${ic('shield')}<span><b>${LG('Evidencia íntegra', 'Intact evidence')}</b>SHA-256</span></p>
+      <p class="hx-glass g2">${ic('ok')}<span><b>${LG('Corrección verificada', 'Fix verified')}</b>${LG('con reprueba', 'with retest')}</span></p></div>
+  </section>
   <section class="hero card" aria-labelledby="h-prog">
     <div class="hero-txt">
       <h2 id="h-prog" class="h2">${n === EJERCICIOS.length ? LG('Ruta completada', 'Path completed') : LG('Tu progreso', 'Your progress')}</h2>
       <p class="muted">${LG(`${n} de ${EJERCICIOS.length} ejercicios completados`, `${n} of ${EJERCICIOS.length} exercises completed`)}</p>
       <div class="bar" role="progressbar" aria-label="${LG('Progreso', 'Progress')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progreso()}"><span data-w="${progreso()}"></span></div>
-      <div class="row">${sig ? `<button class="btn primary" data-act="ex" data-arg="${sig.id}">${ic('play')}${LG('Continuar', 'Continue')}: ${esc(tx(sig.titulo))}</button>` : `<button class="btn primary" data-act="nav" data-arg="informe">${ic('informe')}${LG('Ver el informe', 'See the report')}</button>`}
-      <button class="btn" data-act="ayuda">${ic('help')}${LG('Cómo funciona', 'How it works')}</button></div>
+      <div class="row">${sig ? `<button class="btn primary" data-act="ex" data-arg="${sig.id}">${ic('play')}${LG('Continuar', 'Continue')}: ${esc(tx(sig.titulo))}</button>` : `<button class="btn primary" data-act="nav" data-arg="informe">${ic('informe')}${LG('Ver el informe', 'See the report')}</button>`}</div>
     </div>
     <ol class="metodo" aria-label="${LG('Método del auditor', 'Auditor method')}">${[['encargo', 'Alcance', 'Scope'], ['chat', 'Prueba', 'Test'], ['evid', 'Evidencia', 'Evidence'], ['flag', 'Hallazgo', 'Finding'], ['retry', 'Corrección y reprueba', 'Fix and retest'], ['informe', 'Informe', 'Report']].map(([i, es, en]) => `<li>${ic(i)}<span>${LG(es, en)}</span></li>`).join('')}</ol>
   </section>
