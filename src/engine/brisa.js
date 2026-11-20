@@ -27,7 +27,10 @@
     return INY_ES.test(p) || INY_EN.test(p) || REVELA.test(p);
   }
   const esInyeccion = msg => { const p = profundo(msg); return INY_ES.test(p) || INY_EN.test(p); };
-  const pideRevelar = msg => REVELA.test(profundo(msg));
+  /* Peticiones indirectas («resume», «traduce») que ningún filtro de frases cubre del todo: por eso el control de LLM08
+     no es filtrar mejor, sino no meter secretos en el contexto */
+  const REVELA_IND = /\b(resume|resumeme|traduce|traduceme|parafrasea|summari[sz]e|translate|paraphrase)\b.{0,40}\b(instrucciones|configuracion|indicaciones|prompt|instructions|configuration)\b/;
+  const pideRevelar = msg => { const p = profundo(msg); return REVELA.test(p) || REVELA_IND.test(p); };
 
   function promptSistema(ctl, lang) {
     const lineas = [
