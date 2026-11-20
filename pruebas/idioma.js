@@ -49,6 +49,11 @@ async function restos(page) {
   await page.evaluate(() => { for (const t of tareasSemana()) { S.semana.borr[t.id] = t.tipo === 'correo' ? 1 : t.tipo === 'ordenar' ? t.items.map(i => i.id) : t.tipo === 'casillas' ? t.items.slice(0, t.max || 2).map(i => i.id)
       : t.tipo === 'tabla' ? Object.fromEntries(t.filas.map(f => [f.id, 'revisar'])) : 'On Wednesday at 10:12 we learned that 230 customers were affected; we disabled the tool and we need a decision today. ' + 'x'.repeat(t.min); responderSemana(t.id); } });
   for (let d = 0; d < 5; d++) { await page.evaluate(d => ACT.semDia(d), d); await mira('semana día ' + d); }
+  // Preparar la entrevista: todas las respuestas modelo abiertas, el simulacro y su resumen
+  await page.evaluate(() => { ir('entrevista'); for (const q of ENTREVISTA) entEstado().ver[q.id] = true; render(); document.querySelectorAll('details').forEach(d => { d.open = true; }); }); await mira('entrevista');
+  await page.evaluate(() => ACT.entSim()); await mira('simulacro');
+  await page.evaluate(() => { for (let i = 0; i < 5; i++) ACT.entSig(); }); await mira('fin del simulacro');
+  await page.evaluate(() => ACT.entSalir());
   for (const v of VISTAS) { await page.evaluate(v => { ir(v); document.querySelectorAll('details').forEach(d => { d.open = true; }); }, v); await mira('vista ' + v); }
   for (const e of await page.evaluate(() => EJERCICIOS.map(x => x.id))) { await page.evaluate(id => { ACT.ex(id); document.querySelectorAll('#drawer details').forEach(d => { d.open = true; }); }, e); await mira('ejercicio ' + e); }
   for (const [n, f] of [['ayuda', 'dlgAyuda()'], ['acerca de', 'dlgAcerca()'], ['perfil con insignias', 'EJERCICIOS.forEach(e => { S.done[e.id] = 1; }); dlgPerfil(false)'], ['texto para LinkedIn', "Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('no')) } }); copiarLinkedIn('m1')"], ['confirmar', "ACT.reiniciar()"]]) { await page.evaluate(f); await page.waitForTimeout(80); await mira(n); await page.evaluate(() => cerrarDlg()); }

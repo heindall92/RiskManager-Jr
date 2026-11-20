@@ -69,7 +69,7 @@ function htmlDrawer() {
 function claveFoco() {
   const a = document.activeElement; if (!a || a === document.body) return null;
   if (a.id) return '#' + CSS.escape(a.id);
-  for (const k of ['data-bind', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz', 'data-sem', 'data-semc', 'data-semrow']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
+  for (const k of ['data-bind', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz', 'data-sem', 'data-semc', 'data-semrow', 'data-entc']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
   return null;
 }
 function render(opts = {}) {
@@ -85,6 +85,9 @@ function render(opts = {}) {
   dr.innerHTML = htmlDrawer(); dr.hidden = !abierto; document.body.classList.toggle('con-panel', abierto);
   $('#scrim').hidden = !(UI.side || (abierto && !ancho() && UI.drawerMovil));
   document.querySelectorAll('[data-w]').forEach(el => { el.style.width = el.dataset.w + '%'; });
+  /* Cronómetro del simulacro: solo cambia el texto del reloj, sin redibujar */
+  clearInterval(UI.reloj);
+  if (S.vista === 'entrevista' && S.entrevista && S.entrevista.sim && !S.entrevista.sim.fin) UI.reloj = setInterval(() => { const r = $('#sim-reloj'); if (r) r.textContent = mmss(restanteSim()); else clearInterval(UI.reloj); }, 1000);
   $('.skip').textContent = LG('Saltar al contenido', 'Skip to content');
   if (f) { const el = document.querySelector(f); if (el) el.focus({ preventScroll: true }); }
 }
@@ -227,6 +230,13 @@ const ACT = {
   semRepetir: () => confirmar(LG('¿Repetir la semana?', 'Repeat the week?'), LG('Se borran tus respuestas de la semana y vuelves al lunes. Los ejercicios no se tocan.', 'Your week answers are deleted and you go back to Monday. Exercises are not touched.'), LG('Repetir', 'Repeat'), () => { repetirSemana(); render(); }),
   semPortafolio: () => descargarPortafolio(),
   insPNG: id => descargarInsignia(id),
+  entCat: c => { entEstado().cat = c; guardar(); render(); },
+  entVer: id => { const e = entEstado(); e.ver[id] = !e.ver[id]; e.abierta = id; guardar(); render(); },
+  entAbrir: id => { const e = entEstado(); e.sim = null; e.cat = 'todas'; e.abierta = id; guardar(); render({ foco: false }); document.querySelector(`[data-entd="${id}"] summary`)?.focus(); },
+  entSim: () => { iniciarSim(); render({ foco: false }); $('#h-simq')?.focus(); },
+  entSig: () => { sigSim(); render({ foco: false }); ($('#h-simq') || $('#h-simf'))?.focus(); },
+  entSalir: () => { salirSim(); render({ foco: false }); $('#h1')?.focus(); },
+  entDescargar: () => descargarEntrevista(),
   insTexto: id => copiarLinkedIn(id),
   imprimir: () => window.print(),
   descargar: () => descargarInforme(),
@@ -260,6 +270,7 @@ function iniciarEventos() {
       const h = hallazgoDe(t.dataset.hcrit || t.dataset.hev), k = t.dataset.hcrit ? 'criterios' : 'evidencias';
       return tras(() => { h[k] = t.checked ? [...new Set([...h[k], t.value])] : h[k].filter(x => x !== t.value); });
     }
+    if (t.dataset.entc) { const e = entEstado(), m = e.chk[t.dataset.entc] = e.chk[t.dataset.entc] || {}; return tras(() => { m[t.value] = t.checked; e.abierta = t.dataset.entc; }); }
     if (t.dataset.sem) return tras(() => { semEstado().borr[t.dataset.sem] = Number(t.value); });
     if (t.dataset.semc) { const st = semEstado(), cur = borrador(tareaSemana(t.dataset.semc)); return tras(() => { st.borr[t.dataset.semc] = t.checked ? [...new Set([...cur, t.value])] : cur.filter(x => x !== t.value); }); }
     if (t.dataset.semrow) { const [tid, row] = t.dataset.semrow.split('|'); return tras(() => { semEstado().borr[tid] = { ...borrador(tareaSemana(tid)), [row]: t.value }; }); }
@@ -279,11 +290,13 @@ function iniciarEventos() {
       if (t.dataset.f === 'titulo') { const s = t.closest('details')?.querySelector('.h-t'); if (s) s.textContent = t.value; }
       clearTimeout(UI.tCheck); UI.tCheck = setTimeout(refrescarLateral, 400);
     }
+    if (t.dataset.entr) { const e = entEstado(), id = t.dataset.entr; e.resp[id] = t.value; guardar(); const n = $(`#entn-${id}`); if (n) n.textContent = t.value.trim().length;
+      clearTimeout(UI.tEnt); UI.tEnt = setTimeout(() => { $('#top').innerHTML = htmlTop(); }, 400); }
     if (t.dataset.semt) { const tid = t.dataset.semt; semEstado().borr[tid] = t.value; guardar();
       const c = $(`#cnt-${tid}`); if (c) c.textContent = t.value.trim().length; }
     if (t.dataset.evnota) { const e = evPorId(t.dataset.evnota); e.nota = t.value; guardar(); }
   });
-  document.addEventListener('toggle', ev => { const d = ev.target; if (!d.dataset) return; if (d.dataset.hdet && d.open) S.hAbierto = d.dataset.hdet; if (d.dataset.pick) UI.pick = d.open ? d.dataset.pick : (UI.pick === d.dataset.pick ? null : UI.pick); }, true);
+  document.addEventListener('toggle', ev => { const d = ev.target; if (!d.dataset) return; if (d.dataset.entd && d.open) entEstado().abierta = d.dataset.entd; if (d.dataset.hdet && d.open) S.hAbierto = d.dataset.hdet; if (d.dataset.pick) UI.pick = d.open ? d.dataset.pick : (UI.pick === d.dataset.pick ? null : UI.pick); }, true);
   document.addEventListener('submit', ev => {
     const f = ev.target; ev.preventDefault();
     if (f.dataset.form === 'chat') { const i = $('#msg'); if (!i.value.trim()) return; ACT.lib(i.value); return; }

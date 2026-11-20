@@ -8,7 +8,7 @@ const FILE = 'file://' + path.resolve(process.argv[2] || path.join(__dirname, '.
 const SHOTS = process.argv[3] || path.join(__dirname, 'capturas');
 fs.mkdirSync(SHOTS, { recursive: true });
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const VISTAS = ['inicio', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'semana', 'criterios'];
+const VISTAS = ['inicio', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'semana', 'entrevista', 'criterios'];
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) { passes++; console.log('  ok  ' + m); } else { fails++; console.log('  FALLO ' + m); } };
 
@@ -267,6 +267,35 @@ async function hallazgo(page, crits, evs, control) {
   await axe(page, 'diálogo del texto para LinkedIn');
   await page.click('#dlg [data-act="perfil"]'); await page.waitForTimeout(150);
   await page.evaluate(() => { cerrarDlg(); S.vista = 'semana'; render(); });
+
+  // Preparar la entrevista, desde la interfaz
+  await page.evaluate(() => ir('entrevista'));
+  await page.click('[data-act="entCat"][data-arg="star"]');
+  ok(await page.locator('.ent').count() === 4, 'entrevista: el filtro STAR deja las 4 preguntas de comportamiento');
+  await page.click('[data-entd="q10"] > summary');
+  ok(await page.evaluate(() => document.querySelector('#mod-q10').hidden && document.querySelector('[data-act="entVer"][data-arg="q10"]').getAttribute('aria-expanded') === 'false'), 'la respuesta modelo empieza oculta');
+  await page.fill('#ent-q10', 'Situación: en un proyecto de práctica de auditoría de un asistente de IA (laboratorio) rechacé una corrección incompleta con evidencia de la batería de variantes y verifiqué la buena.');
+  await page.click('[data-act="entVer"][data-arg="q10"]');
+  ok(await page.evaluate(() => !document.querySelector('#mod-q10').hidden && /SITUACI|Situaci/.test(document.querySelector('#mod-q10').textContent)), 'se ve la respuesta modelo en formato STAR');
+  await axe(page, 'entrevista con la respuesta modelo abierta');
+  for (const i of [0, 1, 2]) { await page.focus(`[data-entc="q10"][value="${i}"]`); await page.keyboard.press('Space'); }
+  ok(await page.evaluate(() => entLista(preguntaEnt('q10')) && document.activeElement.getAttribute('data-entc') === 'q10'), 'con respuesta y autoevaluación completa la pregunta queda lista, y el foco no se pierde');
+  await page.click('[data-act="entCat"][data-arg="todas"]');
+  await page.click('[data-act="entSim"]');
+  ok(await page.evaluate(() => document.activeElement.id === 'h-simq' && /^[12]:\d\d$/.test(document.querySelector('#sim-reloj').textContent)), 'el simulacro empieza con el reloj en 2:00 y el foco en la pregunta');
+  await page.waitForTimeout(1300);
+  ok(await page.evaluate(() => document.querySelector('#sim-reloj').textContent !== '2:00'), 'el reloj del simulacro avanza');
+  await axe(page, 'simulacro');
+  for (let i = 0; i < 5; i++) await page.click('[data-act="entSig"]');
+  ok(await page.evaluate(() => entEstado().sim.fin && document.activeElement.id === 'h-simf' && document.querySelectorAll('.sim-l li').length === 5), 'al terminar se ve el resumen de las 5 preguntas');
+  await page.click('.sim-l [data-act="entAbrir"]');
+  ok(await page.evaluate(() => !entEstado().sim && document.querySelector('details[data-entd][open]')), 'desde el resumen se abre la pregunta para repasarla');
+  const [ent] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="entDescargar"]')]);
+  const enth = fs.readFileSync(await ent.path(), 'utf8');
+  ok(/Laura Gómez Ruiz/.test(enth) && /rechacé una corrección incompleta/.test(enth) && /Respuesta modelo/.test(enth) && !/<script/i.test(enth), 'la descarga lleva tus respuestas junto a la respuesta modelo, sin scripts');
+  await page.evaluate(() => { for (const q of ENTREVISTA) { entEstado().resp[q.id] = 'x'.repeat(MIN_RESP); entEstado().chk[q.id] = { 0: true, 1: true, 2: true }; } render(); dlgPerfil(false); });
+  ok(await page.evaluate(() => entrevistaHecha() && document.querySelectorAll('#dlg .badges .badge.on').length === 7), 'con las 15 listas se gana la insignia de la entrevista (7 insignias)');
+  await page.evaluate(() => cerrarDlg());
 
   // axe en todas las vistas, oscuro y claro, con datos
   for (const tema of ['dark', 'light']) {

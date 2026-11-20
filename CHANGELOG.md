@@ -1,5 +1,24 @@
 # Cambios
 
+## 1.3.0 · 20-11-2026
+
+### Preparar la entrevista
+
+- Nueva sección con 15 preguntas reales para puestos junior de riesgos, GRC y gobierno de la IA, en cinco bloques: fundamentos, auditoría de IA, privacidad e incidentes, situacionales (STAR) y sobre ti.
+- Cada pregunta trae:
+  - qué busca el entrevistador;
+  - una respuesta modelo (en formato STAR las de comportamiento);
+  - los errores típicos;
+  - un enlace a la parte del laboratorio donde se practica.
+- Escribes tu respuesta y te autoevalúas con tres puntos. La pregunta queda lista con una respuesta suficiente y la autoevaluación completa.
+- Simulacro de cinco preguntas al azar con dos minutos por pregunta. La respuesta modelo se ve al final.
+- Descarga de tus respuestas junto a la respuesta modelo (HTML sin scripts) y una insignia nueva, también en PNG, al tener las 15 listas.
+- Honestidad: las respuestas STAR se apoyan en el laboratorio como proyecto de práctica y la app avisa de no presentarlo nunca como experiencia laboral. Una prueba lo comprueba en cada respuesta.
+
+### Calidad
+
+- 37 pruebas con `node:test` (4 nuevas de la entrevista), 150 comprobaciones e2e y 43 pantallas revisadas en inglés.
+
 ## 1.2.0 · 20-11-2026
 
 ### Ejercicios nuevos (la ruta pasa de 12 a 14)

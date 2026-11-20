@@ -557,3 +557,29 @@ details > summary { cursor: pointer; }
   .app { display: block; }
   .report-wrap { border: 0; box-shadow: none; padding: 0; }
 }
+
+/* ---------- Preparar la entrevista ---------- */
+.ent-top { display: grid; gap: 12px; }
+.ent-top .note { margin: 0; }
+.seg-f { display: flex; flex-wrap: wrap; gap: 6px; }
+.seg-f .btn[aria-pressed='true'] { background: var(--color-accent); border-color: transparent; color: var(--color-accent-ink); }
+.ents { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: minmax(0, 1fr); gap: 10px; }
+.ent { padding: 0; }
+.ent summary { list-style: none; display: flex; gap: 10px; align-items: center; padding: 14px 18px; }
+.ent summary::-webkit-details-marker { display: none; }
+.ent .h-t { white-space: normal; }
+.ent.is-done { border-color: color-mix(in srgb, var(--color-ok) 35%, transparent); }
+.ent-b { display: grid; gap: 12px; padding: 16px 18px 18px; border-top: 1px solid var(--color-hairline); }
+.ent-b .why { padding: 10px 12px; border-radius: var(--radius-control); background: var(--color-surface-2); font-size: 14px; color: var(--color-ink-2); }
+.modelo-r { padding: 14px 16px; border-radius: var(--radius-card); background: color-mix(in srgb, var(--color-accent) 8%, var(--color-surface)); border: 1px solid var(--color-hairline); font-size: 14.5px; }
+.modelo-r[hidden] { display: none; }
+.modelo-r ul { margin: 6px 0 0; padding-left: 18px; }
+.err-h { margin-top: 12px; }
+.star { margin: 6px 0 0; display: grid; gap: 8px; }
+.star div { display: grid; grid-template-columns: 96px 1fr; gap: 10px; }
+.star dt { font: 600 12px var(--font-mono); letter-spacing: .06em; text-transform: uppercase; color: var(--color-accent); padding-top: 2px; }
+.star dd { margin: 0; }
+.sim { display: grid; gap: 12px; }
+.reloj { display: inline-flex; gap: 6px; align-items: center; padding: 4px 12px; border-radius: 99px; background: var(--color-surface-2); font-size: 18px; font-weight: 600; }
+.sim-l { margin: 0; padding: 0; list-style: none; display: grid; gap: 6px; }
+@media (max-width: 859px) { .star div { grid-template-columns: 1fr; gap: 2px; } .ent summary { flex-wrap: wrap; } .ent .h-t { flex-basis: calc(100% - 40px); } }

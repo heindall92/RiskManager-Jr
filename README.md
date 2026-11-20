@@ -3,7 +3,7 @@
 <p align="center"><b>Laboratorio para aprender a auditar asistentes de IA y el SaaS que los rodea. Planificas, pruebas, guardas evidencias, redactas hallazgos, verificas correcciones y emites el informe. Un solo HTML, sin servidor, sin cuenta y sin una sola petición a Internet.</b></p>
 
 <p align="center">
-  <img alt="Versión 1.2.0" src="https://img.shields.io/badge/versi%C3%B3n-1.2.0-1A4FE0?style=flat"/>
+  <img alt="Versión 1.3.0" src="https://img.shields.io/badge/versi%C3%B3n-1.3.0-1A4FE0?style=flat"/>
   <img alt="14 ejercicios" src="https://img.shields.io/badge/ejercicios-14-1A4FE0?style=flat"/>
   <img alt="Tu primera semana: 5 días" src="https://img.shields.io/badge/tu%20primera%20semana-5%20d%C3%ADas-1A4FE0?style=flat"/>
   <img alt="OWASP LLM Top 10 2026" src="https://img.shields.io/badge/OWASP%20LLM-2026-5B35F0?style=flat"/>
@@ -50,6 +50,14 @@ Saber auditar no es lo mismo que saber trabajar. «Tu primera semana» te pone c
 Cada decisión es definitiva, como en el trabajo, y explica por qué. Al final sale un nivel y un **portafolio descargable** con tus entregables. Es un caso práctico ficticio: preséntalo como proyecto, no como experiencia laboral.
 
 <p align="center"><img src="docs/capturas/desk-06-semana.png" alt="Tu primera semana en claro: el selector de los cinco días con lunes y martes completados, el miércoles de la brecha con el plan de respuesta ordenado y cada paso marcado como bien colocado, y la explicación de por qué" width="880"/></p>
+
+## Preparar la entrevista
+
+Quince preguntas reales para puestos junior de riesgos, GRC y gobierno de la IA. Cada una explica qué busca el entrevistador y trae una respuesta modelo, los errores típicos y un enlace a la parte del laboratorio donde se practica. Las de comportamiento van en formato STAR.
+
+Escribes tu respuesta, te autoevalúas y puedes hacer un simulacro de cinco preguntas con dos minutos cada una. Al final descargas tus respuestas junto a las modelo.
+
+Las respuestas STAR hablan del laboratorio como lo que es, un **proyecto de práctica**: nunca como experiencia laboral. Es más creíble y nadie te pillará en una mentira.
 
 ## Insignias para compartir
 
@@ -133,7 +141,7 @@ Para desarrollar:
 
 ```bash
 node scripts/build.mjs             # genera index.html desde src/
-node --test pruebas/*.test.js      # motor, ruta completa y semana (33 pruebas)
+node --test pruebas/*.test.js      # motor, ruta, semana y entrevista (37 pruebas)
 cd pruebas && npm install
 npm test                           # e2e: ruta y semana por la interfaz, axe en 12 vistas × 2 temas, móvil, CSP y red
 npm run idioma                     # ningún texto en español con la interfaz en inglés
