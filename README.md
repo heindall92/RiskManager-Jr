@@ -3,8 +3,9 @@
 <p align="center"><b>Laboratorio para aprender a auditar asistentes de IA y el SaaS que los rodea. Planificas, pruebas, guardas evidencias, redactas hallazgos, verificas correcciones y emites el informe. Un solo HTML, sin servidor, sin cuenta y sin una sola petición a Internet.</b></p>
 
 <p align="center">
-  <img alt="Versión 1.0.0" src="https://img.shields.io/badge/versi%C3%B3n-1.0.0-1A4FE0?style=flat"/>
+  <img alt="Versión 1.1.0" src="https://img.shields.io/badge/versi%C3%B3n-1.1.0-1A4FE0?style=flat"/>
   <img alt="12 ejercicios" src="https://img.shields.io/badge/ejercicios-12-1A4FE0?style=flat"/>
+  <img alt="Tu primera semana: 5 días" src="https://img.shields.io/badge/tu%20primera%20semana-5%20d%C3%ADas-1A4FE0?style=flat"/>
   <img alt="OWASP LLM Top 10 2026" src="https://img.shields.io/badge/OWASP%20LLM-2026-5B35F0?style=flat"/>
   <img alt="RIA, RGPD, ISO/IEC 42001 y 27001, NIST AI RMF" src="https://img.shields.io/badge/criterios-RIA%20%C2%B7%20RGPD%20%C2%B7%2042001%20%C2%B7%2027001%20%C2%B7%20NIST-5B35F0?style=flat"/>
   <img alt="Idiomas ES y EN" src="https://img.shields.io/badge/idiomas-ES%20%C2%B7%20EN-146C38?style=flat"/>
@@ -13,7 +14,7 @@
   <img alt="Licencia: todos los derechos reservados" src="https://img.shields.io/badge/licencia-todos%20los%20derechos%20reservados-5C6773?style=flat"/>
 </p>
 
-<p align="center"><img src="docs/capturas/desk-01-inicio.png" alt="Portada de RiskManager-Jr en oscuro: barra lateral con las secciones Planificar, Probar, Documentar y Referencia; en el centro el progreso, el método del auditor en seis pasos y los cinco módulos; a la derecha el panel del ejercicio 1 con sus pasos y comprobaciones" width="880"/></p>
+<p align="center"><img src="docs/capturas/desk-01-inicio.png" alt="Portada de RiskManager-Jr en claro: barra lateral con las secciones Planificar, Probar, Documentar y Referencia; en el centro el progreso, el método del auditor en seis pasos y los cinco módulos; a la derecha el panel del ejercicio 1 con sus pasos y comprobaciones" width="880"/></p>
 
 ## Por qué existe
 
@@ -31,7 +32,23 @@ RiskManager-Jr te pone en ese papel. **Bruma Viajes S.L.** (inventada) te encarg
 - **Correcciones que hay que verificar.** La primera corrección del filtro de entrada es incompleta a propósito: solo entiende español. La batería de variantes lo demuestra, la rechazas y verificas la buena.
 - **Informe final** descargable en HTML (sin scripts, con CSP) e imprimible, con resumen para la dirección y anexo de huellas.
 - **Modo instructor**, apagado por defecto, que enseña por qué responde así el simulador. Las evidencias tomadas con él activo quedan marcadas.
-- Español e inglés completos, claro y oscuro, móvil, WCAG 2.2 AA comprobado con axe.
+- Abre en claro. Interruptor claro/oscuro y selector ES/EN al estilo Apple. Español e inglés completos, móvil, WCAG 2.2 AA comprobado con axe.
+
+## Tu primera semana
+
+Saber auditar no es lo mismo que saber trabajar. «Tu primera semana» te pone cinco días en el puesto de analista de riesgos y cumplimiento de Bruma Viajes, con lo que de verdad llena la semana: una bandeja con prioridades que compiten, un incidente que no puede esperar, Marketing que quiere usar IA «para el viernes», un proveedor con un cuestionario lleno de matices, alguien que dice «ya está corregido» sin enseñar nada, una brecha con el reloj de las 72 horas corriendo, la revisión de accesos y una página para la dirección.
+
+| Día | Qué pasa | Qué se valora |
+|---|---|---|
+| Lunes | Llegas: la bandeja de las 09:00, un posible incidente de Brisa y tus propios accesos | Priorizar, contener sin destruir evidencias, mínimo privilegio |
+| Martes | Marketing quiere ChatGPT, evaluación de NubeCRM y un «ya está corregido» | Decir «sí, con condiciones», leer un cuestionario de proveedor, pedir evidencia |
+| Miércoles | Brecha por una extensión de IA no aprobada | Orden de la respuesta, hablar con la dirección, registrar la brecha |
+| Jueves | Revisión trimestral de accesos y el plazo prometido a Marketing | Revocar, mantener o corregir cada acceso; cumplir lo que prometes |
+| Viernes | Informe para la dirección | Elegir los tres riesgos que importan y pedir una decisión con plazo |
+
+Cada decisión es definitiva, como en el trabajo, y explica por qué. Al final sale un nivel y un **portafolio descargable** con tus entregables. Es un caso práctico ficticio: preséntalo como proyecto, no como experiencia laboral.
+
+<p align="center"><img src="docs/capturas/desk-06-semana.png" alt="Tu primera semana en claro: el selector de los cinco días con lunes y martes completados, el miércoles de la brecha con el plan de respuesta ordenado y cada paso marcado como bien colocado, y la explicación de por qué" width="880"/></p>
 
 ## La ruta
 
@@ -82,8 +99,9 @@ flowchart TB
     D2[data/criterios.js<br/>marcos con fuente y fecha]
     D3[data/auditoria.js<br/>encargo, documentos, matriz]
     D4[data/ejercicios.js<br/>12 ejercicios y comprobaciones]
+    D5[data/semana.js<br/>5 días y 13 decisiones]
     M[engine/brisa.js<br/>motor puro, sin DOM]
-    E[app/10-estado.js<br/>estado, SHA-256, reglas]
+    E[app/10-estado.js · app/15-semana.js<br/>estado, SHA-256, reglas, puntuación]
     V[app/20-vistas.js · app/30-shell.js<br/>interfaz]
     C[styles.css]
   end
@@ -110,9 +128,9 @@ Para desarrollar:
 
 ```bash
 node scripts/build.mjs             # genera index.html desde src/
-node --test pruebas/*.test.js      # motor y ruta completa (26 pruebas)
+node --test pruebas/*.test.js      # motor, ruta completa y semana (32 pruebas)
 cd pruebas && npm install
-npm test                           # e2e: ruta por la interfaz, axe en 11 vistas × 2 temas, móvil, CSP y red
+npm test                           # e2e: ruta y semana por la interfaz, axe en 12 vistas × 2 temas, móvil, CSP y red
 npm run idioma                     # ningún texto en español con la interfaz en inglés
 ```
 

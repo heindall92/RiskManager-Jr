@@ -8,7 +8,7 @@ const FILE = 'file://' + path.resolve(process.argv[2] || path.join(__dirname, '.
 const SHOTS = process.argv[3] || path.join(__dirname, 'capturas');
 fs.mkdirSync(SHOTS, { recursive: true });
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const VISTAS = ['inicio', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'criterios'];
+const VISTAS = ['inicio', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'semana', 'criterios'];
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) { passes++; console.log('  ok  ' + m); } else { fails++; console.log('  FALLO ' + m); } };
 
@@ -50,6 +50,7 @@ async function hallazgo(page, crits, evs, control) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark', locale: 'es-ES', acceptDownloads: true, bypassCSP: true });
   const page = await nueva(ctx);
   await page.waitForSelector('#dlg[open]');
+  ok(await page.evaluate(() => document.documentElement.dataset.theme === 'light' && S.theme === 'light'), 'la primera vez abre en claro aunque el sistema esté en oscuro');
   ok(await page.evaluate(() => S.perfil.nombre === '' && !/Yoandy/.test(document.querySelector('#top').textContent) && /Invitado/.test(document.querySelector('#top .user').textContent) && /Antes de empezar/.test(document.querySelector('#dlg').textContent)), 'primera visita: perfil vacío, sin datos del autor, y se piden tus datos');
   await axe(page, 'primera visita: perfil');
   await page.click('.dlg-f .primary'); await page.waitForTimeout(100);
@@ -62,6 +63,15 @@ async function hallazgo(page, crits, evs, control) {
   await page.reload(); await page.waitForTimeout(300);
   ok(!(await page.evaluate(() => document.querySelector('#dlg').open)), 'al recargar ya no se vuelve a pedir el perfil');
   await page.screenshot({ path: `${SHOTS}/desk-01-inicio.png` });
+  // Interruptores al estilo Apple: tema (role=switch) e idioma (grupo con aria-pressed)
+  ok(await page.evaluate(() => { const t = document.querySelector('.tsw'); return t.getAttribute('role') === 'switch' && t.getAttribute('aria-checked') === 'false'; }), 'interruptor de tema: role=switch y apagado (claro) al empezar');
+  await page.focus('.tsw'); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
+  ok(await page.evaluate(() => document.documentElement.dataset.theme === 'dark' && document.querySelector('.tsw').getAttribute('aria-checked') === 'true' && document.activeElement.classList.contains('tsw')), 'el interruptor pasa a oscuro con el teclado y conserva el foco');
+  await page.click('.tsw'); await page.waitForTimeout(150);
+  ok(await page.evaluate(() => S.theme === 'light'), 'y vuelve a claro');
+  await page.click('.seg [data-arg="en"]'); await page.waitForTimeout(150);
+  ok(await page.evaluate(() => document.documentElement.lang === 'en' && document.querySelector('.seg').dataset.v === 'en' && document.querySelector('.seg [data-arg="en"]').getAttribute('aria-pressed') === 'true'), 'el selector ES/EN cambia a inglés y desliza la píldora');
+  await page.click('.seg [data-arg="es"]'); await page.waitForTimeout(150);
 
   // M1
   await page.click('.exb[data-arg="e1"]');
@@ -173,6 +183,44 @@ async function hallazgo(page, crits, evs, control) {
   ok((await done(page)).length === 12 && await page.evaluate(() => progreso() === 100 && MODULOS.every(modHecho)), 'los 12 ejercicios y las 5 insignias completados');
   await page.screenshot({ path: `${SHOTS}/desk-04-informe.png` });
 
+  // Tu primera semana, hecha desde la interfaz
+  await page.evaluate(() => ir('semana'));
+  ok(await page.evaluate(() => [...document.querySelectorAll('.dia')].map(b => b.disabled).join() === 'false,true,true,true,true'), 'semana: solo el lunes está abierto al empezar');
+  await axe(page, 'semana: lunes sin responder');
+  await page.click('[data-act="semResponder"][data-arg="t2"]');
+  ok(await page.evaluate(() => S.semana.resp.t2 === undefined), 'semana: sin elegir respuesta no se envía');
+  const perfecta = async () => {
+    for (let d = 0; d < 5; d++) {
+      await page.evaluate(d => ACT.semDia(d), d);
+      for (const t of await page.evaluate(d => SEMANA[d].tareas.map(t => ({ id: t.id, tipo: t.tipo })), d)) {
+        if (t.tipo === 'correo') await page.check(`input[name="sem-${t.id}"][value="${await page.evaluate(id => tareaSemana(id).op.findIndex(o => o.p === 2), t.id)}"]`);
+        if (t.tipo === 'ordenar') {
+          // el orden correcto, moviendo cada elemento con los botones de subir
+          for (const [k, id] of (await page.evaluate(id => tareaSemana(id).correcto, t.id)).entries())
+            while (await page.evaluate(([tid, id]) => borrador(tareaSemana(tid)).indexOf(id), [t.id, id]) > k) await page.click(`[data-act="semMover"][data-arg="${t.id}|${id}|-1"]`);
+        }
+        if (t.tipo === 'casillas') for (const id of await page.evaluate(id => tareaSemana(id).items.filter(i => i.ok).map(i => i.id), t.id)) await page.check(`[data-semc="${t.id}"][value="${id}"]`);
+        if (t.tipo === 'tabla') for (const [row, v] of await page.evaluate(id => tareaSemana(id).filas.map(f => [f.id, f.ok]), t.id)) await page.selectOption(`[data-semrow="${t.id}|${row}"]`, v);
+        if (t.tipo === 'texto') await page.fill(`#sem-${t.id}`, t.id === 't9'
+          ? 'Miércoles a las 10:12 el DPD confirmó que TranscribeYa subió notas de llamadas de 230 clientes fuera de la UE. Se ha desinstalado y revocado su acceso.'
+          : 'El riesgo principal es la brecha de TranscribeYa con datos de 230 clientes. Pedimos que la dirección decida hoy la notificación a la autoridad y apruebe bloquear las extensiones no aprobadas antes del lunes.');
+        await page.click(`[data-act="semResponder"][data-arg="${t.id}"]`);
+      }
+      if (d === 0) { ok(await page.evaluate(() => !document.querySelector('.dia[data-arg="1"]').disabled), 'semana: al terminar el lunes se abre el martes'); await axe(page, 'semana: lunes respondido (con explicaciones)'); }
+      if (d === 2) await page.screenshot({ path: `${SHOTS}/desk-06-semana.png`, fullPage: true });
+    }
+  };
+  await perfecta();
+  ok(await page.evaluate(() => semanaHecha() && puntosSemana() === 26 && nivelSemana() === 'listo' && semanaSuperada()), 'semana perfecta desde la interfaz: 26 de 26 y nivel «lista para el puesto»');
+  ok(await page.evaluate(() => /Lista para el puesto/.test(document.querySelector('.sem-fin').textContent)), 'se muestra el resultado de la semana');
+  await axe(page, 'semana: resultado final');
+  const [pf] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="semPortafolio"]')]);
+  const pfh = fs.readFileSync(await pf.path(), 'utf8');
+  ok(/Laura Gómez Ruiz/.test(pfh) && /26\/26/.test(pfh) && /no es experiencia laboral/.test(pfh) && !/<script/i.test(pfh), 'el portafolio lleva tus entregables, la puntuación, el aviso de que es un caso ficticio y ningún script');
+  await page.evaluate(() => { S.vista = 'perfil'; dlgPerfil(false); });
+  ok(await page.evaluate(() => document.querySelectorAll('#dlg .badges .badge.on').length === 6), 'el perfil muestra las 6 insignias (5 módulos y la semana)');
+  await page.evaluate(() => { cerrarDlg(); S.vista = 'semana'; render(); });
+
   // axe en todas las vistas, oscuro y claro, con datos
   for (const tema of ['dark', 'light']) {
     await page.evaluate(t => { S.theme = t; render(); }, tema);
@@ -210,8 +258,13 @@ async function hallazgo(page, crits, evs, control) {
   await axe(mp, 'móvil: panel del ejercicio');
   await mp.keyboard.press('Escape'); await mp.waitForTimeout(300);
   ok(await mp.evaluate(() => document.querySelector('#drawer').hidden), 'Escape cierra el panel del ejercicio en móvil');
-  for (const v of VISTAS) { await mp.evaluate(v => ir(v), v); ok(await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth + 1), `móvil sin desbordar: ${v}`); }
+  await mp.evaluate(() => ir('semana')); await mp.screenshot({ path: `${SHOTS}/movil-03-semana.png`, fullPage: true }); await axe(mp, 'móvil: semana');
   await m.close();
+  // Desbordes medidos sin isMobile: con isMobile el navegador aleja la vista y esconde lo que se sale
+  const m2 = await browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true }); const mp2 = await nueva(m2);
+  await mp2.evaluate(() => { S.visto.perfil = S.visto.bienvenida = true; cerrarDlg(); });
+  for (const v of VISTAS) { await mp2.evaluate(v => ir(v), v); ok(await mp2.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `390 px sin desbordar: ${v}`); }
+  await m2.close();
 
   console.log('\n== Inglés ==');
   const e = await browser.newContext({ viewport: { width: 1280, height: 800 }, locale: 'en-GB', bypassCSP: true });

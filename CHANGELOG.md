@@ -1,5 +1,32 @@
 # Cambios
 
+## 1.1.0 · 20-11-2026
+
+### Tu primera semana
+
+- Nueva sección «Tu primera semana»: cinco días como analista de riesgos y cumplimiento en Bruma Viajes, con 13 decisiones del día a día.
+  - **Lunes:** priorizar la bandeja, contener un incidente de Brisa sin destruir evidencias y pedir solo los accesos necesarios.
+  - **Martes:** una petición de IA de Marketing, la evaluación de NubeCRM como proveedor y un «ya está corregido» sin evidencia.
+  - **Miércoles:** una brecha por IA no aprobada: plan de respuesta, conversación con la dirección sobre las 72 horas y entrada en el registro de brechas.
+  - **Jueves:** la revisión trimestral de accesos y cumplir el plazo prometido a Marketing.
+  - **Viernes:** elegir los tres riesgos del informe y escribir el resumen ejecutivo.
+- Cada decisión es definitiva, vale hasta 2 puntos y explica por qué. Los textos se corrigen con una rúbrica que funciona en español y en inglés.
+- Los días se abren al terminar el anterior. Al final hay un nivel («Lista para el puesto», «Buen comienzo» o «Repite la semana»), una insignia y un portafolio descargable en HTML, que avisa de que es un caso práctico ficticio y no experiencia laboral.
+- La tarea de ordenar se maneja con botones de subir y bajar (teclado y lector de pantalla) y marca cada puesto con icono y texto, no solo con color.
+
+### Interfaz
+
+- La aplicación abre siempre en **claro** la primera vez.
+- Interruptor claro/oscuro al estilo Apple (`role="switch"`, perilla con muelle, sol y luna) y selector ES/EN con una píldora que se desliza.
+
+### Correcciones
+
+- En móvil, la conversación de Pruebas desbordaba 31 px. La prueba de desbordes medía con `isMobile`, que aleja la vista y lo escondía; ahora mide a 390 px reales en las 12 vistas.
+
+### Calidad
+
+- 32 pruebas con `node:test` (6 nuevas de la semana), 111 comprobaciones e2e (la semana completa hecha desde la interfaz, con axe) y 37 pantallas revisadas en inglés.
+
 ## 1.0.0 · 20-11-2026
 
 Primera versión.

@@ -1,5 +1,5 @@
 /* Estado, persistencia, integridad (SHA-256) y reglas de la auditoría. Sin DOM: se prueba en Node con vm. */
-const APP_VERSION = '1.0.0', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
+const APP_VERSION = '1.1.0', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
 
 /* SHA-256 en JavaScript puro y síncrono: funciona igual en file://, en el navegador y en Node */
 function sha256(str) {
@@ -23,11 +23,11 @@ function sha256(str) {
 }
 
 const nuevoEstado = () => ({
-  v: 1, lang: 'es', theme: 'dark', perfil: { nombre: '', rol: '' }, visto: { perfil: false, bienvenida: false },
+  v: 1, lang: 'es', theme: 'light', perfil: { nombre: '', rol: '' }, visto: { perfil: false, bienvenida: false },
   vista: 'inicio', actual: 'e1', instructor: false, n: 0,
   encargo: { rol: null, alcance: {} }, inv: { ia: {}, noAprobada: {}, claseBrisa: null }, doc: { huecos: {}, matriz: {} }, modelo: {},
   chat: { mensajes: [], turno: 0, pendiente: null }, bateria: null,
-  evidencias: [], hallazgos: [], correcciones: [], quiz: {}, done: {}, events: {}
+  evidencias: [], hallazgos: [], correcciones: [], quiz: {}, done: {}, events: {}, semana: { resp: {}, pts: {}, borr: {}, dia: 0 }
 });
 let S = nuevoEstado();
 function cargar() {

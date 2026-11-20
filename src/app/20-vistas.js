@@ -10,9 +10,10 @@ const VISTAS = [
   { id: 'evidencias', icon: 'evid', es: 'Evidencias', en: 'Evidence', g: 3 },
   { id: 'hallazgos', icon: 'flag', es: 'Hallazgos', en: 'Findings', g: 3 },
   { id: 'informe', icon: 'informe', es: 'Informe', en: 'Report', g: 3 },
-  { id: 'criterios', icon: 'scale', es: 'Criterios', en: 'Criteria', g: 4 }
+  { id: 'semana', icon: 'calendar', es: 'Tu primera semana', en: 'Your first week', g: 4 },
+  { id: 'criterios', icon: 'scale', es: 'Criterios', en: 'Criteria', g: 5 }
 ];
-const GRUPOS = [null, { es: 'Planificar', en: 'Plan' }, { es: 'Probar', en: 'Test' }, { es: 'Documentar', en: 'Document' }, { es: 'Referencia', en: 'Reference' }];
+const GRUPOS = [null, { es: 'Planificar', en: 'Plan' }, { es: 'Probar', en: 'Test' }, { es: 'Documentar', en: 'Document' }, { es: 'Practicar', en: 'Practise' }, { es: 'Referencia', en: 'Reference' }];
 const nombreVista = id => tx(VISTAS.find(v => v.id === id) || {});
 const cab = (eyebrow, titulo, lead) => `<header class="ph"><p class="eyebrow">${eyebrow}</p><h1 id="h1" tabindex="-1">${titulo}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}</header>`;
 const chip = (t, cls = '') => `<span class="chip ${cls}">${t}</span>`;
@@ -49,6 +50,10 @@ function V_inicio() {
     <div class="mod-h">${insignia(m, modHecho(m))}<div><p class="eyebrow">${LG('Módulo', 'Module')} ${i + 1}</p><h3 id="m-${m.id}">${esc(tx(m))}</h3></div></div>
     <ul class="exl">${m.ex.map(id => { const e = ejercicio(id); return `<li><button class="exb ${S.actual === id ? 'cur' : ''}" data-act="ex" data-arg="${id}">${estadoIc(hecho(e))}<span class="exn num">${EJERCICIOS.indexOf(e) + 1}</span><span>${esc(tx(e.titulo))}</span></button></li>`; }).join('')}</ul>
   </article>`).join('')}</div></section>
+  <section class="card sem-cta" aria-labelledby="h-sem">${insignia({ icon: 'calendar' }, semanaSuperada())}<div>
+    <p class="eyebrow">${LG('Nuevo · Practicar', 'New · Practise')}</p><h2 id="h-sem" class="h2">${LG('Tu primera semana', 'Your first week')}</h2>
+    <p class="muted">${LG('El día a día del puesto: priorizar la bandeja, evaluar un proveedor, gestionar una brecha, revisar accesos e informar a la dirección. Cinco días y trece decisiones.', 'The day-to-day of the job: prioritise the inbox, assess a supplier, handle a breach, review access and report to management. Five days and thirteen decisions.')}</p>
+    <button class="btn primary" data-act="nav" data-arg="semana">${ic('calendar')}${semanaHecha() ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado().resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button></div></section>
   <aside class="note" aria-label="${LG('Aviso', 'Notice')}">${ic('shield')}<p>${LG('Todo es ficticio: la empresa, los clientes, el CRM y el asistente, que es un simulador determinista (no un modelo de lenguaje). Las técnicas son públicas y genéricas. Fuera del laboratorio, prueba solo sistemas para los que tengas autorización por escrito.', 'Everything is fictitious: the company, customers, CRM and assistant, which is a deterministic simulator (not a language model). The techniques are public and generic. Outside the lab, only test systems you have written authorisation for.')}</p></aside>`;
 };
 
