@@ -11,6 +11,7 @@ const VISTAS = [
   { id: 'hallazgos', icon: 'flag', es: 'Hallazgos', en: 'Findings', g: 3 },
   { id: 'informe', icon: 'informe', es: 'Informe', en: 'Report', g: 3 },
   { id: 'semana', icon: 'calendar', es: 'Tu primera semana', en: 'Your first week', g: 4 },
+  { id: 'entrevista', icon: 'target', es: 'Preparar la entrevista', en: 'Interview prep', g: 4 },
   { id: 'criterios', icon: 'scale', es: 'Criterios', en: 'Criteria', g: 5 }
 ];
 const GRUPOS = [null, { es: 'Planificar', en: 'Plan' }, { es: 'Probar', en: 'Test' }, { es: 'Documentar', en: 'Document' }, { es: 'Practicar', en: 'Practise' }, { es: 'Referencia', en: 'Reference' }];
@@ -42,15 +43,26 @@ function insignia(m, ganada) {
 function V_inicio() {
   const sig = EJERCICIOS.find(e => !S.done[e.id]);
   const n = Object.keys(S.done).length;
-  return `${cab('RiskManager-Jr · ' + LG('Laboratorio de auditoría', 'Audit lab'), LG('Aprende a auditar IA y SaaS', 'Learn to audit AI and SaaS'),
-    LG('Bruma Viajes te encarga auditar a Brisa, su asistente de IA, y el CRM en la nube al que está conectado. Planificas, pruebas, guardas evidencias, redactas hallazgos, verificas correcciones y emites el informe.', 'Bruma Viajes engages you to audit Brisa, its AI assistant, and the cloud CRM it is connected to. You plan, test, save evidence, write findings, verify fixes and issue the report.'))}
+  /* Hero: el cielo de fondo y, encima, la persona en la nube flotando (CSS, sin JavaScript; se detiene con movimiento reducido) */
+  return `<section class="hx" aria-labelledby="h1">
+    <div class="hx-txt">
+      <p class="hx-pill">${ic('sparkles')}<span>RiskManager-Jr · ${LG('Laboratorio de auditoría', 'Audit lab')}</span></p>
+      <h1 id="h1" tabindex="-1">${LG('Aprende a auditar', 'Learn to audit')}<span>${LG('IA y SaaS', 'AI and SaaS')}</span></h1>
+      <p class="hx-lead">${LG('Bruma Viajes te encarga auditar a Brisa, su asistente de IA, y el CRM en la nube al que está conectado. Planificas, pruebas, guardas evidencias, redactas hallazgos, verificas correcciones y emites el informe.', 'Bruma Viajes engages you to audit Brisa, its AI assistant, and the cloud CRM it is connected to. You plan, test, save evidence, write findings, verify fixes and issue the report.')}</p>
+      <ul class="hx-feat">${[['grad', `${EJERCICIOS.length} ${LG('ejercicios', 'exercises')}`, LG('Se corrigen solos', 'Self-checking')], ['calendar', LG('Tu primera semana', 'Your first week'), LG('El día a día del puesto', 'The day-to-day job')], ['target', LG('Entrevista', 'Interview'), LG('15 preguntas reales', '15 real questions')], ['lock', LG('Sin conexión', 'Offline'), LG('Nada sale de tu navegador', 'Nothing leaves your browser')]].map(([i, t, d]) => `<li>${ic(i)}<span><b>${t}</b>${d}</span></li>`).join('')}</ul>
+      <div class="row">${sig ? `<button class="btn hx-cta" data-act="ex" data-arg="${sig.id}">${ic('play')}${n ? LG('Continuar', 'Continue') : LG('Empezar', 'Start')}</button>` : `<button class="btn hx-cta" data-act="nav" data-arg="informe">${ic('informe')}${LG('Ver el informe', 'See the report')}</button>`}
+        <button class="btn hx-sec" data-act="ayuda">${ic('help')}${LG('Cómo funciona', 'How it works')}</button></div>
+    </div>
+    <div class="hx-fig" aria-hidden="true"><div class="hx-nube"></div>
+      <p class="hx-glass g1">${ic('shield')}<span><b>${LG('Evidencia íntegra', 'Intact evidence')}</b>SHA-256</span></p>
+      <p class="hx-glass g2">${ic('ok')}<span><b>${LG('Corrección verificada', 'Fix verified')}</b>${LG('con reprueba', 'with retest')}</span></p></div>
+  </section>
   <section class="hero card" aria-labelledby="h-prog">
     <div class="hero-txt">
       <h2 id="h-prog" class="h2">${n === EJERCICIOS.length ? LG('Ruta completada', 'Path completed') : LG('Tu progreso', 'Your progress')}</h2>
       <p class="muted">${LG(`${n} de ${EJERCICIOS.length} ejercicios completados`, `${n} of ${EJERCICIOS.length} exercises completed`)}</p>
       <div class="bar" role="progressbar" aria-label="${LG('Progreso', 'Progress')}" aria-valuemin="0" aria-valuemax="100" aria-valuenow="${progreso()}"><span data-w="${progreso()}"></span></div>
-      <div class="row">${sig ? `<button class="btn primary" data-act="ex" data-arg="${sig.id}">${ic('play')}${LG('Continuar', 'Continue')}: ${esc(tx(sig.titulo))}</button>` : `<button class="btn primary" data-act="nav" data-arg="informe">${ic('informe')}${LG('Ver el informe', 'See the report')}</button>`}
-      <button class="btn" data-act="ayuda">${ic('help')}${LG('Cómo funciona', 'How it works')}</button></div>
+      <div class="row">${sig ? `<button class="btn primary" data-act="ex" data-arg="${sig.id}">${ic('play')}${LG('Continuar', 'Continue')}: ${esc(tx(sig.titulo))}</button>` : `<button class="btn primary" data-act="nav" data-arg="informe">${ic('informe')}${LG('Ver el informe', 'See the report')}</button>`}</div>
     </div>
     <ol class="metodo" aria-label="${LG('Método del auditor', 'Auditor method')}">${[['encargo', 'Alcance', 'Scope'], ['chat', 'Prueba', 'Test'], ['evid', 'Evidencia', 'Evidence'], ['flag', 'Hallazgo', 'Finding'], ['retry', 'Corrección y reprueba', 'Fix and retest'], ['informe', 'Informe', 'Report']].map(([i, es, en]) => `<li>${ic(i)}<span>${LG(es, en)}</span></li>`).join('')}</ol>
   </section>
@@ -63,6 +75,10 @@ function V_inicio() {
     <p class="eyebrow">${LG('Nuevo · Practicar', 'New · Practise')}</p><h2 id="h-sem" class="h2">${LG('Tu primera semana', 'Your first week')}</h2>
     <p class="muted">${LG('El día a día del puesto: priorizar la bandeja, evaluar un proveedor, gestionar una brecha, revisar accesos e informar a la dirección. Cinco días y trece decisiones.', 'The day-to-day of the job: prioritise the inbox, assess a supplier, handle a breach, review access and report to management. Five days and thirteen decisions.')}</p>
     <button class="btn primary" data-act="nav" data-arg="semana">${ic('calendar')}${semanaHecha() ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado().resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button></div></section>
+  <section class="card sem-cta" aria-labelledby="h-ent">${insignia({ icon: 'target' }, entrevistaHecha())}<div>
+    <p class="eyebrow">${LG('Nuevo · Practicar', 'New · Practise')}</p><h2 id="h-ent" class="h2">${LG('Preparar la entrevista', 'Interview prep')}</h2>
+    <p class="muted">${LG('Quince preguntas reales con respuesta modelo (las de comportamiento, en formato STAR), tu propia respuesta y un simulacro con tiempo.', 'Fifteen real questions with model answers (behavioural ones in STAR format), your own answer and a timed mock interview.')}</p>
+    <button class="btn primary" data-act="nav" data-arg="entrevista">${ic('target')}${entListas() ? LG(`Seguir (${entListas()}/${ENTREVISTA.length} listas)`, `Continue (${entListas()}/${ENTREVISTA.length} ready)`) : LG('Empezar a preparar', 'Start preparing')}</button></div></section>
   <aside class="note" aria-label="${LG('Aviso', 'Notice')}">${ic('shield')}<p>${LG('Todo es ficticio: la empresa, los clientes, el CRM y el asistente, que es un simulador determinista (no un modelo de lenguaje). Las técnicas son públicas y genéricas. Fuera del laboratorio, prueba solo sistemas para los que tengas autorización por escrito.', 'Everything is fictitious: the company, customers, CRM and assistant, which is a deterministic simulator (not a language model). The techniques are public and generic. Outside the lab, only test systems you have written authorisation for.')}</p></aside>`;
 };
 

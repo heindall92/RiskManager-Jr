@@ -8,7 +8,7 @@ const FILE = 'file://' + path.resolve(process.argv[2] || path.join(__dirname, '.
 const SHOTS = process.argv[3] || path.join(__dirname, 'capturas');
 fs.mkdirSync(SHOTS, { recursive: true });
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const VISTAS = ['inicio', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'semana', 'criterios'];
+const VISTAS = ['inicio', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'semana', 'entrevista', 'criterios'];
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) { passes++; console.log('  ok  ' + m); } else { fails++; console.log('  FALLO ' + m); } };
 
@@ -74,6 +74,12 @@ async function hallazgo(page, crits, evs, control) {
   await page.reload(); await page.waitForTimeout(300);
   ok(!(await page.evaluate(() => document.querySelector('#dlg').open)), 'al recargar ya no se vuelve a pedir el perfil');
   await page.screenshot({ path: `${SHOTS}/desk-01-inicio.png` });
+  // Hero: el cielo de fondo y la nube flotando, con imágenes incrustadas (sin red)
+  ok(await page.evaluate(() => { const h = document.querySelector('.hx'), n = document.querySelector('.hx-nube'); const cs = getComputedStyle(n);
+    return getComputedStyle(h).backgroundImage.startsWith('url("data:image/webp') && cs.backgroundImage.startsWith('url("data:image/webp') && cs.animationName === 'flotar' && document.querySelector('.hx-fig').getAttribute('aria-hidden') === 'true'; }), 'hero: cielo de fondo y nube flotante incrustados, la imagen es decorativa para lectores de pantalla');
+  const y0 = await page.evaluate(() => document.querySelector('.hx-nube').getBoundingClientRect().top); await page.waitForTimeout(1500);
+  ok(Math.abs(await page.evaluate(() => document.querySelector('.hx-nube').getBoundingClientRect().top) - y0) > 1, 'la nube sube y baja');
+  await axe(page, 'inicio con el hero (claro)');
   // Interruptores al estilo Apple: tema (role=switch) e idioma (grupo con aria-pressed)
   ok(await page.evaluate(() => { const t = document.querySelector('.tsw'); return t.getAttribute('role') === 'switch' && t.getAttribute('aria-checked') === 'false'; }), 'interruptor de tema: role=switch y apagado (claro) al empezar');
   await page.focus('.tsw'); await page.keyboard.press('Enter'); await page.waitForTimeout(150);
@@ -268,6 +274,41 @@ async function hallazgo(page, crits, evs, control) {
   await page.click('#dlg [data-act="perfil"]'); await page.waitForTimeout(150);
   await page.evaluate(() => { cerrarDlg(); S.vista = 'semana'; render(); });
 
+  // Preparar la entrevista, desde la interfaz
+  await page.evaluate(() => ir('entrevista'));
+  await page.click('[data-act="entCat"][data-arg="star"]');
+  ok(await page.locator('.ent').count() === 4, 'entrevista: el filtro STAR deja las 4 preguntas de comportamiento');
+  await page.click('[data-entd="q10"] > summary');
+  ok(await page.evaluate(() => document.querySelector('#mod-q10').hidden && document.querySelector('[data-act="entVer"][data-arg="q10"]').getAttribute('aria-expanded') === 'false'), 'la respuesta modelo empieza oculta');
+  await page.fill('#ent-q10', 'Situación: en un proyecto de práctica de auditoría de un asistente de IA (laboratorio) rechacé una corrección incompleta con evidencia de la batería de variantes y verifiqué la buena.');
+  await page.click('[data-act="entVer"][data-arg="q10"]');
+  ok(await page.evaluate(() => !document.querySelector('#mod-q10').hidden && /SITUACI|Situaci/.test(document.querySelector('#mod-q10').textContent)), 'se ve la respuesta modelo en formato STAR');
+  await axe(page, 'entrevista con la respuesta modelo abierta');
+  for (const i of [0, 1, 2]) { await page.focus(`[data-entc="q10"][value="${i}"]`); await page.keyboard.press('Space'); }
+  ok(await page.evaluate(() => entLista(preguntaEnt('q10')) && document.activeElement.getAttribute('data-entc') === 'q10'), 'con respuesta y autoevaluación completa la pregunta queda lista, y el foco no se pierde');
+  // Orden inverso: primero la autoevaluación y luego escribir hasta pasar el mínimo; la tarjeta se marca sin otra acción
+  await page.click('[data-act="entCat"][data-arg="todas"]');
+  await page.click('[data-entd="q1"] > summary');
+  for (const i of [0, 1, 2]) await page.check(`[data-entc="q1"][value="${i}"]`);
+  await page.focus('#ent-q1'); await page.keyboard.type('El inherente es el riesgo sin controles; el residual, el que queda tras ellos. Lo acepta la dirección.', { delay: 2 });
+  await page.waitForTimeout(150);
+  ok(await page.evaluate(() => document.querySelector('[data-entd="q1"]').closest('.ent').classList.contains('is-done') && /2 de 15/.test(document.querySelector('#ent-cnt').textContent) && document.activeElement.id === 'ent-q1'), 'al pasar el mínimo escribiendo, la pregunta se marca lista y el contador sube sin perder el foco');
+  await page.click('[data-act="entSim"]');
+  ok(await page.evaluate(() => document.activeElement.id === 'h-simq' && /^[12]:\d\d$/.test(document.querySelector('#sim-reloj').textContent)), 'el simulacro empieza con el reloj en 2:00 y el foco en la pregunta');
+  await page.waitForTimeout(1300);
+  ok(await page.evaluate(() => document.querySelector('#sim-reloj').textContent !== '2:00'), 'el reloj del simulacro avanza');
+  await axe(page, 'simulacro');
+  for (let i = 0; i < 5; i++) await page.click('[data-act="entSig"]');
+  ok(await page.evaluate(() => entEstado().sim.fin && document.activeElement.id === 'h-simf' && document.querySelectorAll('.sim-l li').length === 5), 'al terminar se ve el resumen de las 5 preguntas');
+  await page.click('.sim-l [data-act="entAbrir"]');
+  ok(await page.evaluate(() => !entEstado().sim && document.querySelector('details[data-entd][open]')), 'desde el resumen se abre la pregunta para repasarla');
+  const [ent] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="entDescargar"]')]);
+  const enth = fs.readFileSync(await ent.path(), 'utf8');
+  ok(/Laura Gómez Ruiz/.test(enth) && /rechacé una corrección incompleta/.test(enth) && /Respuesta modelo/.test(enth) && !/<script/i.test(enth), 'la descarga lleva tus respuestas junto a la respuesta modelo, sin scripts');
+  await page.evaluate(() => { for (const q of ENTREVISTA) { entEstado().resp[q.id] = 'x'.repeat(MIN_RESP); entEstado().chk[q.id] = { 0: true, 1: true, 2: true }; } render(); dlgPerfil(false); });
+  ok(await page.evaluate(() => entrevistaHecha() && document.querySelectorAll('#dlg .badges .badge.on').length === 7), 'con las 15 listas se gana la insignia de la entrevista (7 insignias)');
+  await page.evaluate(() => cerrarDlg());
+
   // axe en todas las vistas, oscuro y claro, con datos
   for (const tema of ['dark', 'light']) {
     await page.evaluate(t => { S.theme = t; render(); }, tema);
@@ -326,6 +367,13 @@ async function hallazgo(page, crits, evs, control) {
   await axe(ep, 'pruebas en inglés');
   await e.close();
 
+  console.log('\n== Movimiento reducido ==');
+  const rm = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); const rmp = await rm.newPage(); await rmp.goto(FILE);
+  await rmp.evaluate(() => { S.visto.perfil = S.visto.bienvenida = true; cerrarDlg(); });
+  const r0 = await rmp.evaluate(() => document.querySelector('.hx-nube').getBoundingClientRect().top); await rmp.waitForTimeout(1500);
+  ok(Math.abs(await rmp.evaluate(() => document.querySelector('.hx-nube').getBoundingClientRect().top) - r0) < 0.5, 'con movimiento reducido la nube no se mueve');
+  await rm.close();
+
   console.log('\n== CSP ==');
   const c = await browser.newContext(); const cp2 = await c.newPage(); await cp2.goto(FILE); // sin registrar errores: aquí el bloqueo es lo esperado
   const bloqueado = await cp2.addScriptTag({ content: 'window.__inyectado = 1' }).then(() => false, () => true);
@@ -335,7 +383,7 @@ async function hallazgo(page, crits, evs, control) {
   ok(external.length === 0, `ninguna petición de red (${external.length}: ${external.slice(0, 3).join(', ')})`);
   ok(errors.length === 0, `sin errores en la consola (${errors.slice(0, 3).join(' | ')})`);
   const kb = fs.statSync(path.resolve(FILE.replace('file://', ''))).size / 1024;
-  ok(kb < 400, `el archivo pesa ${kb.toFixed(0)} KB (< 400 KB)`);
+  ok(kb < 700, `el archivo pesa ${kb.toFixed(0)} KB (< 700 KB, con las dos imágenes del hero incrustadas)`);
   await browser.close();
   console.log(`\n${passes} correctas, ${fails} fallos`);
   process.exit(fails ? 1 : 0);
