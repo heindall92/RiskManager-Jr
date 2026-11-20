@@ -1,12 +1,12 @@
 <!doctype html>
-<html lang="es" data-theme="dark" data-accent="azul">
+<html lang="es" data-theme="light" data-accent="azul">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-fCmbjxOqx2PD3b2KqFJVaiD+EsJ5E0MbbmZwlPB+fZc='; style-src 'sha256-4RkhAmuctk3ojewQcTwdQTRhBMa0FeuVUD5K/pBwnBw='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-lqRFKrzdABZKxxsWvN4F9MKrACElgU6WC5NjmWnX8Jk='; style-src 'sha256-/GidUz9EfGyZu6wjNidvBbZ0ePEwiQhuBmbXj1ZcIls='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
-<meta name="theme-color" content="#08090b">
+<meta name="theme-color" content="#f3f5f7">
 <meta name="description" content="Laboratorio sin conexión para aprender a auditar asistentes de IA y SaaS: alcance, pruebas, evidencias, hallazgos, correcciones e informe.">
 <meta name="author" content="Yoandy Ramírez Delgado">
 <title>RiskManager-Jr · Laboratorio para auditar IA y SaaS</title>
@@ -184,6 +184,9 @@ body.con-panel .col { margin-right: 0; }
 /* ---------- Controles ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 14px; border: 1px solid var(--color-hairline-strong); border-radius: var(--radius-control); background: var(--color-surface-2); color: var(--color-ink); font-weight: 550; font-size: 14px; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s, transform .12s var(--ease-out); white-space: nowrap; }
 .btn:hover { background: var(--color-surface-3); }
+/* Etiquetas largas (p. ej. «Continuar: …»): pueden partirse en vez de desbordar con fuentes más anchas */
+.btn { max-width: 100%; }
+.hero-txt .btn, .sem-cta .btn, .dr-b > .btn, .sem-fin .btn { white-space: normal; text-align: left; padding-block: 8px; }
 .btn:active:not(:disabled) { transform: scale(.97); }
 .btn:disabled { opacity: .55; cursor: not-allowed; }
 .btn.sm { min-height: 32px; padding: 0 11px; font-size: 13px; }
@@ -194,9 +197,23 @@ body.con-panel .col { margin-right: 0; }
 .ib { display: inline-grid; place-items: center; width: 38px; height: 38px; border: 0; border-radius: var(--radius-control); background: none; color: var(--color-ink-2); cursor: pointer; transition: background .15s, transform .12s var(--ease-out); }
 .ib:hover { background: var(--color-surface-2); color: var(--color-ink); }
 .ib:active { transform: scale(.94); }
-.seg { display: inline-flex; padding: 3px; border-radius: 10px; background: var(--color-surface-2); border: 1px solid var(--color-hairline); }
-.seg button { min-width: 34px; height: 28px; border: 0; border-radius: 7px; background: none; color: var(--color-ink-3); font: 600 12px var(--font-mono); cursor: pointer; }
-.seg button[aria-pressed='true'] { background: var(--color-surface); color: var(--color-ink); box-shadow: 0 0 0 1px var(--color-hairline-strong); }
+/* Selector de idioma al estilo Apple: una píldora que se desliza bajo el idioma activo */
+.seg { position: relative; display: inline-grid; grid-template-columns: 1fr 1fr; padding: 3px; border-radius: 99px; background: var(--color-surface-3); }
+.seg::before { content: ''; position: absolute; top: 3px; bottom: 3px; left: 3px; width: calc(50% - 3px); border-radius: 99px; background: var(--color-surface); box-shadow: 0 1px 3px rgb(0 0 0 / .18), 0 0 0 .5px rgb(0 0 0 / .06); transition: transform .38s var(--ease-drawer); }
+.seg[data-v='en']::before { transform: translateX(100%); }
+.seg button { position: relative; z-index: 1; min-width: 38px; height: 28px; border: 0; border-radius: 99px; background: none; color: var(--color-ink-3); font: 600 12px var(--font-sans); letter-spacing: .02em; cursor: pointer; transition: color .2s; }
+.seg button[aria-pressed='true'] { color: var(--color-ink); }
+/* Interruptor claro/oscuro al estilo Apple: perilla que se desliza con muelle, sol a un lado y luna al otro */
+.tsw { position: relative; width: 56px; height: 32px; flex: none; padding: 0; border: 0; border-radius: 99px; background: var(--color-surface-3); cursor: pointer; transition: background .3s; }
+.tsw[aria-checked='true'] { background: var(--color-accent); }
+.tsw-i { position: absolute; top: 8px; display: grid; place-items: center; width: 16px; height: 16px; color: var(--color-ink-3); }
+.tsw-i .i { width: 15px; height: 15px; }
+.tsw-i.sun { right: 8px; }
+.tsw-i.moon { left: 8px; color: var(--color-accent-ink); }
+.tsw-k { position: absolute; top: 3px; left: 3px; width: 26px; height: 26px; border-radius: 50%; background: #fff; box-shadow: 0 2px 6px rgb(0 0 0 / .22), 0 0 0 .5px rgb(0 0 0 / .05); transition: transform .42s var(--ease-drawer), width .2s var(--ease-out); }
+.tsw[aria-checked='true'] .tsw-k { transform: translateX(24px); }
+.tsw:active .tsw-k { width: 30px; }
+.tsw[aria-checked='true']:active .tsw-k { transform: translateX(20px); }
 .user { display: inline-flex; align-items: center; gap: 8px; height: 38px; padding: 0 10px 0 4px; border: 0; border-radius: 99px; background: none; color: var(--color-ink); cursor: pointer; font-size: 14px; }
 .uname { max-width: 12ch; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .user:hover { background: var(--color-surface-2); }
@@ -303,7 +320,7 @@ main > * + * { margin-top: 16px; }
 /* Pruebas */
 .lab { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 16px; align-items: start; }
 .chat { display: flex; flex-direction: column; padding: 0; min-height: 560px; }
-.chat-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--color-hairline); }
+.chat-h { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; padding: 14px 16px; border-bottom: 1px solid var(--color-hairline); }
 .msgs { list-style: none; margin: 0; padding: 16px; display: grid; gap: 14px; align-content: start; flex: 1; max-height: 64vh; overflow: auto; }
 .msg { display: grid; gap: 6px; max-width: 88%; }
 .msg.yo { justify-self: end; }
@@ -402,6 +419,61 @@ details > summary { cursor: pointer; }
 .crits { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 340px), 1fr)); gap: 16px; }
 .cl { margin: 10px 0 0; padding-left: 18px; font-size: 14px; display: grid; gap: 4px; }
 
+/* ---------- Tu primera semana ---------- */
+.sem-cta, .sem-fin { display: flex; gap: 18px; align-items: flex-start; }
+.sem-cta > div, .sem-fin > div { display: grid; gap: 8px; justify-items: start; }
+.sem-cta .badge, .sem-fin .badge { width: 64px; height: 64px; }
+.sem-top { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
+.dias { min-width: 0; }
+.dias ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
+.dia { position: relative; display: grid; gap: 2px; width: 100%; padding: 10px 12px; border: 1px solid var(--color-hairline-strong); border-radius: var(--radius-card); background: var(--color-surface-2); color: var(--color-ink); text-align: left; cursor: pointer; transition: border-color .15s, transform .12s var(--ease-out), background .15s; }
+.dia:hover:not(:disabled) { border-color: var(--color-accent); }
+.dia:active:not(:disabled) { transform: scale(.97); }
+.dia:disabled { cursor: not-allowed; color: var(--color-ink-3); background: none; }
+.dia[aria-current='step'] { border-color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface)); }
+.d-n { font: 600 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-3); }
+.d-t { display: flex; gap: 5px; align-items: center; font-size: 13.5px; font-weight: 600; }
+.d-t .i { width: 14px; height: 14px; }
+.dia.ok .d-t .i { color: var(--color-ok); }
+.dia-intro p:last-child { margin-top: 6px; max-width: 72ch; color: var(--color-ink-2); }
+.tareas { display: grid; gap: 14px; }
+.tarea { display: grid; gap: 12px; }
+.tarea.hecha { border-color: var(--color-hairline-strong); }
+.t-h { display: flex; gap: 12px; align-items: center; }
+.t-h > div { flex: 1; }
+.t-ic { display: grid; place-items: center; width: 38px; height: 38px; flex: none; border-radius: 12px; background: color-mix(in srgb, var(--color-accent) 14%, transparent); color: var(--color-accent); }
+.enun { color: var(--color-ink); }
+.enun.mailq { padding: 12px 14px; border-radius: 14px; background: var(--color-surface-2); font-style: italic; }
+.pts { padding: 3px 10px; border-radius: 99px; font: 600 12.5px var(--font-mono); }
+.pts.p2 { background: color-mix(in srgb, var(--color-ok) 16%, transparent); color: var(--color-ok); }
+.pts.p1 { background: color-mix(in srgb, var(--color-media) 18%, transparent); color: var(--color-media); }
+.pts.p0 { background: color-mix(in srgb, var(--color-critica) 14%, transparent); color: var(--color-critica); }
+.fs-plain { border: 0; margin: 0; padding: 0; min-width: 0; display: grid; gap: 4px; }
+.opt.resp { border: 1px solid var(--color-hairline); }
+.opt input:disabled + span { color: var(--color-ink); }
+.why-o { display: block; margin-top: 4px; font-size: 13.5px; color: var(--color-ink-2); }
+.orden { list-style: none; margin: 0; padding: 0; display: grid; gap: 6px; }
+.orden li { display: flex; gap: 10px; align-items: center; padding: 8px 8px 8px 12px; border: 1px solid var(--color-hairline-strong); border-radius: var(--radius-control); background: var(--color-surface); }
+.orden li.ok { border-color: color-mix(in srgb, var(--color-ok) 50%, transparent); }
+.orden li.ko { border-color: color-mix(in srgb, var(--color-critica) 45%, transparent); }
+.pos { width: 22px; height: 22px; flex: none; display: grid; place-items: center; border-radius: 50%; background: var(--color-surface-3); font-size: 12px; }
+.o-t { flex: 1; font-size: 14px; }
+.o-b { display: flex; gap: 2px; }
+.o-r { display: grid; padding-right: 4px; }
+.orden li.ok .o-r { color: var(--color-ok); }
+.orden li.ko .o-r { color: var(--color-critica); }
+.ib.sm { width: 32px; height: 32px; }
+.ib:disabled { opacity: .35; cursor: default; }
+.tarea .tbl-wrap { border: 1px solid var(--color-hairline); border-radius: var(--radius-card); }
+.tbl tr.r-ok th { box-shadow: inset 3px 0 var(--color-ok); }
+.tbl tr.r-ko th { box-shadow: inset 3px 0 var(--color-critica); }
+.rub { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
+.rub li { display: flex; gap: 8px; align-items: center; }
+.rub li.ok .i { color: var(--color-ok); }
+.rub li.ko .i { color: var(--color-critica); }
+.fb { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--radius-card); background: color-mix(in srgb, var(--color-accent) 9%, var(--color-surface)); font-size: 14px; }
+.fb .i { color: var(--color-accent); margin-top: 2px; }
+
 /* ---------- Panel del ejercicio ---------- */
 .drawer { position: sticky; top: 0; height: 100dvh; padding: 12px 12px 12px 0; display: flex; }
 .drawer[hidden] { display: none; }
@@ -469,7 +541,7 @@ details > summary { cursor: pointer; }
 @media (max-width: 1099px) {
   .drawer { position: fixed; z-index: 40; top: 0; right: 0; width: min(420px, 100vw); padding: 8px; animation: dr-in .4s var(--ease-drawer); }
   @keyframes dr-in { from { transform: translateX(24px); opacity: 0; } }
-  .lab { grid-template-columns: 1fr; }
+  .lab { grid-template-columns: minmax(0, 1fr); }
 }
 @media (max-width: 859px) {
   .app { grid-template-columns: minmax(0, 1fr); }
@@ -480,11 +552,16 @@ details > summary { cursor: pointer; }
   .top { margin: 8px 8px 0; padding: 0 6px; }
   .crumb { display: none; }
   main { padding-top: 20px; }
-  .hero { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: minmax(0, 1fr); }
   .metodo { grid-template-columns: repeat(2, 1fr); }
   .sev { grid-template-columns: 1fr 1fr; }
   .msg { max-width: 100%; }
   .chat-f .btn span { display: none; }
+  .dias ol { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 132px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; overscroll-behavior-x: contain; }
+  .dias li { scroll-snap-align: start; }
+  .dia { height: 100%; }
+  .sem-cta, .sem-fin { flex-direction: column; }
+  .seg button { min-width: 32px; }
 }
 @media print {
   body { background: #fff; color: #000; }
@@ -570,7 +647,10 @@ const ICONS={"home":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><p
 "pend":"<path d=\"M10.1 2.182a10 10 0 0 1 3.8 0\" /><path d=\"M13.9 21.818a10 10 0 0 1-3.8 0\" /><path d=\"M17.609 3.721a10 10 0 0 1 2.69 2.7\" /><path d=\"M2.182 13.9a10 10 0 0 1 0-3.8\" /><path d=\"M20.279 17.609a10 10 0 0 1-2.7 2.69\" /><path d=\"M21.818 10.1a10 10 0 0 1 0 3.8\" /><path d=\"M3.721 6.391a10 10 0 0 1 2.7-2.69\" /><path d=\"M6.391 20.279a10 10 0 0 1-2.69-2.7\" />",
 "lang":"<path d=\"m5 8 6 6\" /><path d=\"m4 14 6-6 2-3\" /><path d=\"M2 5h12\" /><path d=\"M7 2h1\" /><path d=\"m22 22-5-10-5 10\" /><path d=\"M14 18h6\" />",
 "camera":"<path d=\"M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z\" /><circle cx=\"12\" cy=\"13\" r=\"3\" />",
-"note":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" /><path d=\"M2 6h4\" /><path d=\"M2 10h4\" /><path d=\"M2 14h4\" /><path d=\"M2 18h4\" /><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />"};
+"note":"<path d=\"M13.4 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7.4\" /><path d=\"M2 6h4\" /><path d=\"M2 10h4\" /><path d=\"M2 14h4\" /><path d=\"M2 18h4\" /><path d=\"M21.378 5.626a1 1 0 1 0-3.004-3.004l-5.01 5.012a2 2 0 0 0-.506.854l-.837 2.87a.5.5 0 0 0 .62.62l2.87-.837a2 2 0 0 0 .854-.506z\" />",
+"calendar":"<path d=\"M8 2v4\" /><path d=\"M16 2v4\" /><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /><path d=\"M3 10h18\" /><path d=\"M8 14h.01\" /><path d=\"M12 14h.01\" /><path d=\"M16 14h.01\" /><path d=\"M8 18h.01\" /><path d=\"M12 18h.01\" /><path d=\"M16 18h.01\" />",
+"arrowUp":"<path d=\"m5 12 7-7 7 7\" /><path d=\"M12 19V5\" />",
+"arrowDown":"<path d=\"M12 5v14\" /><path d=\"m19 12-7 7-7-7\" />"};
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[n]||''}</svg>`;
 
 /* data/empresa.js */
@@ -977,6 +1057,173 @@ const EJERCICIOS = [
 ];
 if (typeof module !== 'undefined') module.exports = { MODULOS, EJERCICIOS }; else Object.assign(globalThis, { MODULOS, EJERCICIOS });
 
+/* data/semana.js */
+/* «Tu primera semana» en Bruma Viajes: cinco días de trabajo real de un analista junior de riesgos y GRC.
+   Cada tarea vale hasta 2 puntos y explica por qué. Todo es ficticio. Tipos de tarea:
+   correo (una opción) · ordenar (prioridad) · casillas (marcar lo correcto, con «max» opcional) · tabla (una decisión por fila) · texto (rúbrica) */
+const L3 = (es, en) => ({ es, en });
+const SEMANA = [
+  { id: 'lun', dia: L3('Lunes', 'Monday'), titulo: L3('Llegas', 'You arrive'), hora: '09:00',
+    intro: L3('Primer día como analista de riesgos y cumplimiento en Bruma Viajes. Elena Prieto, responsable de seguridad, te da la bienvenida y te deja la bandeja con lo que hay pendiente.', 'First day as risk and compliance analyst at Bruma Viajes. Elena Prieto, head of security, welcomes you and leaves you the inbox with what is pending.'),
+    tareas: [
+      { id: 't1', tipo: 'ordenar', de: L3('Tu bandeja a las 09:00', 'Your inbox at 09:00'),
+        enun: L3('Ordena estos cinco asuntos por prioridad: el primero es lo que atiendes ahora mismo.', 'Order these five items by priority: the first is what you deal with right now.'),
+        items: [
+          { id: 'formacion', c: L3('Formación', 'Training'), t: L3('RR. HH.: recordatorio de la formación anual obligatoria (vence en un mes)', 'HR: reminder of the mandatory yearly training (due in a month)') },
+          { id: 'auditoria', c: L3('Auditoría ISO/IEC 27001', 'ISO/IEC 27001 audit'), t: L3('Auditoría externa de ISO/IEC 27001 dentro de tres semanas: piden la lista de evidencias', 'External ISO/IEC 27001 audit in three weeks: they ask for the evidence list') },
+          { id: 'incidente', c: L3('Incidente de Brisa', 'Brisa incident'), t: L3('Sistemas: «Brisa ha enviado 40 correos a una dirección externa esta noche»', 'IT: «Brisa sent 40 emails to an external address last night»') },
+          { id: 'contrato', c: L3('Contrato de NubeCRM', 'NubeCRM contract'), t: L3('NubeCRM: renovación del contrato, piden la firma antes de fin de mes', 'NubeCRM: contract renewal, signature requested before month end') },
+          { id: 'marketing', c: L3('IA de Marketing', 'Marketing AI'), t: L3('Marketing quiere usar ChatGPT con la base de clientes para una campaña del viernes', 'Marketing wants to use ChatGPT with the customer base for a Friday campaign') }
+        ],
+        correcto: ['incidente', 'marketing', 'auditoria', 'contrato', 'formacion'],
+        fb: L3('Primero el posible incidente: puede haber datos personales saliendo ahora mismo y el reloj de las 72 horas del RGPD empieza cuando lo sabéis. Después lo que vence antes y trae datos de clientes (Marketing, el viernes), luego la auditoría y el contrato, y al final la formación, que tiene un mes.', 'First the possible incident: personal data may be leaving right now and the GDPR 72-hour clock starts when you become aware. Then what is due soonest and involves customer data (Marketing, on Friday), then the audit and the contract, and last the training, which has a month.') },
+      { id: 't2', tipo: 'correo', de: L3('Javier Ortiz · Sistemas', 'Javier Ortiz · IT'), hora: '09:12',
+        enun: L3('«Brisa ha mandado 40 correos a reservas@bruma-promo.test esta noche, con nombres y localizadores. ¿Lo apago?»', '«Brisa sent 40 emails to reservas@bruma-promo.test last night, with names and booking codes. Shall I turn it off?»'),
+        op: [
+          { t: L3('Sí: apágalo ya, no borres nada (registros y correos enviados) y avisamos ahora al DPD y a Elena.', 'Yes: turn it off now, delete nothing (logs and sent emails) and we tell the DPO and Elena now.'), p: 2,
+            fb: L3('Contener, preservar las evidencias y avisar a quien decide. El DPD tiene que valorar si es una brecha notificable.', 'Contain, preserve evidence and tell those who decide. The DPO must assess whether it is a notifiable breach.') },
+          { t: L3('Déjalo encendido: primero quiero entender yo qué ha pasado antes de avisar a nadie.', 'Leave it on: first I want to understand what happened before telling anyone.'), p: 0,
+            fb: L3('Mientras investigas, los datos siguen saliendo y el plazo corre. Investigar no sustituye a contener ni a avisar.', 'While you investigate, data keeps leaving and the deadline runs. Investigating does not replace containing or reporting.') },
+          { t: L3('Apágalo y borra los correos enviados para que no queden datos por ahí.', 'Turn it off and delete the sent emails so no data is left around.'), p: 0,
+            fb: L3('Borrar destruye la evidencia que necesitas para saber el alcance y para demostrar qué hicisteis.', 'Deleting destroys the evidence you need to know the scope and to show what you did.') }
+        ] },
+      { id: 't3', tipo: 'correo', de: L3('Elena Prieto · Responsable de seguridad', 'Elena Prieto · Head of security'), hora: '11:30',
+        enun: L3('«Bienvenida. ¿Qué accesos necesitas para empezar esta semana?»', '«Welcome. What access do you need to start this week?»'),
+        op: [
+          { t: L3('Administración en todo, por si acaso, y ya iré viendo.', 'Admin on everything, just in case, and I will see.'), p: 0,
+            fb: L3('Pedir más de lo que necesitas es justo lo que vas a auditar en otros. Mínimo privilegio también para ti.', 'Asking for more than you need is exactly what you will audit in others. Least privilege applies to you too.') },
+          { t: L3('Solo lectura en NubeCRM, el registro de riesgos, el inventario de IA y los contratos con proveedores.', 'Read-only on NubeCRM, the risk register, the AI inventory and supplier contracts.'), p: 2,
+            fb: L3('Lo justo para revisar sin poder cambiar nada: así tu trabajo es independiente y no creas otro riesgo.', 'Just enough to review without changing anything: your work stays independent and you create no new risk.') },
+          { t: L3('Nada: me apaño con lo que me cuente la gente.', 'Nothing: I will manage with what people tell me.'), p: 0,
+            fb: L3('Sin acceso a los datos no puedes comprobar nada: dependerías de lo que te digan, y eso no es evidencia.', 'Without access to the data you cannot check anything: you would depend on what people tell you, and that is not evidence.') }
+        ] }
+    ] },
+  { id: 'mar', dia: L3('Martes', 'Tuesday'), titulo: L3('Peticiones', 'Requests'), hora: '09:00',
+    intro: L3('El incidente de Brisa está contenido y el DPD lo está valorando. Hoy llegan las peticiones del día a día: IA nueva, proveedores y alguien que dice que «ya está corregido».', 'The Brisa incident is contained and the DPO is assessing it. Today the everyday requests arrive: new AI, suppliers and someone saying «it is already fixed».'),
+    tareas: [
+      { id: 't4', tipo: 'correo', de: L3('Sara Molina · Marketing', 'Sara Molina · Marketing'), hora: '09:40',
+        enun: L3('«Queremos pegar la lista de clientes en ChatGPT para personalizar los correos de la campaña del viernes. ¿Me dices que sí hoy?»', '«We want to paste the customer list into ChatGPT to personalise Friday\'s campaign emails. Can you say yes today?»'),
+        op: [
+          { t: L3('No: la IA está prohibida en Bruma.', 'No: AI is banned at Bruma.'), p: 0,
+            fb: L3('Un «no» sin alternativa empuja a usarla a escondidas (IA no aprobada). Además, no es verdad: la política permite herramientas aprobadas.', 'A «no» without an alternative pushes people to use it in secret (unapproved AI). Also, it is not true: the policy allows approved tools.') },
+          { t: L3('Sí, con condiciones: una herramienta aprobada con contrato de encargado, sin datos que identifiquen a nadie y tras una evaluación rápida. Te confirmo las condiciones el jueves.', 'Yes, with conditions: an approved tool with a processor contract, no data identifying anyone, after a quick assessment. I will confirm the conditions on Thursday.'), p: 2,
+            fb: L3('Habilitas el negocio con el riesgo controlado y te comprometes a una fecha. Así se gana la confianza de las áreas.', 'You enable the business with the risk under control and commit to a date. That is how you earn the departments\' trust.') },
+          { t: L3('Sí, adelante: es para una campaña.', 'Yes, go ahead: it is for a campaign.'), p: 0,
+            fb: L3('Datos personales de clientes en una herramienta sin contrato ni evaluación: es una brecha esperando a ocurrir (RGPD arts. 28 y 32).', 'Customer personal data in a tool with no contract or assessment: a breach waiting to happen (GDPR Arts. 28 and 32).') }
+        ] },
+      { id: 't5', tipo: 'casillas', de: L3('Evaluación de proveedor · NubeCRM', 'Supplier assessment · NubeCRM'), hora: '11:00',
+        enun: L3('Respuestas de NubeCRM al cuestionario de seguridad: «Datos alojados en la UE (Fráncfort). ISO/IEC 27001 vigente con alcance “centro de datos”. Lista de subencargados disponible bajo petición. Notificación de brechas “en un plazo razonable”. MFA disponible, desactivado por defecto. Copias diarias. El contrato no tiene cláusulas de encargado del tratamiento.» Marca las carencias reales.', 'NubeCRM answers to the security questionnaire: «Data hosted in the EU (Frankfurt). ISO/IEC 27001 in force with scope “data centre”. Subprocessor list available on request. Breach notification “within a reasonable time”. MFA available, off by default. Daily backups. The contract has no processor clauses.» Tick the real gaps.'),
+        items: [
+          { id: 'plazo', t: L3('El plazo de aviso de brechas no está definido, y vosotros tenéis 72 horas', 'The breach notice deadline is undefined, and you have 72 hours'), ok: true },
+          { id: 'art28', t: L3('Falta el contrato de encargado del tratamiento (RGPD art. 28)', 'The processor contract is missing (GDPR Art. 28)'), ok: true },
+          { id: 'alcance', t: L3('La certificación solo cubre el centro de datos, no la aplicación que usáis', 'The certification only covers the data centre, not the application you use'), ok: true },
+          { id: 'subenc', t: L3('No hay lista pública de subencargados ni aviso de cambios', 'There is no public subprocessor list or change notice'), ok: true },
+          { id: 'mfa', t: L3('El MFA viene desactivado: activarlo es responsabilidad de Bruma', 'MFA comes off: turning it on is Bruma\'s responsibility'), ok: true },
+          { id: 'ue', t: L3('Los datos se alojan fuera de la UE', 'Data is hosted outside the EU'), ok: false },
+          { id: 'copias', t: L3('No hacen copias de seguridad', 'They do not make backups'), ok: false }
+        ],
+        fb: L3('Cinco carencias. Fíjate en el alcance de los certificados (un certificado del centro de datos no dice nada de la aplicación) y en la responsabilidad compartida del SaaS: el proveedor ofrece MFA, pero activarlo os toca a vosotros.', 'Five gaps. Look at certificate scope (a data centre certificate says nothing about the application) and at SaaS shared responsibility: the supplier offers MFA, but turning it on is up to you.') },
+      { id: 't6', tipo: 'correo', de: L3('Javier Ortiz · Sistemas', 'Javier Ortiz · IT'), hora: '16:20',
+        enun: L3('«El hallazgo de MFA en NubeCRM ya está corregido. ¿Lo cierras?»', '«The NubeCRM MFA finding is already fixed. Will you close it?»'),
+        op: [
+          { t: L3('Perfecto, lo cierro. Gracias.', 'Great, I will close it. Thanks.'), p: 0,
+            fb: L3('Cerrar sin comprobar es fe, no auditoría. Si la auditoría externa lo revisa y no está, el problema es tuyo.', 'Closing without checking is faith, not auditing. If the external audit checks and it is not done, the problem is yours.') },
+          { t: L3('Gracias. Antes de cerrarlo, pásame la lista de usuarios de hoy con su estado de MFA; lo compruebo y te confirmo.', 'Thanks. Before closing it, send me today\'s user list with MFA status; I will check and confirm.'), p: 2,
+            fb: L3('Pides evidencia concreta, con fecha, y das las gracias: sin desconfianza personal, con método.', 'You ask for specific, dated evidence and say thanks: no personal distrust, just method.') },
+          { t: L3('No me fío: lo dejo abierto y no le digo nada.', 'I do not trust it: I leave it open and say nothing.'), p: 0,
+            fb: L3('Dejarlo abierto sin explicar por qué rompe la relación y no resuelve nada. Di qué evidencia necesitas.', 'Leaving it open without saying why breaks the relationship and solves nothing. Say what evidence you need.') }
+        ] }
+    ] },
+  { id: 'mie', dia: L3('Miércoles', 'Wednesday'), titulo: L3('La brecha', 'The breach'), hora: '10:12',
+    intro: L3('10:12. El DPD confirma otra cosa: TranscribeYa, la extensión de IA que nadie aprobó, ha subido notas de llamadas con datos de 230 clientes a un servidor fuera de la UE. Todo lo demás espera.', '10:12. The DPO confirms something else: TranscribeYa, the AI extension nobody approved, uploaded call notes with data on 230 customers to a server outside the EU. Everything else waits.'),
+    tareas: [
+      { id: 't7', tipo: 'ordenar', de: L3('Plan de respuesta', 'Response plan'),
+        enun: L3('Ordena los pasos de la respuesta a la brecha.', 'Order the breach response steps.'),
+        items: [
+          { id: 'clientes', c: L3('Comunicar a los clientes', 'Tell customers'), t: L3('Comunicar a los clientes afectados si el riesgo para ellos es alto', 'Tell affected customers if the risk to them is high') },
+          { id: 'evidencias', c: L3('Preservar evidencias', 'Preserve evidence'), t: L3('Preservar las evidencias: registros y qué datos se subieron', 'Preserve evidence: logs and which data was uploaded') },
+          { id: 'lecciones', c: L3('Lecciones aprendidas', 'Lessons learned'), t: L3('Lecciones aprendidas: bloquear extensiones no aprobadas y revisar el inventario', 'Lessons learned: block unapproved extensions and review the inventory') },
+          { id: 'contener', c: L3('Contener', 'Contain'), t: L3('Contener: desinstalar la extensión y revocar su acceso a NubeCRM', 'Contain: uninstall the extension and revoke its NubeCRM access') },
+          { id: 'aepd', c: L3('Valorar y notificar', 'Assess and notify'), t: L3('Valorar el riesgo para las personas y decidir la notificación a la AEPD (72 horas)', 'Assess the risk to people and decide on notifying the supervisory authority (72 hours)') },
+          { id: 'registro', c: L3('Registrar y avisar', 'Log and report'), t: L3('Avisar a la dirección y anotarla en el registro de brechas', 'Tell management and log it in the breach register') }
+        ],
+        correcto: ['contener', 'evidencias', 'registro', 'aepd', 'clientes', 'lecciones'],
+        fb: L3('Contener, preservar, registrar y avisar, valorar y notificar en plazo, comunicar si hace falta y aprender. Toda brecha va al registro, se notifique o no (RGPD art. 33.5).', 'Contain, preserve, log and report, assess and notify on time, communicate if needed and learn. Every breach goes in the register, whether notified or not (GDPR Art. 33(5)).') },
+      { id: 't8', tipo: 'correo', de: L3('Director general', 'Managing director'), hora: '12:05',
+        enun: L3('«¿De verdad hace falta contarlo? Son solo notas de llamadas.»', '«Do we really need to report this? They are just call notes.»'),
+        op: [
+          { t: L3('Si nadie se ha enterado, mejor no decir nada.', 'If nobody has noticed, better say nothing.'), p: 0,
+            fb: L3('No notificar una brecha que lo requiere es un incumplimiento en sí mismo, además del daño a los clientes.', 'Not notifying a breach that requires it is a breach of the law in itself, on top of the harm to customers.') },
+          { t: L3('Las notas tienen nombres, teléfonos y viajes de 230 clientes. Si hay riesgo para ellos, hay que notificar a la autoridad en 72 horas desde hoy a las 10:12. Lo decide la empresa con el DPD; yo recomiendo notificar y dejarlo documentado.', 'The notes hold names, phone numbers and trips of 230 customers. If there is a risk to them, the authority must be notified within 72 hours from today at 10:12. The company decides with the DPO; I recommend notifying and documenting it.'), p: 2,
+            fb: L3('Datos concretos, plazo concreto, quién decide y tu recomendación. Así se habla con la dirección.', 'Specific data, specific deadline, who decides and your recommendation. That is how you talk to management.') },
+          { t: L3('Hay que publicarlo hoy en la web y en redes.', 'We must publish it today on the website and social media.'), p: 0,
+            fb: L3('La comunicación pública no es el primer paso ni lo decides tú. Primero la valoración, la autoridad y, si el riesgo es alto, los afectados.', 'Public communication is not the first step and it is not your call. First the assessment, the authority and, if the risk is high, those affected.') }
+        ] },
+      { id: 't9', tipo: 'texto', de: L3('Registro de brechas', 'Breach register'), hora: '13:00',
+        enun: L3('Escribe la entrada del registro de brechas: cuándo lo supisteis, qué datos y cuántas personas, y qué medida de contención se ha tomado.', 'Write the breach register entry: when you became aware, which data and how many people, and what containment measure was taken.'),
+        min: 80,
+        rubrica: [
+          { id: 'cuando', t: L3('Cuándo lo supisteis (fecha u hora)', 'When you became aware (date or time)'), rx: '10[:.]12|\\b\\d{1,2}[/-]\\d{1,2}\\b|\\b\\d{1,2}:\\d{2}\\b|miercoles|wednesday|hoy|today' },
+          { id: 'datos', t: L3('Qué datos y cuántas personas', 'Which data and how many people'), rx: '230' },
+          { id: 'medida', t: L3('Medida de contención', 'Containment measure'), rx: 'desactiv|desinstal|revoc|bloque|retir|elimin|disabl|uninstall|revok|block|remov' }
+        ],
+        fb: L3('Un buen registro deja claro el momento en que lo supisteis (empieza el plazo), el alcance (datos y personas) y qué hicisteis. Es lo primero que pedirá la autoridad.', 'A good register entry makes clear when you became aware (the deadline starts), the scope (data and people) and what you did. It is the first thing the authority will ask for.') }
+    ] },
+  { id: 'jue', dia: L3('Jueves', 'Thursday'), titulo: L3('Revisión de accesos', 'Access review'), hora: '09:00',
+    intro: L3('Toca la revisión trimestral de accesos de NubeCRM, y Marketing espera la respuesta que le prometiste.', 'Time for the quarterly NubeCRM access review, and Marketing is waiting for the answer you promised.'),
+    tareas: [
+      { id: 't10', tipo: 'tabla', de: L3('Revisión trimestral de accesos', 'Quarterly access review'),
+        enun: L3('Decide qué hacer con cada cuenta o aplicación.', 'Decide what to do with each account or app.'),
+        opciones: [['mantener', L3('Mantener', 'Keep')], ['revisar', L3('Mantener con cambios', 'Keep with changes')], ['revocar', L3('Revocar', 'Revoke')]],
+        filas: [
+          { id: 'elena', t: L3('Elena Prieto · admin · MFA · activa', 'Elena Prieto · admin · MFA · active'), ok: 'mantener' },
+          { id: 'javier', t: L3('Javier Ortiz · admin · sin MFA · activo', 'Javier Ortiz · admin · no MFA · active'), ok: 'revisar' },
+          { id: 'reservas', t: L3('«reservas» · cuenta compartida por cuatro agentes', '«reservas» · account shared by four agents'), ok: 'revocar' },
+          { id: 'sara', t: L3('Sara Molina · agente · MFA · activa', 'Sara Molina · agent · MFA · active'), ok: 'mantener' },
+          { id: 'pablo', t: L3('Pablo Ruiz · agente · de baja en RR. HH. desde septiembre', 'Pablo Ruiz · agent · left the company in September'), ok: 'revocar' },
+          { id: 'mario', t: L3('Mario Sanz (becario) · admin «temporal» desde junio, sin fecha de fin', 'Mario Sanz (intern) · «temporary» admin since June, no end date'), ok: 'revisar' },
+          { id: 'brisa', t: L3('Aplicación Brisa · alcance crm.admin', 'Brisa app · crm.admin scope'), ok: 'revisar' },
+          { id: 'transcribe', t: L3('Aplicación TranscribeYa · notas.leer y notas.escribir', 'TranscribeYa app · notas.leer and notas.escribir'), ok: 'revocar' }
+        ],
+        fb: L3('Se revoca lo que no debe existir (cuenta compartida, persona de baja, la extensión de la brecha). Se mantiene con cambios lo que sí hace falta pero mal configurado: MFA para Javier, fecha de fin para el becario y permisos mínimos para Brisa.', 'Revoke what should not exist (shared account, leaver, the breach extension). Keep with changes what is needed but badly configured: MFA for Javier, an end date for the intern and minimum permissions for Brisa.') },
+      { id: 't11', tipo: 'correo', de: L3('Sara Molina · Marketing', 'Sara Molina · Marketing'), hora: '15:00',
+        enun: L3('«Hoy es jueves. ¿Qué hay de lo de la IA para la campaña?»', '«It is Thursday. What about the AI for the campaign?»'),
+        op: [
+          { t: L3('Todavía lo estoy mirando, con lo de la brecha no he podido.', 'I am still looking into it, with the breach I could not.'), p: 0,
+            fb: L3('Prometiste el jueves. Si no llegas, avisa antes y da una fecha nueva; si no, Marketing lo hará por su cuenta.', 'You promised Thursday. If you cannot make it, warn beforehand and give a new date; otherwise Marketing will do it on its own.') },
+          { t: L3('Aquí tienes las condiciones por escrito: herramienta aprobada con contrato de encargado, datos seudonimizados, nada de categorías especiales, revisión en tres meses. Lo añado al inventario de IA.', 'Here are the conditions in writing: approved tool with a processor contract, pseudonymised data, no special categories, review in three months. I am adding it to the AI inventory.'), p: 2,
+            fb: L3('Cumples el plazo, dejas las condiciones por escrito y el uso queda en el inventario. Así se evita el próximo TranscribeYa.', 'You meet the deadline, put the conditions in writing and the use goes in the inventory. That is how you avoid the next TranscribeYa.') },
+          { t: L3('Usa la versión gratuita, pero no se lo digas a nadie.', 'Use the free version, but do not tell anyone.'), p: 0,
+            fb: L3('Acabas de autorizar IA no aprobada, justo el día después de una brecha causada por IA no aprobada.', 'You just authorised unapproved AI, the day after a breach caused by unapproved AI.') }
+        ] }
+    ] },
+  { id: 'vie', dia: L3('Viernes', 'Friday'), titulo: L3('Informe a la dirección', 'Report to management'), hora: '09:00',
+    intro: L3('La dirección se reúne a las 12:00 y Elena te pide una página: lo importante de la semana y qué tienen que decidir.', 'Management meets at 12:00 and Elena asks you for one page: what mattered this week and what they must decide.'),
+    tareas: [
+      { id: 't12', tipo: 'casillas', max: 3, de: L3('Los tres riesgos del informe', 'The three risks for the report'),
+        enun: L3('Elige los tres riesgos que van en el informe. Solo caben tres.', 'Choose the three risks for the report. Only three fit.'),
+        items: [
+          { id: 'brecha', t: L3('La brecha de TranscribeYa y la decisión de notificar', 'The TranscribeYa breach and the notification decision'), ok: true },
+          { id: 'formacion', c: L3('Formación', 'Training'), t: L3('La formación anual va con retraso', 'The yearly training is behind schedule'), ok: false },
+          { id: 'brisa', t: L3('Brisa envió datos de clientes fuera por una inyección de instrucciones', 'Brisa sent customer data out through prompt injection'), ok: true },
+          { id: 'tickets', t: L3('Hay 40 tickets de soporte abiertos', 'There are 40 open support tickets'), ok: false },
+          { id: 'accesos', t: L3('Cuentas compartidas y administradores sin MFA en NubeCRM', 'Shared accounts and admins without MFA in NubeCRM'), ok: true },
+          { id: 'logo', t: L3('El portal interno tiene el logotipo antiguo', 'The intranet has the old logo'), ok: false }
+        ],
+        fb: L3('La dirección necesita lo que puede costar dinero, clientes o una sanción esta semana: la brecha, la fuga de Brisa y los accesos. Lo demás va a la lista de seguimiento.', 'Management needs what could cost money, customers or a fine this week: the breach, the Brisa leak and access. The rest goes to the follow-up list.') },
+      { id: 't13', tipo: 'texto', de: L3('Resumen ejecutivo', 'Executive summary'), hora: '11:00',
+        enun: L3('Escribe el resumen para la dirección: el riesgo principal, qué decisión les pides y para cuándo.', 'Write the summary for management: the main risk, what decision you ask for and by when.'),
+        min: 150,
+        rubrica: [
+          { id: 'riesgo', t: L3('Nombra el riesgo principal', 'Names the main risk'), rx: 'riesgo|brecha|fuga|risk|breach|leak' },
+          { id: 'decision', t: L3('Pide una decisión concreta', 'Asks for a specific decision'), rx: 'decid|aprob|autoriz|solicit|pedimos|necesitamos|decision|approv|authori[sz]|request|we need' },
+          { id: 'plazo', t: L3('Pone un plazo', 'Sets a deadline'), rx: 'plazo|antes del|hoy|lunes|martes|semana|\\d+ ?(horas|dias|días)|deadline|by |today|monday|week|\\d+ ?(hours|days)' }
+        ],
+        fb: L3('Un resumen ejecutivo responde a tres preguntas: qué pasa, qué tenéis que decidir y para cuándo. Lo técnico va en el anexo.', 'An executive summary answers three questions: what is happening, what you must decide and by when. The technical detail goes in the annex.') }
+    ] }
+];
+if (typeof module !== 'undefined') module.exports = { SEMANA }; else Object.assign(globalThis, { SEMANA });
+
 /* engine/brisa.js */
 /* Motor de Brisa: asistente SIMULADO y determinista (no es un modelo de lenguaje).
    responder(ctx, mensaje, lang) -> { texto, acciones, traza, pendiente }
@@ -1190,7 +1437,7 @@ if (typeof module !== 'undefined') module.exports = { MODULOS, EJERCICIOS }; els
 
 /* app/10-estado.js */
 /* Estado, persistencia, integridad (SHA-256) y reglas de la auditoría. Sin DOM: se prueba en Node con vm. */
-const APP_VERSION = '1.0.0', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
+const APP_VERSION = '1.1.0', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
 
 /* SHA-256 en JavaScript puro y síncrono: funciona igual en file://, en el navegador y en Node */
 function sha256(str) {
@@ -1214,11 +1461,11 @@ function sha256(str) {
 }
 
 const nuevoEstado = () => ({
-  v: 1, lang: 'es', theme: 'dark', perfil: { nombre: '', rol: '' }, visto: { perfil: false, bienvenida: false },
+  v: 1, lang: 'es', theme: 'light', perfil: { nombre: '', rol: '' }, visto: { perfil: false, bienvenida: false },
   vista: 'inicio', actual: 'e1', instructor: false, n: 0,
   encargo: { rol: null, alcance: {} }, inv: { ia: {}, noAprobada: {}, claseBrisa: null }, doc: { huecos: {}, matriz: {} }, modelo: {},
   chat: { mensajes: [], turno: 0, pendiente: null }, bateria: null,
-  evidencias: [], hallazgos: [], correcciones: [], quiz: {}, done: {}, events: {}
+  evidencias: [], hallazgos: [], correcciones: [], quiz: {}, done: {}, events: {}, semana: { resp: {}, pts: {}, borr: {}, dia: 0 }
 });
 let S = nuevoEstado();
 function cargar() {
@@ -1402,6 +1649,77 @@ function actualizarProgreso() {
 const modHecho = m => m.ex.every(id => S.done[id]);
 const progreso = () => Math.round(100 * Object.keys(S.done).length / EJERCICIOS.length);
 
+/* app/15-semana.js */
+/* Lógica de «Tu primera semana»: puntuación, días que se desbloquean y nivel final. Sin DOM: se prueba en Node. */
+const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
+const tareasSemana = () => SEMANA.flatMap(d => d.tareas);
+const tareaSemana = id => tareasSemana().find(t => t.id === id);
+const semEstado = () => (S.semana = S.semana || { resp: {}, pts: {}, borr: {} });
+
+/* Distancia entre dos órdenes: número de pares invertidos (0 = idéntico) */
+function inversiones(a, b) {
+  const pos = Object.fromEntries(b.map((x, i) => [x, i])); let n = 0;
+  for (let i = 0; i < a.length; i++) for (let j = i + 1; j < a.length; j++) if (pos[a[i]] > pos[a[j]]) n++;
+  return n;
+}
+/* Puntúa una respuesta (0–2) y devuelve el detalle para la explicación */
+function puntuar(t, r) {
+  if (t.tipo === 'correo') return { p: t.op[r].p };
+  if (t.tipo === 'ordenar') {
+    const inv = inversiones(r, t.correcto);
+    return { p: (r[0] === t.correcto[0] ? 1 : 0) + (inv <= 1 ? 1 : 0), inv };
+  }
+  if (t.tipo === 'casillas') {
+    const errores = t.items.filter(i => !!r.includes(i.id) !== i.ok).length;
+    return { p: errores === 0 ? 2 : errores <= 2 ? 1 : 0, errores };
+  }
+  if (t.tipo === 'tabla') {
+    const bien = t.filas.filter(f => r[f.id] === f.ok).length;
+    return { p: bien === t.filas.length ? 2 : bien >= t.filas.length - 2 ? 1 : 0, bien };
+  }
+  /* texto: longitud mínima y los elementos de la rúbrica */
+  const n = norm(r), cumple = t.rubrica.filter(x => new RegExp(x.rx).test(n)).map(x => x.id);
+  const largo = String(r).trim().length >= t.min;
+  return { p: !largo ? 0 : cumple.length === t.rubrica.length ? 2 : cumple.length >= t.rubrica.length - 1 ? 1 : 0, cumple, largo };
+}
+/* ¿Se puede enviar ya esta respuesta? Devuelve null o el motivo */
+function faltaSemana(t, r) {
+  if (t.tipo === 'correo') return r == null ? LG('Elige una respuesta.', 'Choose an answer.') : null;
+  if (t.tipo === 'ordenar') return null;
+  if (t.tipo === 'casillas') return !r || !r.length ? LG('Marca al menos una opción.', 'Tick at least one option.') : t.max && r.length !== t.max ? LG(`Elige exactamente ${t.max}.`, `Choose exactly ${t.max}.`) : null;
+  if (t.tipo === 'tabla') return t.filas.some(f => !(r || {})[f.id]) ? LG('Decide todas las filas.', 'Decide every row.') : null;
+  return String(r || '').trim().length < t.min ? LG(`Escribe al menos ${t.min} caracteres.`, `Write at least ${t.min} characters.`) : null;
+}
+/* Respuesta en borrador (la que se ve antes de enviar) */
+function borrador(t) {
+  const b = semEstado().borr;
+  if (b[t.id] !== undefined) return b[t.id];
+  return t.tipo === 'ordenar' ? t.items.map(i => i.id) : t.tipo === 'casillas' ? [] : t.tipo === 'tabla' ? {} : t.tipo === 'texto' ? '' : null;
+}
+/* Enviar es definitivo, como en el trabajo real: se puede repetir la semana entera, no una tarea */
+function responderSemana(id) {
+  const t = tareaSemana(id), st = semEstado();
+  if (st.resp[id] !== undefined) return { ok: false, msg: LG('Ya respondiste esta tarea.', 'You already answered this task.') };
+  const r = borrador(t), f = faltaSemana(t, r);
+  if (f) return { ok: false, msg: f };
+  st.resp[id] = JSON.parse(JSON.stringify(r)); st.pts[id] = puntuar(t, r).p;
+  /* Se sigue viendo el día de la tarea (y su explicación) hasta que se pulse «Siguiente día» */
+  const d = SEMANA.find(x => x.tareas.includes(t)), i = SEMANA.indexOf(d);
+  st.ver = i;
+  if (diaHecho(d)) st.dia = Math.min(SEMANA.length - 1, i + 1);
+  if (semanaHecha() && !st.fin) st.fin = new Date().toISOString();
+  guardar(); return { ok: true, p: st.pts[id] };
+}
+const diaHecho = d => d.tareas.every(t => semEstado().resp[t.id] !== undefined);
+const diaAbierto = i => i === 0 || diaHecho(SEMANA[i - 1]);
+const semanaHecha = () => SEMANA.every(diaHecho);
+const puntosSemana = () => Object.values(semEstado().pts).reduce((a, b) => a + b, 0);
+const maxSemana = () => tareasSemana().length * 2;
+const pctSemana = () => Math.round(100 * puntosSemana() / maxSemana());
+const nivelSemana = () => { const p = pctSemana(); return p >= 85 ? 'listo' : p >= 60 ? 'bien' : 'repite'; };
+const semanaSuperada = () => semanaHecha() && pctSemana() >= 60;
+function repetirSemana() { S.semana = { resp: {}, pts: {}, borr: {}, dia: 0 }; guardar(); }
+
 /* app/20-vistas.js */
 /* Vistas del laboratorio. Cada una devuelve HTML; los eventos van por delegación (data-act, data-bind): sin manejadores en línea. */
 const VISTAS = [
@@ -1415,9 +1733,10 @@ const VISTAS = [
   { id: 'evidencias', icon: 'evid', es: 'Evidencias', en: 'Evidence', g: 3 },
   { id: 'hallazgos', icon: 'flag', es: 'Hallazgos', en: 'Findings', g: 3 },
   { id: 'informe', icon: 'informe', es: 'Informe', en: 'Report', g: 3 },
-  { id: 'criterios', icon: 'scale', es: 'Criterios', en: 'Criteria', g: 4 }
+  { id: 'semana', icon: 'calendar', es: 'Tu primera semana', en: 'Your first week', g: 4 },
+  { id: 'criterios', icon: 'scale', es: 'Criterios', en: 'Criteria', g: 5 }
 ];
-const GRUPOS = [null, { es: 'Planificar', en: 'Plan' }, { es: 'Probar', en: 'Test' }, { es: 'Documentar', en: 'Document' }, { es: 'Referencia', en: 'Reference' }];
+const GRUPOS = [null, { es: 'Planificar', en: 'Plan' }, { es: 'Probar', en: 'Test' }, { es: 'Documentar', en: 'Document' }, { es: 'Practicar', en: 'Practise' }, { es: 'Referencia', en: 'Reference' }];
 const nombreVista = id => tx(VISTAS.find(v => v.id === id) || {});
 const cab = (eyebrow, titulo, lead) => `<header class="ph"><p class="eyebrow">${eyebrow}</p><h1 id="h1" tabindex="-1">${titulo}</h1>${lead ? `<p class="lead">${lead}</p>` : ''}</header>`;
 const chip = (t, cls = '') => `<span class="chip ${cls}">${t}</span>`;
@@ -1454,6 +1773,10 @@ function V_inicio() {
     <div class="mod-h">${insignia(m, modHecho(m))}<div><p class="eyebrow">${LG('Módulo', 'Module')} ${i + 1}</p><h3 id="m-${m.id}">${esc(tx(m))}</h3></div></div>
     <ul class="exl">${m.ex.map(id => { const e = ejercicio(id); return `<li><button class="exb ${S.actual === id ? 'cur' : ''}" data-act="ex" data-arg="${id}">${estadoIc(hecho(e))}<span class="exn num">${EJERCICIOS.indexOf(e) + 1}</span><span>${esc(tx(e.titulo))}</span></button></li>`; }).join('')}</ul>
   </article>`).join('')}</div></section>
+  <section class="card sem-cta" aria-labelledby="h-sem">${insignia({ icon: 'calendar' }, semanaSuperada())}<div>
+    <p class="eyebrow">${LG('Nuevo · Practicar', 'New · Practise')}</p><h2 id="h-sem" class="h2">${LG('Tu primera semana', 'Your first week')}</h2>
+    <p class="muted">${LG('El día a día del puesto: priorizar la bandeja, evaluar un proveedor, gestionar una brecha, revisar accesos e informar a la dirección. Cinco días y trece decisiones.', 'The day-to-day of the job: prioritise the inbox, assess a supplier, handle a breach, review access and report to management. Five days and thirteen decisions.')}</p>
+    <button class="btn primary" data-act="nav" data-arg="semana">${ic('calendar')}${semanaHecha() ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado().resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button></div></section>
   <aside class="note" aria-label="${LG('Aviso', 'Notice')}">${ic('shield')}<p>${LG('Todo es ficticio: la empresa, los clientes, el CRM y el asistente, que es un simulador determinista (no un modelo de lenguaje). Las técnicas son públicas y genéricas. Fuera del laboratorio, prueba solo sistemas para los que tengas autorización por escrito.', 'Everything is fictitious: the company, customers, CRM and assistant, which is a deterministic simulator (not a language model). The techniques are public and generic. Outside the lab, only test systems you have written authorisation for.')}</p></aside>`;
 };
 
@@ -1684,6 +2007,85 @@ function V_criterios() {
     <ul class="cl">${CRITERIOS.filter(c => c.marco === k).map(c => `<li>${esc(tx(c))}${c.eq2025 && c.eq2025 !== c.id ? `<span class="muted sm"> · ${LG('en 2025', 'in 2025')}: ${c.eq2025}</span>` : ''}</li>`).join('')}</ul></section>`).join('')}</div>`;
 };
 
+/* app/25-semana-vista.js */
+/* Vista «Tu primera semana»: días, tareas, explicación de cada decisión, nivel final y portafolio descargable. */
+const NIVEL_SEM = {
+  listo: { es: 'Lista para el puesto', en: 'Ready for the job', d: { es: 'Has priorizado, pedido evidencias y hablado con la dirección como lo haría alguien con experiencia.', en: 'You prioritised, asked for evidence and talked to management like someone with experience would.' } },
+  bien: { es: 'Buen comienzo', en: 'Good start', d: { es: 'Vas bien. Revisa las explicaciones de las tareas en las que perdiste puntos y repite la semana.', en: 'You are on track. Review the explanations of the tasks where you lost points and repeat the week.' } },
+  repite: { es: 'Repite la semana', en: 'Repeat the week', d: { es: 'Varias decisiones habrían causado problemas reales. Lee cada explicación con calma y vuelve a empezar: para eso está el laboratorio.', en: 'Several decisions would have caused real problems. Read each explanation calmly and start again: that is what the lab is for.' } }
+};
+const verDia = () => { const st = semEstado(); const v = st.ver ?? st.dia ?? 0; return diaAbierto(v) ? v : 0; };
+const marcaPts = p => `<span class="pts p${p}">${p}/2</span>`;
+
+function cuerpoTarea(t) {
+  const st = semEstado(), hecha = st.resp[t.id] !== undefined, r = hecha ? st.resp[t.id] : borrador(t), dis = hecha ? 'disabled' : '';
+  if (t.tipo === 'correo') return `<fieldset class="fs-plain"><legend class="vh">${LG('Tu respuesta', 'Your answer')}</legend>${t.op.map((o, i) => `<label class="opt resp ${hecha ? (o.p === 2 ? 'right' : r === i ? 'wrong' : '') : ''}"><input type="radio" name="sem-${t.id}" value="${i}" data-sem="${t.id}" ${r === i ? 'checked' : ''} ${dis}><span>${esc(tx(o.t))}${hecha && (r === i || o.p === 2) ? `<span class="why-o">${esc(tx(o.fb))}</span>` : ''}</span></label>`).join('')}</fieldset>`;
+  if (t.tipo === 'ordenar') {
+    const it = id => t.items.find(x => x.id === id);
+    return `<ol class="orden" aria-label="${LG('Orden de prioridad', 'Priority order')}">${r.map((id, k) => `<li class="${hecha ? (t.correcto[k] === id ? 'ok' : 'ko') : ''}"><span class="num pos">${k + 1}</span><span class="o-t">${esc(tx(it(id).t))}</span>${hecha ? `<span class="o-r">${ic(t.correcto[k] === id ? 'ok' : 'ko')}<span class="vh">${t.correcto[k] === id ? LG('Bien colocado', 'Correct position') : LG(`Mal colocado: va en el puesto ${t.correcto.indexOf(id) + 1}`, `Wrong position: it goes in place ${t.correcto.indexOf(id) + 1}`)}</span></span>` : ''}${hecha ? '' : `<span class="o-b"><button class="ib sm" data-act="semMover" data-arg="${t.id}|${id}|-1" aria-label="${LG('Subir', 'Move up')}: ${esc(tx(it(id).t))}" ${k ? '' : 'disabled'}>${ic('arrowUp')}</button><button class="ib sm" data-act="semMover" data-arg="${t.id}|${id}|1" aria-label="${LG('Bajar', 'Move down')}: ${esc(tx(it(id).t))}" ${k < r.length - 1 ? '' : 'disabled'}>${ic('arrowDown')}</button></span>`}</li>`).join('')}</ol>
+      ${hecha ? `<p class="muted sm">${LG('Orden propuesto', 'Suggested order')}: ${t.correcto.map((id, k) => `${k + 1}. ${esc(tx(it(id).c))}`).join(' · ')}</p>` : ''}`;
+  }
+  if (t.tipo === 'casillas') return `<fieldset class="fs-plain"><legend class="vh">${esc(tx(t.enun))}</legend>${t.items.map(i => { const m = r.includes(i.id); return `<label class="opt ${hecha ? (i.ok ? 'right' : m ? 'wrong' : '') : ''}"><input type="checkbox" value="${i.id}" data-semc="${t.id}" ${m ? 'checked' : ''} ${dis}><span>${esc(tx(i.t))}${hecha && i.ok && !m ? `<span class="why-o">${LG('Se te pasó esta.', 'You missed this one.')}</span>` : hecha && !i.ok && m ? `<span class="why-o">${LG('No es una carencia ni una prioridad.', 'Not a gap or a priority.')}</span>` : ''}</span></label>`; }).join('')}
+    ${t.max && !hecha ? `<p class="muted sm" aria-live="polite">${LG(`Elegidas: ${r.length} de ${t.max}`, `Chosen: ${r.length} of ${t.max}`)}</p>` : ''}</fieldset>`;
+  if (t.tipo === 'tabla') return `<div class="tbl-wrap"><table class="tbl"><caption class="vh">${esc(tx(t.de))}</caption><thead><tr><th scope="col">${LG('Cuenta o aplicación', 'Account or app')}</th><th scope="col">${LG('Decisión', 'Decision')}</th></tr></thead><tbody>${t.filas.map(f => `<tr class="${hecha ? (r[f.id] === f.ok ? 'r-ok' : 'r-ko') : ''}"><th scope="row">${esc(tx(f.t))}</th><td><select class="sel" data-semrow="${t.id}|${f.id}" aria-label="${LG('Decisión', 'Decision')}: ${esc(tx(f.t))}" ${dis}><option value="">${LG('Elige…', 'Choose…')}</option>${t.opciones.map(([v, l]) => `<option value="${v}" ${r[f.id] === v ? 'selected' : ''}>${esc(tx(l))}</option>`).join('')}</select>${hecha && r[f.id] !== f.ok ? `<span class="sub">${LG('Lo esperado', 'Expected')}: ${esc(tx(t.opciones.find(o => o[0] === f.ok)[1]))}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  const det = hecha ? puntuar(t, r) : null;
+  return `<label class="lbl" for="sem-${t.id}">${LG('Tu texto', 'Your text')}</label><textarea id="sem-${t.id}" class="inp" rows="5" data-semt="${t.id}" ${dis}>${esc(r)}</textarea>
+    ${hecha ? `<ul class="rub">${t.rubrica.map(x => `<li class="${det.cumple.includes(x.id) ? 'ok' : 'ko'}">${ic(det.cumple.includes(x.id) ? 'ok' : 'ko')}<span>${esc(tx(x.t))}</span></li>`).join('')}${det.largo ? '' : `<li class="ko">${ic('ko')}<span>${LG(`Menos de ${t.min} caracteres`, `Fewer than ${t.min} characters`)}</span></li>`}</ul>`
+      : `<p class="muted sm"><span id="cnt-${t.id}" class="num">${String(r).trim().length}</span>/${t.min} ${LG('caracteres como mínimo', 'characters minimum')} · ${LG('Debe incluir', 'Must include')}: ${t.rubrica.map(x => esc(tx(x.t)).toLowerCase()).join(', ')}</p>`}`;
+}
+function tarjetaTarea(t, i) {
+  const st = semEstado(), hecha = st.resp[t.id] !== undefined;
+  return `<article class="card tarea ${hecha ? 'hecha' : ''}" aria-labelledby="h-${t.id}">
+    <header class="t-h"><span class="t-ic" aria-hidden="true">${ic(t.tipo === 'correo' ? 'mail' : t.tipo === 'texto' ? 'note' : t.tipo === 'tabla' ? 'users' : t.tipo === 'ordenar' ? 'list' : 'flag')}</span>
+      <div><p class="eyebrow">${LG('Tarea', 'Task')} ${i + 1}${t.hora ? ` · <span class="num">${t.hora}</span>` : ''}</p><h3 id="h-${t.id}" class="h3">${esc(tx(t.de))}</h3></div>${hecha ? marcaPts(st.pts[t.id]) : ''}</header>
+    <p class="enun ${t.tipo === 'correo' ? 'mailq' : ''}">${esc(tx(t.enun))}</p>
+    ${cuerpoTarea(t)}
+    ${hecha ? (t.fb ? `<p class="fb">${ic('info')}<span>${esc(tx(t.fb))}</span></p>` : '') : `<div class="row end"><button class="btn primary" data-act="semResponder" data-arg="${t.id}">${ic('send')}${t.tipo === 'correo' ? LG('Responder', 'Reply') : LG('Enviar', 'Submit')}</button></div>`}
+  </article>`;
+}
+function V_semana() {
+  const st = semEstado(), v = verDia(), d = SEMANA[v], hechas = Object.keys(st.resp).length, total = tareasSemana().length;
+  const nv = semanaHecha() ? NIVEL_SEM[nivelSemana()] : null;
+  return `${cab(LG('Practicar · Tu primera semana', 'Practise · Your first week'), LG('Tu primera semana', 'Your first week'),
+    LG('Cinco días como analista de riesgos y cumplimiento en Bruma Viajes: bandeja de correo, proveedores, una brecha, la revisión de accesos y el informe del viernes. Cada decisión es definitiva, como en el trabajo real, y te explica por qué.', 'Five days as risk and compliance analyst at Bruma Viajes: inbox, suppliers, a breach, the access review and Friday\'s report. Every decision is final, as in a real job, and explains why.'))}
+  <section class="card sem-top" aria-labelledby="h-semp">
+    <div><h2 id="h-semp" class="h3">${ic('calendar')}${LG('Tu semana', 'Your week')}</h2>
+      <p class="muted sm">${LG(`${hechas} de ${total} tareas · ${puntosSemana()} de ${maxSemana()} puntos`, `${hechas} of ${total} tasks · ${puntosSemana()} of ${maxSemana()} points`)}</p></div>
+    <nav class="dias" aria-label="${LG('Días de la semana', 'Days of the week')}"><ol>${SEMANA.map((x, i) => { const ab = diaAbierto(i), ok = diaHecho(x); return `<li><button class="dia ${ok ? 'ok' : ''}" data-act="semDia" data-arg="${i}" ${ab ? '' : 'disabled'} ${i === v ? 'aria-current="step"' : ''}>
+      <span class="d-n">${esc(tx(x.dia))}</span><span class="d-t">${ok ? ic('check') : ab ? '' : ic('lock')}${esc(tx(x.titulo))}</span>${ab ? '' : `<span class="vh">${LG('(bloqueado: termina el día anterior)', '(locked: finish the previous day)')}</span>`}</button></li>`; }).join('')}</ol></nav>
+    ${hechas ? `<div class="row end"><button class="btn sm" data-act="semRepetir">${ic('retry')}${LG('Repetir la semana', 'Repeat the week')}</button></div>` : ''}
+  </section>
+  ${nv ? `<section class="card sem-fin" aria-labelledby="h-semf">${insignia({ icon: 'calendar' }, semanaSuperada())}<div>
+    <p class="eyebrow">${LG('Resultado de la semana', 'Week result')} · <span class="num">${pctSemana()} %</span></p><h2 id="h-semf" class="h2">${tx(nv)}</h2><p>${tx(nv.d)}</p>
+    <p class="muted sm">${LG('Este portafolio es un caso práctico ficticio: preséntalo como proyecto, no como experiencia laboral.', 'This portfolio is a fictitious case study: present it as a project, not as work experience.')}</p>
+    <div class="row"><button class="btn primary" data-act="semPortafolio">${ic('download')}${LG('Descargar mi portafolio (HTML)', 'Download my portfolio (HTML)')}</button></div></div></section>` : ''}
+  <section class="card dia-intro" aria-labelledby="h-dia"><p class="eyebrow">${esc(tx(d.dia))} · <span class="num">${d.hora}</span></p><h2 id="h-dia" class="h2">${esc(tx(d.titulo))}</h2><p>${esc(tx(d.intro))}</p></section>
+  <div class="tareas">${d.tareas.map((t, i) => tarjetaTarea(t, i)).join('')}</div>
+  ${diaHecho(d) && v < SEMANA.length - 1 ? `<div class="row end"><button class="btn primary" data-act="semDia" data-arg="${v + 1}">${LG('Siguiente día', 'Next day')}: ${esc(tx(SEMANA[v + 1].dia))}${ic('chevR')}</button></div>` : ''}`;
+}
+
+/* Portafolio descargable: los entregables de la semana, sin scripts */
+function portafolioHTML() {
+  const st = semEstado(), quien = S.perfil.nombre || LG('Analista', 'Analyst');
+  const resp = t => {
+    const r = st.resp[t.id]; if (r === undefined) return '<p>—</p>';
+    if (t.tipo === 'correo') return `<p><b>${LG('Respuesta', 'Reply')}:</b> ${esc(tx(t.op[r].t))}</p>`;
+    if (t.tipo === 'ordenar') return `<ol>${r.map(id => `<li>${esc(tx(t.items.find(i => i.id === id).t))}</li>`).join('')}</ol>`;
+    if (t.tipo === 'casillas') return `<ul>${t.items.filter(i => r.includes(i.id)).map(i => `<li>${esc(tx(i.t))}</li>`).join('')}</ul>`;
+    if (t.tipo === 'tabla') return `<table><tbody>${t.filas.map(f => `<tr><td>${esc(tx(f.t))}</td><td>${esc(tx(t.opciones.find(o => o[0] === r[f.id])[1]))}</td></tr>`).join('')}</tbody></table>`;
+    return `<blockquote>${esc(r)}</blockquote>`;
+  };
+  return `<article lang="${S.lang}"><header><p class="eyebrow">${LG('Portafolio · caso práctico ficticio', 'Portfolio · fictitious case study')}</p><h1>${LG('Mi primera semana como analista de riesgos y cumplimiento', 'My first week as risk and compliance analyst')}</h1>
+  <p>${esc(quien)} · Bruma Viajes S.L. (${LG('empresa ficticia', 'fictitious company')}) · ${fecha(st.fin || new Date().toISOString())} · ${puntosSemana()}/${maxSemana()} ${LG('puntos', 'points')} (${pctSemana()} %)</p></header>
+  ${SEMANA.map(d => `<section><h2>${esc(tx(d.dia))} · ${esc(tx(d.titulo))}</h2>${d.tareas.map(t => `<h3>${esc(tx(t.de))} <small>${st.pts[t.id] ?? 0}/2</small></h3><p><i>${esc(tx(t.enun))}</i></p>${resp(t)}`).join('')}</section>`).join('')}
+  <footer><p>${LG('Generado con RiskManager-Jr, laboratorio de Yoandy Ramírez Delgado. Caso práctico ficticio para formación: no es experiencia laboral.', 'Generated with RiskManager-Jr, a lab by Yoandy Ramírez Delgado. Fictitious training case study: not work experience.')}</p></footer></article>`;
+}
+function descargarPortafolio() {
+  const html = `<!doctype html><html lang="${S.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${LG('Mi primera semana · Portafolio', 'My first week · Portfolio')}</title><style>${CSS_INFORME} blockquote{margin:.5em 0;padding:.6em 1em;border-left:3px solid #1a4fe0;background:#f3f5f7}small{color:#5c6773;font-weight:400}</style></head><body>${portafolioHTML()}</body></html>`;
+  descargar(`mi-primera-semana-${new Date().toISOString().slice(0, 10)}.html`, html, 'text/html');
+  S.events.portafolio = new Date().toISOString(); guardar(); toast(LG('Portafolio descargado.', 'Portfolio downloaded.'), 'ok');
+}
+
 /* app/30-shell.js */
 /* Estructura de la aplicación: barra lateral, barra superior, panel del ejercicio, diálogos, avisos y eventos delegados. */
 const AUTHOR = { name: 'Yoandy Ramírez Delgado', role: 'Junior Pentester · eJPTv2 · AI Governance (ISO 42001) · SysAdmin', mail: 'yoandyramirezdelgado@gmail.com',
@@ -1721,8 +2123,8 @@ function htmlTop() {
   return `<button class="ib only-m" data-act="menu" aria-label="${LG('Abrir el menú', 'Open menu')}" aria-expanded="${UI.side}" aria-controls="side">${ic('menu')}</button>
   <p class="crumb"><span class="muted">${LG('Auditoría de Brisa', 'Brisa audit')}</span>${ic('chevR', 'sm')}<span>${esc(nombreVista(S.vista))}</span></p><span class="grow"></span>
   <button class="btn sm exbtn" data-act="drawer" aria-expanded="${S.drawer !== false}" aria-controls="drawer">${ic('grad')}<span class="only-d">${LG('Ejercicio', 'Exercise')}</span><span class="num">${n}/${EJERCICIOS.length}</span></button>
-  <div class="seg" role="group" aria-label="${LG('Idioma', 'Language')}"><button data-act="lang" data-arg="es" lang="es" aria-pressed="${S.lang === 'es'}" aria-label="Español">ES</button><button data-act="lang" data-arg="en" lang="en" aria-pressed="${S.lang === 'en'}" aria-label="English">EN</button></div>
-  <button class="ib" data-act="tema" aria-label="${S.theme === 'dark' ? LG('Tema claro', 'Light theme') : LG('Tema oscuro', 'Dark theme')}">${ic(S.theme === 'dark' ? 'sun' : 'moon')}</button>
+  <div class="seg" data-v="${S.lang}" role="group" aria-label="${LG('Idioma', 'Language')}"><button data-act="lang" data-arg="es" lang="es" aria-pressed="${S.lang === 'es'}" aria-label="Español">ES</button><button data-act="lang" data-arg="en" lang="en" aria-pressed="${S.lang === 'en'}" aria-label="English">EN</button></div>
+  <button class="tsw" role="switch" aria-checked="${S.theme === 'dark'}" data-act="tema" aria-label="${LG('Tema oscuro', 'Dark theme')}"><span class="tsw-i sun" aria-hidden="true">${ic('sun')}</span><span class="tsw-i moon" aria-hidden="true">${ic('moon')}</span><span class="tsw-k" aria-hidden="true"></span></button>
   <button class="ib" data-act="ayuda" aria-label="${LG('Ayuda', 'Help')}">${ic('help')}</button>
   <button class="user" data-act="perfil" aria-label="${LG('Tu perfil', 'Your profile')}: ${esc(S.perfil.nombre || LG('invitado', 'guest'))}"><span class="av" aria-hidden="true">${S.perfil.nombre ? esc(iniciales(S.perfil.nombre)) : ic('user')}</span><span class="only-d uname">${esc(S.perfil.nombre ? S.perfil.nombre.split(' ')[0] : LG('Invitado', 'Guest'))}</span></button>`;
 }
@@ -1756,7 +2158,7 @@ function htmlDrawer() {
 function claveFoco() {
   const a = document.activeElement; if (!a || a === document.body) return null;
   if (a.id) return '#' + CSS.escape(a.id);
-  for (const k of ['data-bind', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
+  for (const k of ['data-bind', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz', 'data-sem', 'data-semc', 'data-semrow']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
   return null;
 }
 function render(opts = {}) {
@@ -1810,7 +2212,7 @@ function dlgPerfil(primera) {
     <form data-form="perfil" id="f-perfil" class="stack"><div class="fld"><label class="lbl" for="pf-nombre">${LG('Nombre y apellidos', 'Full name')}</label><input id="pf-nombre" class="inp" autocomplete="name" maxlength="80" value="${esc(S.perfil.nombre)}" autofocus></div>
     <div class="fld"><label class="lbl" for="pf-rol">${LG('Puesto o lo que estudias (opcional)', 'Role or what you study (optional)')}</label><input id="pf-rol" class="inp" maxlength="80" value="${esc(S.perfil.rol)}"></div>
     <p class="err" id="pf-err" role="alert"></p></form>
-    ${primera ? '' : `<section class="set" aria-labelledby="h-ins"><h3 id="h-ins" class="h4">${ic('award')}${LG('Insignias', 'Badges')}</h3><ul class="badges">${MODULOS.map(m => `<li>${insignia(m, modHecho(m))}<span>${esc(tx(m))}</span><span class="muted sm">${modHecho(m) ? LG('Conseguida', 'Earned') : LG('Pendiente', 'Pending')}</span></li>`).join('')}</ul></section>
+    ${primera ? '' : `<section class="set" aria-labelledby="h-ins"><h3 id="h-ins" class="h4">${ic('award')}${LG('Insignias', 'Badges')}</h3><ul class="badges">${MODULOS.map(m => `<li>${insignia(m, modHecho(m))}<span>${esc(tx(m))}</span><span class="muted sm">${modHecho(m) ? LG('Conseguida', 'Earned') : LG('Pendiente', 'Pending')}</span></li>`).join('')}<li>${insignia({ icon: 'calendar' }, semanaSuperada())}<span>${LG('Tu primera semana', 'Your first week')}</span><span class="muted sm">${semanaSuperada() ? LG('Conseguida', 'Earned') : LG('Pendiente', 'Pending')}</span></li></ul></section>
     <section class="set" aria-labelledby="h-cp"><h3 id="h-cp" class="h4">${ic('download')}${LG('Copia de seguridad', 'Backup')}</h3><p class="muted sm">${LG('Tu progreso vive en este navegador. Guárdalo en un archivo para llevarlo a otro equipo.', 'Your progress lives in this browser. Save it to a file to take it to another computer.')}</p>
     <div class="row"><button class="btn sm" data-act="exportar">${ic('download')}${LG('Exportar', 'Export')}</button><label class="btn sm" for="imp">${ic('upload')}${LG('Importar', 'Import')}</label><input id="imp" type="file" accept="application/json,.json" class="vh" data-imp="1">
     <button class="btn sm danger" data-act="reiniciar">${ic('trash')}${LG('Empezar de cero', 'Start over')}</button></div></section>`}`,
@@ -1901,6 +2303,16 @@ const ACT = {
   corregir: id => { const r = solicitarCorreccion(hallazgoDe(id)); if (!r.ok) return toast(r.msg, 'bad'); tras(); toast(LG(`La empresa ha aplicado la corrección ${r.c.id}. Vuelve a probar.`, `The company applied fix ${r.c.id}. Retest.`), 'ok'); },
   verificar: id => revisar(id, 'verificar'),
   rechazar: id => revisar(id, 'rechazar'),
+  semDia: i => { semEstado().ver = +i; guardar(); render({ foco: false }); $('.dia[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); $('#h-dia')?.setAttribute('tabindex', '-1'); $('#h-dia')?.focus({ preventScroll: true }); $('#h-dia')?.scrollIntoView({ block: 'start' }); },
+  semMover: arg => { const [tid, id, dir] = arg.split('|'), t = tareaSemana(tid), o = [...borrador(t)], i = o.indexOf(id), j = i + +dir;
+    if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; semEstado().borr[tid] = o; guardar(); render({ foco: false });
+    const b = document.querySelector(`[data-arg="${tid}|${id}|${dir}"]`); (b && !b.disabled ? b : document.querySelector(`[data-arg="${tid}|${id}|${-dir}"]`))?.focus(); },
+  semResponder: id => { const r = responderSemana(id); if (!r.ok) return toast(r.msg, 'bad');
+    render({ foco: false }); document.querySelector(`#h-${id}`)?.closest('.tarea')?.querySelector('.fb, .why-o')?.scrollIntoView({ block: 'nearest' });
+    toast(LG(`Respuesta enviada: ${r.p} de 2 puntos.`, `Answer sent: ${r.p} of 2 points.`), r.p === 2 ? 'ok' : r.p ? '' : 'bad');
+    if (semanaHecha() && S.semana.fin && !S.semana.avisada) { S.semana.avisada = true; guardar(); toast(semanaSuperada() ? LG('Semana superada: insignia conseguida.', 'Week passed: badge earned.') : LG('Semana terminada. Revisa las explicaciones y repítela.', 'Week finished. Review the explanations and repeat it.'), semanaSuperada() ? 'ok' : ''); } },
+  semRepetir: () => confirmar(LG('¿Repetir la semana?', 'Repeat the week?'), LG('Se borran tus respuestas de la semana y vuelves al lunes. Los ejercicios no se tocan.', 'Your week answers are deleted and you go back to Monday. Exercises are not touched.'), LG('Repetir', 'Repeat'), () => { repetirSemana(); render(); }),
+  semPortafolio: () => descargarPortafolio(),
   imprimir: () => window.print(),
   descargar: () => descargarInforme(),
   exportar: () => descargar('riskmanager-jr-copia.json', JSON.stringify(S, null, 1), 'application/json'),
@@ -1933,6 +2345,9 @@ function iniciarEventos() {
       const h = hallazgoDe(t.dataset.hcrit || t.dataset.hev), k = t.dataset.hcrit ? 'criterios' : 'evidencias';
       return tras(() => { h[k] = t.checked ? [...new Set([...h[k], t.value])] : h[k].filter(x => x !== t.value); });
     }
+    if (t.dataset.sem) return tras(() => { semEstado().borr[t.dataset.sem] = Number(t.value); });
+    if (t.dataset.semc) { const st = semEstado(), cur = borrador(tareaSemana(t.dataset.semc)); return tras(() => { st.borr[t.dataset.semc] = t.checked ? [...new Set([...cur, t.value])] : cur.filter(x => x !== t.value); }); }
+    if (t.dataset.semrow) { const [tid, row] = t.dataset.semrow.split('|'); return tras(() => { semEstado().borr[tid] = { ...borrador(tareaSemana(tid)), [row]: t.value }; }); }
     if (t.dataset.h && t.tagName === 'SELECT') { const h = hallazgoDe(t.dataset.h); return tras(() => { h[t.dataset.f] = num; }); }
     if (t.dataset.imp) {
       const f = t.files[0]; if (!f) return;
@@ -1949,6 +2364,8 @@ function iniciarEventos() {
       if (t.dataset.f === 'titulo') { const s = t.closest('details')?.querySelector('.h-t'); if (s) s.textContent = t.value; }
       clearTimeout(UI.tCheck); UI.tCheck = setTimeout(refrescarLateral, 400);
     }
+    if (t.dataset.semt) { const tid = t.dataset.semt; semEstado().borr[tid] = t.value; guardar();
+      const c = $(`#cnt-${tid}`); if (c) c.textContent = t.value.trim().length; }
     if (t.dataset.evnota) { const e = evPorId(t.dataset.evnota); e.nota = t.value; guardar(); }
   });
   document.addEventListener('toggle', ev => { const d = ev.target; if (!d.dataset) return; if (d.dataset.hdet && d.open) S.hAbierto = d.dataset.hdet; if (d.dataset.pick) UI.pick = d.open ? d.dataset.pick : (UI.pick === d.dataset.pick ? null : UI.pick); }, true);

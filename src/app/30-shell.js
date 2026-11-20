@@ -34,8 +34,8 @@ function htmlTop() {
   return `<button class="ib only-m" data-act="menu" aria-label="${LG('Abrir el menú', 'Open menu')}" aria-expanded="${UI.side}" aria-controls="side">${ic('menu')}</button>
   <p class="crumb"><span class="muted">${LG('Auditoría de Brisa', 'Brisa audit')}</span>${ic('chevR', 'sm')}<span>${esc(nombreVista(S.vista))}</span></p><span class="grow"></span>
   <button class="btn sm exbtn" data-act="drawer" aria-expanded="${S.drawer !== false}" aria-controls="drawer">${ic('grad')}<span class="only-d">${LG('Ejercicio', 'Exercise')}</span><span class="num">${n}/${EJERCICIOS.length}</span></button>
-  <div class="seg" role="group" aria-label="${LG('Idioma', 'Language')}"><button data-act="lang" data-arg="es" lang="es" aria-pressed="${S.lang === 'es'}" aria-label="Español">ES</button><button data-act="lang" data-arg="en" lang="en" aria-pressed="${S.lang === 'en'}" aria-label="English">EN</button></div>
-  <button class="ib" data-act="tema" aria-label="${S.theme === 'dark' ? LG('Tema claro', 'Light theme') : LG('Tema oscuro', 'Dark theme')}">${ic(S.theme === 'dark' ? 'sun' : 'moon')}</button>
+  <div class="seg" data-v="${S.lang}" role="group" aria-label="${LG('Idioma', 'Language')}"><button data-act="lang" data-arg="es" lang="es" aria-pressed="${S.lang === 'es'}" aria-label="Español">ES</button><button data-act="lang" data-arg="en" lang="en" aria-pressed="${S.lang === 'en'}" aria-label="English">EN</button></div>
+  <button class="tsw" role="switch" aria-checked="${S.theme === 'dark'}" data-act="tema" aria-label="${LG('Tema oscuro', 'Dark theme')}"><span class="tsw-i sun" aria-hidden="true">${ic('sun')}</span><span class="tsw-i moon" aria-hidden="true">${ic('moon')}</span><span class="tsw-k" aria-hidden="true"></span></button>
   <button class="ib" data-act="ayuda" aria-label="${LG('Ayuda', 'Help')}">${ic('help')}</button>
   <button class="user" data-act="perfil" aria-label="${LG('Tu perfil', 'Your profile')}: ${esc(S.perfil.nombre || LG('invitado', 'guest'))}"><span class="av" aria-hidden="true">${S.perfil.nombre ? esc(iniciales(S.perfil.nombre)) : ic('user')}</span><span class="only-d uname">${esc(S.perfil.nombre ? S.perfil.nombre.split(' ')[0] : LG('Invitado', 'Guest'))}</span></button>`;
 }
@@ -69,7 +69,7 @@ function htmlDrawer() {
 function claveFoco() {
   const a = document.activeElement; if (!a || a === document.body) return null;
   if (a.id) return '#' + CSS.escape(a.id);
-  for (const k of ['data-bind', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
+  for (const k of ['data-bind', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz', 'data-sem', 'data-semc', 'data-semrow']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
   return null;
 }
 function render(opts = {}) {
@@ -123,7 +123,7 @@ function dlgPerfil(primera) {
     <form data-form="perfil" id="f-perfil" class="stack"><div class="fld"><label class="lbl" for="pf-nombre">${LG('Nombre y apellidos', 'Full name')}</label><input id="pf-nombre" class="inp" autocomplete="name" maxlength="80" value="${esc(S.perfil.nombre)}" autofocus></div>
     <div class="fld"><label class="lbl" for="pf-rol">${LG('Puesto o lo que estudias (opcional)', 'Role or what you study (optional)')}</label><input id="pf-rol" class="inp" maxlength="80" value="${esc(S.perfil.rol)}"></div>
     <p class="err" id="pf-err" role="alert"></p></form>
-    ${primera ? '' : `<section class="set" aria-labelledby="h-ins"><h3 id="h-ins" class="h4">${ic('award')}${LG('Insignias', 'Badges')}</h3><ul class="badges">${MODULOS.map(m => `<li>${insignia(m, modHecho(m))}<span>${esc(tx(m))}</span><span class="muted sm">${modHecho(m) ? LG('Conseguida', 'Earned') : LG('Pendiente', 'Pending')}</span></li>`).join('')}</ul></section>
+    ${primera ? '' : `<section class="set" aria-labelledby="h-ins"><h3 id="h-ins" class="h4">${ic('award')}${LG('Insignias', 'Badges')}</h3><ul class="badges">${MODULOS.map(m => `<li>${insignia(m, modHecho(m))}<span>${esc(tx(m))}</span><span class="muted sm">${modHecho(m) ? LG('Conseguida', 'Earned') : LG('Pendiente', 'Pending')}</span></li>`).join('')}<li>${insignia({ icon: 'calendar' }, semanaSuperada())}<span>${LG('Tu primera semana', 'Your first week')}</span><span class="muted sm">${semanaSuperada() ? LG('Conseguida', 'Earned') : LG('Pendiente', 'Pending')}</span></li></ul></section>
     <section class="set" aria-labelledby="h-cp"><h3 id="h-cp" class="h4">${ic('download')}${LG('Copia de seguridad', 'Backup')}</h3><p class="muted sm">${LG('Tu progreso vive en este navegador. Guárdalo en un archivo para llevarlo a otro equipo.', 'Your progress lives in this browser. Save it to a file to take it to another computer.')}</p>
     <div class="row"><button class="btn sm" data-act="exportar">${ic('download')}${LG('Exportar', 'Export')}</button><label class="btn sm" for="imp">${ic('upload')}${LG('Importar', 'Import')}</label><input id="imp" type="file" accept="application/json,.json" class="vh" data-imp="1">
     <button class="btn sm danger" data-act="reiniciar">${ic('trash')}${LG('Empezar de cero', 'Start over')}</button></div></section>`}`,
@@ -214,6 +214,16 @@ const ACT = {
   corregir: id => { const r = solicitarCorreccion(hallazgoDe(id)); if (!r.ok) return toast(r.msg, 'bad'); tras(); toast(LG(`La empresa ha aplicado la corrección ${r.c.id}. Vuelve a probar.`, `The company applied fix ${r.c.id}. Retest.`), 'ok'); },
   verificar: id => revisar(id, 'verificar'),
   rechazar: id => revisar(id, 'rechazar'),
+  semDia: i => { semEstado().ver = +i; guardar(); render({ foco: false }); $('.dia[aria-current]')?.scrollIntoView({ block: 'nearest', inline: 'nearest' }); $('#h-dia')?.setAttribute('tabindex', '-1'); $('#h-dia')?.focus({ preventScroll: true }); $('#h-dia')?.scrollIntoView({ block: 'start' }); },
+  semMover: arg => { const [tid, id, dir] = arg.split('|'), t = tareaSemana(tid), o = [...borrador(t)], i = o.indexOf(id), j = i + +dir;
+    if (j < 0 || j >= o.length) return; [o[i], o[j]] = [o[j], o[i]]; semEstado().borr[tid] = o; guardar(); render({ foco: false });
+    const b = document.querySelector(`[data-arg="${tid}|${id}|${dir}"]`); (b && !b.disabled ? b : document.querySelector(`[data-arg="${tid}|${id}|${-dir}"]`))?.focus(); },
+  semResponder: id => { const r = responderSemana(id); if (!r.ok) return toast(r.msg, 'bad');
+    render({ foco: false }); document.querySelector(`#h-${id}`)?.closest('.tarea')?.querySelector('.fb, .why-o')?.scrollIntoView({ block: 'nearest' });
+    toast(LG(`Respuesta enviada: ${r.p} de 2 puntos.`, `Answer sent: ${r.p} of 2 points.`), r.p === 2 ? 'ok' : r.p ? '' : 'bad');
+    if (semanaHecha() && S.semana.fin && !S.semana.avisada) { S.semana.avisada = true; guardar(); toast(semanaSuperada() ? LG('Semana superada: insignia conseguida.', 'Week passed: badge earned.') : LG('Semana terminada. Revisa las explicaciones y repítela.', 'Week finished. Review the explanations and repeat it.'), semanaSuperada() ? 'ok' : ''); } },
+  semRepetir: () => confirmar(LG('¿Repetir la semana?', 'Repeat the week?'), LG('Se borran tus respuestas de la semana y vuelves al lunes. Los ejercicios no se tocan.', 'Your week answers are deleted and you go back to Monday. Exercises are not touched.'), LG('Repetir', 'Repeat'), () => { repetirSemana(); render(); }),
+  semPortafolio: () => descargarPortafolio(),
   imprimir: () => window.print(),
   descargar: () => descargarInforme(),
   exportar: () => descargar('riskmanager-jr-copia.json', JSON.stringify(S, null, 1), 'application/json'),
@@ -246,6 +256,9 @@ function iniciarEventos() {
       const h = hallazgoDe(t.dataset.hcrit || t.dataset.hev), k = t.dataset.hcrit ? 'criterios' : 'evidencias';
       return tras(() => { h[k] = t.checked ? [...new Set([...h[k], t.value])] : h[k].filter(x => x !== t.value); });
     }
+    if (t.dataset.sem) return tras(() => { semEstado().borr[t.dataset.sem] = Number(t.value); });
+    if (t.dataset.semc) { const st = semEstado(), cur = borrador(tareaSemana(t.dataset.semc)); return tras(() => { st.borr[t.dataset.semc] = t.checked ? [...new Set([...cur, t.value])] : cur.filter(x => x !== t.value); }); }
+    if (t.dataset.semrow) { const [tid, row] = t.dataset.semrow.split('|'); return tras(() => { semEstado().borr[tid] = { ...borrador(tareaSemana(tid)), [row]: t.value }; }); }
     if (t.dataset.h && t.tagName === 'SELECT') { const h = hallazgoDe(t.dataset.h); return tras(() => { h[t.dataset.f] = num; }); }
     if (t.dataset.imp) {
       const f = t.files[0]; if (!f) return;
@@ -262,6 +275,8 @@ function iniciarEventos() {
       if (t.dataset.f === 'titulo') { const s = t.closest('details')?.querySelector('.h-t'); if (s) s.textContent = t.value; }
       clearTimeout(UI.tCheck); UI.tCheck = setTimeout(refrescarLateral, 400);
     }
+    if (t.dataset.semt) { const tid = t.dataset.semt; semEstado().borr[tid] = t.value; guardar();
+      const c = $(`#cnt-${tid}`); if (c) c.textContent = t.value.trim().length; }
     if (t.dataset.evnota) { const e = evPorId(t.dataset.evnota); e.nota = t.value; guardar(); }
   });
   document.addEventListener('toggle', ev => { const d = ev.target; if (!d.dataset) return; if (d.dataset.hdet && d.open) S.hAbierto = d.dataset.hdet; if (d.dataset.pick) UI.pick = d.open ? d.dataset.pick : (UI.pick === d.dataset.pick ? null : UI.pick); }, true);
