@@ -1,5 +1,25 @@
 # Cambios
 
+## 1.3.1 · 22-11-2026
+
+### README
+
+- README rehecho con la estructura del resto de herramientas del autor:
+  - cabecera y pie animados;
+  - tabla `riskmanager-jr.yaml`;
+  - índice y secciones con icono;
+  - tabla de vistas;
+  - capturas en oscuro y en claro;
+  - mapa mental, arquitectura, novedades, calidad, seguridad, limitaciones y estructura;
+  - autor con su tarjeta y tabla de herramientas.
+- Todos los números salen de los datos y de las pruebas: 35 criterios en 6 marcos, 13 vistas, 65 iconos, 38 + 155 + 43 pruebas.
+- `scripts/readme-assets.mjs` genera en local la cabecera, el pie, los iconos de sección y las fichas, sin servicios externos. La animación de la cabecera se detiene con movimiento reducido.
+
+### Pruebas
+
+- La prueba e2e hace seis capturas en oscuro (encargo, pruebas, NubeCRM, hallazgos, entrevista y criterios).
+- Antes de cada captura se quitan los avisos flotantes y se vuelve arriba, para que no tapen la pantalla.
+
 ## 1.3.0 · 20-11-2026
 
 ### Preparar la entrevista

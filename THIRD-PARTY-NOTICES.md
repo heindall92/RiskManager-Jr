@@ -27,6 +27,11 @@ ACTION OF CONTRACT, NEGLIGENCE OR OTHER TORTIOUS ACTION, ARISING OUT OF
 OR IN CONNECTION WITH THE USE OR PERFORMANCE OF THIS SOFTWARE.
 ```
 
+## Solo en el README (`docs/assets/`)
+
+- **Iconos de sección y fichas**: trazados de Lucide 0.460.0 (ISC, aviso arriba) generados con `scripts/readme-assets.mjs`.
+- **Logotipos de JavaScript, HTML5, CSS, Node.js, GitHub Actions y Lucide** en la tabla `riskmanager-jr.yaml`: trazados de [Simple Icons](https://simpleicons.org) (CC0 1.0). Las marcas pertenecen a sus titulares y su uso aquí es solo descriptivo.
+
 ## Imágenes del hero
 
 - `src/assets/hero-cielo.webp` y `src/assets/hero-nube.webp`: aportadas por el autor para RiskManager-Jr, convertidas a WebP sin otros cambios que el recorte de la figura.
