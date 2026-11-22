@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.3.2 · 22-11-2026
+
+- La imagen principal del README va siempre en modo claro. Una comprobación nueva del e2e hace la captura con el sistema en oscuro y falla si la app no está en claro.
+- Captura de la portada rehecha con la versión actual y cifras del README al día: 156 comprobaciones e2e y 237 pruebas en total.
+
 ## 1.3.1 · 22-11-2026
 
 ### README
@@ -12,12 +17,11 @@
   - capturas en oscuro y en claro;
   - mapa mental, arquitectura, novedades, calidad, seguridad, limitaciones y estructura;
   - autor con su tarjeta y tabla de herramientas.
-- Todos los números salen de los datos y de las pruebas: 35 criterios en 6 marcos, 13 vistas, 65 iconos, 38 + 156 + 43 pruebas.
+- Todos los números salen de los datos y de las pruebas: 35 criterios en 6 marcos, 13 vistas, 65 iconos, 38 + 155 + 43 pruebas.
 - `scripts/readme-assets.mjs` genera en local la cabecera, el pie, los iconos de sección y las fichas, sin servicios externos. La animación de la cabecera se detiene con movimiento reducido.
 
 ### Pruebas
 
-- La imagen principal del README va siempre en claro: una prueba lo comprueba con el sistema en oscuro.
 - La prueba e2e hace seis capturas en oscuro (encargo, pruebas, NubeCRM, hallazgos, entrevista y criterios).
 - Antes de cada captura se quitan los avisos flotantes y se vuelve arriba, para que no tapen la pantalla.
 
