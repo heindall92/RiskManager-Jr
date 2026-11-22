@@ -73,6 +73,8 @@ async function hallazgo(page, crits, evs, control) {
   ok(!(await page.evaluate(() => document.querySelector('#dlg').open)), 'Escape cierra la bienvenida');
   await page.reload(); await page.waitForTimeout(300);
   ok(!(await page.evaluate(() => document.querySelector('#dlg').open)), 'al recargar ya no se vuelve a pedir el perfil');
+  // La imagen principal del README va siempre en claro, aunque el sistema esté en oscuro
+  ok(await page.evaluate(() => document.documentElement.dataset.theme === 'light' && getComputedStyle(document.body).backgroundColor !== 'rgb(0, 0, 0)' && matchMedia('(prefers-color-scheme: dark)').matches), 'la captura principal del README se hace en claro con el sistema en oscuro');
   await page.screenshot({ path: `${SHOTS}/desk-01-inicio.png` });
   // Hero: el cielo de fondo y la nube flotando, con imágenes incrustadas (sin red)
   ok(await page.evaluate(() => { const h = document.querySelector('.hx'), n = document.querySelector('.hx-nube'); const cs = getComputedStyle(n);
