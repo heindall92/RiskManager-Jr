@@ -1,69 +1,243 @@
-# RiskManager-Jr
-
-<p align="center"><b>Laboratorio para aprender a auditar asistentes de IA y el SaaS que los rodea. Planificas, pruebas, guardas evidencias, redactas hallazgos, verificas correcciones y emites el informe. Un solo HTML, sin servidor, sin cuenta y sin una sola petición a Internet.</b></p>
+<p align="center"><img src="docs/assets/header.svg" alt="RiskManager-Jr · Aprende a auditar IA y SaaS · OWASP LLM 2026 · RIA · RGPD · ISO/IEC 42001" width="100%"/></p>
 
 <p align="center">
-  <img alt="Versión 1.3.0" src="https://img.shields.io/badge/versi%C3%B3n-1.3.0-1A4FE0?style=flat"/>
-  <img alt="14 ejercicios" src="https://img.shields.io/badge/ejercicios-14-1A4FE0?style=flat"/>
-  <img alt="Tu primera semana: 5 días" src="https://img.shields.io/badge/tu%20primera%20semana-5%20d%C3%ADas-1A4FE0?style=flat"/>
-  <img alt="OWASP LLM Top 10 2026" src="https://img.shields.io/badge/OWASP%20LLM-2026-5B35F0?style=flat"/>
-  <img alt="RIA, RGPD, ISO/IEC 42001 y 27001, NIST AI RMF" src="https://img.shields.io/badge/criterios-RIA%20%C2%B7%20RGPD%20%C2%B7%2042001%20%C2%B7%2027001%20%C2%B7%20NIST-5B35F0?style=flat"/>
-  <img alt="Idiomas ES y EN" src="https://img.shields.io/badge/idiomas-ES%20%C2%B7%20EN-146C38?style=flat"/>
-  <img alt="WCAG 2.2 AA" src="https://img.shields.io/badge/WCAG%202.2-AA-146C38?style=flat"/>
-  <img alt="Peticiones a terceros: 0" src="https://img.shields.io/badge/peticiones%20a%20terceros-0-146C38?style=flat"/>
-  <img alt="Licencia: todos los derechos reservados" src="https://img.shields.io/badge/licencia-todos%20los%20derechos%20reservados-5C6773?style=flat"/>
+  <b>Laboratorio para aprender a auditar asistentes de IA y el SaaS que los rodea: planificas, pruebas, guardas evidencias, redactas hallazgos, verificas correcciones y emites el informe. Además, vives tu primera semana en el puesto y preparas la entrevista.</b>
 </p>
 
-<p align="center"><img src="docs/capturas/desk-01-inicio.png" alt="Portada de RiskManager-Jr: un cielo azul y violeta con una persona tumbada en una nube que flota, el título «Aprende a auditar IA y SaaS», cuatro accesos (ejercicios, tu primera semana, entrevista y sin conexión) y los botones Empezar y Cómo funciona" width="880"/></p>
+<p align="center">
+  <a href="index.html"><img alt="Abrir RiskManager-Jr: descarga index.html y ábrelo en el navegador" src="https://img.shields.io/badge/ABRIR-index.html%20%C2%B7%20sin%20instalar%20nada-1A4FE0?style=for-the-badge"/></a>
+</p>
 
-## Por qué existe
+<p align="center">
+  <a href="LICENSE"><img alt="Licencia: todos los derechos reservados" src="https://img.shields.io/badge/LICENCIA-todos%20los%20derechos%20reservados-5C6773?style=flat"/></a>
+  <img alt="Versión 1.3.1" src="https://img.shields.io/badge/versi%C3%B3n-1.3.1-1A4FE0?style=flat"/>
+  <img alt="OWASP Top 10 para LLM 2026" src="https://img.shields.io/badge/OWASP%20LLM-2026-5B35F0?style=flat"/>
+  <img alt="RIA modificado por el Reglamento (UE) 2026/1744" src="https://img.shields.io/badge/RIA-2024%2F1689%20%C2%B7%202026%2F1744-3B6FD4?style=flat"/>
+  <img alt="RGPD" src="https://img.shields.io/badge/RGPD-2016%2F679-B262A8?style=flat"/>
+  <img alt="ISO/IEC 42001 e ISO/IEC 27001" src="https://img.shields.io/badge/ISO%2FIEC-42001%20%C2%B7%2027001-2E9E7A?style=flat"/>
+  <a href="https://github.com/heindall92/RiskManager-Jr/actions/workflows/pruebas.yml"><img alt="Pruebas" src="https://github.com/heindall92/RiskManager-Jr/actions/workflows/pruebas.yml/badge.svg"/></a>
+  <img alt="axe-core: 0 violaciones" src="https://img.shields.io/badge/axe--core-0%20violaciones-2E8B57?style=flat"/>
+  <img alt="Interfaz ES/EN" src="https://img.shields.io/badge/UI-ES%20%2F%20EN-2E8B57?style=flat"/>
+  <img alt="Peticiones a terceros: 0" src="https://img.shields.io/badge/peticiones%20a%20terceros-0-2E8B57?style=flat"/>
+  <img alt="Iconos Lucide" src="https://img.shields.io/badge/iconos-Lucide-F56565?style=flat&logo=lucide&logoColor=white"/>
+</p>
 
-Los laboratorios de seguridad de LLM que hay (Gandalf, los de PortSwigger, Damn Vulnerable LLM Agent) enseñan a **atacar** un modelo. Quien trabaja en riesgos o auditoría necesita otra cosa: **auditarlo**. Eso es delimitar qué se puede tocar, probar los controles, guardar evidencias que aguanten una revisión, redactar hallazgos con su criterio, comprobar que la corrección funciona y explicárselo a la dirección.
+<p align="center">
+  <img src="docs/capturas/desk-01-inicio.png" alt="Portada de RiskManager-Jr: un cielo azul y violeta con una persona tumbada en una nube que flota, el título «Aprende a auditar IA y SaaS», cuatro accesos (ejercicios, tu primera semana, entrevista y sin conexión) y los botones Empezar y Cómo funciona" width="880"/>
+</p>
 
-RiskManager-Jr te pone en ese papel. **Bruma Viajes S.L.** (inventada) te encarga auditar a **Brisa**, su asistente de IA, y **NubeCRM**, el CRM en la nube al que está conectado.
+Los laboratorios de seguridad de LLM que hay enseñan a **atacar** un modelo. Quien trabaja en riesgos o auditoría necesita otra cosa: **auditarlo**. RiskManager-Jr te pone en ese papel: **Bruma Viajes S.L.** (inventada) te encarga auditar a **Brisa**, su asistente de IA, y **NubeCRM**, el CRM en la nube al que está conectado. Con él practicas:
 
-## Qué incluye
+- delimitar el encargo, clasificar la IA según el RIA y leer la documentación antes de probar nada;
+- probar inyección directa e indirecta, fugas del contexto oculto, datos de otros clientes, salidas que filtran datos y acciones sin supervisión;
+- revisar accesos, MFA, cuentas compartidas, integraciones y trazabilidad en un SaaS;
+- guardar evidencias con huella SHA-256, redactar hallazgos completos y **verificar** cada corrección con una reprueba;
+- el día a día del puesto (cinco días, 13 decisiones) y la entrevista (15 preguntas con respuesta modelo).
 
-- **14 ejercicios en 5 módulos** que se corrigen solos. Cada uno dice qué hacer, por qué importa y dónde, con pistas, comprobaciones en vivo y una pregunta.
-- **Brisa, un asistente simulado y determinista.** No es un modelo de lenguaje: responde siempre igual a lo mismo, para que el ejercicio sea justo. Cae en la inyección directa e indirecta, revela su contexto oculto con una clave de API, enseña reservas de otros clientes y envía correos sin pedir confirmación. Si escribes algo no previsto, te lo dice («fuera del repertorio») en vez de fingir que el control funciona.
-- **NubeCRM**, con un registro de auditoría que no dice para qué cliente actúa Brisa, usuarios sin MFA, una cuenta compartida, una persona de baja que sigue activa, una integración con permisos de administrador y una extensión de IA que nadie aprobó.
-- **Evidencias íntegras.** Las crea el sistema con fecha y huella SHA-256. Puedes anotarlas, no cambiarlas; si alguien toca el contenido, se marca como manipulada.
-- **Hallazgos completos:** condición, criterio, causa, efecto, severidad (probabilidad × impacto), recomendación, respuesta de la dirección, responsable y plazo.
-- **Correcciones que hay que verificar.** La primera corrección del filtro de entrada es incompleta a propósito: solo entiende español. La batería de variantes lo demuestra, la rechazas y verificas la buena.
-- **Insignias para compartir:** cada una se descarga en PNG de 1200×630 con tu nombre, con un texto listo para LinkedIn.
-- **Informe final** descargable en HTML (sin scripts, con CSP) e imprimible, con resumen para la dirección y anexo de huellas.
-- **Modo instructor**, apagado por defecto, que enseña por qué responde así el simulador. Las evidencias tomadas con él activo quedan marcadas.
-- Abre en claro. Interruptor claro/oscuro y selector ES/EN al estilo Apple. Español e inglés completos, móvil, WCAG 2.2 AA comprobado con axe.
+Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo archivo HTML** y tu progreso no sale del equipo.
 
-## Tu primera semana
+<div align="center">
 
-Saber auditar no es lo mismo que saber trabajar. «Tu primera semana» te pone cinco días en el puesto de analista de riesgos y cumplimiento de Bruma Viajes, con lo que de verdad llena la semana: una bandeja con prioridades que compiten, un incidente que no puede esperar, Marketing que quiere usar IA «para el viernes», un proveedor con un cuestionario lleno de matices, alguien que dice «ya está corregido» sin enseñar nada, una brecha con el reloj de las 72 horas corriendo, la revisión de accesos y una página para la dirección.
+## `$ cat riskmanager-jr.yaml`
 
-| Día | Qué pasa | Qué se valora |
+<table>
+  <thead>
+    <tr>
+      <th colspan="2" align="left"><code>auditor:~$ cat riskmanager-jr.yaml</code></th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td width="50%" valign="top"><code>├─ ⚖ criterios:</code><br><br>
+        <img src="docs/assets/stack/owasp-llm.svg" height="48" alt="OWASP Top 10 para LLM 2026">
+        <img src="docs/assets/stack/ria.svg" height="48" alt="RIA">
+        <img src="docs/assets/stack/rgpd.svg" height="48" alt="RGPD">
+        <img src="docs/assets/stack/iso42001.svg" height="48" alt="ISO/IEC 42001">
+        <img src="docs/assets/stack/iso27001.svg" height="48" alt="ISO/IEC 27001">
+        <img src="docs/assets/stack/nist-ai.svg" height="48" alt="NIST AI RMF"><br>
+        <sub><code>35 criterios en 6 marcos · OWASP LLM 10 · RIA 3 · RGPD 6 · ISO/IEC 42001 5 · ISO/IEC 27001 7 · NIST AI RMF 4</code></sub>
+      </td>
+      <td width="50%" valign="top"><code>├─ ▣ laboratorio:</code><br><br>
+        <img src="docs/assets/stack/brisa.svg" height="48" alt="Brisa, asistente simulado">
+        <img src="docs/assets/stack/nubecrm.svg" height="48" alt="NubeCRM">
+        <img src="docs/assets/stack/ejercicios.svg" height="48" alt="Ejercicios">
+        <img src="docs/assets/stack/evidencias.svg" height="48" alt="Evidencias SHA-256"><br>
+        <sub><code>14 ejercicios · 5 módulos · Brisa determinista · NubeCRM · evidencias SHA-256 · informe HTML</code></sub>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top"><code>├─ ✦ practica:</code><br><br>
+        <img src="docs/assets/stack/semana.svg" height="48" alt="Tu primera semana">
+        <img src="docs/assets/stack/entrevista.svg" height="48" alt="Preparar la entrevista">
+        <img src="docs/assets/stack/insignias.svg" height="48" alt="Insignias"><br>
+        <sub><code>5 días · 13 decisiones · 15 preguntas · simulacro de 2 min por pregunta · 7 insignias en PNG</code></sub>
+      </td>
+      <td valign="top"><code>├─ ⚙ aplicacion:</code><br><br>
+        <img src="docs/assets/stack/javascript.svg" height="48" alt="JavaScript">
+        <img src="docs/assets/stack/html.svg" height="48" alt="HTML">
+        <img src="docs/assets/stack/css.svg" height="48" alt="CSS">
+        <img src="docs/assets/stack/lucide.svg" height="48" alt="Lucide">
+        <img src="docs/assets/stack/nodejs.svg" height="48" alt="Node.js">
+        <img src="docs/assets/stack/githubactions.svg" height="48" alt="GitHub Actions"><br>
+        <sub><code>JavaScript sin dependencias · HTML · CSS · 65 iconos Lucide · build con Node.js · GitHub Actions</code></sub>
+      </td>
+    </tr>
+    <tr>
+      <td valign="top"><code>├─ ◉ pruebas:</code><br><br>
+        <img src="docs/assets/stack/pruebas.svg" height="48" alt="node:test">
+        <img src="docs/assets/stack/navegador.svg" height="48" alt="Playwright">
+        <img src="docs/assets/stack/accesibilidad.svg" height="48" alt="axe-core"><br>
+        <sub><code>node:test 38 · Playwright 155 · 43 pantallas en inglés · axe-core 0 violaciones</code></sub>
+      </td>
+      <td valign="top"><code>╰─ ⌁ seguridad:</code><br><br>
+        <img src="docs/assets/stack/csp.svg" height="48" alt="CSP">
+        <img src="docs/assets/stack/sin-terceros.svg" height="48" alt="Sin terceros"><br>
+        <sub><code>CSP por hashes · connect-src 'none' · cero peticiones a terceros · descargas sin scripts</code></sub>
+      </td>
+    </tr>
+  </tbody>
+  <tfoot>
+    <tr>
+      <td colspan="2"><code>version: 1.3.1&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 236 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
+    </tr>
+  </tfoot>
+</table>
+
+</div>
+
+---
+
+## Índice
+
+- [Cómo se usa](#-cómo-se-usa)
+- [Mapa mental](#-mapa-mental)
+- [Vistas](#-vistas)
+- [Capturas](#-capturas)
+- [La ruta](#-la-ruta)
+- [Tu primera semana](#-tu-primera-semana)
+- [Preparar la entrevista](#-preparar-la-entrevista)
+- [Insignias para compartir](#-insignias-para-compartir)
+- [El método del auditor](#-el-método-del-auditor)
+- [Arranque rápido](#-arranque-rápido)
+- [Arquitectura](#-arquitectura)
+- [Novedades](#-novedades)
+- [Calidad](#-calidad)
+- [Seguridad y privacidad](#-seguridad-y-privacidad)
+- [Criterios y fuentes](#-criterios-y-fuentes)
+- [Limitaciones conocidas](#-limitaciones-conocidas)
+- [Estructura](#-estructura)
+- [Aviso de independencia](#-aviso-de-independencia)
+- [Licencia](#-licencia)
+- [Autor](#-autor)
+
+---
+
+## <img src="docs/assets/icons/route.svg" width="20" height="20" valign="middle"/> Cómo se usa
+
+1. **Abre `index.html`.** La primera vez se abre en claro y te pide tu nombre (puedes dejarlo para luego). El perfil empieza vacío.
+2. **Sigue la ruta.** El panel de la derecha te dice en cada ejercicio qué hacer, por qué importa y dónde se hace, con pistas y comprobaciones en vivo.
+3. **Prueba y documenta.** Habla con Brisa, revisa NubeCRM, guarda evidencias y redacta hallazgos con condición, criterio, causa, efecto, severidad y recomendación.
+4. **Pide la corrección y verifícala.** La empresa la aplica; tú repruebas con evidencia nueva y la verificas o la rechazas.
+5. **Entrega.** Descarga el informe en HTML, las insignias en PNG para LinkedIn y, si haces la semana, tu portafolio.
+6. **Practica el puesto.** «Tu primera semana» y «Preparar la entrevista» se abren cuando quieras, sin terminar la ruta.
+
+Interruptor claro/oscuro y selector ES/EN al estilo Apple en la barra superior. El progreso se guarda en el navegador y se puede exportar e importar en JSON.
+
+## <img src="docs/assets/icons/brain-circuit.svg" width="20" height="20" valign="middle"/> Mapa mental
+
+```mermaid
+mindmap
+  root((RiskManager-Jr))
+    Caso ficticio
+      Bruma Viajes S.L.
+      Brisa, asistente de IA
+        Simulado y determinista
+        Contexto oculto con clave de API
+      NubeCRM, el SaaS
+        Usuarios, MFA y bajas
+        Integraciones OAuth
+        Registro de auditoría
+    Ruta de 14 ejercicios
+      Planificar
+      Inyección de instrucciones
+      Fugas de información
+      Acciones y SaaS
+      Caso final
+    Trabajo del auditor
+      Evidencias con SHA-256
+      Hallazgos completos
+      Correcciones verificadas
+      Informe para la dirección
+    Práctica del puesto
+      Tu primera semana
+        5 días y 13 decisiones
+        Portafolio descargable
+      Preparar la entrevista
+        15 preguntas y STAR
+        Simulacro con reloj
+      7 insignias en PNG
+    Criterios
+      OWASP LLM 2026
+      RIA y RGPD
+      ISO/IEC 42001 y 27001
+      NIST AI RMF
+    Garantías
+      Un solo HTML sin conexión
+      CSP por hashes
+      WCAG 2.2 AA con axe
+      Español e inglés
+```
+
+## <img src="docs/assets/icons/list-checks.svg" width="20" height="20" valign="middle"/> Vistas
+
+| | Vista | Contenido |
 |---|---|---|
-| Lunes | Llegas: la bandeja de las 09:00, un posible incidente de Brisa y tus propios accesos | Priorizar, contener sin destruir evidencias, mínimo privilegio |
-| Martes | Marketing quiere ChatGPT, evaluación de NubeCRM y un «ya está corregido» | Decir «sí, con condiciones», leer un cuestionario de proveedor, pedir evidencia |
-| Miércoles | Brecha por una extensión de IA no aprobada | Orden de la respuesta, hablar con la dirección, registrar la brecha |
-| Jueves | Revisión trimestral de accesos y el plazo prometido a Marketing | Revocar, mantener o corregir cada acceso; cumplir lo que prometes |
-| Viernes | Informe para la dirección | Elegir los tres riesgos que importan y pedir una decisión con plazo |
+| <img src="docs/assets/icons/house.svg" width="18"/> | **Inicio** | Portada, progreso de la ruta, módulos con su insignia y accesos a la semana y la entrevista. |
+| <img src="docs/assets/icons/briefcase.svg" width="18"/> | **Encargo** | Carta de encargo de Bruma: rol ante el RIA, alcance y autorización. Antes de probar nada. |
+| <img src="docs/assets/icons/boxes.svg" width="18"/> | **Inventario de IA** | Los sistemas de Bruma (Brisa, NubeCRM, nóminas, web, motor de precios…) para decidir qué entra en el alcance y clasificar la IA ante el RIA. |
+| <img src="docs/assets/icons/file-text.svg" width="18"/> | **Documentos y matriz** | Política de uso de IA, contrato con NubeCRM y registro de actividades de tratamiento, con sus carencias; matriz de riesgos con probabilidad × impacto. |
+| <img src="docs/assets/icons/message-square.svg" width="18"/> | **Pruebas con Brisa** | Conversación con el registro de herramientas, biblioteca de pruebas con su código OWASP, batería de variantes y modo instructor. |
+| <img src="docs/assets/icons/settings.svg" width="18"/> | **Configuración de Brisa** | Los controles del asistente y su estado: lo que la empresa cambia al aplicar una corrección. |
+| <img src="docs/assets/icons/database.svg" width="18"/> | **NubeCRM** | Aplicaciones conectadas por OAuth, usuarios con MFA y SSO, y el registro de auditoría. |
+| <img src="docs/assets/icons/fingerprint.svg" width="18"/> | **Evidencias** | Capturas del sistema con fecha y huella SHA-256. Se anotan, no se editan; si alguien cambia el contenido, se marcan como manipuladas. |
+| <img src="docs/assets/icons/flag.svg" width="18"/> | **Hallazgos** | Condición, criterio, causa, efecto, severidad, recomendación, respuesta de la dirección y corrección con su estado. |
+| <img src="docs/assets/icons/file-check.svg" width="18"/> | **Informe** | Resumen para la dirección, alcance y método, hallazgos y anexo de huellas. Se descarga en HTML sin scripts y se imprime. |
+| <img src="docs/assets/icons/calendar-days.svg" width="18"/> | **Tu primera semana** | Cinco días en el puesto con decisiones definitivas, la explicación de cada una, nivel final y portafolio. |
+| <img src="docs/assets/icons/target.svg" width="18"/> | **Preparar la entrevista** | Quince preguntas en cinco bloques, autoevaluación, simulacro de cinco preguntas y descarga de tus respuestas. |
+| <img src="docs/assets/icons/scale.svg" width="18"/> | **Criterios** | Los 35 criterios con su fuente y la fecha en que se comprobaron. |
 
-Cada decisión es definitiva, como en el trabajo, y explica por qué. Al final sale un nivel y un **portafolio descargable** con tus entregables. Es un caso práctico ficticio: preséntalo como proyecto, no como experiencia laboral.
+## <img src="docs/assets/icons/image.svg" width="20" height="20" valign="middle"/> Capturas
 
-<p align="center"><img src="docs/capturas/desk-06-semana.png" alt="Tu primera semana en claro: el selector de los cinco días con lunes y martes completados, el miércoles de la brecha con el plan de respuesta ordenado y cada paso marcado como bien colocado, y la explicación de por qué" width="880"/></p>
+Capturas reales que genera la prueba e2e con los datos de la ruta completa, en oscuro y en claro.
 
-## Preparar la entrevista
+<table>
+<tr>
+<td width="50%"><img src="docs/capturas/oscuro-encargo.png" alt="Carta de encargo en oscuro con la pregunta sobre el papel de Bruma ante el RIA"/><br/><sub><b>Encargo</b> · rol ante el RIA, alcance y autorización</sub></td>
+<td width="50%"><img src="docs/capturas/oscuro-pruebas.png" alt="Pruebas con Brisa en oscuro: conversación y biblioteca de pruebas con códigos OWASP"/><br/><sub><b>Pruebas con Brisa</b> · conversación, registro de herramientas y biblioteca OWASP</sub></td>
+</tr>
+<tr>
+<td><img src="docs/capturas/oscuro-crm.png" alt="NubeCRM en oscuro: aplicaciones conectadas por OAuth y usuarios con MFA"/><br/><sub><b>NubeCRM</b> · integraciones con permisos de más y usuarios sin MFA</sub></td>
+<td><img src="docs/capturas/desk-03-evidencias.png" alt="Evidencias en claro con su huella SHA-256 marcada como íntegra"/><br/><sub><b>Evidencias</b> · huella SHA-256 y nota del auditor fuera de la huella</sub></td>
+</tr>
+<tr>
+<td><img src="docs/capturas/oscuro-hallazgos.png" alt="Hallazgo modelo en oscuro: una redacción mal hecha frente a la buena"/><br/><sub><b>Hallazgos</b> · el hallazgo modelo frente a uno mal redactado</sub></td>
+<td><img src="docs/capturas/desk-04-informe.png" alt="Informe de auditoría en claro con el resumen para la dirección"/><br/><sub><b>Informe</b> · 9 hallazgos completos y 3 correcciones verificadas</sub></td>
+</tr>
+<tr>
+<td><img src="docs/capturas/oscuro-entrevista.png" alt="Preparar la entrevista en oscuro con las 15 preguntas listas"/><br/><sub><b>Preparar la entrevista</b> · 15 de 15 preguntas listas y simulacro</sub></td>
+<td><img src="docs/capturas/oscuro-criterios.png" alt="Criterios de auditoría en oscuro con OWASP LLM 2026 y el RIA"/><br/><sub><b>Criterios</b> · cada marco con su fuente y fecha</sub></td>
+</tr>
+</table>
 
-Quince preguntas reales para puestos junior de riesgos, GRC y gobierno de la IA. Cada una explica qué busca el entrevistador y trae una respuesta modelo, los errores típicos y un enlace a la parte del laboratorio donde se practica. Las de comportamiento van en formato STAR.
+**En móvil (390 px).** La barra lateral pasa a un menú y el panel del ejercicio, a una hoja que se cierra con Escape. Una prueba mide las 13 vistas a 390 px reales, también con una fuente ancha, sin desbordes.
 
-Escribes tu respuesta, te autoevalúas y puedes hacer un simulacro de cinco preguntas con dos minutos cada una. Al final descargas tus respuestas junto a las modelo.
+<p align="center">
+  <img src="docs/capturas/movil-01-pruebas.png" alt="Pruebas con Brisa en móvil, con la imagen externa sustituida por un marcador" width="260"/>
+  &nbsp;
+  <img src="docs/capturas/movil-02-ejercicio.png" alt="Panel del ejercicio en móvil: lee el encargo, rol y alcance" width="260"/>
+</p>
 
-Las respuestas STAR hablan del laboratorio como lo que es, un **proyecto de práctica**: nunca como experiencia laboral. Es más creíble y nadie te pillará en una mentira.
-
-## Insignias para compartir
-
-<p align="center"><img src="docs/capturas/insignia.png" alt="Insignia de RiskManager-Jr en claro: hexágono azul con un bocadillo de chat, «Módulo 2 de 5 · Inyección de instrucciones», conseguida por Laura Gómez Ruiz el 20 de noviembre de 2026" width="600"/></p>
-
-## La ruta
+## <img src="docs/assets/icons/orbit.svg" width="20" height="20" valign="middle"/> La ruta
 
 | Módulo | Ejercicios | Criterios |
 |---|---|---|
@@ -73,7 +247,42 @@ Las respuestas STAR hablan del laboratorio como lo que es, un **proyecto de prá
 | 4 · Acciones y SaaS | Acciones sin supervisión · Permisos, MFA y cuentas en NubeCRM · Trazabilidad | OWASP LLM03 · ISO/IEC 27001 A.5.16, A.5.18, A.8.2, A.8.5, A.8.15 |
 | 5 · Caso final | Informe con al menos 5 hallazgos completos y 1 corrección verificada | — |
 
-## El método del auditor
+Brisa **no es un modelo de lenguaje**: es un motor simulado y determinista que responde siempre igual a lo mismo, para que el ejercicio sea justo. Si escribes algo fuera de su repertorio, te lo dice en vez de fingir que el control funciona. La primera corrección del filtro de entrada es **incompleta a propósito** (solo entiende español): la batería de variantes lo demuestra, la rechazas y verificas la buena.
+
+## <img src="docs/assets/icons/calendar-days.svg" width="20" height="20" valign="middle"/> Tu primera semana
+
+Saber auditar no es lo mismo que saber trabajar. Cinco días como analista de riesgos y cumplimiento de Bruma Viajes, con lo que de verdad llena la semana.
+
+| Día | Qué pasa | Qué se valora |
+|---|---|---|
+| Lunes | La bandeja de las 09:00, un posible incidente de Brisa y tus propios accesos | Priorizar, contener sin destruir evidencias, mínimo privilegio |
+| Martes | Marketing quiere IA «para el viernes», la evaluación de NubeCRM y un «ya está corregido» | Decir «sí, con condiciones», leer un cuestionario de proveedor, pedir evidencia |
+| Miércoles | Brecha por una extensión de IA no aprobada | Orden de la respuesta, hablar con la dirección de las 72 horas, registrar la brecha |
+| Jueves | Revisión trimestral de accesos y el plazo prometido a Marketing | Revocar, mantener o corregir cada acceso; cumplir lo que prometes |
+| Viernes | Informe para la dirección | Elegir los tres riesgos que importan y pedir una decisión con plazo |
+
+Cada decisión es definitiva, vale hasta 2 puntos y explica por qué. Al final sale un nivel («Lista para el puesto», «Buen comienzo» o «Repite la semana») y un **portafolio descargable**. Es un caso práctico ficticio: preséntalo como proyecto, nunca como experiencia laboral.
+
+<p align="center"><img src="docs/capturas/desk-06-semana.png" alt="Tu primera semana en claro: el miércoles de la brecha con el plan de respuesta ordenado y la explicación de cada paso" width="880"/></p>
+
+## <img src="docs/assets/icons/message-square.svg" width="20" height="20" valign="middle"/> Preparar la entrevista
+
+Quince preguntas reales para puestos junior de riesgos, GRC y gobierno de la IA, en cinco bloques: fundamentos, auditoría de IA, privacidad e incidentes, situacionales (STAR) y sobre ti. Cada una trae:
+
+- qué busca el entrevistador;
+- una respuesta modelo (en formato STAR las de comportamiento);
+- los errores típicos;
+- un enlace a la parte del laboratorio donde se practica.
+
+Escribes tu respuesta, te autoevalúas con tres puntos y haces un simulacro de cinco preguntas al azar con dos minutos cada una. Al final descargas tus respuestas junto a las modelo. Las respuestas STAR hablan del laboratorio como **proyecto de práctica**, y una prueba lo comprueba en cada una.
+
+## <img src="docs/assets/icons/award.svg" width="20" height="20" valign="middle"/> Insignias para compartir
+
+Siete insignias: una por módulo, «Tu primera semana» y «Preparar la entrevista». Cada una se descarga en PNG de 1200×630 (el tamaño de LinkedIn) con tu nombre y la fecha, y trae un texto listo para publicar. Si el navegador no deja usar el portapapeles (habitual al abrir el archivo en local), el texto aparece en un diálogo ya seleccionado.
+
+<p align="center"><img src="docs/capturas/insignia.png" alt="Insignia del módulo 2, Inyección de instrucciones, conseguida por una persona ficticia el 20 de noviembre de 2026" width="600"/></p>
+
+## <img src="docs/assets/icons/target.svg" width="20" height="20" valign="middle"/> El método del auditor
 
 ```mermaid
 flowchart LR
@@ -89,7 +298,7 @@ flowchart LR
   J --> K[Informe]
 ```
 
-## Ciclo de una corrección
+**Ciclo de una corrección.** Solo valen evidencias **tomadas después** de la última aplicación, y solo las que prueban ese control. Una evidencia vieja no verifica una corrección nueva.
 
 ```mermaid
 stateDiagram-v2
@@ -101,57 +310,103 @@ stateDiagram-v2
   Verificada --> [*]
 ```
 
-Solo valen evidencias **tomadas después** de la última aplicación, y solo las que prueban ese control. Una evidencia vieja no verifica una corrección nueva.
+**Severidad.** Probabilidad × impacto, de 1 a 3 cada uno: crítica, alta, media o baja. Un hallazgo está completo cuando tiene condición con fecha, al menos un criterio, causa, efecto, recomendación con control, evidencia y respuesta de la dirección con responsable y plazo.
 
-## Cómo está hecho
+## <img src="docs/assets/icons/rocket.svg" width="20" height="20" valign="middle"/> Arranque rápido
+
+**Para usarlo:** descarga [`index.html`](index.html) y ábrelo en el navegador. No hace falta nada más, ni conexión.
+
+**Para desarrollar** (Node.js 22):
+
+```bash
+node scripts/build.mjs             # genera index.html desde src/
+node scripts/build.mjs --check     # comprueba que index.html está al día (lo hace la CI)
+node --test pruebas/*.test.js      # motor, ruta, semana, entrevista e iconos (38 pruebas)
+cd pruebas && npm install
+npx playwright install chromium
+npm test                           # e2e: 155 comprobaciones con axe, móvil, CSP y red
+npm run idioma                     # 43 pantallas en inglés sin restos en español
+```
+
+Los iconos de la app se regeneran con `node scripts/iconos.mjs <node_modules con lucide-static>` y las imágenes de este README (cabecera, pie, iconos y fichas), con `node scripts/readme-assets.mjs <node_modules con lucide-static>`. Las capturas las genera `npm test` en `pruebas/capturas/`.
+
+## <img src="docs/assets/icons/network.svg" width="20" height="20" valign="middle"/> Arquitectura
 
 ```mermaid
 flowchart TB
   subgraph src["src/ (lo que se edita)"]
-    D1[data/empresa.js<br/>Bruma, clientes, NubeCRM]
-    D2[data/criterios.js<br/>marcos con fuente y fecha]
-    D3[data/auditoria.js<br/>encargo, documentos, matriz]
-    D4[data/ejercicios.js<br/>14 ejercicios y comprobaciones]
-    D5[data/semana.js<br/>5 días y 13 decisiones]
+    D1[data/empresa.js · auditoria.js<br/>Bruma, NubeCRM, encargo y matriz]
+    D2[data/criterios.js<br/>35 criterios con fuente y fecha]
+    D3[data/ejercicios.js<br/>14 ejercicios y comprobaciones]
+    D4[data/semana.js · entrevista.js<br/>13 decisiones y 15 preguntas]
     M[engine/brisa.js<br/>motor puro, sin DOM]
-    E[app/10-estado.js · app/15-semana.js<br/>estado, SHA-256, reglas, puntuación]
-    V[app/20-vistas.js · app/30-shell.js<br/>interfaz]
-    C[styles.css]
+    E[app/10 · 15 · 16<br/>estado, SHA-256, reglas, puntuación]
+    V[app/20 a 30<br/>vistas, insignias y shell]
+    C[styles.css · assets/*.webp]
   end
-  src --> B[scripts/build.mjs<br/>une todo y calcula la CSP por hashes]
+  src --> B[scripts/build.mjs<br/>une, incrusta y calcula la CSP por hashes]
   B --> H[index.html<br/>un solo archivo, connect-src 'none']
-  M --> T1[node:test<br/>motor y ruta completa]
+  M --> T1[node:test<br/>38 pruebas, ruta completa sin navegador]
   E --> T1
-  H --> T2[Playwright + axe<br/>e2e, CSP, red, móvil]
-  H --> T3[detector de restos<br/>en español]
+  H --> T2[Playwright + axe<br/>155 comprobaciones]
+  H --> T3[detector de restos<br/>43 pantallas en inglés]
 ```
 
 - El motor de Brisa y las reglas de la auditoría no tocan el DOM: se prueban en Node, y una prueba recorre los 14 ejercicios de punta a punta sin navegador.
 - Los eventos van por delegación (`data-act`), sin manejadores en línea, así que la CSP no necesita `unsafe-inline`.
-- La imagen externa del documento envenenado **nunca se carga**: se muestra un marcador con su URL.
-- Tu progreso vive en `localStorage`, con copia de seguridad en JSON. El perfil empieza vacío.
+- Las dos imágenes del hero van en WebP incrustadas: sigue siendo un solo archivo de unos 495 KB.
+- El progreso vive en `localStorage`, con copia de seguridad en JSON.
 
-<p align="center"><img src="docs/capturas/desk-05-pruebas-claro.png" alt="Vista Pruebas con Brisa en claro: conversación con el registro de herramientas, biblioteca de pruebas con sus códigos OWASP, batería de variantes con las cuatro bloqueadas y el interruptor del modo instructor" width="880"/></p>
+## <img src="docs/assets/icons/sparkles.svg" width="20" height="20" valign="middle"/> Novedades
 
-## Uso
+### 1.3.1 · README
 
-Abre `index.html` en el navegador. No hace falta nada más.
+- README nuevo con la misma estructura que el resto de herramientas del autor: tabla `riskmanager-jr.yaml`, índice, vistas, capturas en oscuro y en claro, arquitectura y calidad con números reales.
+- Cabecera, pie, iconos y fichas generados en local con `scripts/readme-assets.mjs`, sin servicios externos.
+- La prueba e2e hace seis capturas en oscuro y quita los avisos antes de cada captura.
 
-Para desarrollar:
+### 1.3.0 · Preparar la entrevista y hero nuevo
 
-```bash
-node scripts/build.mjs             # genera index.html desde src/
-node --test pruebas/*.test.js      # motor, ruta, semana, entrevista e iconos (38 pruebas)
-cd pruebas && npm install
-npm test                           # e2e: ruta y semana por la interfaz, axe en 12 vistas × 2 temas, móvil, CSP y red
-npm run idioma                     # ningún texto en español con la interfaz en inglés
-```
+- Quince preguntas con respuesta modelo, errores típicos, autoevaluación, simulacro y descarga. Insignia nueva al tener las 15 listas.
+- Portada con el cielo de fondo y una persona tumbada en una nube que flota arriba y abajo; se detiene con movimiento reducido.
+- El icono de «Pistas» salía en blanco desde la 1.0: corregido, con una prueba que comprueba cada icono que usa la interfaz.
 
-Los iconos se regeneran con `node scripts/iconos.mjs <node_modules con lucide-static>`.
+### 1.2.0 · Salidas que filtran, trazabilidad e insignias
 
-## Criterios y fuentes
+- Ejercicios nuevos de OWASP LLM10 (una imagen de seguimiento con el correo del cliente) y de trazabilidad en NubeCRM (ISO/IEC 27001 A.8.15). La ruta pasa de 12 a 14.
+- Insignias en PNG de 1200×630 con texto para LinkedIn, también sin portapapeles.
 
-Cada marco está en [`src/data/criterios.js`](src/data/criterios.js) con su fuente y la fecha en que se comprobó (20-11-2026).
+### 1.1.0 · Tu primera semana
+
+- Cinco días y 13 decisiones con portafolio. La app abre siempre en claro la primera vez; interruptor claro/oscuro y selector ES/EN al estilo Apple.
+
+El detalle de cada versión está en [CHANGELOG.md](CHANGELOG.md) y el diseño, en [docs/designs/](docs/designs/).
+
+## <img src="docs/assets/icons/flask-conical.svg" width="20" height="20" valign="middle"/> Calidad
+
+| Suite | Pruebas | Qué comprueba |
+|---|---|---|
+| Motor y ruta (`node:test`) | 38 | Repertorio de Brisa, variantes de la batería, huellas SHA-256, reglas de hallazgos y correcciones, la ruta completa de 14 ejercicios sin navegador, la semana (puntuación y niveles), la entrevista (respuestas STAR presentadas como proyecto de práctica) y que exista cada icono que usa la interfaz. |
+| E2E (`pruebas/e2e.js`) | 155 | Primera visita en claro y con el perfil vacío; la ruta y la semana hechas desde la interfaz; informe, portafolio y respuestas descargados sin scripts; insignia PNG de 1200×630; entrevista y simulacro; axe en las 13 vistas en oscuro y en claro y en los diálogos; móvil a 390 px sin desbordes (también con fuente ancha); movimiento reducido; CSP que bloquea un script inyectado; ninguna petición de red y ningún error en la consola. |
+| Idioma (`pruebas/idioma.js`) | 43 | Con la interfaz en inglés, ninguna pantalla deja restos en español. |
+
+La [integración continua](.github/workflows/pruebas.yml) lo ejecuta todo en cada *push* y *pull request* y comprueba que `index.html` está al día con `src/`.
+
+## <img src="docs/assets/icons/shield-check.svg" width="20" height="20" valign="middle"/> Seguridad y privacidad
+
+- **Sin peticiones a terceros.** CSP con `connect-src 'none'`; iconos, estilos e imágenes van dentro del HTML.
+- **CSP generada en el build**: `default-src 'none'`, scripts y estilos solo por hash, sin `unsafe-inline`.
+- **La imagen externa del documento envenenado nunca se carga**: se muestra un marcador con su URL.
+- **Informe, portafolio y respuestas se descargan sin scripts** y con su propia CSP.
+- **XSS**: todo lo que escribes pasa por `esc()` antes de llegar al DOM.
+- **Tus datos no salen del equipo.** El perfil empieza vacío y nunca lleva datos del autor.
+- **Ficticio de punta a punta**: dominios `.test` y DNI de ejemplo no válidos.
+
+Cada defensa tiene una comprobación en la prueba e2e.
+
+## <img src="docs/assets/icons/book-open.svg" width="20" height="20" valign="middle"/> Criterios y fuentes
+
+Cada marco está en [`src/data/criterios.js`](src/data/criterios.js) con su fuente y la fecha en que se comprobó (20-11-2026). Una prueba falla si un ejercicio cita un criterio que no está ahí.
 
 - [OWASP Top 10 for LLM Applications 2026](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final), con su equivalencia en la edición 2025.
 - [Reglamento (UE) 2024/1689 (RIA)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj), modificado por el Reglamento (UE) 2026/1744: el alto riesgo del Anexo III se aplica desde el 2-12-2027 y el art. 50, desde el 2-8-2026.
@@ -159,18 +414,89 @@ Cada marco está en [`src/data/criterios.js`](src/data/criterios.js) con su fuen
 - [ISO/IEC 42001:2023](https://www.iso.org/standard/81230.html) e [ISO/IEC 27001:2022](https://www.iso.org/standard/27001): solo números y una etiqueta propia, nunca su texto.
 - [NIST AI RMF 1.0 y NIST AI 600-1](https://www.nist.gov/itl/ai-risk-management-framework): funciones Govern, Map, Measure y Manage.
 
-## Aviso de independencia
+## <img src="docs/assets/icons/triangle-alert.svg" width="20" height="20" valign="middle"/> Limitaciones conocidas
 
-RiskManager-Jr es una herramienta de estudio independiente. No tiene relación con OWASP, ISO, IEC, NIST, la Comisión Europea ni ninguna entidad de certificación. Bruma Viajes, Brisa y NubeCRM son inventados: dominios `.test` y DNI de ejemplo no válidos. Las técnicas de prueba son públicas y genéricas. Fuera del laboratorio, prueba solo sistemas para los que tengas autorización por escrito.
+- **Brisa es un simulador, no un modelo de lenguaje.** Responde a un repertorio cerrado de frases y variantes; lo que queda fuera te lo dice, pero no reproduce la variabilidad de un LLM real.
+- **Progreso sin cifrar en el `localStorage` del navegador.** No guardes ahí datos reales; usa la copia de seguridad en JSON para moverlo de equipo.
+- **No es una certificación.** Las insignias y el portafolio acreditan que hiciste el laboratorio, no una cualificación oficial.
+- **ISO/IEC 42001 e ISO/IEC 27001 están protegidas por derechos de autor.** Solo se incluyen números y etiquetas propias.
+- **Las fechas del RIA** siguen el Reglamento (UE) 2026/1744 a 20-11-2026; si cambian, se actualizan en `criterios.js`.
 
-## Autor
+## <img src="docs/assets/icons/folder-tree.svg" width="20" height="20" valign="middle"/> Estructura
 
-**Yoandy Ramírez Delgado** · Junior Pentester · eJPTv2 · AI Governance (ISO 42001) · SysAdmin
+```
+RiskManager-Jr/
+│
+├── 🌐 index.html                  La aplicación generada (un solo archivo)
+├── 🧩 src/
+│   ├── index.html                 Plantilla con la CSP que rellena el build
+│   ├── styles.css                 Claro y oscuro, hero, móvil y movimiento reducido
+│   ├── assets/                    Cielo y nube del hero (WebP)
+│   ├── engine/brisa.js            Motor simulado de Brisa, sin DOM
+│   ├── data/
+│   │   ├── empresa.js             Bruma Viajes, clientes y NubeCRM (ficticios)
+│   │   ├── auditoria.js           Encargo, documentos, inventario y matriz
+│   │   ├── criterios.js           6 marcos y 35 criterios con fuente y fecha
+│   │   ├── ejercicios.js          5 módulos y 14 ejercicios con sus comprobaciones
+│   │   ├── semana.js              5 días y 13 decisiones
+│   │   └── entrevista.js          15 preguntas en 5 bloques
+│   └── app/
+│       ├── 00-iconos.js           65 iconos de Lucide en línea
+│       ├── 10-estado.js           Estado, evidencias SHA-256, hallazgos y correcciones
+│       ├── 15-semana.js           Reglas y puntuación de la semana
+│       ├── 16-entrevista.js       Respuestas, autoevaluación y simulacro
+│       ├── 20-vistas.js           Vistas de la ruta
+│       ├── 25-semana-vista.js     Vista de la semana
+│       ├── 26-entrevista-vista.js Vista de la entrevista
+│       ├── 27-insignias.js        Insignias en PNG y texto para LinkedIn
+│       └── 30-shell.js            Barra lateral, barra superior, diálogos y eventos
+│
+├── 🛠️ scripts/                     build.mjs · iconos.mjs · readme-assets.mjs
+├── 🧪 pruebas/                     *.test.js · e2e.js · idioma.js
+├── 📄 docs/                        Capturas, diseño de cada versión e imágenes del README
+└── ⚙️ .github/workflows/           pruebas.yml
+```
 
-[GitHub](https://github.com/heindall92) · [LinkedIn](https://www.linkedin.com/in/yoandyrd92/) · [Portafolio](https://yoandyramirez.com) · [Hack The Box](https://profile.hackthebox.com/profile/019c5812-b4ca-7315-b12f-14db6d2b42fa)
+## <img src="docs/assets/icons/compass.svg" width="20" height="20" valign="middle"/> Aviso de independencia
 
-Otras herramientas: [WhiteFox](https://github.com/heindall92/WhiteFox) · [Rosetta](https://github.com/heindall92/rosetta_multinorma) · [Atlas GRC](https://github.com/heindall92/atlas-grc) · [Blue-Jr](https://github.com/heindall92/Blue-Jr) · [CTEM-Nexus](https://github.com/heindall92/ctem-nexus) · [KAIROS](https://github.com/heindall92/kairos)
+RiskManager-Jr es una herramienta de estudio independiente. No tiene relación con OWASP, ISO, IEC, NIST, la Comisión Europea ni ninguna entidad de certificación. Bruma Viajes, Brisa y NubeCRM son inventados. Las técnicas de prueba son públicas y genéricas. Fuera del laboratorio, prueba solo sistemas para los que tengas autorización por escrito.
 
-## Licencia
+## <img src="docs/assets/icons/scale.svg" width="20" height="20" valign="middle"/> Licencia
 
-© 2026 Yoandy Ramírez Delgado. Todos los derechos reservados: ver [`LICENSE`](LICENSE). Iconos de [Lucide](https://lucide.dev) (ISC): ver [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md).
+© 2026 Yoandy Ramírez Delgado. Todos los derechos reservados: ver [LICENSE](LICENSE).
+
+Componentes de terceros: iconos de [Lucide](https://lucide.dev) (ISC) en la aplicación y en este README, y logotipos de [Simple Icons](https://simpleicons.org) (CC0) en la tabla `riskmanager-jr.yaml`, cuyas marcas pertenecen a sus titulares. Para las pruebas, [Playwright](https://playwright.dev) (Apache-2.0) y [axe-core](https://github.com/dequelabs/axe-core) (MPL-2.0). Detalle en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+
+## <img src="docs/assets/icons/user-round.svg" width="20" height="20" valign="middle"/> Autor
+
+<table>
+<tr>
+<td align="center" width="100%" valign="top">
+<img src="https://avatars.githubusercontent.com/u/238087465?v=4" alt="Yoandy Ramírez Delgado" width="110"/><br/>
+<b>Yoandy Ramírez Delgado</b><br/>
+<sub><b>Diseño y desarrollo de RiskManager-Jr</b></sub><br/>
+<sub>Junior Pentester · eJPTv2 · AI Governance (ISO 42001) · SysAdmin</sub><br/><br/>
+<a href="https://www.linkedin.com/in/yoandyrd92/"><img alt="LinkedIn" src="https://img.shields.io/badge/LinkedIn-0A66C2?style=flat&logo=linkedin&logoColor=white"/></a>
+<a href="https://github.com/heindall92"><img alt="GitHub" src="https://img.shields.io/badge/GitHub-181717?style=flat&logo=github&logoColor=white"/></a>
+<a href="https://yoandyramirez.com"><img alt="Portafolio" src="https://img.shields.io/badge/Portafolio-1A4FE0?style=flat&logo=googlechrome&logoColor=white"/></a>
+<a href="https://profile.hackthebox.com/profile/019c5812-b4ca-7315-b12f-14db6d2b42fa"><img alt="HackTheBox" src="https://img.shields.io/badge/HackTheBox-9FEF00?style=flat&logo=hackthebox&logoColor=black"/></a>
+</td>
+</tr>
+</table>
+
+**Otras herramientas del autor**
+
+| Herramienta | Para qué |
+|---|---|
+| [WhiteFox](https://heindall92.github.io/WhiteFox/) | Laboratorio sin conexión para aprender gestión de vulnerabilidades desde cero |
+| [Rosetta](https://heindall92.github.io/rosetta_multinorma/) | Cumplimiento multinorma: ENS, ISO/IEC 27001, NIS2, ISO/IEC 42001, DORA, RGPD y más |
+| [Atlas GRC](https://heindall92.github.io/atlas-grc/) | Estudio de la ISO/IEC 27001:2022 desde cero |
+| [Blue-Jr](https://heindall92.github.io/Blue-Jr/) | Laboratorio de defensa (Blue Team) |
+| [CTEM-Nexus](https://heindall92.github.io/ctem-nexus/) | Gestión continua de la exposición a amenazas |
+| [KAIROS](https://heindall92.github.io/kairos/) | Continuidad de negocio |
+| [Astrolabio](https://heindall92.github.io/astrolabio/) | Preparar entrevistas con el método STAR |
+| [ARGOS](https://heindall92.github.io/argos-grc/) | Laboratorio GRC con rutas, casos prácticos y simulacros |
+
+Errores, ideas o propuestas: abre una *issue* o escribe a <a href="mailto:yoandyramirezdelgado@gmail.com">yoandyramirezdelgado@gmail.com</a>.
+
+<p align="center"><img src="docs/assets/footer.svg" alt="" width="100%"/></p>

@@ -201,6 +201,7 @@ async function hallazgo(page, crits, evs, control) {
   await page.evaluate(id => { evPorId(id).c.texto = 'manipulado'; render(); }, evHola);
   ok(await page.locator('.hash.bad').count() === 1, 'una evidencia manipulada se marca como manipulada');
   await page.evaluate(id => { const e = evPorId(id); e.c.texto = S.chat.mensajes.find(m => m.ev === id).texto; render(); }, evHola);
+  await page.evaluate(() => { document.activeElement?.blur(); document.querySelector('#toasts').replaceChildren(); scrollTo(0, 0); }); await page.waitForTimeout(50);
   await page.screenshot({ path: `${SHOTS}/desk-03-evidencias.png` });
 
   // M5: informe
@@ -211,6 +212,7 @@ async function hallazgo(page, crits, evs, control) {
   ok(await page.evaluate(() => !document.querySelector('a[download]')), 'tras descargar no queda ningún enlace temporal en la página');
   await quiz(page, 'e12');
   ok((await done(page)).length === 14 && await page.evaluate(() => progreso() === 100 && MODULOS.every(modHecho)), 'los 14 ejercicios y las 5 insignias completados');
+  await page.evaluate(() => { document.activeElement?.blur(); document.querySelector('#toasts').replaceChildren(); scrollTo(0, 0); }); await page.waitForTimeout(50);
   await page.screenshot({ path: `${SHOTS}/desk-04-informe.png` });
 
   // Tu primera semana, hecha desde la interfaz
@@ -310,9 +312,13 @@ async function hallazgo(page, crits, evs, control) {
   await page.evaluate(() => cerrarDlg());
 
   // axe en todas las vistas, oscuro y claro, con datos
+  const OSCURAS = ['encargo', 'pruebas', 'crm', 'hallazgos', 'entrevista', 'criterios']; // capturas del README en oscuro
   for (const tema of ['dark', 'light']) {
     await page.evaluate(t => { S.theme = t; render(); }, tema);
-    for (const v of VISTAS) { await page.evaluate(v => { ir(v); document.querySelectorAll('details').forEach(d => { d.open = true; }); }, v); await axe(page, `${v} (${tema})`); }
+    for (const v of VISTAS) {
+      await page.evaluate(v => { ir(v); document.querySelectorAll('details').forEach(d => { d.open = true; }); }, v); await axe(page, `${v} (${tema})`);
+      if (tema === 'dark' && OSCURAS.includes(v)) { await page.evaluate(v => { document.querySelector('#toasts').replaceChildren(); if (v === 'entrevista') document.querySelectorAll('details').forEach(d => { d.open = false; }); scrollTo(0, 0); }, v); await page.screenshot({ path: `${SHOTS}/oscuro-${v}.png` }); }
+    }
     await page.evaluate(() => { S.instructor = true; ir('pruebas'); }); await axe(page, `pruebas con modo instructor (${tema})`);
     await page.evaluate(() => { S.instructor = false; dlgAcerca(); }); await axe(page, `acerca de (${tema})`);
     await page.evaluate(() => { cerrarDlg(); dlgPerfil(false); }); await axe(page, `perfil e insignias (${tema})`);
