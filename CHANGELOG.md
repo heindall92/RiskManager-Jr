@@ -12,11 +12,12 @@
   - capturas en oscuro y en claro;
   - mapa mental, arquitectura, novedades, calidad, seguridad, limitaciones y estructura;
   - autor con su tarjeta y tabla de herramientas.
-- Todos los números salen de los datos y de las pruebas: 35 criterios en 6 marcos, 13 vistas, 65 iconos, 38 + 155 + 43 pruebas.
+- Todos los números salen de los datos y de las pruebas: 35 criterios en 6 marcos, 13 vistas, 65 iconos, 38 + 156 + 43 pruebas.
 - `scripts/readme-assets.mjs` genera en local la cabecera, el pie, los iconos de sección y las fichas, sin servicios externos. La animación de la cabecera se detiene con movimiento reducido.
 
 ### Pruebas
 
+- La imagen principal del README va siempre en claro: una prueba lo comprueba con el sistema en oscuro.
 - La prueba e2e hace seis capturas en oscuro (encargo, pruebas, NubeCRM, hallazgos, entrevista y criterios).
 - Antes de cada captura se quitan los avisos flotantes y se vuelve arriba, para que no tapen la pantalla.
 
