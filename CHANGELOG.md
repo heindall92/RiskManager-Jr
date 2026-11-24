@@ -1,5 +1,10 @@
 # Cambios
 
+## 1.3.2 · 22-11-2026
+
+- La imagen principal del README va siempre en modo claro. Una comprobación nueva del e2e hace la captura con el sistema en oscuro y falla si la app no está en claro.
+- Captura de la portada rehecha con la versión actual y cifras del README al día: 156 comprobaciones e2e y 237 pruebas en total.
+
 ## 1.3.1 · 22-11-2026
 
 ### README
