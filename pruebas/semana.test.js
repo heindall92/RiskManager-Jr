@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const ORDEN = ['data/empresa.js', 'data/criterios.js', 'data/auditoria.js', 'data/ejercicios.js', 'data/semana.js', 'engine/brisa.js', 'app/10-estado.js', 'app/15-semana.js'];
+const ORDEN = ['data/empresa.js', 'data/criterios.js', 'data/auditoria.js', 'data/ejercicios.js', 'data/semana.js', 'data/semana2.js', 'engine/brisa.js', 'app/10-estado.js', 'app/15-semana.js'];
 function lab() {
   const mem = {};
   const ctx = vm.createContext({ console, TextEncoder, localStorage: { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; } } });
@@ -13,9 +13,7 @@ function lab() {
 }
 /* Respuesta perfecta para cada tipo */
 const PERFECTA = `t => t.tipo === 'correo' ? t.op.findIndex(o => o.p === 2) : t.tipo === 'ordenar' ? t.correcto : t.tipo === 'casillas' ? t.items.filter(i => i.ok).map(i => i.id)
-  : t.tipo === 'tabla' ? Object.fromEntries(t.filas.map(f => [f.id, f.ok])) : t.id === 't9'
-  ? 'Miércoles a las 10:12 el DPD confirmó que TranscribeYa subió notas de llamadas de 230 clientes fuera de la UE. Se ha desinstalado y revocado su acceso.'
-  : 'El riesgo principal es la brecha de TranscribeYa con datos de 230 clientes. Pedimos que la dirección decida hoy la notificación a la autoridad y apruebe bloquear las extensiones no aprobadas antes del lunes.'`;
+  : t.tipo === 'tabla' ? Object.fromEntries(t.filas.map(f => [f.id, f.ok])) : tx(t.modelo)`;
 
 test('cinco días, trece tareas, ids únicos y datos bien formados en los dos idiomas', () => {
   const r = lab();

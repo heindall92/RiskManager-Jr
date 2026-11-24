@@ -45,10 +45,16 @@ async function restos(page) {
     actualizarProgreso(); render();
   });
   // La semana: un día sin responder y después todos respondidos (con explicaciones)
+  await page.evaluate(() => ir('semana2')); await mira('segunda semana cerrada');
   await page.evaluate(() => ir('semana')); await mira('semana (lunes sin responder)');
   await page.evaluate(() => { for (const t of tareasSemana()) { S.semana.borr[t.id] = t.tipo === 'correo' ? 1 : t.tipo === 'ordenar' ? t.items.map(i => i.id) : t.tipo === 'casillas' ? t.items.slice(0, t.max || 2).map(i => i.id)
       : t.tipo === 'tabla' ? Object.fromEntries(t.filas.map(f => [f.id, 'revisar'])) : 'On Wednesday at 10:12 we learned that 230 customers were affected; we disabled the tool and we need a decision today. ' + 'x'.repeat(t.min); responderSemana(t.id); } });
   for (let d = 0; d < 5; d++) { await page.evaluate(d => ACT.semDia(d), d); await mira('semana día ' + d); }
+  // La segunda semana: el lunes sin responder y después todo respondido con aciertos y fallos (explicaciones, criterios y ejemplo)
+  await page.evaluate(() => ir('semana2')); await mira('segunda semana (lunes sin responder)');
+  await page.evaluate(() => { const w = SEMANAS[1]; for (const t of tareasSemana(w)) { semEstado(w).borr[t.id] = t.tipo === 'correo' ? 0 : t.tipo === 'ordenar' ? t.items.map(i => i.id) : t.tipo === 'casillas' ? t.items.slice(2).map(i => i.id)
+      : t.tipo === 'tabla' ? Object.fromEntries(t.filas.map(f => [f.id, t.opciones[0][0]])) : tx(t.modelo); responderSemana(t.id); } });
+  for (let d = 0; d < 5; d++) { await page.evaluate(d => ACT.semDia(d), d); await mira('segunda semana día ' + d); }
   // Preparar la entrevista: todas las respuestas modelo abiertas, el simulacro y su resumen
   await page.evaluate(() => { ir('entrevista'); for (const q of ENTREVISTA) entEstado().ver[q.id] = true; render(); document.querySelectorAll('details').forEach(d => { d.open = true; }); }); await mira('entrevista');
   await page.evaluate(() => ACT.entSim()); await mira('simulacro');

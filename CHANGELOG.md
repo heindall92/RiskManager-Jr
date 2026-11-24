@@ -1,5 +1,42 @@
 # Cambios
 
+## 1.4.0 · 24-11-2026
+
+### Tu segunda semana: la auditoría de ISO/IEC 27001
+
+- Nueva semana de práctica, dos semanas después de la primera: la etapa 2 de la certificación de ISO/IEC 27001 con una auditora jefe de una entidad ficticia. Cinco días y 12 decisiones:
+  - **Lunes:** las fases de la certificación, la revisión de la Declaración de Aplicabilidad y la propuesta de antedatar la auditoría interna.
+  - **Martes:** el índice de evidencias, la muestra de altas y bajas y cómo preparar a los entrevistados.
+  - **Miércoles:** las copias de seguridad en la nube y el incidente de TranscribeYa ante la auditora.
+  - **Jueves:** clasificar los hallazgos (no conformidad mayor, menor u observación) y explicárselo a la dirección.
+  - **Viernes:** corrección frente a acción correctiva y el plan de la no conformidad mayor.
+- Se abre al terminar la primera semana y, una vez empezada, no se vuelve a cerrar.
+- Tiene su propia insignia en PNG (8 en total) y su portafolio en HTML.
+- Cada tarea cita sus cláusulas o controles de ISO/IEC 27001, solo con el número. Hay 10 criterios nuevos: 45 en total.
+- Las tareas de texto de las dos semanas enseñan una respuesta de ejemplo al responder.
+
+### Correcciones
+
+- La ayuda decía «Doce ejercicios» desde la 1.2: ahora cuenta los que hay.
+- Importar una copia manipulada con `__proto__` cambiaba el prototipo del estado. Ahora las copias y el estado guardado se sanean: sin claves de prototipo y con el tipo esperado en cada sección.
+- Una copia con una vista que no existe dejaba la app en blanco: ahora abre Inicio.
+- Los desplegables de las tablas de decisión cortaban la opción elegida. En móvil, cada fila se apila con el desplegable a lo ancho.
+- La captura de la primera semana del README salía partida por las barras laterales y con avisos encima.
+
+### Hoja de ruta
+
+- Nuevo `ROADMAP.md` con:
+  - las reglas para dar una versión por terminada;
+  - las siguientes versiones con sus criterios de aceptación;
+  - las mejoras y correcciones pendientes;
+  - las integraciones propuestas con Rosetta, Atlas GRC, Astrolabio, ARGOS, KAIROS y WhiteFox.
+
+### Calidad
+
+- 47 pruebas con `node:test` (9 nuevas de la segunda semana y del saneado de copias), 175 comprobaciones e2e (la segunda semana por la interfaz, con axe) y 50 pantallas revisadas en inglés.
+- La prueba e2e comprueba que recorre todas las vistas de la app.
+- La comprobación de los desplegables falla sin el arreglo y pasa con él.
+
 ## 1.3.2 · 22-11-2026
 
 - La imagen principal del README va siempre en modo claro. Una comprobación nueva del e2e hace la captura con el sistema en oscuro y falla si la app no está en claro.

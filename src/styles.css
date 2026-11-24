@@ -452,6 +452,16 @@ details > summary { cursor: pointer; }
 .ib.sm { width: 32px; height: 32px; }
 .ib:disabled { opacity: .35; cursor: default; }
 .tarea .tbl-wrap { border: 1px solid var(--color-hairline); border-radius: var(--radius-card); }
+.tarea .tbl .sel { min-width: 17.5em; }
+@media (max-width: 859px) {
+  /* En móvil cada fila de decisión se apila: el texto arriba y el desplegable debajo, a lo ancho y sin cortar la opción */
+  .tarea .tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tarea .tbl tr { display: grid; border-top: 1px solid var(--color-hairline); }
+  .tarea .tbl tbody tr:first-child { border-top: 0; }
+  .tarea .tbl th, .tarea .tbl td { display: block; border-top: 0; }
+  .tarea .tbl .sel { min-width: 0; }
+  .tarea .tbl td { padding-top: 0; }
+}
 .tbl tr.r-ok th { box-shadow: inset 3px 0 var(--color-ok); }
 .tbl tr.r-ko th { box-shadow: inset 3px 0 var(--color-critica); }
 .rub { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
@@ -460,6 +470,15 @@ details > summary { cursor: pointer; }
 .rub li.ko .i { color: var(--color-critica); }
 .fb { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--radius-card); background: color-mix(in srgb, var(--color-accent) 9%, var(--color-surface)); font-size: 14px; }
 .fb .i { color: var(--color-accent); margin-top: 2px; }
+.modelo { padding: 12px 14px; border-radius: var(--radius-card); border: 1px dashed var(--color-hairline-strong); font-size: 14px; }
+.modelo .eyebrow { margin: 0 0 4px; }
+.modelo p:last-child { margin: 0; }
+.crit { display: flex; gap: 8px; align-items: flex-start; margin: 0; }
+.crit .i { flex: none; margin-top: 2px; }
+.sem-lock { display: flex; gap: 16px; align-items: flex-start; }
+.sem-lock > div { display: grid; gap: 8px; justify-items: start; }
+.sem-lock .btn { white-space: normal; text-align: left; }
+.lockline { display: flex; gap: 8px; align-items: center; margin: 0; }
 
 /* ---------- Panel del ejercicio ---------- */
 .drawer { position: sticky; top: 0; height: 100dvh; padding: 12px 12px 12px 0; display: flex; }
