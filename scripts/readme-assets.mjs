@@ -19,7 +19,7 @@ const escribir = (rel, txt) => { const f = new URL(rel, RAIZ); fs.mkdirSync(new 
 const AZUL = '#4F7BFF';
 const SECCIONES = ['route', 'brain-circuit', 'list-checks', 'image', 'rocket', 'network', 'target', 'sparkles', 'flask-conical', 'shield-check',
   'telescope', 'triangle-alert', 'folder-tree', 'scale', 'user-round', 'compass', 'calendar-days', 'message-square', 'award', 'orbit', 'book-open',
-  'house', 'clipboard-check', 'briefcase', 'boxes', 'file-text', 'settings', 'database', 'fingerprint', 'flag', 'file-check', 'globe', 'git-branch'];
+  'house', 'clipboard-check', 'landmark', 'briefcase', 'boxes', 'file-text', 'settings', 'database', 'fingerprint', 'flag', 'file-check', 'globe', 'git-branch'];
 for (const n of SECCIONES) escribir(`icons/${n}.svg`, `<!-- Lucide ${ver} (ISC) -->\n<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="${AZUL}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">${lucide(n)}</svg>\n`);
 
 /* Fichas de la tabla: mismo formato que las del resto de herramientas del autor (256 px, fondo #242938) */
@@ -41,6 +41,7 @@ conIcono('ejercicios', 'list-checks', '#4F7BFF');
 conIcono('evidencias', 'fingerprint', '#3DBE95');
 conIcono('semana', 'calendar-days', '#F0894A');
 conIcono('auditoria', 'clipboard-check', '#2E9E7A');
+conIcono('ria-semana', 'landmark', '#5B8DEF');
 conIcono('entrevista', 'message-square', '#B48CFF');
 conIcono('insignias', 'award', '#F2C94C');
 
@@ -63,4 +64,4 @@ escribir('footer.svg', `<svg xmlns="http://www.w3.org/2000/svg" width="1200" hei
 ${ESTRELLAS.replace(/cy="(\d+)"/g, (m, y) => `cy="${70 + (+y % 40)}"`)}
 </svg>
 `);
-console.log(`${SECCIONES.length} iconos de sección, 14 fichas, cabecera y pie (Lucide ${ver})`);
+console.log(`${SECCIONES.length} iconos de sección, 15 fichas, cabecera y pie (Lucide ${ver})`);

@@ -36,6 +36,7 @@ function tarjetaTarea(t, i) {
 }
 const LEAD_SEM = {
   semana: { es: 'Cinco días como analista de riesgos y cumplimiento en Bruma Viajes: bandeja de correo, proveedores, una brecha, la revisión de accesos y el informe del viernes. Cada decisión es definitiva, como en el trabajo real, y te explica por qué.', en: 'Five days as risk and compliance analyst at Bruma Viajes: inbox, suppliers, a breach, the access review and Friday\'s report. Every decision is final, as in a real job, and explains why.' },
+  semana3: { es: 'Un mes después de la auditoría, la dirección te encarga preparar a Bruma para el Reglamento de IA: clasificar sus sistemas, cumplir ya la transparencia y la alfabetización, frenar lo prohibido y preparar el alto riesgo que llega el 2-12-2027. Cada decisión es definitiva y te explica por qué.', en: 'A month after the audit, management asks you to get Bruma ready for the AI Act: classify its systems, meet transparency and literacy now, stop what is prohibited and prepare for the high risk arriving on 2-12-2027. Every decision is final and explains why.' },
   semana2: { es: 'Dos semanas después, Bruma pasa la auditoría de certificación de ISO/IEC 27001: revisar la Declaración de Aplicabilidad, preparar las evidencias, atender a la auditora, clasificar sus hallazgos y escribir el plan de acciones correctivas. Cada decisión es definitiva y te explica por qué.', en: 'Two weeks later, Bruma goes through its ISO/IEC 27001 certification audit: review the Statement of Applicability, prepare the evidence, deal with the auditor, grade her findings and write the corrective action plan. Every decision is final and explains why.' }
 };
 function V_semanaDe(w) {
@@ -44,7 +45,7 @@ function V_semanaDe(w) {
     const prev = SEMANAS[w.n - 2], hechas = Object.keys(semEstado(prev).resp).length;
     return `${cabecera}<section class="card sem-lock" aria-labelledby="h-seml"><span class="t-ic" aria-hidden="true">${ic('lock')}</span><div>
       <h2 id="h-seml" class="h3">${LG(`Se abre al terminar ${tx(prev.nombre).toLowerCase()}`, `Unlocks when you finish ${tx(prev.nombre).toLowerCase()}`)}</h2>
-      <p class="muted">${LG(`En la historia pasa dos semanas después. Llevas ${hechas} de ${tareasSemana(prev).length} tareas.`, `In the story it happens two weeks later. You have done ${hechas} of ${tareasSemana(prev).length} tasks.`)}</p>
+      <p class="muted">${LG(`En la historia pasa ${w.despues.es}. Llevas ${hechas} de ${tareasSemana(prev).length} tareas.`, `In the story it happens ${w.despues.en}. You have done ${hechas} of ${tareasSemana(prev).length} tasks.`)}</p>
       <button class="btn primary" data-act="nav" data-arg="${prev.id}">${ic(prev.icon)}${LG('Ir a', 'Go to')} ${esc(tx(prev.nombre).toLowerCase())}</button></div></section>`;
   }
   const st = semEstado(w), v = verDia(), d = w.dias[v], hechas = Object.keys(st.resp).length, total = tareasSemana(w).length;
@@ -69,6 +70,7 @@ function V_semanaDe(w) {
 }
 function V_semana() { return V_semanaDe(SEMANAS[0]); }
 function V_semana2() { return V_semanaDe(SEMANAS[1]); }
+function V_semana3() { return V_semanaDe(SEMANAS[2]); }
 
 /* Modo repaso: lo correcto de cada tarea, por qué y su criterio, sin volver a jugar */
 function respCorrecta(t) {

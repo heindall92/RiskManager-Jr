@@ -7,11 +7,21 @@ const SEMANAS = [
     porta: { es: 'Mi primera semana como analista de riesgos y cumplimiento', en: 'My first week as risk and compliance analyst' } },
   { id: 'semana2', n: 2, est: 'semana2', dias: SEMANA2, icon: 'clipboard', archivo: 'mi-segunda-semana',
     nombre: { es: 'Tu segunda semana', en: 'Your second week' }, sub: { es: 'La auditoría de ISO/IEC 27001', en: 'The ISO/IEC 27001 audit' },
+    despues: { es: 'dos semanas después', en: 'two weeks later' },
     porta: { es: 'Mi segunda semana: la auditoría de certificación de ISO/IEC 27001', en: 'My second week: the ISO/IEC 27001 certification audit' },
     niveles: {
       listo: { es: 'Has preparado la auditoría con honestidad, sabes qué evidencia vale, cómo hablar con la auditora y cómo cerrar una no conformidad: lo que se espera de quien acompaña una certificación.', en: 'You prepared the audit honestly, you know which evidence is valid, how to talk to the auditor and how to close a nonconformity: what is expected of someone supporting a certification.' },
       bien: { es: 'Vas bien. Repasa las tareas en las que perdiste puntos, sobre todo la clasificación de los hallazgos y la acción correctiva, y repite la semana.', en: 'You are on track. Review the tasks where you lost points, especially grading the findings and the corrective action, and repeat the week.' },
       repite: { es: 'Varias decisiones habrían puesto en riesgo el certificado o la confianza de la auditora. Usa el modo repaso con calma y vuelve a empezar: para eso está el laboratorio.', en: 'Several decisions would have put the certificate or the auditor\'s trust at risk. Use review mode calmly and start again: that is what the lab is for.' }
+    } },
+  { id: 'semana3', n: 3, est: 'semana3', dias: SEMANA3, icon: 'landmark', archivo: 'mi-tercera-semana',
+    nombre: { es: 'Tu tercera semana', en: 'Your third week' }, sub: { es: 'Preparar el Reglamento de IA', en: 'Getting ready for the AI Act' },
+    despues: { es: 'un mes después de la auditoría', en: 'a month after the audit' },
+    porta: { es: 'Mi tercera semana: preparar una empresa para el Reglamento de IA', en: 'My third week: getting a company ready for the AI Act' },
+    niveles: {
+      listo: { es: 'Sabes qué del RIA se aplica ya y qué llega en 2027, distingues lo prohibido de lo que solo pide transparencia y dejas las decisiones por escrito: lo que se espera de quien lleva el gobierno de la IA.', en: 'You know which parts of the AI Act already apply and what arrives in 2027, you tell the prohibited from what only needs transparency and you put decisions in writing: what is expected of someone running AI governance.' },
+      bien: { es: 'Vas bien. Repasa las tareas en las que perdiste puntos, sobre todo la clasificación de los sistemas y las obligaciones del responsable del despliegue, y repite la semana.', en: 'You are on track. Review the tasks where you lost points, especially classifying the systems and the deployer\'s obligations, and repeat the week.' },
+      repite: { es: 'Varias decisiones habrían dejado a Bruma con una práctica prohibida o sin cumplir lo que ya se aplica. Usa el modo repaso con calma y vuelve a empezar.', en: 'Several decisions would have left Bruma with a prohibited practice or failing what already applies. Use review mode calmly and start again.' }
     } }
 ];
 /* La semana que se está viendo (la de la vista actual; fuera de ellas, la primera) */

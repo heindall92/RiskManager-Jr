@@ -1,5 +1,29 @@
 # Cambios
 
+## 1.7.0 · 24-11-2026
+
+### Tu tercera semana: preparar a Bruma para el Reglamento de IA
+
+- Nueva semana, un mes después de la auditoría. Cinco días y 12 decisiones:
+  - **Lunes:** clasificar los seis sistemas de IA (prohibido, alto riesgo, transparencia o mínimo), explicar a la dirección qué se aplica ya y qué llega en 2027, y frenar una herramienta que reconoce las emociones de los agentes.
+  - **Martes:** la transparencia de Brisa en chat y voz, las imágenes realistas generadas con IA y el primer mensaje de Brisa.
+  - **Miércoles:** la alfabetización en IA con la redacción del art. 4 tras el Reglamento (UE) 2026/1744 (medidas según el papel, sin certificado ni nivel concreto) y su plan por perfiles.
+  - **Jueves:** CribaCV, un sistema de alto riesgo para seleccionar personal. Las obligaciones de Bruma como responsable del despliegue, lo que no le toca (marcado CE y evaluación del art. 27) y qué pedir al proveedor.
+  - **Viernes:** el orden del plan de cumplimiento y la decisión sobre CribaCV en el registro de gobierno de la IA, al estilo de ISO/IEC 42001.
+- Se abre al terminar la segunda semana y tiene insignia (9 en total), portafolio, modo repaso y barajado al repetir.
+- Fechas comprobadas en EUR-Lex y en el BOE el 24-11-2026:
+  - prácticas prohibidas y alfabetización, desde el 2-2-2025;
+  - transparencia del art. 50, desde el 2-8-2026;
+  - alto riesgo del Anexo III, desde el 2-12-2027.
+- Cuatro criterios nuevos del RIA (arts. 4, 5, 26 y 27): 49 criterios en total. La fecha de comprobación del RIA pasa al 24-11-2026.
+
+### Calidad
+
+- 62 pruebas con `node:test` (6 nuevas de la tercera semana, entre ellas que las fechas son las de EUR-Lex y que el contenido no exige la evaluación del art. 27 a una empresa privada).
+- 214 comprobaciones e2e: la tercera semana entera por la interfaz, con axe, repaso, portafolio, insignia y bloqueo.
+- 61 pantallas revisadas en inglés.
+- El mapa del código de `CLAUDE.md` explica cómo añadir una semana.
+
 ## 1.6.0 · 24-11-2026
 
 ### Entrevista ampliada con ISO/IEC 27001

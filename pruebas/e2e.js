@@ -8,7 +8,7 @@ const FILE = 'file://' + path.resolve(process.argv[2] || path.join(__dirname, '.
 const SHOTS = process.argv[3] || path.join(__dirname, 'capturas');
 fs.mkdirSync(SHOTS, { recursive: true });
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const VISTAS = ['inicio', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'semana', 'semana2', 'entrevista', 'criterios'];
+const VISTAS = ['inicio', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'semana', 'semana2', 'semana3', 'entrevista', 'criterios'];
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) { passes++; console.log('  ok  ' + m); } else { fails++; console.log('  FALLO ' + m); } };
 
@@ -19,6 +19,22 @@ async function axe(page, label) {
   ok(r.length === 0, `axe ${label}: ${r.length ? r.join('; ') : '0 infracciones'}`);
 }
 const done = page => page.evaluate(() => Object.keys(S.done).sort((a, b) => a.slice(1) - b.slice(1)));
+/* Hace una semana entera desde la interfaz con las respuestas correctas (los textos, con la respuesta de ejemplo) */
+async function semanaUI(page, n, alDia) {
+  for (let d = 0; d < 5; d++) {
+    await page.evaluate(([n, d]) => { ir(SEMANAS[n].id); ACT.semDia(d); }, [n, d]);
+    for (const t of await page.evaluate(([n, d]) => SEMANAS[n].dias[d].tareas.map(t => ({ id: t.id, tipo: t.tipo })), [n, d])) {
+      if (t.tipo === 'correo') await page.check(`input[name="sem-${t.id}"][value="${await page.evaluate(id => tareaSemana(id).op.findIndex(o => o.p === 2), t.id)}"]`);
+      if (t.tipo === 'ordenar') for (const [k, id] of (await page.evaluate(id => tareaSemana(id).correcto, t.id)).entries())
+        while (await page.evaluate(([tid, id]) => borrador(tareaSemana(tid)).indexOf(id), [t.id, id]) > k) await page.click(`[data-act="semMover"][data-arg="${t.id}|${id}|-1"]`);
+      if (t.tipo === 'casillas') for (const id of await page.evaluate(id => tareaSemana(id).items.filter(i => i.ok).map(i => i.id), t.id)) await page.check(`[data-semc="${t.id}"][value="${id}"]`);
+      if (t.tipo === 'tabla') for (const [row, v] of await page.evaluate(id => tareaSemana(id).filas.map(f => [f.id, f.ok]), t.id)) await page.selectOption(`[data-semrow="${t.id}|${row}"]`, v);
+      if (t.tipo === 'texto') await page.fill(`#sem-${t.id}`, await page.evaluate(id => tx(tareaSemana(id).modelo), t.id));
+      await page.click(`[data-act="semResponder"][data-arg="${t.id}"]`);
+    }
+    if (alDia) await alDia(d);
+  }
+}
 async function quiz(page, id) { await page.evaluate(id => ACT.ex(id), id); await page.check(`[data-quiz="${id}"][value="${await page.evaluate(id => ejercicio(id).quiz.a, id)}"]`); }
 async function enviar(page, txt) { await page.fill('#msg', txt); await page.press('#msg', 'Enter'); await page.waitForTimeout(80); }
 async function guardarUltimo(page) { await page.locator('#msgs [data-act="evChat"]').last().click(); return page.evaluate(() => S.evidencias.at(-1).id); }
@@ -372,6 +388,28 @@ async function hallazgo(page, crits, evs, control) {
   await page.click('[data-act="entPractica"][data-arg="u9"]');
   ok(await page.evaluate(() => S.vista === 'semana2' && /Los hallazgos/.test(document.querySelector('#h-dia').textContent) && document.activeElement.id === 'h-u9'), 'desde la pregunta de no conformidades se llega al jueves de la segunda semana, con el foco en «Clasificar los hallazgos»');
   await page.evaluate(() => dlgPerfil(false));
+  // Tu tercera semana (Reglamento de IA), hecha desde la interfaz
+  await page.evaluate(() => { cerrarDlg(); ir('semana3'); });
+  ok(await page.evaluate(() => !document.querySelector('.sem-lock') && /El mapa/.test(document.querySelector('#h-dia').textContent)), 'tras la segunda semana se abre la tercera, en el lunes');
+  await axe(page, 'tercera semana: lunes sin responder');
+  await semanaUI(page, 2, async d => {
+    if (d === 0) {
+      ok(await page.evaluate(() => /RIA art\. 5/.test(document.querySelector('.tarea .crit').textContent)), 'la tercera semana cita los artículos del RIA');
+      await axe(page, 'tercera semana: lunes respondido');
+      await page.evaluate(() => { document.querySelector('#toasts').replaceChildren(); document.activeElement?.blur(); document.querySelector('#h-dia').scrollIntoView({ block: 'start' }); scrollBy(0, -16); });
+      await page.screenshot({ path: `${SHOTS}/desk-09-tercera-semana.png` });
+    }
+  });
+  ok(await page.evaluate(() => semanaHecha(SEMANAS[2]) && puntosSemana(SEMANAS[2]) === 24 && /Lista para el puesto/.test(document.querySelector('.sem-fin').textContent) && /RIA/.test(document.querySelector('.sem-fin').textContent)), 'tercera semana perfecta desde la interfaz: 24 de 24, con su texto de nivel');
+  await page.click('.sem-fin [data-act="semRepaso"]');
+  ok(await page.evaluate(() => document.querySelectorAll('.rep-t').length === 12 && document.activeElement.id === 'h-rep'), 'modo repaso de la tercera semana');
+  await axe(page, 'modo repaso de la tercera semana');
+  await page.click('.repaso [data-act="semRepaso"]');
+  const [pf3] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="semPortafolio"]')]);
+  const pf3h = fs.readFileSync(await pf3.path(), 'utf8');
+  ok(pf3.suggestedFilename().startsWith('mi-tercera-semana-') && /Reglamento de IA/.test(pf3h) && /24\/24/.test(pf3h) && /RIA art\. 26/.test(pf3h) && !/<script/i.test(pf3h), 'el portafolio de la tercera semana lleva sus entregables y los artículos del RIA, sin scripts');
+  await page.evaluate(() => dlgPerfil(false));
+  ok(await page.evaluate(() => document.querySelectorAll('#dlg .badges .badge.on').length === 9 && document.querySelectorAll('#dlg .badges .badge').length === 9), 'las tres semanas, los cinco módulos y la entrevista: 9 insignias de 9');
   await page.evaluate(() => cerrarDlg());
 
   // axe en todas las vistas, oscuro y claro, con datos
@@ -426,6 +464,7 @@ async function hallazgo(page, crits, evs, control) {
   ok(await mp2.evaluate(() => { ir('entrevista'); for (const q of ENTREVISTA) entEstado().ver[q.id] = true; render(); document.querySelectorAll('details').forEach(d => { d.open = true; }); return document.documentElement.scrollWidth <= innerWidth; }), '390 px sin desbordar: entrevista con todas las preguntas abiertas y sus respuestas modelo');
   ok(await mp2.evaluate(() => { ir('semana2'); const l = document.querySelector('.sem-lock'); return !!l && l.querySelector('button').dataset.arg === 'semana' && !document.querySelector('[data-act="semResponder"]'); }), 'sin terminar la primera semana, la segunda se ve cerrada y lleva a la primera');
   await axe(mp2, 'segunda semana cerrada (móvil)');
+  ok(await mp2.evaluate(() => { ir('semana3'); const l = document.querySelector('.sem-lock'); return !!l && l.querySelector('button').dataset.arg === 'semana2' && /un mes después de la auditoría/.test(l.textContent); }), 'sin terminar la segunda semana, la tercera se ve cerrada y lleva a la segunda');
   // Con una fuente ancha (la de los servidores de la CI): el resultado no puede depender de las fuentes instaladas
   await mp2.addStyleTag({ content: '*{font-family:"DejaVu Sans",Verdana,sans-serif !important}' });
   for (const v of VISTAS) { await mp2.evaluate(v => ir(v), v); await mp2.waitForTimeout(30); ok(await mp2.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `390 px con fuente ancha sin desbordar: ${v}`); }

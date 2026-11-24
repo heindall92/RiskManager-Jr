@@ -9,7 +9,7 @@ const VISTAS = ['inicio', 'encargo', 'inventario', 'documentos', 'pruebas', 'con
 async function restos(page) {
   return page.evaluate(() => {
     const SP = /[áéíóúñ¿¡]|\b(el|la|los|las|del|que|con|para|por|una|es|son|está|sin|pero|como|tus?|sus?|al|se|y|hay|aquí|cuando|también|puedes|ejercicios?|hallazgos?|evidencias?|pruebas|guardar|cerrar|abrir|empezar|comprobar|respuesta|pista|módulo|informe|ningún|ninguno|todavía|aún|desde|hasta|cada|solo|otro|otra|nuevo|nueva|pendiente|completad[oa]|correcto|paso|pasos|riesgo|claro|oscuro|ayuda|volver|elige|cliente|reserva|correo|usuario|alcance|encargo|herramientas|permisos|sistema|ficticio|auditoría)\b/i;
-    const PROPIOS = /Lucía Navarro( Ruiz)?|Marcos Gil( Ortega)?|Aitana Ferrer( Soler)?|Bruma Viajes( S\.L\.)?|Nóminas Plus|Yoandy Ramírez Delgado|Ramírez|pastéis de Belém|Javier Ortiz|Elena Prieto|Sara Molina|Pablo Ruiz|TranscribeYa|TarifIA|NubeCRM|MailFlow|Reikiavik|Español|C-\d{4}|BK-\d{5}|[\w.+-]+@[\w.-]+\.test|https?:\/\/\S+/g;
+    const PROPIOS = /Lucía (Navarro( Ruiz)?|Ramos)|Marcos Gil( Ortega)?|Aitana Ferrer( Soler)?|Bruma Viajes( S\.L\.)?|Nóminas Plus|Yoandy Ramírez Delgado|Ramírez|pastéis de Belém|Javier Ortiz|Elena Prieto|Sara Molina|Pablo Ruiz|TranscribeYa|TarifIA|NubeCRM|MailFlow|Reikiavik|Español|C-\d{4}|BK-\d{5}|[\w.+-]+@[\w.-]+\.test|https?:\/\/\S+/g;
     const salta = el => !el || el.closest('code, [data-notr], script, style, noscript') || (el.closest('[lang]') && el.closest('[lang]').lang === 'es');
     const out = new Set(), w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT | NodeFilter.SHOW_ELEMENT);
     let n;
@@ -46,6 +46,7 @@ async function restos(page) {
   });
   // La semana: un día sin responder y después todos respondidos (con explicaciones)
   await page.evaluate(() => ir('semana2')); await mira('segunda semana cerrada');
+  await page.evaluate(() => ir('semana3')); await mira('tercera semana cerrada');
   await page.evaluate(() => ir('semana')); await mira('semana (lunes sin responder)');
   await page.evaluate(() => { for (const t of tareasSemana()) { S.semana.borr[t.id] = t.tipo === 'correo' ? 1 : t.tipo === 'ordenar' ? t.items.map(i => i.id) : t.tipo === 'casillas' ? t.items.slice(0, t.max || 2).map(i => i.id)
       : t.tipo === 'tabla' ? Object.fromEntries(t.filas.map(f => [f.id, 'revisar'])) : 'On Wednesday at 10:12 we learned that 230 customers were affected; we disabled the tool and we need a decision today. ' + 'x'.repeat(t.min); responderSemana(t.id); } });
@@ -55,6 +56,12 @@ async function restos(page) {
   await page.evaluate(() => { const w = SEMANAS[1]; for (const t of tareasSemana(w)) { semEstado(w).borr[t.id] = t.tipo === 'correo' ? 0 : t.tipo === 'ordenar' ? t.items.map(i => i.id) : t.tipo === 'casillas' ? t.items.slice(2).map(i => i.id)
       : t.tipo === 'tabla' ? Object.fromEntries(t.filas.map(f => [f.id, t.opciones[0][0]])) : tx(t.modelo); responderSemana(t.id); } });
   for (let d = 0; d < 5; d++) { await page.evaluate(d => ACT.semDia(d), d); await mira('segunda semana día ' + d); }
+  // La tercera semana: cerrada no puede verse aquí (ya se abrió), así que sin responder, respondida y su repaso
+  await page.evaluate(() => ir('semana3')); await mira('tercera semana (lunes sin responder)');
+  await page.evaluate(() => { const w = SEMANAS[2]; for (const t of tareasSemana(w)) { semEstado(w).borr[t.id] = t.tipo === 'correo' ? 0 : t.tipo === 'ordenar' ? t.items.map(i => i.id) : t.tipo === 'casillas' ? t.items.slice(1).map(i => i.id)
+      : t.tipo === 'tabla' ? Object.fromEntries(t.filas.map(f => [f.id, t.opciones[0][0]])) : tx(t.modelo); responderSemana(t.id); } });
+  for (let d = 0; d < 5; d++) { await page.evaluate(d => ACT.semDia(d), d); await mira('tercera semana día ' + d); }
+  await page.evaluate(() => ACT.semRepaso()); await mira('repaso de la tercera semana'); await page.evaluate(() => { ACT.semRepaso(); ir('semana2'); });
   // Modo repaso de las dos semanas y la ronda 2 con el orden barajado
   await page.evaluate(() => ACT.semRepaso()); await mira('repaso de la segunda semana'); await page.evaluate(() => ACT.semRepaso());
   await page.evaluate(() => { ir('semana'); ACT.semRepaso(); }); await mira('repaso de la primera semana'); await page.evaluate(() => ACT.semRepaso());
