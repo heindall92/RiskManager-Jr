@@ -1,5 +1,29 @@
 # Cambios
 
+## 1.6.0 · 24-11-2026
+
+### Entrevista ampliada con ISO/IEC 27001
+
+- Nuevo bloque «Auditoría de ISO/IEC 27001» con tres preguntas:
+  - qué diferencia hay entre una no conformidad mayor y una menor;
+  - para qué sirve la Declaración de Aplicabilidad;
+  - qué se revisa en la etapa 1 y qué en la etapa 2 de una certificación.
+- Nueva pregunta STAR: cómo preparaste una auditoría externa. Se apoya en la segunda semana como proyecto de práctica, y la prueba de honestidad la cubre.
+- Ahora son 19 preguntas en 6 bloques.
+- Cada pregunta nueva lleva directa a su tarea de la segunda semana: el día de la tarea si ya está abierto, con el foco en ella.
+- Los contadores de la app (Inicio, entrevista, insignia, ayuda) salen de los datos. Una prueba falla si alguien vuelve a escribir el número a mano.
+
+### Correcciones
+
+- En móvil, el botón largo «Practícalo en…» no se podía partir y sacaba la pregunta abierta 60 px fuera de la pantalla.
+  - La prueba de desbordes medía las vistas con todo cerrado y no lo veía.
+  - Ahora mide las 14 vistas con todos los desplegables abiertos, además de la entrevista con todas las respuestas modelo.
+  - La prueba falla sin el arreglo y pasa con él.
+
+### Calidad
+
+- 56 pruebas con `node:test`, 199 comprobaciones e2e y 53 pantallas revisadas en inglés.
+
 ## 1.5.0 · 24-11-2026
 
 ### Modo repaso

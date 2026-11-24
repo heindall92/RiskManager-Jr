@@ -12,10 +12,10 @@ function lab() {
   return code => { const v = vm.runInContext(code, ctx); return v && typeof v === 'object' ? JSON.parse(JSON.stringify(v)) : v; };
 }
 
-test('15 preguntas, ids únicos, categorías válidas y todo en los dos idiomas', () => {
+test('19 preguntas, ids únicos, categorías válidas y todo en los dos idiomas', () => {
   const r = lab();
-  assert.equal(r('ENTREVISTA.length'), 15);
-  const ids = r('ENTREVISTA.map(q => q.id)'); assert.equal(new Set(ids).size, 15);
+  assert.equal(r('ENTREVISTA.length'), 19);
+  const ids = r('ENTREVISTA.map(q => q.id)'); assert.equal(new Set(ids).size, 19);
   assert.ok(r(`ENTREVISTA.every(q => CAT_ENT.some(c => c.id === q.cat) && q.q.es && q.q.en && q.buscan.en && q.errores.length >= 2 && q.errores.every(e => e.en)
     && q.rubrica.length === 3 && q.rubrica.every(x => x.en) && (q.star ? ['s','t','a','r'].every(k => q.star4[k].es && q.star4[k].en) : q.modelo.es && q.modelo.en))`));
   assert.ok(r(`CAT_ENT.every(c => ENTREVISTA.some(q => q.cat === c.id))`), 'cada categoría tiene preguntas');
@@ -56,4 +56,19 @@ test('simulacro: 5 preguntas distintas, avanza, termina y el reloj baja desde 2:
   assert.equal(r('entEstado().sim.i'), 4); assert.equal(r('entEstado().sim.fin'), false);
   r('sigSim()'); assert.equal(r('entEstado().sim.fin'), true);
   r('salirSim()'); assert.equal(r('entEstado().sim'), null);
+});
+
+test('las preguntas de ISO/IEC 27001 enlazan con la tarea de la segunda semana donde se practican', () => {
+  const r = lab();
+  assert.equal(r(`ENTREVISTA.filter(q => q.cat === 'iso').length`), 3);
+  assert.deepEqual(r(`ENTREVISTA.filter(q => q.tarea).map(q => q.id)`), ['q16', 'q17', 'q18', 'q19']);
+  assert.ok(r(`ENTREVISTA.filter(q => q.tarea).every(q => { const t = tareaSemana(q.tarea); return t && semDe(t).id === q.practica; })`), 'cada enlace apunta a una tarea que existe, en la semana que dice');
+  assert.equal(r(`ENTREVISTA.filter(q => q.star).length`), 5);
+});
+
+test('ningún texto de la app escribe a mano cuántas preguntas hay: el número sale de los datos', () => {
+  for (const f of fs.readdirSync(path.join(__dirname, '..', 'src', 'app'))) {
+    const src = fs.readFileSync(path.join(__dirname, '..', 'src', 'app', f), 'utf8');
+    assert.doesNotMatch(src, /[Qq]uince preguntas|[Ff]ifteen (real )?questions|'1[0-9] (preguntas|real questions)/, f);
+  }
 });

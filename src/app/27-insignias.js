@@ -4,7 +4,7 @@ const xmlEsc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&l
 const INSIGNIAS = () => [
   ...MODULOS.map((m, i) => ({ id: m.id, icon: m.icon, nombre: tx(m), sub: LG(`Módulo ${i + 1} de ${MODULOS.length}`, `Module ${i + 1} of ${MODULOS.length}`), ganada: modHecho(m) })),
   ...SEMANAS.map(w => ({ id: w.id, icon: w.icon, nombre: tx(w.nombre), sub: tx(w.sub), ganada: semanaSuperada(w) })),
-  { id: 'entrevista', icon: 'target', nombre: LG('Preparar la entrevista', 'Interview prep'), sub: LG('Quince preguntas preparadas', 'Fifteen questions prepared'), ganada: entrevistaHecha() }
+  { id: 'entrevista', icon: 'target', nombre: LG('Preparar la entrevista', 'Interview prep'), sub: LG(`${ENTREVISTA.length} preguntas preparadas`, `${ENTREVISTA.length} questions prepared`), ganada: entrevistaHecha() }
 ];
 /* Parte un texto en líneas de como mucho n caracteres, por palabras */
 function lineas(t, n) {
