@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const ORDEN = ['data/empresa.js', 'data/criterios.js', 'data/auditoria.js', 'data/ejercicios.js', 'data/semana.js', 'data/semana2.js', 'engine/brisa.js', 'app/10-estado.js', 'app/15-semana.js'];
+const ORDEN = ['data/empresa.js', 'data/criterios.js', 'data/auditoria.js', 'data/ejercicios.js', 'data/semana.js', 'data/semana2.js', 'data/semana3.js', 'engine/brisa.js', 'app/10-estado.js', 'app/15-semana.js'];
 function lab() {
   const mem = {};
   const ctx = vm.createContext({ console, TextEncoder, localStorage: { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; } } });
@@ -66,9 +66,9 @@ test('rondas y mejor nota: repetir una semana superada no quita la insignia ni a
   assert.equal(r('S.semana.repaso'), undefined, 'repetir sale del modo repaso');
 });
 
-test('las 25 tareas de las dos semanas citan criterios que existen en criterios.js', () => {
+test('las 37 tareas de las tres semanas citan criterios que existen en criterios.js', () => {
   const r = lab();
-  assert.equal(r(`${todas}.length`), 25);
+  assert.equal(r(`${todas}.length`), 37);
   assert.deepEqual(r(`${todas}.filter(t => !t.crit || !t.crit.length).map(t => t.id)`), []);
   assert.deepEqual(r(`${todas}.flatMap(t => t.crit).filter(c => !CRITERIOS.some(x => x.id === c))`), []);
 });

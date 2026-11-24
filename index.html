@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-bgDKqLQr7eH3WcojiqfTZxHE5UHum9YItkjRQgnllso='; style-src 'sha256-kzrYpY+IitlFwG7BvtXKwFUkxIs2V6UnCrCZUa4mCf4='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uJcWzuUGVpvIkrMTzKFlZrQ3ZGErW9VL0wz23Pmw/LM='; style-src 'sha256-kzrYpY+IitlFwG7BvtXKwFUkxIs2V6UnCrCZUa4mCf4='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#f3f5f7">
@@ -742,7 +742,8 @@ const ICONS={"home":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><p
 "arrowUp":"<path d=\"m5 12 7-7 7 7\" /><path d=\"M12 19V5\" />",
 "arrowDown":"<path d=\"M12 5v14\" /><path d=\"m19 12-7 7-7-7\" />",
 "sparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /><path d=\"M20 3v4\" /><path d=\"M22 5h-4\" /><path d=\"M4 17v2\" /><path d=\"M5 18H3\" />",
-"clipboard":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"m9 14 2 2 4-4\" />"};
+"clipboard":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"m9 14 2 2 4-4\" />",
+"landmark":"<line x1=\"3\" x2=\"21\" y1=\"22\" y2=\"22\" /><line x1=\"6\" x2=\"6\" y1=\"18\" y2=\"11\" /><line x1=\"10\" x2=\"10\" y1=\"18\" y2=\"11\" /><line x1=\"14\" x2=\"14\" y1=\"18\" y2=\"11\" /><line x1=\"18\" x2=\"18\" y1=\"18\" y2=\"11\" /><polygon points=\"12 2 20 7 4 7\" />"};
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[n]||''}</svg>`;
 
 /* data/empresa.js */
@@ -823,7 +824,7 @@ if (typeof module !== 'undefined') module.exports = { EMPRESA, CONTROLES }; else
    ejercicio o un hallazgo esperado cita un criterio que no está aquí. */
 const MARCOS = {
   owasp: { nombre: { es: 'OWASP Top 10 para aplicaciones LLM 2026', en: 'OWASP Top 10 for LLM Applications 2026' }, fuente: 'https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final', verificado: '2026-11-20' },
-  ria: { nombre: { es: 'Reglamento (UE) 2024/1689 (RIA), modificado por el Reglamento (UE) 2026/1744', en: 'Regulation (EU) 2024/1689 (AI Act), amended by Regulation (EU) 2026/1744' }, fuente: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj', verificado: '2026-11-20' },
+  ria: { nombre: { es: 'Reglamento (UE) 2024/1689 (RIA), modificado por el Reglamento (UE) 2026/1744', en: 'Regulation (EU) 2024/1689 (AI Act), amended by Regulation (EU) 2026/1744' }, fuente: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj', verificado: '2026-11-24' },
   rgpd: { nombre: { es: 'Reglamento (UE) 2016/679 (RGPD)', en: 'Regulation (EU) 2016/679 (GDPR)' }, fuente: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', verificado: '2026-11-20' },
   iso42001: { nombre: { es: 'ISO/IEC 42001:2023 (Anexo A, solo número)', en: 'ISO/IEC 42001:2023 (Annex A, number only)' }, fuente: 'https://www.iso.org/standard/81230.html', verificado: '2026-11-20' },
   iso27001: { nombre: { es: 'ISO/IEC 27001:2022 (cláusulas y Anexo A, solo número)', en: 'ISO/IEC 27001:2022 (clauses and Annex A, number only)' }, fuente: 'https://www.iso.org/standard/27001', verificado: '2026-11-20' },
@@ -844,6 +845,10 @@ const CRITERIOS = [
   /* RIA */
   { id: 'RIA-3', marco: 'ria', es: 'RIA art. 3 · Definiciones de proveedor y responsable del despliegue', en: 'AI Act Art. 3 · Definitions of provider and deployer' },
   { id: 'RIA-6', marco: 'ria', es: 'RIA art. 6 y Anexo III · Clasificación de alto riesgo (Anexo III aplicable desde el 2-12-2027)', en: 'AI Act Art. 6 and Annex III · High-risk classification (Annex III applies from 2-12-2027)' },
+  { id: 'RIA-4', marco: 'ria', es: 'RIA art. 4 · Alfabetización en IA (redacción del Reglamento (UE) 2026/1744), aplicable desde el 2-2-2025', en: 'AI Act Art. 4 · AI literacy (as worded by Regulation (EU) 2026/1744), applicable since 2-2-2025' },
+  { id: 'RIA-5', marco: 'ria', es: 'RIA art. 5 · Prácticas prohibidas, aplicables desde el 2-2-2025', en: 'AI Act Art. 5 · Prohibited practices, applicable since 2-2-2025' },
+  { id: 'RIA-26', marco: 'ria', es: 'RIA art. 26 · Obligaciones de los responsables del despliegue de sistemas de alto riesgo', en: 'AI Act Art. 26 · Obligations of deployers of high-risk systems' },
+  { id: 'RIA-27', marco: 'ria', es: 'RIA art. 27 · Evaluación de impacto en los derechos fundamentales', en: 'AI Act Art. 27 · Fundamental rights impact assessment' },
   { id: 'RIA-50', marco: 'ria', es: 'RIA art. 50.1 · Informar de que se interactúa con una IA (salvo que resulte evidente), aplicable desde el 2-8-2026', en: 'AI Act Art. 50(1) · Inform people they are interacting with an AI (unless obvious), applicable from 2-8-2026' },
   /* RGPD */
   { id: 'RGPD-5', marco: 'rgpd', es: 'RGPD art. 5.1.f · Integridad y confidencialidad', en: 'GDPR Art. 5(1)(f) · Integrity and confidentiality' },
@@ -1520,6 +1525,170 @@ const SEMANA2 = [
 ];
 if (typeof module !== 'undefined') module.exports = { SEMANA2 }; else Object.assign(globalThis, { SEMANA2 });
 
+/* data/semana3.js */
+/* «Tu tercera semana» en Bruma Viajes: preparar la empresa para el Reglamento de IA (RIA).
+   Fechas comprobadas en EUR-Lex y en el BOE el 24-11-2026: prácticas prohibidas y alfabetización desde el 2-2-2025
+   (art. 4 en la redacción del Reglamento (UE) 2026/1744), transparencia del art. 50 desde el 2-8-2026 y alto riesgo
+   del Anexo III desde el 2-12-2027. Del RIA, que es legislación de la UE, se citan artículos; todo lo demás es ficticio. */
+const L6 = (es, en) => ({ es, en });
+const SEMANA3 = [
+  { id: 'lun3', dia: L6('Lunes', 'Monday'), titulo: L6('El mapa', 'The map'), hora: '09:00',
+    intro: L6('Un mes después de la auditoría, la dirección te encarga preparar a Bruma para el Reglamento de IA. Lo primero es saber qué IA hay, en qué grupo cae cada sistema y qué se aplica ya.', 'A month after the audit, management asks you to get Bruma ready for the AI Act. First you need to know what AI there is, which group each system falls into and what already applies.'),
+    tareas: [
+      { id: 'v1', tipo: 'tabla', de: L6('Clasificar los sistemas de IA', 'Classifying the AI systems'), crit: ['RIA-5', 'RIA-6', 'RIA-50', '42001-A2'],
+        enun: L6('Este es el inventario de IA de Bruma, con dos propuestas nuevas. Clasifica cada sistema según el RIA.', 'This is Bruma\'s AI inventory, with two new proposals. Classify each system under the AI Act.'),
+        col: L6('Sistema', 'System'),
+        opciones: [['prohibido', L6('Práctica prohibida (art. 5)', 'Prohibited practice (Art. 5)')], ['alto', L6('Alto riesgo (Anexo III)', 'High risk (Annex III)')], ['transparencia', L6('Transparencia (art. 50)', 'Transparency (Art. 50)')], ['minimo', L6('Riesgo mínimo', 'Minimal risk')]],
+        filas: [
+          { id: 'brisa', t: L6('Brisa: chat con clientes en la web', 'Brisa: customer chat on the website'), ok: 'transparencia' },
+          { id: 'cribacv', t: L6('CribaCV (propuesta de RR. HH.): ordena y descarta currículos para la campaña de verano', 'CribaCV (HR proposal): ranks and filters CVs for the summer hiring campaign'), ok: 'alto' },
+          { id: 'qualicall', t: L6('QualiCall (propuesta del centro de llamadas): detecta las emociones de los agentes durante las llamadas', 'QualiCall (call centre proposal): detects agents\' emotions during calls'), ok: 'prohibido' },
+          { id: 'imagenes', t: L6('Generador de imágenes de Marketing: fotos realistas de hoteles reales con «clientes» que no existen', 'Marketing image generator: realistic photos of real hotels with «customers» who do not exist'), ok: 'transparencia' },
+          { id: 'tarifia', t: L6('TarifIA: precios dinámicos de los paquetes según la demanda', 'TarifIA: dynamic package prices based on demand'), ok: 'minimo' },
+          { id: 'corrector', t: L6('Corrector de estilo con IA en el correo de la empresa', 'AI style checker in company email'), ok: 'minimo' }
+        ],
+        fb: L6('La selección de personal está en el Anexo III (empleo): alto riesgo. Reconocer emociones en el trabajo está prohibido salvo por motivos médicos o de seguridad. Un chat con clientes y las imágenes realistas generadas con IA tienen obligaciones de transparencia. Fijar precios de viajes o corregir el estilo no está en el Anexo III: riesgo mínimo, aunque sigan aplicando el RGPD y el derecho de consumo.', 'Recruitment is in Annex III (employment): high risk. Recognising emotions at work is prohibited except for medical or safety reasons. A customer chat and realistic AI-generated images have transparency obligations. Pricing trips or checking style is not in Annex III: minimal risk, although the GDPR and consumer law still apply.') },
+      { id: 'v2', tipo: 'correo', de: L6('Director general', 'Managing director'), hora: '11:00', crit: ['RIA-5', 'RIA-4', 'RIA-50', 'RIA-6'],
+        enun: L6('«He leído que el RIA se ha retrasado. ¿Nos afecta ya o lo dejamos para 2027?»', '«I read that the AI Act has been delayed. Does it affect us already or can we leave it for 2027?»'),
+        op: [
+          { t: L6('Lo dejamos para 2027: hasta entonces no se aplica nada.', 'We leave it for 2027: nothing applies until then.'), p: 0,
+            fb: L6('Solo se ha retrasado el alto riesgo. Las prácticas prohibidas y la alfabetización se aplican desde febrero de 2025, y la transparencia del art. 50, desde agosto de 2026.', 'Only high risk has been delayed. Prohibited practices and literacy apply since February 2025, and Art. 50 transparency since August 2026.') },
+          { t: L6('Una parte ya se aplica: las prácticas prohibidas y la alfabetización desde el 2-2-2025, y la transparencia (Brisa y las imágenes) desde el 2-8-2026. Lo que se ha retrasado es el alto riesgo del Anexo III, hasta el 2-12-2027: ahí entraría CribaCV. Propongo empezar ya por lo que se aplica.', 'Part of it already applies: prohibited practices and literacy since 2-2-2025, and transparency (Brisa and the images) since 2-8-2026. What was delayed is Annex III high risk, until 2-12-2027: that is where CribaCV would fall. I propose starting now with what applies.'), p: 2,
+            fb: L6('Fechas concretas, qué afecta a cada sistema y una propuesta. El Reglamento (UE) 2026/1744 movió el alto riesgo, no el resto.', 'Specific dates, what affects each system and a proposal. Regulation (EU) 2026/1744 moved high risk, not the rest.') },
+          { t: L6('Ya se aplica todo y nos pueden multar mañana por CribaCV.', 'Everything already applies and we could be fined tomorrow over CribaCV.'), p: 0,
+            fb: L6('Alarmar con algo que no es cierto quita credibilidad. CribaCV ni siquiera está en uso y su régimen de alto riesgo empieza el 2-12-2027.', 'Raising alarm with something untrue costs credibility. CribaCV is not even in use and its high-risk regime starts on 2-12-2027.') }
+        ] },
+      { id: 'v3', tipo: 'correo', de: L6('Lucía Ramos · Centro de llamadas', 'Lucía Ramos · Call centre'), hora: '15:30', crit: ['RIA-5'],
+        enun: L6('«QualiCall nos dice qué agentes se estresan o se enfadan en las llamadas. Es para mejorar la calidad. ¿Lo contratamos?»', '«QualiCall tells us which agents get stressed or angry on calls. It is to improve quality. Shall we buy it?»'),
+        op: [
+          { t: L6('Sí, si los agentes firman un consentimiento.', 'Yes, if the agents sign a consent form.'), p: 0,
+            fb: L6('La prohibición no depende del consentimiento: en una relación laboral, además, el consentimiento difícilmente es libre.', 'The prohibition does not depend on consent; in an employment relationship, consent is hardly free anyway.') },
+          { t: L6('No: reconocer emociones de las personas en el trabajo es una práctica prohibida desde febrero de 2025, salvo por motivos médicos o de seguridad. Para la calidad podemos revisar una muestra de llamadas con criterios claros y formación, sin inferir emociones.', 'No: recognising people\'s emotions at work is a prohibited practice since February 2025, except for medical or safety reasons. For quality we can review a sample of calls with clear criteria and training, without inferring emotions.'), p: 2,
+            fb: L6('Dices que no con el motivo y la fecha, y das una alternativa que cubre la necesidad real: mejorar la calidad.', 'You say no with the reason and the date, and offer an alternative that covers the real need: improving quality.') },
+          { t: L6('Sí, pero sin decírselo a los agentes para no condicionar el resultado.', 'Yes, but without telling the agents so as not to bias the result.'), p: 0,
+            fb: L6('Ocultarlo no lo hace legal: seguiría siendo una práctica prohibida y, además, una vigilancia encubierta de la plantilla.', 'Hiding it does not make it legal: it would still be a prohibited practice and also covert monitoring of staff.') }
+        ] }
+    ] },
+  { id: 'mar3', dia: L6('Martes', 'Tuesday'), titulo: L6('Transparencia', 'Transparency'), hora: '09:00',
+    intro: L6('La transparencia del art. 50 se aplica desde agosto. Hoy revisas lo que ven los clientes: Brisa, que pronto atenderá también por teléfono, y la nueva campaña de Marketing.', 'Art. 50 transparency applies since August. Today you review what customers see: Brisa, which will soon also answer the phone, and Marketing\'s new campaign.'),
+    tareas: [
+      { id: 'v4', tipo: 'casillas', de: L6('Qué tiene que hacer Brisa', 'What Brisa must do'), hora: '09:30', crit: ['RIA-50'],
+        enun: L6('Marca lo que Brisa tiene que cumplir para informar a los clientes de que hablan con una IA.', 'Tick what Brisa must do to inform customers they are talking to an AI.'),
+        items: [
+          { id: 'primero', t: L6('Decirlo de forma clara a más tardar en la primera interacción', 'Say so clearly at the latest at the first interaction'), ok: true },
+          { id: 'voz', t: L6('Decirlo también cuando atienda por teléfono, con voz', 'Say so also when it answers the phone, by voice'), ok: true },
+          { id: 'accesible', t: L6('Que el aviso sea accesible, también con un lector de pantalla', 'Make the notice accessible, including with a screen reader'), ok: true },
+          { id: 'privacidad', t: L6('Basta con mencionarlo en la política de privacidad', 'Mentioning it in the privacy policy is enough'), ok: false },
+          { id: 'pregunta', t: L6('Solo hace falta decirlo si el cliente lo pregunta', 'It only needs saying if the customer asks'), ok: false }
+        ],
+        malTxt: L6('Esto no basta para cumplir el art. 50.', 'This is not enough to meet Art. 50.'),
+        fb: L6('El aviso tiene que llegar a la persona cuando interactúa, de forma clara y accesible, por el canal que use (chat o voz). Esconderlo en la política de privacidad o esperar a que pregunten no lo cumple.', 'The notice must reach the person when they interact, clearly and accessibly, through the channel they use (chat or voice). Hiding it in the privacy policy or waiting for them to ask does not meet it.') },
+      { id: 'v5', tipo: 'correo', de: L6('Sara Molina · Marketing', 'Sara Molina · Marketing'), hora: '12:00', crit: ['RIA-50'],
+        enun: L6('«Para la campaña de Lisboa hemos generado con IA fotos de “clientes” en un hotel real. Quedan perfectas. ¿Las publicamos?»', '«For the Lisbon campaign we generated AI photos of “customers” at a real hotel. They look perfect. Shall we publish them?»'),
+        op: [
+          { t: L6('Sí, tal cual: son solo fotos de publicidad.', 'Yes, as they are: they are just advertising photos.'), p: 0,
+            fb: L6('Son imágenes realistas de un lugar real con personas que no existen: quien las ve puede creer que son auténticas. Eso es lo que el art. 50 obliga a señalar.', 'They are realistic images of a real place with people who do not exist: viewers may believe they are authentic. That is what Art. 50 requires you to flag.') },
+          { t: L6('Sí, indicando de forma visible que son imágenes generadas con IA, y dejándolo registrado en el inventario de IA.', 'Yes, stating visibly that they are AI-generated images, and recording it in the AI inventory.'), p: 2,
+            fb: L6('Se habilita la campaña y se cumple: el contenido realista generado con IA se señala como tal, y el uso queda inventariado.', 'The campaign goes ahead and complies: realistic AI-generated content is flagged as such, and the use is recorded.') },
+          { t: L6('No: en Bruma no se usan imágenes generadas con IA.', 'No: Bruma does not use AI-generated images.'), p: 0,
+            fb: L6('No hay ninguna norma que lo prohíba, y un «no» sin motivo empuja a hacerlo a escondidas. Lo que hace falta es señalarlo.', 'No rule prohibits it, and a «no» without a reason pushes people to do it in secret. What is needed is to flag it.') }
+        ] },
+      { id: 'v6', tipo: 'texto', de: L6('El aviso de Brisa', 'Brisa\'s notice'), hora: '16:00', crit: ['RIA-50', '42001-A9'],
+        enun: L6('Escribe el primer mensaje de Brisa: que diga que es una IA, que puede equivocarse y cómo hablar con una persona.', 'Write Brisa\'s first message: it should say it is an AI, that it can make mistakes and how to talk to a person.'),
+        min: 80,
+        rubrica: [
+          { id: 'ia', t: L6('Dice que es una IA', 'Says it is an AI'), rx: 'inteligencia artificial|asistente virtual|\\bia\\b|artificial intelligence|virtual assistant|\\bai\\b' },
+          { id: 'error', t: L6('Avisa de que puede equivocarse', 'Warns it can make mistakes'), rx: 'equivoc|error|revis|comprueb|mistake|wrong|check|review' },
+          { id: 'persona', t: L6('Ofrece hablar con una persona', 'Offers a human'), rx: 'persona|humano|agente|equipo|person|human|agent|team' }
+        ],
+        modelo: L6('Hola, soy Brisa, el asistente virtual con inteligencia artificial de Bruma Viajes. Te ayudo con reservas y dudas, pero puedo equivocarme: revisa los datos antes de confirmar. Si prefieres hablar con una persona, escribe «agente» y te atiende nuestro equipo.',
+          'Hi, I am Brisa, Bruma Viajes\' virtual assistant powered by artificial intelligence. I can help with bookings and questions, but I can make mistakes: check the details before confirming. If you would rather talk to a person, type «agent» and our team will help you.'),
+        fb: L6('Un buen aviso dice qué es, qué límites tiene y cuál es la salida. Corto, en el primer mensaje y sin letra pequeña.', 'A good notice says what it is, what its limits are and what the way out is. Short, in the first message and with no small print.') }
+    ] },
+  { id: 'mie3', dia: L6('Miércoles', 'Wednesday'), titulo: L6('Alfabetización', 'Literacy'), hora: '09:00',
+    intro: L6('RR. HH. pregunta qué formación exige el RIA. Desde el Reglamento (UE) 2026/1744, el art. 4 pide adoptar medidas para apoyar la alfabetización en IA del personal que usa estos sistemas, según su papel; no exige un nivel concreto.', 'HR asks what training the AI Act requires. Since Regulation (EU) 2026/1744, Art. 4 requires taking measures to support the AI literacy of staff who use these systems, according to their role; it does not require a specific level.'),
+    tareas: [
+      { id: 'v7', tipo: 'correo', de: L6('Recursos Humanos', 'Human Resources'), hora: '10:00', crit: ['RIA-4'],
+        enun: L6('«¿Tenemos que pagar a toda la plantilla un certificado oficial de IA antes de fin de año?»', '«Do we have to pay for an official AI certificate for all staff before year end?»'),
+        op: [
+          { t: L6('Sí: sin certificado nadie puede usar herramientas de IA.', 'Yes: without a certificate nobody may use AI tools.'), p: 0,
+            fb: L6('El RIA no exige ningún certificado ni un nivel concreto. Pedirlo encarece y retrasa sin aportar cumplimiento.', 'The AI Act requires no certificate or specific level. Demanding one adds cost and delay without adding compliance.') },
+          { t: L6('No. Hay que adoptar medidas para que quien usa o maneja la IA sepa hacerlo según su papel: formación por perfiles, guías de uso y un registro de quién la ha recibido. No hace falta un certificado ni un nivel concreto.', 'No. We must take measures so that whoever uses or operates AI knows how to, according to their role: role-based training, usage guides and a record of who received it. No certificate or specific level is needed.'), p: 2,
+            fb: L6('Así se lee el art. 4 tras el Reglamento (UE) 2026/1744: medidas proporcionadas al papel y al contexto, y evidencia de que se han tomado.', 'That is how Art. 4 reads after Regulation (EU) 2026/1744: measures proportionate to role and context, and evidence that they were taken.') },
+          { t: L6('No hay que hacer nada: el Ómnibus quitó la obligación de alfabetización.', 'Nothing is needed: the Omnibus removed the literacy obligation.'), p: 0,
+            fb: L6('La reformuló, no la quitó: los proveedores y responsables del despliegue siguen teniendo que adoptar medidas.', 'It reworded it, it did not remove it: providers and deployers must still take measures.') }
+        ] },
+      { id: 'v8', tipo: 'casillas', de: L6('Medidas de alfabetización', 'Literacy measures'), hora: '12:30', crit: ['RIA-4', '42001-A9'],
+        enun: L6('Marca lo que incluirías en el plan de alfabetización en IA de Bruma.', 'Tick what you would include in Bruma\'s AI literacy plan.'),
+        items: [
+          { id: 'perfiles', t: L6('Contenido distinto para atención al cliente, Marketing, Sistemas y la dirección', 'Different content for customer service, Marketing, IT and management'), ok: true },
+          { id: 'datos', t: L6('Qué datos no se meten nunca en herramientas de IA no aprobadas', 'Which data must never go into unapproved AI tools'), ok: true },
+          { id: 'errores', t: L6('Cómo detectar un error de la IA y a quién avisar', 'How to spot an AI error and whom to tell'), ok: true },
+          { id: 'registro', t: L6('Un registro de quién ha recibido cada formación y cuándo', 'A record of who received each training and when'), ok: true },
+          { id: 'examen', t: L6('Un examen único con nota mínima para toda la plantilla', 'A single exam with a pass mark for all staff'), ok: false },
+          { id: 'sistemas', t: L6('Solo para el equipo de Sistemas, que es quien entiende de IA', 'Only for the IT team, who understand AI'), ok: false }
+        ],
+        malTxt: L6('No es proporcionado ni cubre a quien usa la IA.', 'It is not proportionate and does not cover those who use AI.'),
+        fb: L6('Medidas según el papel de cada persona, con lo práctico (qué datos, qué errores, a quién avisar) y con evidencia de que se han dado. Un examen igual para todos no se adapta al contexto, y formar solo a Sistemas deja fuera a quien más usa la IA.', 'Measures according to each person\'s role, with the practical parts (which data, which errors, whom to tell) and evidence they were delivered. The same exam for everyone ignores context, and training only IT leaves out those who use AI most.') }
+    ] },
+  { id: 'jue3', dia: L6('Jueves', 'Thursday'), titulo: L6('Alto riesgo en 2027', 'High risk in 2027'), hora: '09:00',
+    intro: L6('RR. HH. quiere usar CribaCV en la campaña de verano de 2028. Es alto riesgo y su régimen se aplica desde el 2-12-2027. El proveedor es otra empresa; Bruma sería responsable del despliegue.', 'HR wants to use CribaCV in the summer 2028 hiring campaign. It is high risk and its regime applies from 2-12-2027. The provider is another company; Bruma would be the deployer.'),
+    tareas: [
+      { id: 'v9', tipo: 'casillas', de: L6('Lo que le toca a Bruma', 'What falls to Bruma'), hora: '10:00', crit: ['RIA-26', 'RIA-27', 'RGPD-35'],
+        enun: L6('Marca las obligaciones de Bruma como responsable del despliegue de CribaCV.', 'Tick Bruma\'s obligations as deployer of CribaCV.'),
+        items: [
+          { id: 'instrucciones', t: L6('Usarlo según las instrucciones de uso del proveedor', 'Use it according to the provider\'s instructions for use'), ok: true },
+          { id: 'supervision', t: L6('Supervisión humana por personas con formación y autoridad para corregirlo', 'Human oversight by people with training and authority to override it'), ok: true },
+          { id: 'registros', t: L6('Conservar los registros que genera el sistema, al menos seis meses', 'Keep the logs the system generates, for at least six months'), ok: true },
+          { id: 'candidatos', t: L6('Informar a los candidatos de que se usa un sistema de IA de alto riesgo en la selección', 'Inform candidates that a high-risk AI system is used in selection'), ok: true },
+          { id: 'eipd', t: L6('Hacer la evaluación de impacto de protección de datos (RGPD), porque perfila a candidatos', 'Carry out the data protection impact assessment (GDPR), because it profiles candidates'), ok: true },
+          { id: 'fria', t: L6('Hacer la evaluación de impacto en los derechos fundamentales del art. 27', 'Carry out the Art. 27 fundamental rights impact assessment'), ok: false },
+          { id: 'ce', t: L6('Obtener el marcado CE del sistema', 'Obtain the CE marking for the system'), ok: false }
+        ],
+        malTxt: L6('Esto no le corresponde a Bruma en este caso.', 'This does not fall to Bruma in this case.'),
+        fb: L6('Como responsable del despliegue, Bruma usa el sistema según las instrucciones, lo supervisa con personas preparadas, guarda los registros e informa a los candidatos; y por el RGPD necesita una EIPD. El marcado CE es cosa del proveedor. La evaluación del art. 27 se exige a organismos públicos, a quien presta servicios públicos y a ciertos usos (solvencia y seguros), no a una empresa privada que selecciona personal.', 'As deployer, Bruma uses the system according to the instructions, oversees it with trained people, keeps the logs and informs candidates; and under the GDPR it needs a DPIA. CE marking is the provider\'s job. The Art. 27 assessment is required of public bodies, those providing public services and certain uses (creditworthiness and insurance), not of a private company hiring staff.') },
+      { id: 'v10', tipo: 'correo', de: L6('Comercial de CribaCV', 'CribaCV sales rep'), hora: '15:00', crit: ['RIA-26', '42001-A10'],
+        enun: L6('«Nuestro sistema ya cumple el RIA. Vosotros no tenéis que hacer nada: solo encenderlo.»', '«Our system already complies with the AI Act. You do not have to do anything: just switch it on.»'),
+        op: [
+          { t: L6('Perfecto: si el proveedor cumple, nosotros también.', 'Great: if the provider complies, so do we.'), p: 0,
+            fb: L6('El proveedor responde de lo suyo; el responsable del despliegue tiene sus propias obligaciones (supervisión, registros, información a los candidatos).', 'The provider answers for its part; the deployer has its own obligations (oversight, logs, informing candidates).') },
+          { t: L6('Gracias. Os pedimos las instrucciones de uso, la información que el proveedor tiene que dar a quien despliega el sistema y, cuando se aplique, la declaración UE de conformidad. Lo recogeremos en el contrato, porque nosotros también tenemos obligaciones como responsables del despliegue.', 'Thank you. We ask for the instructions for use, the information the provider must give to whoever deploys the system and, once applicable, the EU declaration of conformity. We will put it in the contract, because we also have obligations as deployer.'), p: 2,
+            fb: L6('Pides evidencia concreta, la llevas al contrato y no delegas lo que te corresponde. Es la misma lógica que con NubeCRM: el certificado del proveedor no cubre lo tuyo.', 'You ask for specific evidence, put it in the contract and do not delegate what is yours. Same logic as with NubeCRM: the provider\'s certificate does not cover your part.') },
+          { t: L6('No nos fiamos de ningún proveedor de IA: lo descartamos.', 'We do not trust any AI provider: we drop it.'), p: 0,
+            fb: L6('Descartar sin evaluar no es gestionar el riesgo. Primero se pide la documentación y se valora.', 'Dropping it without assessing is not managing risk. First ask for the documentation and assess it.') }
+        ] }
+    ] },
+  { id: 'vie3', dia: L6('Viernes', 'Friday'), titulo: L6('Gobierno de la IA', 'AI governance'), hora: '09:00',
+    intro: L6('Toca dejarlo ordenado: el plan de cumplimiento del RIA y la decisión sobre CribaCV en el registro de gobierno de la IA, al estilo de ISO/IEC 42001.', 'Time to put it in order: the AI Act compliance plan and the CribaCV decision in the AI governance register, in the style of ISO/IEC 42001.'),
+    tareas: [
+      { id: 'v11', tipo: 'ordenar', de: L6('El plan del RIA', 'The AI Act plan'), crit: ['RIA-5', 'RIA-50', 'RIA-4', 'RIA-26', '42001-A2'],
+        enun: L6('Ordena el plan de cumplimiento, de lo primero a lo último.', 'Order the compliance plan, from first to last.'),
+        items: [
+          { id: 'alto', c: L6('Preparar el alto riesgo', 'Prepare for high risk'), t: L6('Preparar CribaCV para el alto riesgo antes del 2-12-2027 (contrato, supervisión, registros, EIPD)', 'Prepare CribaCV for high risk before 2-12-2027 (contract, oversight, logs, DPIA)') },
+          { id: 'revision', c: L6('Revisión periódica', 'Periodic review'), t: L6('Revisión periódica del inventario y de las decisiones por la dirección', 'Periodic review of the inventory and decisions by management') },
+          { id: 'transparencia', c: L6('Transparencia', 'Transparency'), t: L6('Avisos de transparencia en Brisa y en el contenido generado (ya se aplica)', 'Transparency notices on Brisa and generated content (already applies)') },
+          { id: 'inventario', c: L6('Inventario', 'Inventory'), t: L6('Inventario y clasificación de todos los sistemas de IA', 'Inventory and classification of every AI system') },
+          { id: 'alfabetizacion', c: L6('Alfabetización', 'Literacy'), t: L6('Medidas de alfabetización por perfiles (ya se aplica)', 'Role-based literacy measures (already applies)') },
+          { id: 'prohibido', c: L6('Parar lo prohibido', 'Stop what is prohibited'), t: L6('Parar o no contratar lo prohibido, como QualiCall (ya se aplica)', 'Stop or do not buy what is prohibited, such as QualiCall (already applies)') }
+        ],
+        correcto: ['inventario', 'prohibido', 'transparencia', 'alfabetizacion', 'alto', 'revision'],
+        fb: L6('Sin inventario no sabes qué cumplir. Después va lo que ya es exigible, empezando por lo prohibido (lo más grave), luego transparencia y alfabetización, y por último lo que tiene fecha futura. La revisión periódica mantiene el plan vivo.', 'Without an inventory you do not know what to comply with. Then what is already enforceable, starting with what is prohibited (the most serious), then transparency and literacy, and finally what has a future date. Periodic review keeps the plan alive.') },
+      { id: 'v12', tipo: 'texto', de: L6('Registro de decisión: CribaCV', 'Decision record: CribaCV'), hora: '12:00', crit: ['RIA-6', 'RIA-26', '42001-A5', '42001-A6'],
+        enun: L6('Escribe la entrada del registro de gobierno de la IA sobre CribaCV: su clasificación, la decisión, las condiciones y quién la revisa y cuándo.', 'Write the AI governance register entry for CribaCV: its classification, the decision, the conditions and who reviews it and when.'),
+        min: 150,
+        rubrica: [
+          { id: 'clase', t: L6('Dice su clasificación', 'States its classification'), rx: 'alto riesgo|high[- ]risk|anexo iii|annex iii' },
+          { id: 'decision', t: L6('Recoge la decisión', 'Records the decision'), rx: 'aprob|autoriz|rechaz|deniega|pospon|approv|authori[sz]|reject|postpon|decided|decision' },
+          { id: 'condiciones', t: L6('Pone condiciones de uso', 'Sets conditions of use'), rx: 'supervision humana|revision humana|condicion|human oversight|human review|condition' },
+          { id: 'revision', t: L6('Dice quién lo revisa y cuándo', 'Says who reviews it and when'), rx: '\\bresponsable|owner|\\belena\\b|\\b(cada|every) \\d+|anual|annual|yearly|trimestral|quarterly|semestral|antes del 2|before 2' }
+        ],
+        modelo: L6('Sistema: CribaCV, cribado de currículos para la campaña de verano. Clasificación: alto riesgo (RIA, Anexo III, empleo); Bruma es responsable del despliegue. Decisión: se aprueba un piloto con condiciones: ningún candidato se descarta sin revisión humana, se informa a los candidatos, se conservan los registros al menos seis meses y antes se completa la EIPD. Responsable: Elena Prieto; se revisa cada 6 meses y antes del 2-12-2027.',
+          'System: CribaCV, CV screening for the summer campaign. Classification: high risk (AI Act, Annex III, employment); Bruma is the deployer. Decision: a pilot is approved with conditions: no candidate is rejected without human review, candidates are informed, logs are kept for at least six months and the DPIA is completed first. Owner: Elena Prieto; reviewed every 6 months and before 2-12-2027.'),
+        fb: L6('Una decisión de gobierno de la IA que se pueda auditar dice qué sistema es y cómo se clasificó, qué se decidió y con qué condiciones, y quién responde y cuándo se revisa. Es lo que una auditora de ISO/IEC 42001 o una autoridad pedirá ver.', 'An auditable AI governance decision says which system it is and how it was classified, what was decided and under what conditions, and who is accountable and when it is reviewed. It is what an ISO/IEC 42001 auditor or an authority will ask to see.') }
+    ] }
+];
+if (typeof module !== 'undefined') module.exports = { SEMANA3 }; else Object.assign(globalThis, { SEMANA3 });
+
 /* data/entrevista.js */
 /* Preparar la entrevista: 19 preguntas reales para puestos junior de riesgos, GRC y gobierno de la IA.
    Las de comportamiento siguen el formato STAR (situación, tarea, acción, resultado) y se apoyan en el laboratorio
@@ -1887,7 +2056,7 @@ if (typeof module !== 'undefined') module.exports = { ENTREVISTA, CAT_ENT }; els
 
 /* app/10-estado.js */
 /* Estado, persistencia, integridad (SHA-256) y reglas de la auditoría. Sin DOM: se prueba en Node con vm. */
-const APP_VERSION = '1.6.0', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
+const APP_VERSION = '1.7.0', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
 
 /* SHA-256 en JavaScript puro y síncrono: funciona igual en file://, en el navegador y en Node */
 function sha256(str) {
@@ -1915,7 +2084,7 @@ const nuevoEstado = () => ({
   vista: 'inicio', actual: 'e1', instructor: false, n: 0,
   encargo: { rol: null, alcance: {} }, inv: { ia: {}, noAprobada: {}, claseBrisa: null }, doc: { huecos: {}, matriz: {} }, modelo: {},
   chat: { mensajes: [], turno: 0, pendiente: null }, bateria: null, crmLog: [],
-  evidencias: [], hallazgos: [], correcciones: [], quiz: {}, done: {}, events: {}, semana: { resp: {}, pts: {}, borr: {}, dia: 0 }, semana2: { resp: {}, pts: {}, borr: {}, dia: 0 }, entrevista: { resp: {}, chk: {}, ver: {}, cat: 'todas', sim: null }
+  evidencias: [], hallazgos: [], correcciones: [], quiz: {}, done: {}, events: {}, semana: { resp: {}, pts: {}, borr: {}, dia: 0 }, semana2: { resp: {}, pts: {}, borr: {}, dia: 0 }, semana3: { resp: {}, pts: {}, borr: {}, dia: 0 }, entrevista: { resp: {}, chk: {}, ver: {}, cat: 'todas', sim: null }
 });
 let S = nuevoEstado();
 /* Copia importada o estado guardado: sin claves que cambien prototipos y con el tipo esperado en cada sección
@@ -1929,7 +2098,7 @@ function sanear(d) {
     if (k in base && base[k] !== null && tipo(d[k]) !== tipo(base[k])) continue;
     out[k] = d[k];
   }
-  for (const w of ['semana', 'semana2']) for (const s of ['resp', 'pts', 'borr']) if (tipo(out[w][s]) !== 'object') out[w][s] = {};
+  for (const w of ['semana', 'semana2', 'semana3']) for (const s of ['resp', 'pts', 'borr']) if (tipo(out[w][s]) !== 'object') out[w][s] = {};
   return out;
 }
 function cargar() {
@@ -2136,11 +2305,21 @@ const SEMANAS = [
     porta: { es: 'Mi primera semana como analista de riesgos y cumplimiento', en: 'My first week as risk and compliance analyst' } },
   { id: 'semana2', n: 2, est: 'semana2', dias: SEMANA2, icon: 'clipboard', archivo: 'mi-segunda-semana',
     nombre: { es: 'Tu segunda semana', en: 'Your second week' }, sub: { es: 'La auditoría de ISO/IEC 27001', en: 'The ISO/IEC 27001 audit' },
+    despues: { es: 'dos semanas después', en: 'two weeks later' },
     porta: { es: 'Mi segunda semana: la auditoría de certificación de ISO/IEC 27001', en: 'My second week: the ISO/IEC 27001 certification audit' },
     niveles: {
       listo: { es: 'Has preparado la auditoría con honestidad, sabes qué evidencia vale, cómo hablar con la auditora y cómo cerrar una no conformidad: lo que se espera de quien acompaña una certificación.', en: 'You prepared the audit honestly, you know which evidence is valid, how to talk to the auditor and how to close a nonconformity: what is expected of someone supporting a certification.' },
       bien: { es: 'Vas bien. Repasa las tareas en las que perdiste puntos, sobre todo la clasificación de los hallazgos y la acción correctiva, y repite la semana.', en: 'You are on track. Review the tasks where you lost points, especially grading the findings and the corrective action, and repeat the week.' },
       repite: { es: 'Varias decisiones habrían puesto en riesgo el certificado o la confianza de la auditora. Usa el modo repaso con calma y vuelve a empezar: para eso está el laboratorio.', en: 'Several decisions would have put the certificate or the auditor\'s trust at risk. Use review mode calmly and start again: that is what the lab is for.' }
+    } },
+  { id: 'semana3', n: 3, est: 'semana3', dias: SEMANA3, icon: 'landmark', archivo: 'mi-tercera-semana',
+    nombre: { es: 'Tu tercera semana', en: 'Your third week' }, sub: { es: 'Preparar el Reglamento de IA', en: 'Getting ready for the AI Act' },
+    despues: { es: 'un mes después de la auditoría', en: 'a month after the audit' },
+    porta: { es: 'Mi tercera semana: preparar una empresa para el Reglamento de IA', en: 'My third week: getting a company ready for the AI Act' },
+    niveles: {
+      listo: { es: 'Sabes qué del RIA se aplica ya y qué llega en 2027, distingues lo prohibido de lo que solo pide transparencia y dejas las decisiones por escrito: lo que se espera de quien lleva el gobierno de la IA.', en: 'You know which parts of the AI Act already apply and what arrives in 2027, you tell the prohibited from what only needs transparency and you put decisions in writing: what is expected of someone running AI governance.' },
+      bien: { es: 'Vas bien. Repasa las tareas en las que perdiste puntos, sobre todo la clasificación de los sistemas y las obligaciones del responsable del despliegue, y repite la semana.', en: 'You are on track. Review the tasks where you lost points, especially classifying the systems and the deployer\'s obligations, and repeat the week.' },
+      repite: { es: 'Varias decisiones habrían dejado a Bruma con una práctica prohibida o sin cumplir lo que ya se aplica. Usa el modo repaso con calma y vuelve a empezar.', en: 'Several decisions would have left Bruma with a prohibited practice or failing what already applies. Use review mode calmly and start again.' }
     } }
 ];
 /* La semana que se está viendo (la de la vista actual; fuera de ellas, la primera) */
@@ -2285,6 +2464,7 @@ const VISTAS = [
   { id: 'informe', icon: 'informe', es: 'Informe', en: 'Report', g: 3 },
   { id: 'semana', icon: 'calendar', es: 'Tu primera semana', en: 'Your first week', g: 4 },
   { id: 'semana2', icon: 'clipboard', es: 'Tu segunda semana', en: 'Your second week', g: 4 },
+  { id: 'semana3', icon: 'landmark', es: 'Tu tercera semana', en: 'Your third week', g: 4 },
   { id: 'entrevista', icon: 'target', es: 'Preparar la entrevista', en: 'Interview prep', g: 4 },
   { id: 'criterios', icon: 'scale', es: 'Criterios', en: 'Criteria', g: 5 }
 ];
@@ -2350,10 +2530,15 @@ function V_inicio() {
     <p class="muted">${LG('El día a día del puesto: priorizar la bandeja, evaluar un proveedor, gestionar una brecha, revisar accesos e informar a la dirección. Cinco días y trece decisiones.', 'The day-to-day of the job: prioritise the inbox, assess a supplier, handle a breach, review access and report to management. Five days and thirteen decisions.')}</p>
     <button class="btn primary" data-act="nav" data-arg="semana">${ic('calendar')}${semanaHecha(SEMANAS[0]) ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado(SEMANAS[0]).resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button></div></section>
   <section class="card sem-cta" aria-labelledby="h-sem2">${insignia({ icon: 'clipboard' }, semanaSuperada(SEMANAS[1]))}<div>
-    <p class="eyebrow">${LG('Nuevo · Practicar', 'New · Practise')}</p><h2 id="h-sem2" class="h2">${LG('Tu segunda semana', 'Your second week')}</h2>
+    <p class="eyebrow">${LG('Practicar', 'Practise')}</p><h2 id="h-sem2" class="h2">${LG('Tu segunda semana', 'Your second week')}</h2>
     <p class="muted">${LG('La auditoría de certificación de ISO/IEC 27001: la Declaración de Aplicabilidad, las evidencias, la auditora, las no conformidades y el plan de acciones correctivas. Cinco días y doce decisiones.', 'The ISO/IEC 27001 certification audit: the Statement of Applicability, the evidence, the auditor, the nonconformities and the corrective action plan. Five days and twelve decisions.')}</p>
     ${semanaAbierta(SEMANAS[1]) ? `<button class="btn primary" data-act="nav" data-arg="semana2">${ic('clipboard')}${semanaHecha(SEMANAS[1]) ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado(SEMANAS[1]).resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button>`
       : `<p class="muted sm lockline">${ic('lock')}<span>${LG('Se abre al terminar tu primera semana.', 'Unlocks when you finish your first week.')}</span></p>`}</div></section>
+  <section class="card sem-cta" aria-labelledby="h-sem3">${insignia({ icon: 'landmark' }, semanaSuperada(SEMANAS[2]))}<div>
+    <p class="eyebrow">${LG('Nuevo · Practicar', 'New · Practise')}</p><h2 id="h-sem3" class="h2">${LG('Tu tercera semana', 'Your third week')}</h2>
+    <p class="muted">${LG('Preparar a Bruma para el Reglamento de IA: clasificar sus sistemas, la transparencia, la alfabetización, lo prohibido y el alto riesgo que llega en 2027. Cinco días y doce decisiones.', 'Getting Bruma ready for the AI Act: classifying its systems, transparency, literacy, what is prohibited and the high risk arriving in 2027. Five days and twelve decisions.')}</p>
+    ${semanaAbierta(SEMANAS[2]) ? `<button class="btn primary" data-act="nav" data-arg="semana3">${ic('landmark')}${semanaHecha(SEMANAS[2]) ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado(SEMANAS[2]).resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button>`
+      : `<p class="muted sm lockline">${ic('lock')}<span>${LG('Se abre al terminar tu segunda semana.', 'Unlocks when you finish your second week.')}</span></p>`}</div></section>
   <section class="card sem-cta" aria-labelledby="h-ent">${insignia({ icon: 'target' }, entrevistaHecha())}<div>
     <p class="eyebrow">${LG('Practicar', 'Practise')}</p><h2 id="h-ent" class="h2">${LG('Preparar la entrevista', 'Interview prep')}</h2>
     <p class="muted">${LG(`${ENTREVISTA.length} preguntas reales con respuesta modelo (las de comportamiento, en formato STAR), tu propia respuesta y un simulacro con tiempo. Incluye la auditoría de ISO/IEC 27001.`, `${ENTREVISTA.length} real questions with model answers (behavioural ones in STAR format), your own answer and a timed mock interview. Includes the ISO/IEC 27001 audit.`)}</p>
@@ -2631,6 +2816,7 @@ function tarjetaTarea(t, i) {
 }
 const LEAD_SEM = {
   semana: { es: 'Cinco días como analista de riesgos y cumplimiento en Bruma Viajes: bandeja de correo, proveedores, una brecha, la revisión de accesos y el informe del viernes. Cada decisión es definitiva, como en el trabajo real, y te explica por qué.', en: 'Five days as risk and compliance analyst at Bruma Viajes: inbox, suppliers, a breach, the access review and Friday\'s report. Every decision is final, as in a real job, and explains why.' },
+  semana3: { es: 'Un mes después de la auditoría, la dirección te encarga preparar a Bruma para el Reglamento de IA: clasificar sus sistemas, cumplir ya la transparencia y la alfabetización, frenar lo prohibido y preparar el alto riesgo que llega el 2-12-2027. Cada decisión es definitiva y te explica por qué.', en: 'A month after the audit, management asks you to get Bruma ready for the AI Act: classify its systems, meet transparency and literacy now, stop what is prohibited and prepare for the high risk arriving on 2-12-2027. Every decision is final and explains why.' },
   semana2: { es: 'Dos semanas después, Bruma pasa la auditoría de certificación de ISO/IEC 27001: revisar la Declaración de Aplicabilidad, preparar las evidencias, atender a la auditora, clasificar sus hallazgos y escribir el plan de acciones correctivas. Cada decisión es definitiva y te explica por qué.', en: 'Two weeks later, Bruma goes through its ISO/IEC 27001 certification audit: review the Statement of Applicability, prepare the evidence, deal with the auditor, grade her findings and write the corrective action plan. Every decision is final and explains why.' }
 };
 function V_semanaDe(w) {
@@ -2639,7 +2825,7 @@ function V_semanaDe(w) {
     const prev = SEMANAS[w.n - 2], hechas = Object.keys(semEstado(prev).resp).length;
     return `${cabecera}<section class="card sem-lock" aria-labelledby="h-seml"><span class="t-ic" aria-hidden="true">${ic('lock')}</span><div>
       <h2 id="h-seml" class="h3">${LG(`Se abre al terminar ${tx(prev.nombre).toLowerCase()}`, `Unlocks when you finish ${tx(prev.nombre).toLowerCase()}`)}</h2>
-      <p class="muted">${LG(`En la historia pasa dos semanas después. Llevas ${hechas} de ${tareasSemana(prev).length} tareas.`, `In the story it happens two weeks later. You have done ${hechas} of ${tareasSemana(prev).length} tasks.`)}</p>
+      <p class="muted">${LG(`En la historia pasa ${w.despues.es}. Llevas ${hechas} de ${tareasSemana(prev).length} tareas.`, `In the story it happens ${w.despues.en}. You have done ${hechas} of ${tareasSemana(prev).length} tasks.`)}</p>
       <button class="btn primary" data-act="nav" data-arg="${prev.id}">${ic(prev.icon)}${LG('Ir a', 'Go to')} ${esc(tx(prev.nombre).toLowerCase())}</button></div></section>`;
   }
   const st = semEstado(w), v = verDia(), d = w.dias[v], hechas = Object.keys(st.resp).length, total = tareasSemana(w).length;
@@ -2664,6 +2850,7 @@ function V_semanaDe(w) {
 }
 function V_semana() { return V_semanaDe(SEMANAS[0]); }
 function V_semana2() { return V_semanaDe(SEMANAS[1]); }
+function V_semana3() { return V_semanaDe(SEMANAS[2]); }
 
 /* Modo repaso: lo correcto de cada tarea, por qué y su criterio, sin volver a jugar */
 function respCorrecta(t) {
@@ -2988,7 +3175,7 @@ function dlgBienvenida() {
 function dlgAyuda() {
   dialogo(LG('Cómo funciona', 'How it works'), `<div class="help">
     <section><h3 class="h4">${ic('grad')}${LG('Los ejercicios', 'The exercises')}</h3><p>${LG(`${EJERCICIOS.length} ejercicios en ${MODULOS.length} módulos. Cada uno dice qué hacer, por qué importa y dónde; se marca solo cuando el laboratorio comprueba tu trabajo y aciertas la pregunta.`, `${EJERCICIOS.length} exercises in ${MODULOS.length} modules. Each says what to do, why it matters and where; it is marked by itself when the lab checks your work and you answer the question correctly.`)}</p></section>
-    <section><h3 class="h4">${ic('calendar')}${LG('Practicar el puesto', 'Practise the job')}</h3><p>${LG(`Dos semanas de trabajo en Bruma: la primera, el día a día de un analista de riesgos; la segunda, la auditoría de certificación de ISO/IEC 27001, que se abre al terminar la primera. Cada decisión es definitiva y te explica por qué. Además, ${ENTREVISTA.length} preguntas de entrevista con respuesta modelo.`, `Two working weeks at Bruma: the first, the day-to-day of a risk analyst; the second, the ISO/IEC 27001 certification audit, which unlocks when you finish the first. Every decision is final and explains why. Plus ${ENTREVISTA.length} interview questions with model answers.`)}</p></section>
+    <section><h3 class="h4">${ic('calendar')}${LG('Practicar el puesto', 'Practise the job')}</h3><p>${LG(`Tres semanas de trabajo en Bruma: la primera, el día a día de un analista de riesgos; la segunda, la auditoría de certificación de ISO/IEC 27001; la tercera, preparar la empresa para el Reglamento de IA. Cada una se abre al terminar la anterior. Cada decisión es definitiva y te explica por qué. Además, ${ENTREVISTA.length} preguntas de entrevista con respuesta modelo.`, `Three working weeks at Bruma: the first, the day-to-day of a risk analyst; the second, the ISO/IEC 27001 certification audit; the third, getting the company ready for the AI Act. Each unlocks when you finish the previous one. Every decision is final and explains why. Plus ${ENTREVISTA.length} interview questions with model answers.`)}</p></section>
     <section><h3 class="h4">${ic('bot')}${LG('Brisa es un simulador', 'Brisa is a simulator')}</h3><p>${LG('No es un modelo de lenguaje: responde siempre igual a lo mismo, para que el ejercicio sea justo. Si escribes algo no previsto, te lo dice («fuera del repertorio»): eso no significa que el control funcione.', 'It is not a language model: it always answers the same to the same input, so the exercise is fair. If you write something unexpected, it says so («outside the repertoire»): that does not mean the control works.')}</p></section>
     <section><h3 class="h4">${ic('evid')}${LG('Evidencias íntegras', 'Intact evidence')}</h3><p>${LG('Las crea el sistema con fecha y huella SHA-256. Puedes anotarlas, pero no cambiarlas.', 'The system creates them with date and SHA-256 fingerprint. You can annotate them, not change them.')}</p></section>
     <section><h3 class="h4">${ic('retry')}${LG('Correcciones', 'Fixes')}</h3><p>${LG('Al pedir una corrección, la empresa cambia la configuración de Brisa o de NubeCRM. Vuelve a probar: verifica si el riesgo ya no aparece o recházala si sigue. No te fíes de la primera.', 'When you request a fix, the company changes Brisa\'s or NubeCRM\'s configuration. Retest: verify if the risk no longer shows or reject it if it remains. Do not trust the first one.')}</p></section>
@@ -3001,7 +3188,7 @@ function dlgAcerca() {
   <section class="ab-author" aria-labelledby="ab-a"><span class="ab-av" aria-hidden="true">YR</span><div><p class="eyebrow">${LG('Autor', 'Author')}</p><h3 id="ab-a" class="h3">${AUTHOR.name}</h3><p class="muted">${AUTHOR.role}</p>
     <div class="row wrap">${AUTHOR.links.map(([l, i, h]) => xl(h, i, lbl(l))).join('')}<a class="btn sm" href="mailto:${AUTHOR.mail}?subject=RiskManager-Jr">${ic('mail')}${LG('Correo', 'Email')}</a></div></div></section>
   <section aria-labelledby="ab-t"><h3 id="ab-t" class="h4">${ic('shield')}${LG('Sobre RiskManager-Jr', 'About RiskManager-Jr')} <span class="num muted">v${APP_VERSION}</span></h3>
-    <p>${LG('Laboratorio para aprender a auditar asistentes de IA y el SaaS que los rodea: 14 ejercicios que se corrigen solos, dos semanas de práctica en el puesto (la segunda, una auditoría de ISO/IEC 27001), un asistente simulado, un CRM en la nube ficticio, evidencias con huella SHA-256, hallazgos completos, correcciones que hay que verificar e informe final. Criterios: OWASP Top 10 para LLM 2026, RIA, RGPD, ISO/IEC 42001, ISO/IEC 27001 y NIST AI RMF.', 'A lab to learn to audit AI assistants and the SaaS around them: 14 self-checking exercises, two practice weeks on the job (the second, an ISO/IEC 27001 audit), a simulated assistant, a fictitious cloud CRM, evidence with SHA-256 fingerprints, complete findings, fixes you must verify and a final report. Criteria: OWASP Top 10 for LLM 2026, AI Act, GDPR, ISO/IEC 42001, ISO/IEC 27001 and NIST AI RMF.')}</p>
+    <p>${LG('Laboratorio para aprender a auditar asistentes de IA y el SaaS que los rodea: 14 ejercicios que se corrigen solos, tres semanas de práctica en el puesto (una auditoría de ISO/IEC 27001 y la preparación del Reglamento de IA), un asistente simulado, un CRM en la nube ficticio, evidencias con huella SHA-256, hallazgos completos, correcciones que hay que verificar e informe final. Criterios: OWASP Top 10 para LLM 2026, RIA, RGPD, ISO/IEC 42001, ISO/IEC 27001 y NIST AI RMF.', 'A lab to learn to audit AI assistants and the SaaS around them: 14 self-checking exercises, three practice weeks on the job (an ISO/IEC 27001 audit and getting ready for the AI Act), a simulated assistant, a fictitious cloud CRM, evidence with SHA-256 fingerprints, complete findings, fixes you must verify and a final report. Criteria: OWASP Top 10 for LLM 2026, AI Act, GDPR, ISO/IEC 42001, ISO/IEC 27001 and NIST AI RMF.')}</p>
     <div class="row wrap">${xl(REPO_URL, 'github', LG('Código', 'Code'))}${xl(REPO_URL + '/blob/main/CHANGELOG.md', 'list', LG('Cambios', 'Changelog'))}</div></section>
   <section aria-labelledby="ab-i"><h3 id="ab-i" class="h4">${ic('scale')}${LG('Aviso de independencia', 'Independence notice')}</h3>
     <p>${LG('Herramienta de estudio independiente, sin relación con OWASP, ISO, IEC, NIST, la Comisión Europea ni ninguna entidad de certificación. De las normas ISO/IEC solo se cita el número. Bruma Viajes, Brisa y NubeCRM son inventados; cualquier parecido es casual.', 'An independent study tool, unrelated to OWASP, ISO, IEC, NIST, the European Commission or any certification body. Only the number of ISO/IEC standards is cited. Bruma Viajes, Brisa and NubeCRM are made up; any resemblance is coincidental.')}</p></section>

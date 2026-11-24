@@ -37,26 +37,11 @@ Una versión solo se da por terminada cuando cumple todo esto:
 | ✅ 1.4.0 | «Tu segunda semana»: la auditoría de certificación de ISO/IEC 27001 (12 decisiones). Además: motor común de semanas, respuestas de ejemplo, criterios por tarea, saneado de copias importadas y las correcciones del apartado 🐞. |
 | ✅ 1.5.0 | Modo repaso, semanas barajadas al repetir (misma nota), criterios en la primera semana, textos de nivel por semana, mejor nota y mapa del código en `CLAUDE.md`. |
 | ✅ 1.6.0 | Entrevista ampliada: bloque de ISO/IEC 27001 (no conformidades, Declaración de Aplicabilidad, etapas 1 y 2) y una pregunta STAR de auditoría; 19 preguntas, enlaces directos a las tareas y contadores que salen de los datos. |
+| ✅ 1.7.0 | «Tu tercera semana»: preparar a Bruma para el Reglamento de IA (12 decisiones), con las fechas comprobadas en EUR-Lex y el art. 4 en la redacción del Reglamento (UE) 2026/1744; 49 criterios y 9 insignias. |
 
 ## Siguientes versiones
 
-### ⏭️ 1.7.0 · Tercera semana: preparar a Bruma para el RIA
-
-- Una semana para dejar a Brisa lista para las obligaciones del Reglamento de IA, con las fechas de `criterios.js`:
-  - art. 50, desde el 2-8-2026;
-  - alto riesgo del Anexo III, desde el 2-12-2027.
-- Contenido:
-  - inventario y clasificación;
-  - transparencia;
-  - alfabetización en IA;
-  - registro de decisiones con ISO/IEC 42001.
-- Se abre al terminar la segunda semana, con el mismo motor.
-
-**Aceptación**
-- Las mismas pruebas que la segunda semana: datos, criterios existentes, bloqueo, respuestas de ejemplo con 2 puntos en los dos idiomas y e2e por la interfaz.
-- Revisión de las fechas contra EUR-Lex el día de publicarla.
-
-### 💡 1.8.0 · Protección de datos en Latinoamérica
+### ⏭️ 1.8.0 · Protección de datos en Latinoamérica
 
 - Variante del caso con un cliente de Bruma en México o en Colombia.
 - Un ejercicio de transferencias internacionales y otro de notificación de incidentes con los plazos locales.
@@ -74,6 +59,7 @@ Una versión solo se da por terminada cuando cumple todo esto:
 | 💡 | Separar `pruebas/e2e.js` por áreas: ruta, semanas, entrevista, móvil, seguridad | Supera las 400 líneas y una sola sesión de navegador encadena todo. |
 | 💡 | Validación de copias campo a campo (esquema) y límite de tamaño | La 1.4.0 ya quita claves de prototipo y corrige secciones con otro tipo; falta validar cada campo. |
 | 💡 | Cifrado opcional del progreso con contraseña | El progreso vive sin cifrar en `localStorage`. |
+| 💡 | Revisión de la tercera semana por una persona experta en el RIA y vigilancia de los actos delegados y guías de la Comisión | El contenido sigue el texto de EUR-Lex a 24-11-2026; las guías y los actos delegados pueden matizar la clasificación de algunos casos. |
 | 💡 | Revisión de la segunda semana por una persona auditora jefe de ISO/IEC 27001 | Las clasificaciones de no conformidades se han escrito con criterio común del sector. Conviene contrastarlas con alguien que audite. |
 
 ## 🐞 Correcciones

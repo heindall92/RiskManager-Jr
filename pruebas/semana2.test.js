@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const ORDEN = ['data/empresa.js', 'data/criterios.js', 'data/auditoria.js', 'data/ejercicios.js', 'data/semana.js', 'data/semana2.js', 'engine/brisa.js', 'app/10-estado.js', 'app/15-semana.js'];
+const ORDEN = ['data/empresa.js', 'data/criterios.js', 'data/auditoria.js', 'data/ejercicios.js', 'data/semana.js', 'data/semana2.js', 'data/semana3.js', 'engine/brisa.js', 'app/10-estado.js', 'app/15-semana.js'];
 function lab() {
   const mem = {};
   const ctx = vm.createContext({ console, TextEncoder, localStorage: { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; } } });
@@ -18,7 +18,8 @@ const hazSemana = (r, n, resp = PERFECTA) => r(`{ const f = ${resp}, w = SEMANAS
 
 test('cinco días, doce tareas con ids únicos en las dos semanas y datos completos en los dos idiomas', () => {
   const r = lab();
-  assert.equal(r('SEMANAS.length'), 2);
+  assert.equal(r('SEMANAS.length'), 3);
+  assert.equal(r('SEMANAS[1].id'), 'semana2');
   assert.equal(r('SEMANA2.length'), 5);
   assert.equal(r('tareasSemana(SEMANAS[1]).length'), 12);
   const ids = r('SEMANAS.flatMap(w => tareasSemana(w)).map(t => t.id)'); assert.equal(new Set(ids).size, ids.length, 'ningún id se repite entre semanas');

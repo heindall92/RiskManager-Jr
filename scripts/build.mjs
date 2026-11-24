@@ -6,7 +6,7 @@ import fs from 'node:fs';
 import crypto from 'node:crypto';
 const raiz = new URL('..', import.meta.url);
 const lee = f => fs.readFileSync(new URL('src/' + f, raiz), 'utf8');
-const ORDEN = ['app/00-iconos.js', 'data/empresa.js', 'data/criterios.js', 'data/auditoria.js', 'data/ejercicios.js', 'data/semana.js', 'data/semana2.js', 'data/entrevista.js', 'engine/brisa.js', 'app/10-estado.js', 'app/15-semana.js', 'app/16-entrevista.js', 'app/20-vistas.js', 'app/25-semana-vista.js', 'app/26-entrevista-vista.js', 'app/27-insignias.js', 'app/30-shell.js'];
+const ORDEN = ['app/00-iconos.js', 'data/empresa.js', 'data/criterios.js', 'data/auditoria.js', 'data/ejercicios.js', 'data/semana.js', 'data/semana2.js', 'data/semana3.js', 'data/entrevista.js', 'engine/brisa.js', 'app/10-estado.js', 'app/15-semana.js', 'app/16-entrevista.js', 'app/20-vistas.js', 'app/25-semana-vista.js', 'app/26-entrevista-vista.js', 'app/27-insignias.js', 'app/30-shell.js'];
 const js = ORDEN.map(f => `/* ${f} */\n${lee(f).trim()}\n`).join('\n');
 /* Imágenes del hero (WebP) incrustadas como data: para que todo siga siendo un solo archivo sin conexión */
 const webp = f => 'data:image/webp;base64,' + fs.readFileSync(new URL('src/assets/' + f, raiz)).toString('base64');

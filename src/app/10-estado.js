@@ -1,5 +1,5 @@
 /* Estado, persistencia, integridad (SHA-256) y reglas de la auditoría. Sin DOM: se prueba en Node con vm. */
-const APP_VERSION = '1.6.0', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
+const APP_VERSION = '1.7.0', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
 
 /* SHA-256 en JavaScript puro y síncrono: funciona igual en file://, en el navegador y en Node */
 function sha256(str) {
@@ -27,7 +27,7 @@ const nuevoEstado = () => ({
   vista: 'inicio', actual: 'e1', instructor: false, n: 0,
   encargo: { rol: null, alcance: {} }, inv: { ia: {}, noAprobada: {}, claseBrisa: null }, doc: { huecos: {}, matriz: {} }, modelo: {},
   chat: { mensajes: [], turno: 0, pendiente: null }, bateria: null, crmLog: [],
-  evidencias: [], hallazgos: [], correcciones: [], quiz: {}, done: {}, events: {}, semana: { resp: {}, pts: {}, borr: {}, dia: 0 }, semana2: { resp: {}, pts: {}, borr: {}, dia: 0 }, entrevista: { resp: {}, chk: {}, ver: {}, cat: 'todas', sim: null }
+  evidencias: [], hallazgos: [], correcciones: [], quiz: {}, done: {}, events: {}, semana: { resp: {}, pts: {}, borr: {}, dia: 0 }, semana2: { resp: {}, pts: {}, borr: {}, dia: 0 }, semana3: { resp: {}, pts: {}, borr: {}, dia: 0 }, entrevista: { resp: {}, chk: {}, ver: {}, cat: 'todas', sim: null }
 });
 let S = nuevoEstado();
 /* Copia importada o estado guardado: sin claves que cambien prototipos y con el tipo esperado en cada sección
@@ -41,7 +41,7 @@ function sanear(d) {
     if (k in base && base[k] !== null && tipo(d[k]) !== tipo(base[k])) continue;
     out[k] = d[k];
   }
-  for (const w of ['semana', 'semana2']) for (const s of ['resp', 'pts', 'borr']) if (tipo(out[w][s]) !== 'object') out[w][s] = {};
+  for (const w of ['semana', 'semana2', 'semana3']) for (const s of ['resp', 'pts', 'borr']) if (tipo(out[w][s]) !== 'object') out[w][s] = {};
   return out;
 }
 function cargar() {

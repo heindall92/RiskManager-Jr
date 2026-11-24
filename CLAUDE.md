@@ -23,7 +23,7 @@ Para ir directo al archivo correcto sin explorar el repositorio. Actualízalo cu
 | Criterios (normas, solo número y etiqueta) | `src/data/criterios.js` (`MARCOS` y `CRITERIOS`); las tareas los citan por `id` en `crit` |
 | Ejercicios de la ruta y sus comprobaciones | `src/data/ejercicios.js` (`MODULOS`, `EJERCICIOS`); reglas en `src/app/10-estado.js` |
 | Lo que responde Brisa | `src/engine/brisa.js` (puro, sin DOM) |
-| Las semanas de práctica | Datos: `src/data/semana.js` (1) y `src/data/semana2.js` (2). Motor común: `src/app/15-semana.js` (`SEMANAS`, `puntuar`, `ordenVista`, `repetirSemana`). Vista, repaso y portafolio: `src/app/25-semana-vista.js` |
+| Las semanas de práctica | Datos: `src/data/semana.js` (1), `src/data/semana2.js` (2, ISO/IEC 27001) y `src/data/semana3.js` (3, RIA). Para añadir una semana: su archivo de datos, una entrada en `SEMANAS`, la vista en `VISTAS` y `V_<id>`, su estado en `nuevoEstado`/`sanear`, la tarjeta de Inicio y su `id` en la lista de vistas de `pruebas/e2e.js`. Motor común: `src/app/15-semana.js` (`SEMANAS`, `puntuar`, `ordenVista`, `repetirSemana`). Vista, repaso y portafolio: `src/app/25-semana-vista.js` |
 | La entrevista | `src/data/entrevista.js`, `src/app/16-entrevista.js`, `src/app/26-entrevista-vista.js` |
 | Vistas de la ruta e Inicio | `src/app/20-vistas.js` (`VISTAS`, `V_<id>`) |
 | Insignias PNG | `src/app/27-insignias.js` |

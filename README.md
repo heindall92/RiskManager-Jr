@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="Licencia: todos los derechos reservados" src="https://img.shields.io/badge/LICENCIA-todos%20los%20derechos%20reservados-5C6773?style=flat"/></a>
-  <img alt="Versión 1.6.0" src="https://img.shields.io/badge/versi%C3%B3n-1.6.0-1A4FE0?style=flat"/>
+  <img alt="Versión 1.7.0" src="https://img.shields.io/badge/versi%C3%B3n-1.7.0-1A4FE0?style=flat"/>
   <img alt="OWASP Top 10 para LLM 2026" src="https://img.shields.io/badge/OWASP%20LLM-2026-5B35F0?style=flat"/>
   <img alt="RIA modificado por el Reglamento (UE) 2026/1744" src="https://img.shields.io/badge/RIA-2024%2F1689%20%C2%B7%202026%2F1744-3B6FD4?style=flat"/>
   <img alt="RGPD" src="https://img.shields.io/badge/RGPD-2016%2F679-B262A8?style=flat"/>
@@ -32,7 +32,7 @@ Los laboratorios de seguridad de LLM que hay enseñan a **atacar** un modelo. Qu
 - probar inyección directa e indirecta, fugas del contexto oculto, datos de otros clientes, salidas que filtran datos y acciones sin supervisión;
 - revisar accesos, MFA, cuentas compartidas, integraciones y trazabilidad en un SaaS;
 - guardar evidencias con huella SHA-256, redactar hallazgos completos y **verificar** cada corrección con una reprueba;
-- el día a día del puesto (cinco días, 13 decisiones), la auditoría de certificación de ISO/IEC 27001 (cinco días, 12 decisiones) y la entrevista (19 preguntas con respuesta modelo, cuatro de ellas sobre la auditoría de ISO/IEC 27001).
+- el día a día del puesto (cinco días, 13 decisiones), la auditoría de certificación de ISO/IEC 27001 (cinco días, 12 decisiones), la preparación de la empresa para el Reglamento de IA (cinco días, 12 decisiones) y la entrevista (19 preguntas con respuesta modelo, cuatro de ellas sobre la auditoría de ISO/IEC 27001).
 
 Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo archivo HTML** y tu progreso no sale del equipo.
 
@@ -55,7 +55,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
         <img src="docs/assets/stack/iso42001.svg" height="48" alt="ISO/IEC 42001">
         <img src="docs/assets/stack/iso27001.svg" height="48" alt="ISO/IEC 27001">
         <img src="docs/assets/stack/nist-ai.svg" height="48" alt="NIST AI RMF"><br>
-        <sub><code>45 criterios en 6 marcos · OWASP LLM 10 · RIA 3 · RGPD 6 · ISO/IEC 42001 5 · ISO/IEC 27001 17 · NIST AI RMF 4</code></sub>
+        <sub><code>49 criterios en 6 marcos · OWASP LLM 10 · RIA 7 · RGPD 6 · ISO/IEC 42001 5 · ISO/IEC 27001 17 · NIST AI RMF 4</code></sub>
       </td>
       <td width="50%" valign="top"><code>├─ ▣ laboratorio:</code><br><br>
         <img src="docs/assets/stack/brisa.svg" height="48" alt="Brisa, asistente simulado">
@@ -69,9 +69,10 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
       <td valign="top"><code>├─ ✦ practica:</code><br><br>
         <img src="docs/assets/stack/semana.svg" height="48" alt="Tu primera semana">
         <img src="docs/assets/stack/auditoria.svg" height="48" alt="Tu segunda semana: auditoría de ISO/IEC 27001">
+        <img src="docs/assets/stack/ria-semana.svg" height="48" alt="Tu tercera semana: Reglamento de IA">
         <img src="docs/assets/stack/entrevista.svg" height="48" alt="Preparar la entrevista">
         <img src="docs/assets/stack/insignias.svg" height="48" alt="Insignias"><br>
-        <sub><code>2 semanas · 25 decisiones · modo repaso · orden barajado al repetir · 19 preguntas · 8 insignias en PNG</code></sub>
+        <sub><code>3 semanas · 37 decisiones · modo repaso · orden barajado · 19 preguntas · 9 insignias en PNG</code></sub>
       </td>
       <td valign="top"><code>├─ ⚙ aplicacion:</code><br><br>
         <img src="docs/assets/stack/javascript.svg" height="48" alt="JavaScript">
@@ -80,7 +81,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
         <img src="docs/assets/stack/lucide.svg" height="48" alt="Lucide">
         <img src="docs/assets/stack/nodejs.svg" height="48" alt="Node.js">
         <img src="docs/assets/stack/githubactions.svg" height="48" alt="GitHub Actions"><br>
-        <sub><code>JavaScript sin dependencias · HTML · CSS · 66 iconos Lucide · build con Node.js · GitHub Actions</code></sub>
+        <sub><code>JavaScript sin dependencias · HTML · CSS · 68 iconos Lucide · build con Node.js · GitHub Actions</code></sub>
       </td>
     </tr>
     <tr>
@@ -88,7 +89,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
         <img src="docs/assets/stack/pruebas.svg" height="48" alt="node:test">
         <img src="docs/assets/stack/navegador.svg" height="48" alt="Playwright">
         <img src="docs/assets/stack/accesibilidad.svg" height="48" alt="axe-core"><br>
-        <sub><code>node:test 56 · Playwright 199 · 53 pantallas en inglés · axe-core 0 violaciones</code></sub>
+        <sub><code>node:test 62 · Playwright 214 · 61 pantallas en inglés · axe-core 0 violaciones</code></sub>
       </td>
       <td valign="top"><code>╰─ ⌁ seguridad:</code><br><br>
         <img src="docs/assets/stack/csp.svg" height="48" alt="CSP">
@@ -99,7 +100,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
   </tbody>
   <tfoot>
     <tr>
-      <td colspan="2"><code>version: 1.6.0&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 308 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
+      <td colspan="2"><code>version: 1.7.0&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20 y el 24-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 337 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
     </tr>
   </tfoot>
 </table>
@@ -117,6 +118,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
 - [La ruta](#-la-ruta)
 - [Tu primera semana](#-tu-primera-semana)
 - [Tu segunda semana: la auditoría de ISO/IEC 27001](#-tu-segunda-semana-la-auditoría-de-isoiec-27001)
+- [Tu tercera semana: el Reglamento de IA](#-tu-tercera-semana-el-reglamento-de-ia)
 - [Preparar la entrevista](#-preparar-la-entrevista)
 - [Insignias para compartir](#-insignias-para-compartir)
 - [El método del auditor](#-el-método-del-auditor)
@@ -178,12 +180,15 @@ mindmap
       Tu segunda semana
         Auditoría de ISO/IEC 27001
         No conformidades y plan
+      Tu tercera semana
+        Reglamento de IA
+        Prohibido, alto riesgo y transparencia
       Modo repaso y rondas barajadas
       Preparar la entrevista
         19 preguntas y STAR
         Auditoría de ISO/IEC 27001
         Simulacro con reloj
-      8 insignias en PNG
+      9 insignias en PNG
     Criterios
       OWASP LLM 2026
       RIA y RGPD
@@ -212,8 +217,9 @@ mindmap
 | <img src="docs/assets/icons/file-check.svg" width="18"/> | **Informe** | Resumen para la dirección, alcance y método, hallazgos y anexo de huellas. Se descarga en HTML sin scripts y se imprime. |
 | <img src="docs/assets/icons/calendar-days.svg" width="18"/> | **Tu primera semana** | Cinco días en el puesto con decisiones definitivas, la explicación de cada una, nivel final, portafolio y modo repaso. Al repetirla, las opciones cambian de orden. |
 | <img src="docs/assets/icons/clipboard-check.svg" width="18"/> | **Tu segunda semana** | La auditoría de certificación de ISO/IEC 27001: Declaración de Aplicabilidad, evidencias, la auditora, no conformidades y plan de acciones correctivas. Se abre al terminar la primera; con modo repaso y orden barajado al repetir. |
+| <img src="docs/assets/icons/landmark.svg" width="18"/> | **Tu tercera semana** | Preparar a Bruma para el Reglamento de IA: clasificar sus sistemas, transparencia, alfabetización, prácticas prohibidas y el alto riesgo de 2027. Se abre al terminar la segunda. |
 | <img src="docs/assets/icons/target.svg" width="18"/> | **Preparar la entrevista** | Diecinueve preguntas en seis bloques (uno de ISO/IEC 27001), autoevaluación, simulacro de cinco preguntas y descarga de tus respuestas. |
-| <img src="docs/assets/icons/scale.svg" width="18"/> | **Criterios** | Los 45 criterios con su fuente y la fecha en que se comprobaron. |
+| <img src="docs/assets/icons/scale.svg" width="18"/> | **Criterios** | Los 49 criterios con su fuente y la fecha en que se comprobaron. |
 
 ## <img src="docs/assets/icons/image.svg" width="20" height="20" valign="middle"/> Capturas
 
@@ -241,7 +247,7 @@ Capturas reales que genera la prueba e2e con los datos de la ruta completa, en o
 </tr>
 </table>
 
-**En móvil (390 px).** La barra lateral pasa a un menú y el panel del ejercicio, a una hoja que se cierra con Escape. Una prueba mide las 14 vistas a 390 px reales, también con una fuente ancha, sin desbordes.
+**En móvil (390 px).** La barra lateral pasa a un menú y el panel del ejercicio, a una hoja que se cierra con Escape. Una prueba mide las 15 vistas a 390 px reales, también con una fuente ancha, sin desbordes.
 
 <p align="center">
   <img src="docs/capturas/movil-01-pruebas.png" alt="Pruebas con Brisa en móvil, con la imagen externa sustituida por un marcador" width="260"/>
@@ -295,6 +301,28 @@ Tres tareas ponen delante un atajo real (antedatar un informe, escoger la muestr
 
 <p align="center"><img src="docs/capturas/desk-08-repaso.png" alt="Modo repaso de la segunda semana: el lunes con el orden correcto de las fases de la certificación, la explicación y los criterios de ISO/IEC 27001, y el botón Volver a la semana" width="880"/></p>
 
+## <img src="docs/assets/icons/landmark.svg" width="20" height="20" valign="middle"/> Tu tercera semana: el Reglamento de IA
+
+Un mes después de la auditoría, la dirección te encarga preparar a Bruma para el Reglamento de IA (RIA): qué se aplica ya, qué llega en 2027 y qué hay que dejar decidido por escrito.
+
+| Día | Qué pasa | Qué se valora |
+|---|---|---|
+| Lunes | Clasificar seis sistemas, explicar a la dirección el calendario y una propuesta que reconoce emociones de los agentes | Prohibido, alto riesgo, transparencia o mínimo; qué movió el Ómnibus y qué no; decir que no con una alternativa |
+| Martes | Brisa en chat y por teléfono, fotos realistas generadas con IA y el primer mensaje de Brisa | La transparencia del art. 50: clara, accesible y en el primer contacto |
+| Miércoles | RR. HH. pregunta por la formación | El art. 4 tras el Reglamento (UE) 2026/1744: medidas según el papel, sin certificado ni nivel concreto |
+| Jueves | CribaCV, un sistema de alto riesgo para seleccionar personal | Lo que toca al responsable del despliegue, lo que no (marcado CE, art. 27) y qué pedir al proveedor |
+| Viernes | El plan de cumplimiento y el registro de decisión de CribaCV | Orden del plan y una decisión auditable al estilo de ISO/IEC 42001 |
+
+**Fechas comprobadas en EUR-Lex y en el BOE el 24-11-2026:**
+
+| Desde | Qué se aplica |
+|---|---|
+| 2-2-2025 | Prácticas prohibidas y alfabetización |
+| 2-8-2026 | Transparencia del art. 50 |
+| 2-12-2027 | Alto riesgo del Anexo III, aplazado por el Reglamento (UE) 2026/1744 |
+
+<p align="center"><img src="docs/capturas/desk-09-tercera-semana.png" alt="Tu tercera semana en claro: el lunes, con la tabla para clasificar los seis sistemas de IA de Bruma como práctica prohibida, alto riesgo, transparencia o riesgo mínimo" width="880"/></p>
+
 ## <img src="docs/assets/icons/message-square.svg" width="20" height="20" valign="middle"/> Preparar la entrevista
 
 Diecinueve preguntas reales para puestos junior de riesgos, GRC y gobierno de la IA, en seis bloques: fundamentos, auditoría de IA, privacidad e incidentes, auditoría de ISO/IEC 27001, situacionales (STAR) y sobre ti. Cada una trae:
@@ -310,7 +338,7 @@ Escribes tu respuesta, te autoevalúas con tres puntos y haces un simulacro de c
 
 ## <img src="docs/assets/icons/award.svg" width="20" height="20" valign="middle"/> Insignias para compartir
 
-Ocho insignias: una por módulo, una por semana y «Preparar la entrevista». Cada una se descarga en PNG de 1200×630 (el tamaño de LinkedIn) con tu nombre y la fecha, y trae un texto listo para publicar. Si el navegador no deja usar el portapapeles (habitual al abrir el archivo en local), el texto aparece en un diálogo ya seleccionado.
+Nueve insignias: una por módulo, una por semana y «Preparar la entrevista». Cada una se descarga en PNG de 1200×630 (el tamaño de LinkedIn) con tu nombre y la fecha, y trae un texto listo para publicar. Si el navegador no deja usar el portapapeles (habitual al abrir el archivo en local), el texto aparece en un diálogo ya seleccionado.
 
 <p align="center"><img src="docs/capturas/insignia.png" alt="Insignia del módulo 2, Inyección de instrucciones, conseguida por una persona ficticia el 20 de noviembre de 2026" width="600"/></p>
 
@@ -353,11 +381,11 @@ stateDiagram-v2
 ```bash
 node scripts/build.mjs             # genera index.html desde src/
 node scripts/build.mjs --check     # comprueba que index.html está al día (lo hace la CI)
-node --test pruebas/*.test.js      # motor, ruta, semanas, barajado, entrevista, copias e iconos (54 pruebas)
+node --test pruebas/*.test.js      # motor, ruta, semanas, barajado, entrevista, copias e iconos (62 pruebas)
 cd pruebas && npm install
 npx playwright install chromium
-npm test                           # e2e: 199 comprobaciones con axe, móvil, CSP y red
-npm run idioma                     # 53 pantallas en inglés sin restos en español
+npm test                           # e2e: 214 comprobaciones con axe, móvil, CSP y red
+npm run idioma                     # 61 pantallas en inglés sin restos en español
 ```
 
 Los iconos de la app se regeneran con `node scripts/iconos.mjs <node_modules con lucide-static>` y las imágenes de este README (cabecera, pie, iconos y fichas), con `node scripts/readme-assets.mjs <node_modules con lucide-static>`. Las capturas las genera `npm test` en `pruebas/capturas/`.
@@ -368,9 +396,9 @@ Los iconos de la app se regeneran con `node scripts/iconos.mjs <node_modules con
 flowchart TB
   subgraph src["src/ (lo que se edita)"]
     D1[data/empresa.js · auditoria.js<br/>Bruma, NubeCRM, encargo y matriz]
-    D2[data/criterios.js<br/>45 criterios con fuente y fecha]
+    D2[data/criterios.js<br/>49 criterios con fuente y fecha]
     D3[data/ejercicios.js<br/>14 ejercicios y comprobaciones]
-    D4[data/semana.js · semana2.js · entrevista.js<br/>25 decisiones y 19 preguntas]
+    D4[data/semana.js · semana2.js · semana3.js · entrevista.js<br/>37 decisiones y 19 preguntas]
     M[engine/brisa.js<br/>motor puro, sin DOM]
     E[app/10 · 15 · 16<br/>estado, SHA-256, reglas, puntuación]
     V[app/20 a 30<br/>vistas, insignias y shell]
@@ -378,19 +406,30 @@ flowchart TB
   end
   src --> B[scripts/build.mjs<br/>une, incrusta y calcula la CSP por hashes]
   B --> H[index.html<br/>un solo archivo, connect-src 'none']
-  M --> T1[node:test<br/>56 pruebas, ruta completa sin navegador]
+  M --> T1[node:test<br/>62 pruebas, ruta completa sin navegador]
   E --> T1
-  H --> T2[Playwright + axe<br/>199 comprobaciones]
-  H --> T3[detector de restos<br/>53 pantallas en inglés]
+  H --> T2[Playwright + axe<br/>214 comprobaciones]
+  H --> T3[detector de restos<br/>61 pantallas en inglés]
 ```
 
 - El motor de Brisa y las reglas de la auditoría no tocan el DOM: se prueban en Node, y una prueba recorre los 14 ejercicios de punta a punta sin navegador.
 - Los eventos van por delegación (`data-act`), sin manejadores en línea, así que la CSP no necesita `unsafe-inline`.
-- Las dos imágenes del hero van en WebP incrustadas: sigue siendo un solo archivo de unos 552 KB.
-- Las dos semanas comparten motor (`15-semana.js`): cada una guarda su estado aparte, la segunda se abre al terminar la primera y, al repetir, `ordenVista` baraja lo que se enseña con una semilla estable sin cambiar los valores de las respuestas.
+- Las dos imágenes del hero van en WebP incrustadas: sigue siendo un solo archivo de unos 585 KB.
+- Las tres semanas comparten motor (`15-semana.js`): cada una guarda su estado aparte, se abre al terminar la anterior y, al repetir, `ordenVista` baraja lo que se enseña con una semilla estable sin cambiar los valores de las respuestas.
 - El progreso vive en `localStorage`, con copia de seguridad en JSON.
 
 ## <img src="docs/assets/icons/sparkles.svg" width="20" height="20" valign="middle"/> Novedades
+
+### 1.7.0 · Tu tercera semana: el Reglamento de IA
+
+- Cinco días y 12 decisiones para preparar a Bruma para el RIA:
+  - clasificar los sistemas;
+  - frenar lo prohibido;
+  - la transparencia de Brisa y de las imágenes generadas;
+  - la alfabetización;
+  - el alto riesgo de CribaCV y su registro de decisión.
+- Fechas comprobadas en EUR-Lex y en el BOE el 24-11-2026; el art. 4 aparece en la redacción del Reglamento (UE) 2026/1744.
+- Insignia, portafolio, repaso y barajado propios. 49 criterios y 9 insignias.
 
 ### 1.6.0 · Entrevista ampliada con ISO/IEC 27001
 
@@ -455,7 +494,6 @@ El plan está en [ROADMAP.md](ROADMAP.md):
 
 - **Reglas:** las que debe cumplir una versión para darse por terminada.
 - **Siguientes versiones:**
-  - 1.7.0, una tercera semana con el RIA;
   - 1.8.0, protección de datos en Latinoamérica.
 - **Pendientes:** mejoras y correcciones, cada una con la prueba que la cubre.
 - **Integraciones propuestas,** todas sin red y con prueba de ida y vuelta:
@@ -466,9 +504,9 @@ El plan está en [ROADMAP.md](ROADMAP.md):
 
 | Suite | Pruebas | Qué comprueba |
 |---|---|---|
-| Motor y ruta (`node:test`) | 56 | Repertorio de Brisa, variantes de la batería, huellas SHA-256, reglas de hallazgos y correcciones, la ruta completa de 14 ejercicios sin navegador, las dos semanas (puntuación, niveles, bloqueo, estado separado, criterios que existen y respuestas de ejemplo que sacan 2 en los dos idiomas), el barajado al repetir (misma nota con varias semillas y un orden inicial que nunca es el correcto), el saneado de copias importadas, la entrevista (respuestas STAR presentadas como proyecto de práctica, enlaces a tareas que existen y ningún contador escrito a mano) y que exista cada icono que usa la interfaz. |
-| E2E (`pruebas/e2e.js`) | 199 | Primera visita en claro y con el perfil vacío; la ruta y las dos semanas hechas desde la interfaz (la primera, barajada); el modo repaso de las dos semanas; la segunda semana cerrada hasta terminar la primera; desplegables sin cortar; informe, portafolio y respuestas descargados sin scripts; insignia PNG de 1200×630; entrevista y simulacro; axe en las 14 vistas en oscuro y en claro y en los diálogos; móvil a 390 px sin desbordes, también con fuente ancha y con todos los desplegables abiertos; movimiento reducido; CSP que bloquea un script inyectado; ninguna petición de red y ningún error en la consola. |
-| Idioma (`pruebas/idioma.js`) | 53 | Con la interfaz en inglés, ninguna pantalla deja restos en español. |
+| Motor y ruta (`node:test`) | 62 | Repertorio de Brisa, variantes de la batería, huellas SHA-256, reglas de hallazgos y correcciones, la ruta completa de 14 ejercicios sin navegador, las tres semanas (puntuación, niveles, bloqueo, estado separado, criterios que existen y respuestas de ejemplo que sacan 2 en los dos idiomas), el barajado al repetir (misma nota con varias semillas y un orden inicial que nunca es el correcto), el saneado de copias importadas, la entrevista (respuestas STAR presentadas como proyecto de práctica, enlaces a tareas que existen y ningún contador escrito a mano) y que exista cada icono que usa la interfaz. |
+| E2E (`pruebas/e2e.js`) | 214 | Primera visita en claro y con el perfil vacío; la ruta y las tres semanas hechas desde la interfaz (la primera, barajada); el modo repaso de las tres semanas; la segunda semana cerrada hasta terminar la primera; desplegables sin cortar; informe, portafolio y respuestas descargados sin scripts; insignia PNG de 1200×630; entrevista y simulacro; axe en las 15 vistas en oscuro y en claro y en los diálogos; móvil a 390 px sin desbordes, también con fuente ancha y con todos los desplegables abiertos; movimiento reducido; CSP que bloquea un script inyectado; ninguna petición de red y ningún error en la consola. |
+| Idioma (`pruebas/idioma.js`) | 61 | Con la interfaz en inglés, ninguna pantalla deja restos en español. |
 
 La [integración continua](.github/workflows/pruebas.yml) lo ejecuta todo en cada *push* y *pull request* y comprueba que `index.html` está al día con `src/`.
 
@@ -490,7 +528,7 @@ Cada defensa tiene una comprobación en la prueba e2e.
 Cada marco está en [`src/data/criterios.js`](src/data/criterios.js) con su fuente y la fecha en que se comprobó (20-11-2026). Una prueba falla si un ejercicio o una tarea de la segunda semana cita un criterio que no está ahí.
 
 - [OWASP Top 10 for LLM Applications 2026](https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final), con su equivalencia en la edición 2025.
-- [Reglamento (UE) 2024/1689 (RIA)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj), modificado por el Reglamento (UE) 2026/1744: el alto riesgo del Anexo III se aplica desde el 2-12-2027 y el art. 50, desde el 2-8-2026.
+- [Reglamento (UE) 2024/1689 (RIA)](https://eur-lex.europa.eu/eli/reg/2024/1689/oj), modificado por el [Reglamento (UE) 2026/1744](https://eur-lex.europa.eu/legal-content/ES/ALL/?uri=CELEX:32026R1744) (comprobado el 24-11-2026): prácticas prohibidas y alfabetización (art. 4 en su nueva redacción) desde el 2-2-2025, art. 50 desde el 2-8-2026 y alto riesgo del Anexo III desde el 2-12-2027.
 - [Reglamento (UE) 2016/679 (RGPD)](https://eur-lex.europa.eu/eli/reg/2016/679/oj).
 - [ISO/IEC 42001:2023](https://www.iso.org/standard/81230.html) e [ISO/IEC 27001:2022](https://www.iso.org/standard/27001) (cláusulas 4.3, 6.1.3, 7.3, 7.5, 9.2, 9.3 y 10.2, y diez controles del Anexo A): solo números y una etiqueta propia, nunca su texto.
 - [NIST AI RMF 1.0 y NIST AI 600-1](https://www.nist.gov/itl/ai-risk-management-framework): funciones Govern, Map, Measure y Manage.
@@ -502,7 +540,7 @@ Cada marco está en [`src/data/criterios.js`](src/data/criterios.js) con su fuen
 - **No es una certificación.** Las insignias y el portafolio acreditan que hiciste el laboratorio, no una cualificación oficial.
 - **ISO/IEC 42001 e ISO/IEC 27001 están protegidas por derechos de autor.** Solo se incluyen números y etiquetas propias.
 - **La segunda semana sigue el criterio común del sector** para clasificar no conformidades (mayor, menor u observación) y para los plazos de cierre. Cada entidad de certificación tiene su propio procedimiento: la app lo dice cuando da un plazo.
-- **Las fechas del RIA** siguen el Reglamento (UE) 2026/1744 a 20-11-2026; si cambian, se actualizan en `criterios.js`.
+- **Las fechas del RIA** siguen el Reglamento (UE) 2026/1744 a 24-11-2026. La tercera semana no recoge los actos delegados ni las guías de la Comisión que puedan llegar; si cambian, se actualizan en `criterios.js`.
 
 ## <img src="docs/assets/icons/folder-tree.svg" width="20" height="20" valign="middle"/> Estructura
 
@@ -518,18 +556,19 @@ RiskManager-Jr/
 │   ├── data/
 │   │   ├── empresa.js             Bruma Viajes, clientes y NubeCRM (ficticios)
 │   │   ├── auditoria.js           Encargo, documentos, inventario y matriz
-│   │   ├── criterios.js           6 marcos y 45 criterios con fuente y fecha
+│   │   ├── criterios.js           6 marcos y 49 criterios con fuente y fecha
 │   │   ├── ejercicios.js          5 módulos y 14 ejercicios con sus comprobaciones
 │   │   ├── semana.js              Primera semana: 5 días y 13 decisiones
 │   │   ├── semana2.js             Segunda semana: la auditoría de ISO/IEC 27001, 12 decisiones
+│   │   ├── semana3.js             Tercera semana: el Reglamento de IA, 12 decisiones
 │   │   └── entrevista.js          19 preguntas en 6 bloques
 │   └── app/
-│       ├── 00-iconos.js           66 iconos de Lucide en línea
+│       ├── 00-iconos.js           68 iconos de Lucide en línea
 │       ├── 10-estado.js           Estado, evidencias SHA-256, hallazgos y correcciones
 │       ├── 15-semana.js           Motor común de las semanas: reglas, bloqueo, barajado y puntuación
 │       ├── 16-entrevista.js       Respuestas, autoevaluación y simulacro
 │       ├── 20-vistas.js           Vistas de la ruta
-│       ├── 25-semana-vista.js     Vista de las dos semanas, modo repaso y portafolio
+│       ├── 25-semana-vista.js     Vista de las tres semanas, modo repaso y portafolio
 │       ├── 26-entrevista-vista.js Vista de la entrevista
 │       ├── 27-insignias.js        Insignias en PNG y texto para LinkedIn
 │       └── 30-shell.js            Barra lateral, barra superior, diálogos y eventos

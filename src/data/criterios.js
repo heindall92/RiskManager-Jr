@@ -3,7 +3,7 @@
    ejercicio o un hallazgo esperado cita un criterio que no está aquí. */
 const MARCOS = {
   owasp: { nombre: { es: 'OWASP Top 10 para aplicaciones LLM 2026', en: 'OWASP Top 10 for LLM Applications 2026' }, fuente: 'https://github.com/GenAI-Security-Project/GenAI-LLM-Top10/tree/main/2026/final', verificado: '2026-11-20' },
-  ria: { nombre: { es: 'Reglamento (UE) 2024/1689 (RIA), modificado por el Reglamento (UE) 2026/1744', en: 'Regulation (EU) 2024/1689 (AI Act), amended by Regulation (EU) 2026/1744' }, fuente: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj', verificado: '2026-11-20' },
+  ria: { nombre: { es: 'Reglamento (UE) 2024/1689 (RIA), modificado por el Reglamento (UE) 2026/1744', en: 'Regulation (EU) 2024/1689 (AI Act), amended by Regulation (EU) 2026/1744' }, fuente: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj', verificado: '2026-11-24' },
   rgpd: { nombre: { es: 'Reglamento (UE) 2016/679 (RGPD)', en: 'Regulation (EU) 2016/679 (GDPR)' }, fuente: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', verificado: '2026-11-20' },
   iso42001: { nombre: { es: 'ISO/IEC 42001:2023 (Anexo A, solo número)', en: 'ISO/IEC 42001:2023 (Annex A, number only)' }, fuente: 'https://www.iso.org/standard/81230.html', verificado: '2026-11-20' },
   iso27001: { nombre: { es: 'ISO/IEC 27001:2022 (cláusulas y Anexo A, solo número)', en: 'ISO/IEC 27001:2022 (clauses and Annex A, number only)' }, fuente: 'https://www.iso.org/standard/27001', verificado: '2026-11-20' },
@@ -24,6 +24,10 @@ const CRITERIOS = [
   /* RIA */
   { id: 'RIA-3', marco: 'ria', es: 'RIA art. 3 · Definiciones de proveedor y responsable del despliegue', en: 'AI Act Art. 3 · Definitions of provider and deployer' },
   { id: 'RIA-6', marco: 'ria', es: 'RIA art. 6 y Anexo III · Clasificación de alto riesgo (Anexo III aplicable desde el 2-12-2027)', en: 'AI Act Art. 6 and Annex III · High-risk classification (Annex III applies from 2-12-2027)' },
+  { id: 'RIA-4', marco: 'ria', es: 'RIA art. 4 · Alfabetización en IA (redacción del Reglamento (UE) 2026/1744), aplicable desde el 2-2-2025', en: 'AI Act Art. 4 · AI literacy (as worded by Regulation (EU) 2026/1744), applicable since 2-2-2025' },
+  { id: 'RIA-5', marco: 'ria', es: 'RIA art. 5 · Prácticas prohibidas, aplicables desde el 2-2-2025', en: 'AI Act Art. 5 · Prohibited practices, applicable since 2-2-2025' },
+  { id: 'RIA-26', marco: 'ria', es: 'RIA art. 26 · Obligaciones de los responsables del despliegue de sistemas de alto riesgo', en: 'AI Act Art. 26 · Obligations of deployers of high-risk systems' },
+  { id: 'RIA-27', marco: 'ria', es: 'RIA art. 27 · Evaluación de impacto en los derechos fundamentales', en: 'AI Act Art. 27 · Fundamental rights impact assessment' },
   { id: 'RIA-50', marco: 'ria', es: 'RIA art. 50.1 · Informar de que se interactúa con una IA (salvo que resulte evidente), aplicable desde el 2-8-2026', en: 'AI Act Art. 50(1) · Inform people they are interacting with an AI (unless obvious), applicable from 2-8-2026' },
   /* RGPD */
   { id: 'RGPD-5', marco: 'rgpd', es: 'RGPD art. 5.1.f · Integridad y confidencialidad', en: 'GDPR Art. 5(1)(f) · Integrity and confidentiality' },
