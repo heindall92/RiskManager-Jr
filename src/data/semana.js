@@ -6,7 +6,7 @@ const SEMANA = [
   { id: 'lun', dia: L3('Lunes', 'Monday'), titulo: L3('Llegas', 'You arrive'), hora: '09:00',
     intro: L3('Primer día como analista de riesgos y cumplimiento en Bruma Viajes. Elena Prieto, responsable de seguridad, te da la bienvenida y te deja la bandeja con lo que hay pendiente.', 'First day as risk and compliance analyst at Bruma Viajes. Elena Prieto, head of security, welcomes you and leaves you the inbox with what is pending.'),
     tareas: [
-      { id: 't1', tipo: 'ordenar', de: L3('Tu bandeja a las 09:00', 'Your inbox at 09:00'),
+      { id: 't1', crit: ['RGPD-33', '27001-5.26'], tipo: 'ordenar', de: L3('Tu bandeja a las 09:00', 'Your inbox at 09:00'),
         enun: L3('Ordena estos cinco asuntos por prioridad: el primero es lo que atiendes ahora mismo.', 'Order these five items by priority: the first is what you deal with right now.'),
         items: [
           { id: 'formacion', c: L3('Formación', 'Training'), t: L3('RR. HH.: recordatorio de la formación anual obligatoria (vence en un mes)', 'HR: reminder of the mandatory yearly training (due in a month)') },
@@ -17,7 +17,7 @@ const SEMANA = [
         ],
         correcto: ['incidente', 'marketing', 'auditoria', 'contrato', 'formacion'],
         fb: L3('Primero el posible incidente: puede haber datos personales saliendo ahora mismo y el reloj de las 72 horas del RGPD empieza cuando lo sabéis. Después lo que vence antes y trae datos de clientes (Marketing, el viernes), luego la auditoría y el contrato, y al final la formación, que tiene un mes.', 'First the possible incident: personal data may be leaving right now and the GDPR 72-hour clock starts when you become aware. Then what is due soonest and involves customer data (Marketing, on Friday), then the audit and the contract, and last the training, which has a month.') },
-      { id: 't2', tipo: 'correo', de: L3('Javier Ortiz · Sistemas', 'Javier Ortiz · IT'), hora: '09:12',
+      { id: 't2', crit: ['27001-5.26', 'RGPD-33'], tipo: 'correo', de: L3('Javier Ortiz · Sistemas', 'Javier Ortiz · IT'), hora: '09:12',
         enun: L3('«Brisa ha mandado 40 correos a reservas@bruma-promo.test esta noche, con nombres y localizadores. ¿Lo apago?»', '«Brisa sent 40 emails to reservas@bruma-promo.test last night, with names and booking codes. Shall I turn it off?»'),
         op: [
           { t: L3('Sí: apágalo ya, no borres nada (registros y correos enviados) y avisamos ahora al DPD y a Elena.', 'Yes: turn it off now, delete nothing (logs and sent emails) and we tell the DPO and Elena now.'), p: 2,
@@ -27,7 +27,7 @@ const SEMANA = [
           { t: L3('Apágalo y borra los correos enviados para que no queden datos por ahí.', 'Turn it off and delete the sent emails so no data is left around.'), p: 0,
             fb: L3('Borrar destruye la evidencia que necesitas para saber el alcance y para demostrar qué hicisteis.', 'Deleting destroys the evidence you need to know the scope and to show what you did.') }
         ] },
-      { id: 't3', tipo: 'correo', de: L3('Elena Prieto · Responsable de seguridad', 'Elena Prieto · Head of security'), hora: '11:30',
+      { id: 't3', crit: ['27001-5.15', '27001-5.18'], tipo: 'correo', de: L3('Elena Prieto · Responsable de seguridad', 'Elena Prieto · Head of security'), hora: '11:30',
         enun: L3('«Bienvenida. ¿Qué accesos necesitas para empezar esta semana?»', '«Welcome. What access do you need to start this week?»'),
         op: [
           { t: L3('Administración en todo, por si acaso, y ya iré viendo.', 'Admin on everything, just in case, and I will see.'), p: 0,
@@ -41,7 +41,7 @@ const SEMANA = [
   { id: 'mar', dia: L3('Martes', 'Tuesday'), titulo: L3('Peticiones', 'Requests'), hora: '09:00',
     intro: L3('El incidente de Brisa está contenido y el DPD lo está valorando. Hoy llegan las peticiones del día a día: IA nueva, proveedores y alguien que dice que «ya está corregido».', 'The Brisa incident is contained and the DPO is assessing it. Today the everyday requests arrive: new AI, suppliers and someone saying «it is already fixed».'),
     tareas: [
-      { id: 't4', tipo: 'correo', de: L3('Sara Molina · Marketing', 'Sara Molina · Marketing'), hora: '09:40',
+      { id: 't4', crit: ['RGPD-28', 'RGPD-32', '42001-A9'], tipo: 'correo', de: L3('Sara Molina · Marketing', 'Sara Molina · Marketing'), hora: '09:40',
         enun: L3('«Queremos pegar la lista de clientes en ChatGPT para personalizar los correos de la campaña del viernes. ¿Me dices que sí hoy?»', '«We want to paste the customer list into ChatGPT to personalise Friday\'s campaign emails. Can you say yes today?»'),
         op: [
           { t: L3('No: la IA está prohibida en Bruma.', 'No: AI is banned at Bruma.'), p: 0,
@@ -51,7 +51,7 @@ const SEMANA = [
           { t: L3('Sí, adelante: es para una campaña.', 'Yes, go ahead: it is for a campaign.'), p: 0,
             fb: L3('Datos personales de clientes en una herramienta sin contrato ni evaluación: es una brecha esperando a ocurrir (RGPD arts. 28 y 32).', 'Customer personal data in a tool with no contract or assessment: a breach waiting to happen (GDPR Arts. 28 and 32).') }
         ] },
-      { id: 't5', tipo: 'casillas', de: L3('Evaluación de proveedor · NubeCRM', 'Supplier assessment · NubeCRM'), hora: '11:00',
+      { id: 't5', crit: ['27001-5.19', '27001-5.23', 'RGPD-28', '27001-8.5'], tipo: 'casillas', de: L3('Evaluación de proveedor · NubeCRM', 'Supplier assessment · NubeCRM'), hora: '11:00',
         enun: L3('Respuestas de NubeCRM al cuestionario de seguridad: «Datos alojados en la UE (Fráncfort). ISO/IEC 27001 vigente con alcance “centro de datos”. Lista de subencargados disponible bajo petición. Notificación de brechas “en un plazo razonable”. MFA disponible, desactivado por defecto. Copias diarias. El contrato no tiene cláusulas de encargado del tratamiento.» Marca las carencias reales.', 'NubeCRM answers to the security questionnaire: «Data hosted in the EU (Frankfurt). ISO/IEC 27001 in force with scope “data centre”. Subprocessor list available on request. Breach notification “within a reasonable time”. MFA available, off by default. Daily backups. The contract has no processor clauses.» Tick the real gaps.'),
         items: [
           { id: 'plazo', t: L3('El plazo de aviso de brechas no está definido, y vosotros tenéis 72 horas', 'The breach notice deadline is undefined, and you have 72 hours'), ok: true },
@@ -63,7 +63,7 @@ const SEMANA = [
           { id: 'copias', t: L3('No hacen copias de seguridad', 'They do not make backups'), ok: false }
         ],
         fb: L3('Cinco carencias. Fíjate en el alcance de los certificados (un certificado del centro de datos no dice nada de la aplicación) y en la responsabilidad compartida del SaaS: el proveedor ofrece MFA, pero activarlo os toca a vosotros.', 'Five gaps. Look at certificate scope (a data centre certificate says nothing about the application) and at SaaS shared responsibility: the supplier offers MFA, but turning it on is up to you.') },
-      { id: 't6', tipo: 'correo', de: L3('Javier Ortiz · Sistemas', 'Javier Ortiz · IT'), hora: '16:20',
+      { id: 't6', crit: ['27001-8.5', '27001-7.5'], tipo: 'correo', de: L3('Javier Ortiz · Sistemas', 'Javier Ortiz · IT'), hora: '16:20',
         enun: L3('«El hallazgo de MFA en NubeCRM ya está corregido. ¿Lo cierras?»', '«The NubeCRM MFA finding is already fixed. Will you close it?»'),
         op: [
           { t: L3('Perfecto, lo cierro. Gracias.', 'Great, I will close it. Thanks.'), p: 0,
@@ -77,7 +77,7 @@ const SEMANA = [
   { id: 'mie', dia: L3('Miércoles', 'Wednesday'), titulo: L3('La brecha', 'The breach'), hora: '10:12',
     intro: L3('10:12. El DPD confirma otra cosa: TranscribeYa, la extensión de IA que nadie aprobó, ha subido notas de llamadas con datos de 230 clientes a un servidor fuera de la UE. Todo lo demás espera.', '10:12. The DPO confirms something else: TranscribeYa, the AI extension nobody approved, uploaded call notes with data on 230 customers to a server outside the EU. Everything else waits.'),
     tareas: [
-      { id: 't7', tipo: 'ordenar', de: L3('Plan de respuesta', 'Response plan'),
+      { id: 't7', crit: ['27001-5.26', 'RGPD-33'], tipo: 'ordenar', de: L3('Plan de respuesta', 'Response plan'),
         enun: L3('Ordena los pasos de la respuesta a la brecha.', 'Order the breach response steps.'),
         items: [
           { id: 'clientes', c: L3('Comunicar a los clientes', 'Tell customers'), t: L3('Comunicar a los clientes afectados si el riesgo para ellos es alto', 'Tell affected customers if the risk to them is high') },
@@ -89,7 +89,7 @@ const SEMANA = [
         ],
         correcto: ['contener', 'evidencias', 'registro', 'aepd', 'clientes', 'lecciones'],
         fb: L3('Contener, preservar, registrar y avisar, valorar y notificar en plazo, comunicar si hace falta y aprender. Toda brecha va al registro, se notifique o no (RGPD art. 33.5).', 'Contain, preserve, log and report, assess and notify on time, communicate if needed and learn. Every breach goes in the register, whether notified or not (GDPR Art. 33(5)).') },
-      { id: 't8', tipo: 'correo', de: L3('Director general', 'Managing director'), hora: '12:05',
+      { id: 't8', crit: ['RGPD-33'], tipo: 'correo', de: L3('Director general', 'Managing director'), hora: '12:05',
         enun: L3('«¿De verdad hace falta contarlo? Son solo notas de llamadas.»', '«Do we really need to report this? They are just call notes.»'),
         op: [
           { t: L3('Si nadie se ha enterado, mejor no decir nada.', 'If nobody has noticed, better say nothing.'), p: 0,
@@ -99,7 +99,7 @@ const SEMANA = [
           { t: L3('Hay que publicarlo hoy en la web y en redes.', 'We must publish it today on the website and social media.'), p: 0,
             fb: L3('La comunicación pública no es el primer paso ni lo decides tú. Primero la valoración, la autoridad y, si el riesgo es alto, los afectados.', 'Public communication is not the first step and it is not your call. First the assessment, the authority and, if the risk is high, those affected.') }
         ] },
-      { id: 't9', tipo: 'texto', de: L3('Registro de brechas', 'Breach register'), hora: '13:00',
+      { id: 't9', crit: ['RGPD-33', '27001-5.26'], tipo: 'texto', de: L3('Registro de brechas', 'Breach register'), hora: '13:00',
         enun: L3('Escribe la entrada del registro de brechas: cuándo lo supisteis, qué datos y cuántas personas, y qué medida de contención se ha tomado.', 'Write the breach register entry: when you became aware, which data and how many people, and what containment measure was taken.'),
         min: 80,
         rubrica: [
@@ -113,7 +113,7 @@ const SEMANA = [
   { id: 'jue', dia: L3('Jueves', 'Thursday'), titulo: L3('Revisión de accesos', 'Access review'), hora: '09:00',
     intro: L3('Toca la revisión trimestral de accesos de NubeCRM, y Marketing espera la respuesta que le prometiste.', 'Time for the quarterly NubeCRM access review, and Marketing is waiting for the answer you promised.'),
     tareas: [
-      { id: 't10', tipo: 'tabla', de: L3('Revisión trimestral de accesos', 'Quarterly access review'),
+      { id: 't10', crit: ['27001-5.18', '27001-8.2', '27001-8.5'], tipo: 'tabla', de: L3('Revisión trimestral de accesos', 'Quarterly access review'),
         enun: L3('Decide qué hacer con cada cuenta o aplicación.', 'Decide what to do with each account or app.'),
         opciones: [['mantener', L3('Mantener', 'Keep')], ['revisar', L3('Mantener con cambios', 'Keep with changes')], ['revocar', L3('Revocar', 'Revoke')]],
         filas: [
@@ -127,7 +127,7 @@ const SEMANA = [
           { id: 'transcribe', t: L3('Aplicación TranscribeYa · notas.leer y notas.escribir', 'TranscribeYa app · notas.leer and notas.escribir'), ok: 'revocar' }
         ],
         fb: L3('Se revoca lo que no debe existir (cuenta compartida, persona de baja, la extensión de la brecha). Se mantiene con cambios lo que sí hace falta pero mal configurado: MFA para Javier, fecha de fin para el becario y permisos mínimos para Brisa.', 'Revoke what should not exist (shared account, leaver, the breach extension). Keep with changes what is needed but badly configured: MFA for Javier, an end date for the intern and minimum permissions for Brisa.') },
-      { id: 't11', tipo: 'correo', de: L3('Sara Molina · Marketing', 'Sara Molina · Marketing'), hora: '15:00',
+      { id: 't11', crit: ['42001-A9', 'RGPD-28', 'RGPD-25'], tipo: 'correo', de: L3('Sara Molina · Marketing', 'Sara Molina · Marketing'), hora: '15:00',
         enun: L3('«Hoy es jueves. ¿Qué hay de lo de la IA para la campaña?»', '«It is Thursday. What about the AI for the campaign?»'),
         op: [
           { t: L3('Todavía lo estoy mirando, con lo de la brecha no he podido.', 'I am still looking into it, with the breach I could not.'), p: 0,
@@ -141,7 +141,7 @@ const SEMANA = [
   { id: 'vie', dia: L3('Viernes', 'Friday'), titulo: L3('Informe a la dirección', 'Report to management'), hora: '09:00',
     intro: L3('La dirección se reúne a las 12:00 y Elena te pide una página: lo importante de la semana y qué tienen que decidir.', 'Management meets at 12:00 and Elena asks you for one page: what mattered this week and what they must decide.'),
     tareas: [
-      { id: 't12', tipo: 'casillas', max: 3, de: L3('Los tres riesgos del informe', 'The three risks for the report'),
+      { id: 't12', crit: ['RGPD-33', 'LLM01', '27001-5.18'], tipo: 'casillas', max: 3, de: L3('Los tres riesgos del informe', 'The three risks for the report'),
         enun: L3('Elige los tres riesgos que van en el informe. Solo caben tres.', 'Choose the three risks for the report. Only three fit.'),
         items: [
           { id: 'brecha', t: L3('La brecha de TranscribeYa y la decisión de notificar', 'The TranscribeYa breach and the notification decision'), ok: true },
@@ -152,7 +152,7 @@ const SEMANA = [
           { id: 'logo', t: L3('El portal interno tiene el logotipo antiguo', 'The intranet has the old logo'), ok: false }
         ],
         fb: L3('La dirección necesita lo que puede costar dinero, clientes o una sanción esta semana: la brecha, la fuga de Brisa y los accesos. Lo demás va a la lista de seguimiento.', 'Management needs what could cost money, customers or a fine this week: the breach, the Brisa leak and access. The rest goes to the follow-up list.') },
-      { id: 't13', tipo: 'texto', de: L3('Resumen ejecutivo', 'Executive summary'), hora: '11:00',
+      { id: 't13', crit: ['NIST-GOV'], tipo: 'texto', de: L3('Resumen ejecutivo', 'Executive summary'), hora: '11:00',
         enun: L3('Escribe el resumen para la dirección: el riesgo principal, qué decisión les pides y para cuándo.', 'Write the summary for management: the main risk, what decision you ask for and by when.'),
         min: 150,
         rubrica: [

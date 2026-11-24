@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="Licencia: todos los derechos reservados" src="https://img.shields.io/badge/LICENCIA-todos%20los%20derechos%20reservados-5C6773?style=flat"/></a>
-  <img alt="Versión 1.4.0" src="https://img.shields.io/badge/versi%C3%B3n-1.4.0-1A4FE0?style=flat"/>
+  <img alt="Versión 1.5.0" src="https://img.shields.io/badge/versi%C3%B3n-1.5.0-1A4FE0?style=flat"/>
   <img alt="OWASP Top 10 para LLM 2026" src="https://img.shields.io/badge/OWASP%20LLM-2026-5B35F0?style=flat"/>
   <img alt="RIA modificado por el Reglamento (UE) 2026/1744" src="https://img.shields.io/badge/RIA-2024%2F1689%20%C2%B7%202026%2F1744-3B6FD4?style=flat"/>
   <img alt="RGPD" src="https://img.shields.io/badge/RGPD-2016%2F679-B262A8?style=flat"/>
@@ -71,7 +71,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
         <img src="docs/assets/stack/auditoria.svg" height="48" alt="Tu segunda semana: auditoría de ISO/IEC 27001">
         <img src="docs/assets/stack/entrevista.svg" height="48" alt="Preparar la entrevista">
         <img src="docs/assets/stack/insignias.svg" height="48" alt="Insignias"><br>
-        <sub><code>2 semanas · 25 decisiones · auditoría de ISO/IEC 27001 · 15 preguntas · simulacro · 8 insignias en PNG</code></sub>
+        <sub><code>2 semanas · 25 decisiones · modo repaso · orden barajado al repetir · 15 preguntas · 8 insignias en PNG</code></sub>
       </td>
       <td valign="top"><code>├─ ⚙ aplicacion:</code><br><br>
         <img src="docs/assets/stack/javascript.svg" height="48" alt="JavaScript">
@@ -88,7 +88,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
         <img src="docs/assets/stack/pruebas.svg" height="48" alt="node:test">
         <img src="docs/assets/stack/navegador.svg" height="48" alt="Playwright">
         <img src="docs/assets/stack/accesibilidad.svg" height="48" alt="axe-core"><br>
-        <sub><code>node:test 47 · Playwright 175 · 50 pantallas en inglés · axe-core 0 violaciones</code></sub>
+        <sub><code>node:test 54 · Playwright 181 · 53 pantallas en inglés · axe-core 0 violaciones</code></sub>
       </td>
       <td valign="top"><code>╰─ ⌁ seguridad:</code><br><br>
         <img src="docs/assets/stack/csp.svg" height="48" alt="CSP">
@@ -99,7 +99,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
   </tbody>
   <tfoot>
     <tr>
-      <td colspan="2"><code>version: 1.4.0&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 272 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
+      <td colspan="2"><code>version: 1.5.0&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 288 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
     </tr>
   </tfoot>
 </table>
@@ -178,6 +178,7 @@ mindmap
       Tu segunda semana
         Auditoría de ISO/IEC 27001
         No conformidades y plan
+      Modo repaso y rondas barajadas
       Preparar la entrevista
         15 preguntas y STAR
         Simulacro con reloj
@@ -208,8 +209,8 @@ mindmap
 | <img src="docs/assets/icons/fingerprint.svg" width="18"/> | **Evidencias** | Capturas del sistema con fecha y huella SHA-256. Se anotan, no se editan; si alguien cambia el contenido, se marcan como manipuladas. |
 | <img src="docs/assets/icons/flag.svg" width="18"/> | **Hallazgos** | Condición, criterio, causa, efecto, severidad, recomendación, respuesta de la dirección y corrección con su estado. |
 | <img src="docs/assets/icons/file-check.svg" width="18"/> | **Informe** | Resumen para la dirección, alcance y método, hallazgos y anexo de huellas. Se descarga en HTML sin scripts y se imprime. |
-| <img src="docs/assets/icons/calendar-days.svg" width="18"/> | **Tu primera semana** | Cinco días en el puesto con decisiones definitivas, la explicación de cada una, nivel final y portafolio. |
-| <img src="docs/assets/icons/clipboard-check.svg" width="18"/> | **Tu segunda semana** | La auditoría de certificación de ISO/IEC 27001: Declaración de Aplicabilidad, evidencias, la auditora, no conformidades y plan de acciones correctivas. Se abre al terminar la primera. |
+| <img src="docs/assets/icons/calendar-days.svg" width="18"/> | **Tu primera semana** | Cinco días en el puesto con decisiones definitivas, la explicación de cada una, nivel final, portafolio y modo repaso. Al repetirla, las opciones cambian de orden. |
+| <img src="docs/assets/icons/clipboard-check.svg" width="18"/> | **Tu segunda semana** | La auditoría de certificación de ISO/IEC 27001: Declaración de Aplicabilidad, evidencias, la auditora, no conformidades y plan de acciones correctivas. Se abre al terminar la primera; con modo repaso y orden barajado al repetir. |
 | <img src="docs/assets/icons/target.svg" width="18"/> | **Preparar la entrevista** | Quince preguntas en cinco bloques, autoevaluación, simulacro de cinco preguntas y descarga de tus respuestas. |
 | <img src="docs/assets/icons/scale.svg" width="18"/> | **Criterios** | Los 45 criterios con su fuente y la fecha en que se comprobaron. |
 
@@ -271,7 +272,7 @@ Saber auditar no es lo mismo que saber trabajar. Cinco días como analista de ri
 | Jueves | Revisión trimestral de accesos y el plazo prometido a Marketing | Revocar, mantener o corregir cada acceso; cumplir lo que prometes |
 | Viernes | Informe para la dirección | Elegir los tres riesgos que importan y pedir una decisión con plazo |
 
-Cada decisión es definitiva, vale hasta 2 puntos y explica por qué. Al final sale un nivel («Lista para el puesto», «Buen comienzo» o «Repite la semana») y un **portafolio descargable**. Es un caso práctico ficticio: preséntalo como proyecto, nunca como experiencia laboral.
+Cada decisión es definitiva, vale hasta 2 puntos, explica por qué y cita sus criterios. Al final sale un nivel («Lista para el puesto», «Buen comienzo» o «Repite la semana»), un **portafolio descargable** y el **modo repaso**, con lo correcto de cada tarea sin volver a jugar. Si repites la semana, las opciones, casillas y filas salen en otro orden (la nota no cambia) y la insignia ganada se conserva. Es un caso práctico ficticio: preséntalo como proyecto, nunca como experiencia laboral.
 
 <p align="center"><img src="docs/capturas/desk-06-semana.png" alt="Tu primera semana en claro: el miércoles de la brecha con el plan de respuesta ordenado y la explicación de cada paso" width="880"/></p>
 
@@ -290,6 +291,8 @@ Dos semanas después, Bruma pasa la etapa 2 de la certificación de ISO/IEC 2700
 Tres tareas ponen delante un atajo real (antedatar un informe, escoger la muestra por la auditora y pedir que algo no salga en el informe), y siempre hay una salida honesta que también resuelve el problema. Cada tarea cita sus cláusulas o controles de la norma, solo por número. Las tareas de texto enseñan una respuesta de ejemplo al responder. Se abre al terminar la primera semana, con cualquier nota.
 
 <p align="center"><img src="docs/capturas/desk-07-segunda-semana.png" alt="Tu segunda semana en claro: el jueves de los hallazgos, con la tabla para clasificar cada hallazgo como no conformidad mayor, menor u observación y la explicación" width="880"/></p>
+
+<p align="center"><img src="docs/capturas/desk-08-repaso.png" alt="Modo repaso de la segunda semana: el lunes con el orden correcto de las fases de la certificación, la explicación y los criterios de ISO/IEC 27001, y el botón Volver a la semana" width="880"/></p>
 
 ## <img src="docs/assets/icons/message-square.svg" width="20" height="20" valign="middle"/> Preparar la entrevista
 
@@ -347,11 +350,11 @@ stateDiagram-v2
 ```bash
 node scripts/build.mjs             # genera index.html desde src/
 node scripts/build.mjs --check     # comprueba que index.html está al día (lo hace la CI)
-node --test pruebas/*.test.js      # motor, ruta, semanas, entrevista, copias e iconos (47 pruebas)
+node --test pruebas/*.test.js      # motor, ruta, semanas, barajado, entrevista, copias e iconos (54 pruebas)
 cd pruebas && npm install
 npx playwright install chromium
-npm test                           # e2e: 175 comprobaciones con axe, móvil, CSP y red
-npm run idioma                     # 50 pantallas en inglés sin restos en español
+npm test                           # e2e: 181 comprobaciones con axe, móvil, CSP y red
+npm run idioma                     # 53 pantallas en inglés sin restos en español
 ```
 
 Los iconos de la app se regeneran con `node scripts/iconos.mjs <node_modules con lucide-static>` y las imágenes de este README (cabecera, pie, iconos y fichas), con `node scripts/readme-assets.mjs <node_modules con lucide-static>`. Las capturas las genera `npm test` en `pruebas/capturas/`.
@@ -372,19 +375,27 @@ flowchart TB
   end
   src --> B[scripts/build.mjs<br/>une, incrusta y calcula la CSP por hashes]
   B --> H[index.html<br/>un solo archivo, connect-src 'none']
-  M --> T1[node:test<br/>47 pruebas, ruta completa sin navegador]
+  M --> T1[node:test<br/>54 pruebas, ruta completa sin navegador]
   E --> T1
-  H --> T2[Playwright + axe<br/>175 comprobaciones]
-  H --> T3[detector de restos<br/>50 pantallas en inglés]
+  H --> T2[Playwright + axe<br/>181 comprobaciones]
+  H --> T3[detector de restos<br/>53 pantallas en inglés]
 ```
 
 - El motor de Brisa y las reglas de la auditoría no tocan el DOM: se prueban en Node, y una prueba recorre los 14 ejercicios de punta a punta sin navegador.
 - Los eventos van por delegación (`data-act`), sin manejadores en línea, así que la CSP no necesita `unsafe-inline`.
-- Las dos imágenes del hero van en WebP incrustadas: sigue siendo un solo archivo de unos 535 KB.
-- Las dos semanas comparten motor (`15-semana.js`): cada una guarda su estado aparte y la segunda se abre al terminar la primera.
+- Las dos imágenes del hero van en WebP incrustadas: sigue siendo un solo archivo de unos 543 KB.
+- Las dos semanas comparten motor (`15-semana.js`): cada una guarda su estado aparte, la segunda se abre al terminar la primera y, al repetir, `ordenVista` baraja lo que se enseña con una semilla estable sin cambiar los valores de las respuestas.
 - El progreso vive en `localStorage`, con copia de seguridad en JSON.
 
 ## <img src="docs/assets/icons/sparkles.svg" width="20" height="20" valign="middle"/> Novedades
+
+### 1.5.0 · Modo repaso y semanas barajadas
+
+- **Modo repaso** en las dos semanas: lo correcto de cada tarea, la explicación, el ejemplo y los criterios, sin volver a jugar.
+- **Al repetir una semana**, las opciones, casillas y filas cambian de orden con una semilla estable por ronda. La nota no cambia y se conservan la mejor nota y la insignia.
+- **Criterios:** las tareas de la primera semana también citan los suyos.
+- **Textos de nivel final** propios de la segunda semana.
+- **Mapa del código** en `CLAUDE.md`.
 
 ### 1.4.0 · Tu segunda semana: la auditoría de ISO/IEC 27001
 
@@ -430,7 +441,6 @@ El plan está en [ROADMAP.md](ROADMAP.md):
 
 - **Reglas:** las que debe cumplir una versión para darse por terminada.
 - **Siguientes versiones:**
-  - 1.5.0, modo repaso y semanas barajadas;
   - 1.6.0, preguntas de entrevista sobre ISO/IEC 27001;
   - 1.7.0, una tercera semana con el RIA;
   - 1.8.0, protección de datos en Latinoamérica.
@@ -443,9 +453,9 @@ El plan está en [ROADMAP.md](ROADMAP.md):
 
 | Suite | Pruebas | Qué comprueba |
 |---|---|---|
-| Motor y ruta (`node:test`) | 47 | Repertorio de Brisa, variantes de la batería, huellas SHA-256, reglas de hallazgos y correcciones, la ruta completa de 14 ejercicios sin navegador, las dos semanas (puntuación, niveles, bloqueo, estado separado, criterios que existen y respuestas de ejemplo que sacan 2 en los dos idiomas), el saneado de copias importadas, la entrevista (respuestas STAR presentadas como proyecto de práctica) y que exista cada icono que usa la interfaz. |
-| E2E (`pruebas/e2e.js`) | 175 | Primera visita en claro y con el perfil vacío; la ruta y las dos semanas hechas desde la interfaz; la segunda semana cerrada hasta terminar la primera; desplegables sin cortar; informe, portafolio y respuestas descargados sin scripts; insignia PNG de 1200×630; entrevista y simulacro; axe en las 14 vistas en oscuro y en claro y en los diálogos; móvil a 390 px sin desbordes (también con fuente ancha); movimiento reducido; CSP que bloquea un script inyectado; ninguna petición de red y ningún error en la consola. |
-| Idioma (`pruebas/idioma.js`) | 50 | Con la interfaz en inglés, ninguna pantalla deja restos en español. |
+| Motor y ruta (`node:test`) | 54 | Repertorio de Brisa, variantes de la batería, huellas SHA-256, reglas de hallazgos y correcciones, la ruta completa de 14 ejercicios sin navegador, las dos semanas (puntuación, niveles, bloqueo, estado separado, criterios que existen y respuestas de ejemplo que sacan 2 en los dos idiomas), el barajado al repetir (misma nota con varias semillas y un orden inicial que nunca es el correcto), el saneado de copias importadas, la entrevista (respuestas STAR presentadas como proyecto de práctica) y que exista cada icono que usa la interfaz. |
+| E2E (`pruebas/e2e.js`) | 181 | Primera visita en claro y con el perfil vacío; la ruta y las dos semanas hechas desde la interfaz (la primera, barajada); el modo repaso de las dos semanas; la segunda semana cerrada hasta terminar la primera; desplegables sin cortar; informe, portafolio y respuestas descargados sin scripts; insignia PNG de 1200×630; entrevista y simulacro; axe en las 14 vistas en oscuro y en claro y en los diálogos; móvil a 390 px sin desbordes (también con fuente ancha); movimiento reducido; CSP que bloquea un script inyectado; ninguna petición de red y ningún error en la consola. |
+| Idioma (`pruebas/idioma.js`) | 53 | Con la interfaz en inglés, ninguna pantalla deja restos en español. |
 
 La [integración continua](.github/workflows/pruebas.yml) lo ejecuta todo en cada *push* y *pull request* y comprueba que `index.html` está al día con `src/`.
 
@@ -503,10 +513,10 @@ RiskManager-Jr/
 │   └── app/
 │       ├── 00-iconos.js           66 iconos de Lucide en línea
 │       ├── 10-estado.js           Estado, evidencias SHA-256, hallazgos y correcciones
-│       ├── 15-semana.js           Motor común de las semanas: reglas, bloqueo y puntuación
+│       ├── 15-semana.js           Motor común de las semanas: reglas, bloqueo, barajado y puntuación
 │       ├── 16-entrevista.js       Respuestas, autoevaluación y simulacro
 │       ├── 20-vistas.js           Vistas de la ruta
-│       ├── 25-semana-vista.js     Vista de las dos semanas y portafolio
+│       ├── 25-semana-vista.js     Vista de las dos semanas, modo repaso y portafolio
 │       ├── 26-entrevista-vista.js Vista de la entrevista
 │       ├── 27-insignias.js        Insignias en PNG y texto para LinkedIn
 │       └── 30-shell.js            Barra lateral, barra superior, diálogos y eventos

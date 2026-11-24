@@ -35,27 +35,11 @@ Una versión solo se da por terminada cuando cumple todo esto:
 | ✅ 1.3.0 | «Preparar la entrevista»: 15 preguntas con respuesta modelo y simulacro; hero con la persona en la nube. |
 | ✅ 1.3.1–1.3.2 | README con la estructura de Rosetta; la portada del README siempre en claro. |
 | ✅ 1.4.0 | «Tu segunda semana»: la auditoría de certificación de ISO/IEC 27001 (12 decisiones). Además: motor común de semanas, respuestas de ejemplo, criterios por tarea, saneado de copias importadas y las correcciones del apartado 🐞. |
+| ✅ 1.5.0 | Modo repaso, semanas barajadas al repetir (misma nota), criterios en la primera semana, textos de nivel por semana, mejor nota y mapa del código en `CLAUDE.md`. |
 
 ## Siguientes versiones
 
-### ⏭️ 1.5.0 · Repaso y semanas que no se aprenden de memoria
-
-El problema: la segunda vez que haces una semana te sabes las respuestas.
-
-- **Modo repaso.** Al terminar una semana, una vista con todas las explicaciones, las respuestas de ejemplo y los criterios, sin volver a jugar.
-- **Semana barajada.**
-  - Al repetir, cambian el orden de las opciones, de las casillas y de las filas de las tablas.
-  - En las tareas de ordenar, también el orden inicial.
-  - La puntuación no cambia.
-- **Criterios en la primera semana.**
-  - Las tareas de la primera semana también citan sus criterios (RGPD arts. 28, 32 y 33; ISO/IEC 27001 A.5.18 y A.5.19), como ya hace la segunda.
-  - Una prueba comprueba que cada criterio existe.
-
-**Aceptación**
-- Una prueba demuestra que, al barajar, la puntuación de una respuesta correcta es la misma.
-- El e2e recorre el modo repaso con axe en las dos semanas.
-
-### 💡 1.6.0 · Entrevista ampliada con ISO/IEC 27001
+### ⏭️ 1.6.0 · Entrevista ampliada con ISO/IEC 27001
 
 - Cuatro preguntas nuevas:
   - no conformidad mayor frente a menor;
@@ -95,9 +79,9 @@ El problema: la segunda vez que haces una semana te sabes las respuestas.
 
 | Estado | Mejora | Por qué |
 |---|---|---|
-| 💡 | Textos de nivel final propios de cada semana | Hoy las dos semanas comparten «Lista para el puesto», «Buen comienzo» y «Repite la semana» con el mismo texto. |
 | 💡 | Progreso global en Inicio: ejercicios, semanas y entrevista en un solo vistazo | Hoy cada parte enseña su progreso por separado. |
 | 💡 | Portafolio de las dos semanas en un solo archivo | Para enseñar el trabajo completo en una entrevista. |
+| 💡 | Repaso imprimible o descargable (HTML sin scripts, como el portafolio) | Para estudiar sin la app abierta. |
 | 💡 | Rúbricas de texto con contraejemplos | Las rúbricas buscan palabras clave: un texto que las nombre sin sentido aún puede puntuar. Se puede mitigar con frases que deben faltar y un mínimo de frases. |
 | 💡 | Separar `pruebas/e2e.js` por áreas: ruta, semanas, entrevista, móvil, seguridad | Supera las 400 líneas y una sola sesión de navegador encadena todo. |
 | 💡 | Validación de copias campo a campo (esquema) y límite de tamaño | La 1.4.0 ya quita claves de prototipo y corrige secciones con otro tipo; falta validar cada campo. |
@@ -108,6 +92,8 @@ El problema: la segunda vez que haces una semana te sabes las respuestas.
 
 | Estado | Corrección | Prueba que la cubre |
 |---|---|---|
+| ✅ 1.5.0 | Al volver del modo repaso el foco se perdía (el título del resultado no podía recibirlo). | e2e: «volver del repaso deja el foco en el resultado de la semana». |
+| ✅ 1.5.0 | Repetir una semana superada quitaba su insignia hasta volver a terminarla. | `repaso.test.js`: «rondas y mejor nota». |
 | ✅ 1.4.0 | La ayuda decía «Doce ejercicios» desde la 1.2 (son 14). Ahora sale de los datos. | e2e: «la ayuda cuenta los ejercicios que hay de verdad». |
 | ✅ 1.4.0 | Una copia de seguridad manipulada con `__proto__` cambiaba el prototipo del estado al importarla. | `semana2.test.js`: «saneado de copias». |
 | ✅ 1.4.0 | Una copia con una sección de otro tipo (por ejemplo, `semana` como texto) rompía la app; ahora vuelve a la plantilla. | `semana2.test.js`: «saneado de copias». |

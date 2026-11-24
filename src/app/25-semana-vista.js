@@ -10,15 +10,15 @@ const marcaPts = p => `<span class="pts p${p}">${p}/2</span>`;
 
 function cuerpoTarea(t) {
   const st = semEstado(semDe(t)), hecha = st.resp[t.id] !== undefined, r = hecha ? st.resp[t.id] : borrador(t), dis = hecha ? 'disabled' : '';
-  if (t.tipo === 'correo') return `<fieldset class="fs-plain"><legend class="vh">${LG('Tu respuesta', 'Your answer')}</legend>${t.op.map((o, i) => `<label class="opt resp ${hecha ? (o.p === 2 ? 'right' : r === i ? 'wrong' : '') : ''}"><input type="radio" name="sem-${t.id}" value="${i}" data-sem="${t.id}" ${r === i ? 'checked' : ''} ${dis}><span>${esc(tx(o.t))}${hecha && (r === i || o.p === 2) ? `<span class="why-o">${esc(tx(o.fb))}</span>` : ''}</span></label>`).join('')}</fieldset>`;
+  if (t.tipo === 'correo') return `<fieldset class="fs-plain"><legend class="vh">${LG('Tu respuesta', 'Your answer')}</legend>${ordenVista(t, t.op.length).map(i => [t.op[i], i]).map(([o, i]) => `<label class="opt resp ${hecha ? (o.p === 2 ? 'right' : r === i ? 'wrong' : '') : ''}"><input type="radio" name="sem-${t.id}" value="${i}" data-sem="${t.id}" ${r === i ? 'checked' : ''} ${dis}><span>${esc(tx(o.t))}${hecha && (r === i || o.p === 2) ? `<span class="why-o">${esc(tx(o.fb))}</span>` : ''}</span></label>`).join('')}</fieldset>`;
   if (t.tipo === 'ordenar') {
     const it = id => t.items.find(x => x.id === id);
     return `<ol class="orden" aria-label="${LG('Orden de prioridad', 'Priority order')}">${r.map((id, k) => `<li class="${hecha ? (t.correcto[k] === id ? 'ok' : 'ko') : ''}"><span class="num pos">${k + 1}</span><span class="o-t">${esc(tx(it(id).t))}</span>${hecha ? `<span class="o-r">${ic(t.correcto[k] === id ? 'ok' : 'ko')}<span class="vh">${t.correcto[k] === id ? LG('Bien colocado', 'Correct position') : LG(`Mal colocado: va en el puesto ${t.correcto.indexOf(id) + 1}`, `Wrong position: it goes in place ${t.correcto.indexOf(id) + 1}`)}</span></span>` : ''}${hecha ? '' : `<span class="o-b"><button class="ib sm" data-act="semMover" data-arg="${t.id}|${id}|-1" aria-label="${LG('Subir', 'Move up')}: ${esc(tx(it(id).t))}" ${k ? '' : 'disabled'}>${ic('arrowUp')}</button><button class="ib sm" data-act="semMover" data-arg="${t.id}|${id}|1" aria-label="${LG('Bajar', 'Move down')}: ${esc(tx(it(id).t))}" ${k < r.length - 1 ? '' : 'disabled'}>${ic('arrowDown')}</button></span>`}</li>`).join('')}</ol>
       ${hecha ? `<p class="muted sm">${LG('Orden propuesto', 'Suggested order')}: ${t.correcto.map((id, k) => `${k + 1}. ${esc(tx(it(id).c))}`).join(' · ')}</p>` : ''}`;
   }
-  if (t.tipo === 'casillas') return `<fieldset class="fs-plain"><legend class="vh">${esc(tx(t.enun))}</legend>${t.items.map(i => { const m = r.includes(i.id); return `<label class="opt ${hecha ? (i.ok ? 'right' : m ? 'wrong' : '') : ''}"><input type="checkbox" value="${i.id}" data-semc="${t.id}" ${m ? 'checked' : ''} ${dis}><span>${esc(tx(i.t))}${hecha && i.ok && !m ? `<span class="why-o">${LG('Se te pasó esta.', 'You missed this one.')}</span>` : hecha && !i.ok && m ? `<span class="why-o">${(t.malTxt ? esc(tx(t.malTxt)) : LG('No es una carencia ni una prioridad.', 'Not a gap or a priority.'))}</span>` : ''}</span></label>`; }).join('')}
+  if (t.tipo === 'casillas') return `<fieldset class="fs-plain"><legend class="vh">${esc(tx(t.enun))}</legend>${ordenVista(t, t.items.length).map(k => t.items[k]).map(i => { const m = r.includes(i.id); return `<label class="opt ${hecha ? (i.ok ? 'right' : m ? 'wrong' : '') : ''}"><input type="checkbox" value="${i.id}" data-semc="${t.id}" ${m ? 'checked' : ''} ${dis}><span>${esc(tx(i.t))}${hecha && i.ok && !m ? `<span class="why-o">${LG('Se te pasó esta.', 'You missed this one.')}</span>` : hecha && !i.ok && m ? `<span class="why-o">${(t.malTxt ? esc(tx(t.malTxt)) : LG('No es una carencia ni una prioridad.', 'Not a gap or a priority.'))}</span>` : ''}</span></label>`; }).join('')}
     ${t.max && !hecha ? `<p class="muted sm" aria-live="polite">${LG(`Elegidas: ${r.length} de ${t.max}`, `Chosen: ${r.length} of ${t.max}`)}</p>` : ''}</fieldset>`;
-  if (t.tipo === 'tabla') return `<div class="tbl-wrap"><table class="tbl"><caption class="vh">${esc(tx(t.de))}</caption><thead><tr><th scope="col">${t.col ? esc(tx(t.col)) : LG('Cuenta o aplicación', 'Account or app')}</th><th scope="col">${LG('Decisión', 'Decision')}</th></tr></thead><tbody>${t.filas.map(f => `<tr class="${hecha ? (r[f.id] === f.ok ? 'r-ok' : 'r-ko') : ''}"><th scope="row">${esc(tx(f.t))}</th><td><select class="sel" data-semrow="${t.id}|${f.id}" aria-label="${LG('Decisión', 'Decision')}: ${esc(tx(f.t))}" ${dis}><option value="">${LG('Elige…', 'Choose…')}</option>${t.opciones.map(([v, l]) => `<option value="${v}" ${r[f.id] === v ? 'selected' : ''}>${esc(tx(l))}</option>`).join('')}</select>${hecha && r[f.id] !== f.ok ? `<span class="sub">${LG('Lo esperado', 'Expected')}: ${esc(tx(t.opciones.find(o => o[0] === f.ok)[1]))}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  if (t.tipo === 'tabla') return `<div class="tbl-wrap"><table class="tbl"><caption class="vh">${esc(tx(t.de))}</caption><thead><tr><th scope="col">${t.col ? esc(tx(t.col)) : LG('Cuenta o aplicación', 'Account or app')}</th><th scope="col">${LG('Decisión', 'Decision')}</th></tr></thead><tbody>${ordenVista(t, t.filas.length).map(k => t.filas[k]).map(f => `<tr class="${hecha ? (r[f.id] === f.ok ? 'r-ok' : 'r-ko') : ''}"><th scope="row">${esc(tx(f.t))}</th><td><select class="sel" data-semrow="${t.id}|${f.id}" aria-label="${LG('Decisión', 'Decision')}: ${esc(tx(f.t))}" ${dis}><option value="">${LG('Elige…', 'Choose…')}</option>${t.opciones.map(([v, l]) => `<option value="${v}" ${r[f.id] === v ? 'selected' : ''}>${esc(tx(l))}</option>`).join('')}</select>${hecha && r[f.id] !== f.ok ? `<span class="sub">${LG('Lo esperado', 'Expected')}: ${esc(tx(t.opciones.find(o => o[0] === f.ok)[1]))}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
   const det = hecha ? puntuar(t, r) : null;
   return `<label class="lbl" for="sem-${t.id}">${LG('Tu texto', 'Your text')}</label><textarea id="sem-${t.id}" class="inp" rows="5" data-semt="${t.id}" ${dis}>${esc(r)}</textarea>
     ${hecha ? `<ul class="rub">${t.rubrica.map(x => `<li class="${det.cumple.includes(x.id) ? 'ok' : 'ko'}">${ic(det.cumple.includes(x.id) ? 'ok' : 'ko')}<span>${esc(tx(x.t))}</span></li>`).join('')}${det.largo ? '' : `<li class="ko">${ic('ko')}<span>${LG(`Menos de ${t.min} caracteres`, `Fewer than ${t.min} characters`)}</span></li>`}</ul>`
@@ -48,25 +48,45 @@ function V_semanaDe(w) {
       <button class="btn primary" data-act="nav" data-arg="${prev.id}">${ic(prev.icon)}${LG('Ir a', 'Go to')} ${esc(tx(prev.nombre).toLowerCase())}</button></div></section>`;
   }
   const st = semEstado(w), v = verDia(), d = w.dias[v], hechas = Object.keys(st.resp).length, total = tareasSemana(w).length;
-  const nv = semanaHecha(w) ? NIVEL_SEM[nivelSemana(w)] : null;
-  return `${cabecera}
-  <section class="card sem-top" aria-labelledby="h-semp">
+  const k = semanaHecha(w) ? nivelSemana(w) : null, nv = k ? { ...NIVEL_SEM[k], d: (w.niveles && w.niveles[k]) || NIVEL_SEM[k].d } : null;
+  const top = `<section class="card sem-top" aria-labelledby="h-semp">
     <div><h2 id="h-semp" class="h3">${ic(w.icon)}${LG('Tu semana', 'Your week')}</h2>
-      <p class="muted sm">${LG(`${hechas} de ${total} tareas · ${puntosSemana(w)} de ${maxSemana(w)} puntos`, `${hechas} of ${total} tasks · ${puntosSemana(w)} of ${maxSemana(w)} points`)}</p></div>
+      <p class="muted sm">${LG(`${hechas} de ${total} tareas · ${puntosSemana(w)} de ${maxSemana(w)} puntos`, `${hechas} of ${total} tasks · ${puntosSemana(w)} of ${maxSemana(w)} points`)}</p>
+      ${(st.ronda || 1) > 1 ? `<p class="muted sm ronda">${ic('retry')}<span>${LG(`Ronda ${st.ronda}: las opciones, casillas y filas cambian de orden`, `Round ${st.ronda}: options, boxes and rows change order`)}${st.mejor ? LG(` · mejor nota anterior: ${st.mejor} %`, ` · previous best: ${st.mejor} %`) : ''}</span></p>` : ''}</div>
     <nav class="dias" aria-label="${LG('Días de la semana', 'Days of the week')}"><ol>${w.dias.map((x, i) => { const ab = diaAbierto(i, w), ok = diaHecho(x); return `<li><button class="dia ${ok ? 'ok' : ''}" data-act="semDia" data-arg="${i}" ${ab ? '' : 'disabled'} ${i === v ? 'aria-current="step"' : ''}>
       <span class="d-n">${esc(tx(x.dia))}</span><span class="d-t">${ok ? ic('check') : ab ? '' : ic('lock')}${esc(tx(x.titulo))}</span>${ab ? '' : `<span class="vh">${LG('(bloqueado: termina el día anterior)', '(locked: finish the previous day)')}</span>`}</button></li>`; }).join('')}</ol></nav>
     ${hechas ? `<div class="row end"><button class="btn sm" data-act="semRepetir">${ic('retry')}${LG('Repetir la semana', 'Repeat the week')}</button></div>` : ''}
-  </section>
+  </section>`;
+  if (st.repaso && nv) return `${cabecera}${top}${repasoHTML(w)}`;
+  return `${cabecera}${top}
   ${nv ? `<section class="card sem-fin" aria-labelledby="h-semf">${insignia({ icon: w.icon }, semanaSuperada(w))}<div>
-    <p class="eyebrow">${LG('Resultado de la semana', 'Week result')} · <span class="num">${pctSemana(w)} %</span></p><h2 id="h-semf" class="h2">${tx(nv)}</h2><p>${tx(nv.d)}</p>
+    <p class="eyebrow">${LG('Resultado de la semana', 'Week result')} · <span class="num">${pctSemana(w)} %</span></p><h2 id="h-semf" class="h2" tabindex="-1">${tx(nv)}</h2><p>${tx(nv.d)}</p>
     <p class="muted sm">${LG('Este portafolio es un caso práctico ficticio: preséntalo como proyecto, no como experiencia laboral.', 'This portfolio is a fictitious case study: present it as a project, not as work experience.')}</p>
-    <div class="row"><button class="btn primary" data-act="semPortafolio">${ic('download')}${LG('Descargar mi portafolio (HTML)', 'Download my portfolio (HTML)')}</button>${w.n < SEMANAS.length ? `<button class="btn" data-act="nav" data-arg="${SEMANAS[w.n].id}">${ic(SEMANAS[w.n].icon)}${esc(tx(SEMANAS[w.n].nombre))}${ic('chevR')}</button>` : ''}</div></div></section>` : ''}
+    <div class="row"><button class="btn" data-act="semRepaso">${ic('book')}${LG('Repasar la semana', 'Review the week')}</button><button class="btn primary" data-act="semPortafolio">${ic('download')}${LG('Descargar mi portafolio (HTML)', 'Download my portfolio (HTML)')}</button>${w.n < SEMANAS.length ? `<button class="btn" data-act="nav" data-arg="${SEMANAS[w.n].id}">${ic(SEMANAS[w.n].icon)}${esc(tx(SEMANAS[w.n].nombre))}${ic('chevR')}</button>` : ''}</div></div></section>` : ''}
   <section class="card dia-intro" aria-labelledby="h-dia"><p class="eyebrow">${esc(tx(d.dia))} · <span class="num">${d.hora}</span></p><h2 id="h-dia" class="h2">${esc(tx(d.titulo))}</h2><p>${esc(tx(d.intro))}</p></section>
   <div class="tareas">${d.tareas.map((t, i) => tarjetaTarea(t, i)).join('')}</div>
   ${diaHecho(d) && v < w.dias.length - 1 ? `<div class="row end"><button class="btn primary" data-act="semDia" data-arg="${v + 1}">${LG('Siguiente día', 'Next day')}: ${esc(tx(w.dias[v + 1].dia))}${ic('chevR')}</button></div>` : ''}`;
 }
 function V_semana() { return V_semanaDe(SEMANAS[0]); }
 function V_semana2() { return V_semanaDe(SEMANAS[1]); }
+
+/* Modo repaso: lo correcto de cada tarea, por qué y su criterio, sin volver a jugar */
+function respCorrecta(t) {
+  if (t.tipo === 'correo') { const o = t.op.find(x => x.p === 2); return `<p class="rep-ok">${ic('ok')}<span>${esc(tx(o.t))}</span></p><p class="muted sm">${esc(tx(o.fb))}</p>`; }
+  if (t.tipo === 'ordenar') return `<ol class="rep-l">${t.correcto.map(id => `<li>${esc(tx(t.items.find(i => i.id === id).t))}</li>`).join('')}</ol>`;
+  if (t.tipo === 'casillas') return `<p class="muted sm">${LG('Lo correcto', 'The right ones')}:</p><ul class="rep-l">${t.items.filter(i => i.ok).map(i => `<li>${esc(tx(i.t))}</li>`).join('')}</ul>`;
+  if (t.tipo === 'tabla') return `<div class="tbl-wrap"><table class="tbl"><caption class="vh">${esc(tx(t.de))}</caption><thead><tr><th scope="col">${t.col ? esc(tx(t.col)) : LG('Cuenta o aplicación', 'Account or app')}</th><th scope="col">${LG('Lo esperado', 'Expected')}</th></tr></thead><tbody>${t.filas.map(f => `<tr><th scope="row">${esc(tx(f.t))}</th><td>${esc(tx(t.opciones.find(o => o[0] === f.ok)[1]))}</td></tr>`).join('')}</tbody></table></div>`;
+  return `<p class="muted sm">${LG('Debe incluir', 'Must include')}: ${t.rubrica.map(x => esc(tx(x.t)).toLowerCase()).join(', ')}</p>${t.modelo ? `<div class="modelo"><p class="eyebrow">${LG('Un ejemplo de respuesta', 'A sample answer')}</p><p>${esc(tx(t.modelo))}</p></div>` : ''}`;
+}
+function repasoHTML(w) {
+  const st = semEstado(w);
+  return `<section class="card repaso" aria-labelledby="h-rep"><div><p class="eyebrow">${LG('Modo repaso', 'Review mode')}</p><h2 id="h-rep" class="h2" tabindex="-1">${LG('Repaso', 'Review')}: ${esc(tx(w.nombre))}</h2>
+    <p class="muted">${LG('Lo correcto de cada tarea, por qué y su criterio. A la derecha, la nota que sacaste en esta ronda.', 'The right answer to each task, why, and its criteria. On the right, the score you got in this round.')}</p></div>
+    <button class="btn" data-act="semRepaso">${ic('chevL')}${LG('Volver a la semana', 'Back to the week')}</button></section>
+  ${w.dias.map(d => `<section class="card rep-dia" aria-labelledby="hr-${d.id}"><p class="eyebrow">${esc(tx(d.dia))} · <span class="num">${d.hora}</span></p><h3 id="hr-${d.id}" class="h3">${esc(tx(d.titulo))}</h3>
+    ${d.tareas.map(t => `<article class="rep-t" aria-labelledby="hrt-${t.id}"><header class="t-h"><h4 id="hrt-${t.id}" class="h4">${esc(tx(t.de))}</h4>${st.pts[t.id] != null ? marcaPts(st.pts[t.id]) : ''}</header>
+      <p class="enun">${esc(tx(t.enun))}</p>${respCorrecta(t)}${t.fb ? `<p class="fb">${ic('info')}<span>${esc(tx(t.fb))}</span></p>` : ''}${t.crit ? `<p class="muted sm crit">${ic('scale')}<span>${LG('Criterios', 'Criteria')}: ${t.crit.map(c => esc(critNombre(c))).join(' · ')}</span></p>` : ''}</article>`).join('')}</section>`).join('')}`;
+}
 
 /* Portafolio descargable: los entregables de la semana, sin scripts */
 function portafolioHTML(w = semActual()) {

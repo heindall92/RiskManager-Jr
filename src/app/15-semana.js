@@ -7,7 +7,12 @@ const SEMANAS = [
     porta: { es: 'Mi primera semana como analista de riesgos y cumplimiento', en: 'My first week as risk and compliance analyst' } },
   { id: 'semana2', n: 2, est: 'semana2', dias: SEMANA2, icon: 'clipboard', archivo: 'mi-segunda-semana',
     nombre: { es: 'Tu segunda semana', en: 'Your second week' }, sub: { es: 'La auditoría de ISO/IEC 27001', en: 'The ISO/IEC 27001 audit' },
-    porta: { es: 'Mi segunda semana: la auditoría de certificación de ISO/IEC 27001', en: 'My second week: the ISO/IEC 27001 certification audit' } }
+    porta: { es: 'Mi segunda semana: la auditoría de certificación de ISO/IEC 27001', en: 'My second week: the ISO/IEC 27001 certification audit' },
+    niveles: {
+      listo: { es: 'Has preparado la auditoría con honestidad, sabes qué evidencia vale, cómo hablar con la auditora y cómo cerrar una no conformidad: lo que se espera de quien acompaña una certificación.', en: 'You prepared the audit honestly, you know which evidence is valid, how to talk to the auditor and how to close a nonconformity: what is expected of someone supporting a certification.' },
+      bien: { es: 'Vas bien. Repasa las tareas en las que perdiste puntos, sobre todo la clasificación de los hallazgos y la acción correctiva, y repite la semana.', en: 'You are on track. Review the tasks where you lost points, especially grading the findings and the corrective action, and repeat the week.' },
+      repite: { es: 'Varias decisiones habrían puesto en riesgo el certificado o la confianza de la auditora. Usa el modo repaso con calma y vuelve a empezar: para eso está el laboratorio.', en: 'Several decisions would have put the certificate or the auditor\'s trust at risk. Use review mode calmly and start again: that is what the lab is for.' }
+    } }
 ];
 /* La semana que se está viendo (la de la vista actual; fuera de ellas, la primera) */
 const semActual = () => SEMANAS.find(w => w.id === S.vista) || SEMANAS[0];
@@ -16,6 +21,23 @@ const semDeDia = d => SEMANAS.find(w => w.dias.includes(d));
 const tareasSemana = (w = semActual()) => w.dias.flatMap(d => d.tareas);
 const tareaSemana = id => SEMANAS.flatMap(w => tareasSemana(w)).find(t => t.id === id);
 const semEstado = (w = semActual()) => (S[w.est] = S[w.est] || { resp: {}, pts: {}, borr: {}, dia: 0 });
+
+/* Barajado estable: la primera vez todo sale en su orden; al repetir una semana se guarda una semilla y cada tarea
+   enseña sus opciones, casillas y filas en otro orden (siempre el mismo para esa semilla). Los valores no cambian,
+   así que la puntuación es idéntica. */
+const hashTxt = x => { let h = 2166136261; for (const c of String(x)) { h ^= c.charCodeAt(0); h = Math.imul(h, 16777619); } return h >>> 0; };
+function azar(semilla) {
+  let a = semilla >>> 0;
+  return () => { a = (a + 0x6D2B79F5) | 0; let t = Math.imul(a ^ (a >>> 15), 1 | a); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; };
+}
+function ordenVista(t, n) {
+  const idx = [...Array(n).keys()], semilla = semEstado(semDe(t)).mezcla;
+  if (semilla == null) return idx;
+  const r = azar(semilla ^ hashTxt(t.id));
+  for (let i = n - 1; i > 0; i--) { const j = Math.floor(r() * (i + 1)); [idx[i], idx[j]] = [idx[j], idx[i]]; }
+  return idx;
+}
+const nuevaSemilla = () => (Math.random() * 4294967296) >>> 0;
 
 /* Distancia entre dos órdenes: número de pares invertidos (0 = idéntico) */
 function inversiones(a, b) {
@@ -55,7 +77,12 @@ function faltaSemana(t, r) {
 function borrador(t) {
   const b = semEstado(semDe(t)).borr;
   if (b[t.id] !== undefined) return b[t.id];
-  return t.tipo === 'ordenar' ? t.items.map(i => i.id) : t.tipo === 'casillas' ? [] : t.tipo === 'tabla' ? {} : t.tipo === 'texto' ? '' : null;
+  if (t.tipo === 'ordenar') {
+    /* Orden inicial: el del archivo o, al repetir, barajado; nunca el correcto (si toca, el primero pasa al final) */
+    const o = ordenVista(t, t.items.length).map(i => t.items[i].id);
+    return o.join() === t.correcto.join() ? [...o.slice(1), o[0]] : o;
+  }
+  return t.tipo === 'casillas' ? [] : t.tipo === 'tabla' ? {} : t.tipo === 'texto' ? '' : null;
 }
 const diaHecho = d => { const st = semEstado(semDeDia(d)); return d.tareas.every(t => st.resp[t.id] !== undefined); };
 const diaAbierto = (i, w = semActual()) => i === 0 || diaHecho(w.dias[i - 1]);
@@ -67,7 +94,8 @@ const puntosSemana = (w = semActual()) => Object.values(semEstado(w).pts).reduce
 const maxSemana = (w = semActual()) => tareasSemana(w).length * 2;
 const pctSemana = (w = semActual()) => Math.round(100 * puntosSemana(w) / maxSemana(w));
 const nivelSemana = (w = semActual()) => { const p = pctSemana(w); return p >= 85 ? 'listo' : p >= 60 ? 'bien' : 'repite'; };
-const semanaSuperada = (w = semActual()) => semanaHecha(w) && pctSemana(w) >= 60;
+/* Superada si esta ronda llega al 60 % o alguna anterior lo hizo: repetir para practicar no quita la insignia */
+const semanaSuperada = (w = semActual()) => (semanaHecha(w) && pctSemana(w) >= 60) || (semEstado(w).mejor || 0) >= 60;
 /* Enviar es definitivo, como en el trabajo real: se puede repetir la semana entera, no una tarea */
 function responderSemana(id) {
   const t = tareaSemana(id); if (!t) return { ok: false, msg: LG('Esa tarea no existe.', 'That task does not exist.') };
@@ -85,4 +113,10 @@ function responderSemana(id) {
   if (semanaHecha(w) && !st.fin) st.fin = new Date().toISOString();
   guardar(); return { ok: true, p: st.pts[id] };
 }
-function repetirSemana(w = semActual()) { S[w.est] = { resp: {}, pts: {}, borr: {}, dia: 0 }; guardar(); }
+/* Repetir empieza de cero con otra ronda y otro orden; la mejor nota se conserva para el progreso */
+function repetirSemana(w = semActual(), semilla = nuevaSemilla()) {
+  const prev = semEstado(w), ronda = (prev.ronda || 1) + 1;
+  const mejor = Math.max(prev.mejor || 0, semanaHecha(w) ? pctSemana(w) : 0);
+  S[w.est] = { resp: {}, pts: {}, borr: {}, dia: 0, mezcla: semilla >>> 0, ronda, ...(mejor ? { mejor } : {}) };
+  guardar();
+}

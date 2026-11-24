@@ -479,6 +479,18 @@ details > summary { cursor: pointer; }
 .sem-lock > div { display: grid; gap: 8px; justify-items: start; }
 .sem-lock .btn { white-space: normal; text-align: left; }
 .lockline { display: flex; gap: 8px; align-items: center; margin: 0; }
+.ronda { display: flex; gap: 6px; align-items: center; margin: 4px 0 0; }
+.ronda .i { flex: none; }
+.repaso { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
+.repaso > div { display: grid; gap: 6px; flex: 1 1 320px; }
+.repaso .h2:focus { outline: none; }
+.rep-dia { display: grid; gap: 14px; }
+.rep-t { display: grid; gap: 10px; padding-top: 14px; border-top: 1px solid var(--color-hairline); }
+.rep-t .t-h { display: flex; justify-content: space-between; gap: 12px; align-items: baseline; }
+.rep-t .enun { margin: 0; }
+.rep-ok { display: flex; gap: 8px; align-items: flex-start; margin: 0; font-weight: 600; }
+.rep-ok .i { flex: none; color: var(--color-ok); margin-top: 3px; }
+.rep-l { margin: 0; padding-left: 1.3em; display: grid; gap: 4px; }
 
 /* ---------- Panel del ejercicio ---------- */
 .drawer { position: sticky; top: 0; height: 100dvh; padding: 12px 12px 12px 0; display: flex; }
