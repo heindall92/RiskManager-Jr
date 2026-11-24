@@ -1,5 +1,43 @@
 # Cambios
 
+## 1.5.0 · 24-11-2026
+
+### Modo repaso
+
+- Al terminar una semana, «Repasar la semana» enseña, sin volver a jugar, de cada tarea:
+  - lo correcto;
+  - la explicación;
+  - la respuesta de ejemplo (en las de texto);
+  - sus criterios;
+  - tu nota de esa ronda.
+- Está en las dos semanas y vuelve al resultado con el foco en su título.
+
+### Semanas que no se aprenden de memoria
+
+- Al repetir una semana, las opciones de los correos, las casillas y las filas de las tablas salen en otro orden; en las tareas de ordenar cambia el orden inicial, que nunca es ya el correcto.
+- El orden sale de una semilla guardada con la ronda: es estable al recargar y cambia en cada ronda.
+- Los valores de las respuestas no cambian, así que la puntuación es la misma.
+- Se ve la ronda en la que vas y tu mejor nota anterior. Repetir una semana superada para practicar ya no quita su insignia.
+
+### Criterios y textos
+
+- Las 13 tareas de la primera semana citan sus criterios, como la segunda: RGPD, ISO/IEC 27001, ISO/IEC 42001, OWASP y NIST.
+- La segunda semana tiene sus propios textos de nivel final.
+
+### Correcciones
+
+- Al volver del modo repaso, el foco se perdía porque el título del resultado no podía recibirlo. La prueba que lo detectó queda en el e2e.
+
+### Para trabajar más rápido
+
+- `CLAUDE.md` incluye un mapa del código: qué archivo tocar para cada cosa, el orden del build y los comandos.
+
+### Calidad
+
+- 54 pruebas con `node:test` (7 nuevas en `repaso.test.js`, entre ellas que barajar no cambia la nota con varias semillas y que el orden inicial nunca es el correcto en 300 semillas).
+- 181 comprobaciones e2e: orden barajado en pantalla y modo repaso de las dos semanas con axe.
+- 53 pantallas revisadas en inglés.
+
 ## 1.4.0 · 24-11-2026
 
 ### Tu segunda semana: la auditoría de ISO/IEC 27001

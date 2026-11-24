@@ -230,8 +230,10 @@ async function hallazgo(page, crits, evs, control) {
   await page.click('.btn[data-act="semDia"][data-arg="1"]');
   await page.focus('[data-semc="t5"][value="plazo"]'); await page.keyboard.press('Space');
   ok(await page.evaluate(() => document.activeElement.getAttribute('data-semc') === 't5' && document.activeElement.value === 'plazo'), 'semana: el foco se queda en la casilla marcada');
-  await page.evaluate(() => repetirSemana()); await page.evaluate(() => { semEstado().ver = 3; render(); });
+  await page.evaluate(() => repetirSemana(SEMANAS[0], 2026)); await page.evaluate(() => { semEstado().ver = 3; render(); });
   ok(await page.evaluate(() => /Llegas|You arrive/.test(document.querySelector('#h-dia').textContent)), 'semana: un día cerrado no se puede ver aunque se pida');
+  ok(await page.evaluate(() => ['t2', 't3'].every(id => [...document.querySelectorAll(`input[name="sem-${id}"]`)].map(i => +i.value).join() === ordenVista(tareaSemana(id), 3).join()) && [...document.querySelectorAll('input[name="sem-t2"]')].map(i => i.value).join() !== '0,1,2' && /Ronda 2/.test(document.querySelector('.ronda').textContent)),
+    'al repetir la semana, las opciones salen barajadas (ronda 2) y los valores siguen siendo los mismos');
   ok(await page.evaluate(() => [...document.querySelectorAll('.dia')].map(b => b.disabled).join() === 'false,true,true,true,true'), 'semana: solo el lunes está abierto al empezar');
   await axe(page, 'semana: lunes sin responder');
   await page.click('[data-act="semResponder"][data-arg="t2"]');
@@ -260,6 +262,13 @@ async function hallazgo(page, crits, evs, control) {
   await perfecta();
   ok(await page.evaluate(() => semanaHecha() && puntosSemana() === 26 && nivelSemana() === 'listo' && semanaSuperada()), 'semana perfecta desde la interfaz: 26 de 26 y nivel «lista para el puesto»');
   ok(await page.evaluate(() => /Lista para el puesto/.test(document.querySelector('.sem-fin').textContent)), 'se muestra el resultado de la semana');
+  // Modo repaso de la primera semana
+  await page.click('.sem-fin [data-act="semRepaso"]');
+  ok(await page.evaluate(() => document.activeElement.id === 'h-rep' && document.querySelectorAll('.rep-t').length === 13 && document.querySelectorAll('.rep-t .crit').length === 13 && document.querySelectorAll('.rep-t .modelo').length === 2 && !document.querySelector('[data-act="semResponder"]')),
+    'modo repaso: las 13 tareas con lo correcto, sus criterios y las respuestas de ejemplo, sin poder volver a responder');
+  await axe(page, 'modo repaso de la primera semana');
+  await page.click('.repaso [data-act="semRepaso"]');
+  ok(await page.evaluate(() => document.activeElement.id === 'h-semf' && !document.querySelector('.repaso')), 'volver del repaso deja el foco en el resultado de la semana');
   await axe(page, 'semana: resultado final');
   const [pf] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="semPortafolio"]')]);
   const pfh = fs.readFileSync(await pf.path(), 'utf8');
@@ -339,6 +348,12 @@ async function hallazgo(page, crits, evs, control) {
   ok(await page.evaluate(() => semanaHecha(SEMANAS[1]) && puntosSemana(SEMANAS[1]) === 24 && nivelSemana(SEMANAS[1]) === 'listo' && puntosSemana(SEMANAS[0]) === 26), 'segunda semana perfecta desde la interfaz: 24 de 24, sin tocar la primera');
   ok(await page.evaluate(() => /Un ejemplo de respuesta/.test(document.querySelector('.modelo').textContent) && /Lista para el puesto/.test(document.querySelector('.sem-fin').textContent)), 'el plan de la no conformidad mayor enseña una respuesta de ejemplo y el resultado de la semana');
   await axe(page, 'segunda semana: resultado y respuesta de ejemplo');
+  await page.click('.sem-fin [data-act="semRepaso"]');
+  ok(await page.evaluate(() => document.querySelectorAll('.rep-t').length === 12 && /ISO\/IEC 27001 9\.2/.test(document.querySelector('.repaso ~ .rep-dia').textContent)), 'modo repaso de la segunda semana con sus 12 tareas y los criterios de ISO/IEC 27001');
+  await axe(page, 'modo repaso de la segunda semana');
+  await page.evaluate(() => { document.querySelector('#toasts').replaceChildren(); document.activeElement?.blur(); document.querySelector('.repaso').scrollIntoView({ block: 'start' }); scrollBy(0, -16); });
+  await page.screenshot({ path: `${SHOTS}/desk-08-repaso.png` });
+  await page.click('.repaso [data-act="semRepaso"]');
   const [pf2] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="semPortafolio"]')]);
   const pf2h = fs.readFileSync(await pf2.path(), 'utf8');
   ok(pf2.suggestedFilename().startsWith('mi-segunda-semana-') && /Laura Gómez Ruiz/.test(pf2h) && /24\/24/.test(pf2h) && /ISO\/IEC 27001 10\.2/.test(pf2h) && /no es experiencia laboral/.test(pf2h) && !/<script/i.test(pf2h), 'el portafolio de la segunda semana lleva los entregables, los criterios, el aviso de caso ficticio y ningún script');

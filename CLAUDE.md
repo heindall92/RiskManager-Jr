@@ -12,6 +12,37 @@
 - Se edita `src/`; `index.html` se genera con `node scripts/build.mjs` y se sube generado (la CI comprueba que está al día).
 - Antes de cada push: `node --test pruebas/*.test.js`, `cd pruebas && npm test && npm run idioma`.
 
+## Mapa del código
+
+Para ir directo al archivo correcto sin explorar el repositorio. Actualízalo cuando cambie la estructura.
+
+| Para… | Mira |
+|---|---|
+| Añadir un archivo JS a la app | `ORDEN` en `scripts/build.mjs` (el orden importa: datos → motor → estado → vistas → shell). Añádelo también al `ORDEN` de las pruebas `pruebas/*.test.js` que lo necesiten |
+| Datos del caso (empresa, clientes, NubeCRM) | `src/data/empresa.js`; encargo, documentos e inventario en `src/data/auditoria.js` |
+| Criterios (normas, solo número y etiqueta) | `src/data/criterios.js` (`MARCOS` y `CRITERIOS`); las tareas los citan por `id` en `crit` |
+| Ejercicios de la ruta y sus comprobaciones | `src/data/ejercicios.js` (`MODULOS`, `EJERCICIOS`); reglas en `src/app/10-estado.js` |
+| Lo que responde Brisa | `src/engine/brisa.js` (puro, sin DOM) |
+| Las semanas de práctica | Datos: `src/data/semana.js` (1) y `src/data/semana2.js` (2). Motor común: `src/app/15-semana.js` (`SEMANAS`, `puntuar`, `ordenVista`, `repetirSemana`). Vista, repaso y portafolio: `src/app/25-semana-vista.js` |
+| La entrevista | `src/data/entrevista.js`, `src/app/16-entrevista.js`, `src/app/26-entrevista-vista.js` |
+| Vistas de la ruta e Inicio | `src/app/20-vistas.js` (`VISTAS`, `V_<id>`) |
+| Insignias PNG | `src/app/27-insignias.js` |
+| Barra lateral, diálogos, acciones `data-act`, eventos, importar copias | `src/app/30-shell.js` (`ACT`, `render`, `iniciarEventos`); saneado de copias en `sanear()` de `10-estado.js` |
+| Iconos | `scripts/iconos.mjs` (`MAPA`) → genera `src/app/00-iconos.js`. Solo Lucide |
+| Estilos | `src/styles.css` (tokens `--color-*`; móvil por debajo de 860 px) |
+| Imágenes del README | `scripts/readme-assets.mjs` → `docs/assets/`; capturas en `pruebas/capturas/` (las genera `pruebas/e2e.js`) y se copian a `docs/capturas/` |
+
+**Comandos:**
+
+```bash
+node scripts/build.mjs        # genera index.html
+node --test pruebas/*.test.js # pruebas sin navegador
+cd pruebas && npm test        # e2e con axe
+cd pruebas && npm run idioma  # sin restos en español
+```
+
+Cuando una función nueva tenga vista, añade su `id` a `VISTAS` en `pruebas/e2e.js`: hay una comprobación que avisa si falta.
+
 ## Contenido
 
 - Todo es ficticio (Bruma Viajes, Brisa, NubeCRM). Dominios `.test`, DNI de ejemplo no válidos.

@@ -232,6 +232,7 @@ const ACT = {
     if (semanaHecha(w) && st.fin && !st.avisada) { st.avisada = true; guardar(); toast(semanaSuperada(w) ? LG('Semana superada: insignia conseguida.', 'Week passed: badge earned.') : LG('Semana terminada. Revisa las explicaciones y repítela.', 'Week finished. Review the explanations and repeat it.'), semanaSuperada(w) ? 'ok' : ''); } },
   semRepetir: () => confirmar(LG('¿Repetir la semana?', 'Repeat the week?'), LG('Se borran tus respuestas de la semana y vuelves al lunes. Los ejercicios no se tocan.', 'Your week answers are deleted and you go back to Monday. Exercises are not touched.'), LG('Repetir', 'Repeat'), () => { repetirSemana(); render(); }),
   semPortafolio: () => descargarPortafolio(),
+  semRepaso: () => { const st = semEstado(); st.repaso = !st.repaso; guardar(); render({ foco: false }); window.scrollTo(0, 0); ($(st.repaso ? '#h-rep' : '#h-semf') || $('#h1'))?.focus({ preventScroll: true }); },
   insPNG: id => descargarInsignia(id),
   entCat: c => { entEstado().cat = c; guardar(); render(); },
   entVer: id => { const e = entEstado(); e.ver[id] = !e.ver[id]; e.abierta = id; guardar(); render(); },

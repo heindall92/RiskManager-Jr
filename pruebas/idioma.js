@@ -55,6 +55,10 @@ async function restos(page) {
   await page.evaluate(() => { const w = SEMANAS[1]; for (const t of tareasSemana(w)) { semEstado(w).borr[t.id] = t.tipo === 'correo' ? 0 : t.tipo === 'ordenar' ? t.items.map(i => i.id) : t.tipo === 'casillas' ? t.items.slice(2).map(i => i.id)
       : t.tipo === 'tabla' ? Object.fromEntries(t.filas.map(f => [f.id, t.opciones[0][0]])) : tx(t.modelo); responderSemana(t.id); } });
   for (let d = 0; d < 5; d++) { await page.evaluate(d => ACT.semDia(d), d); await mira('segunda semana día ' + d); }
+  // Modo repaso de las dos semanas y la ronda 2 con el orden barajado
+  await page.evaluate(() => ACT.semRepaso()); await mira('repaso de la segunda semana'); await page.evaluate(() => ACT.semRepaso());
+  await page.evaluate(() => { ir('semana'); ACT.semRepaso(); }); await mira('repaso de la primera semana'); await page.evaluate(() => ACT.semRepaso());
+  await page.evaluate(() => { repetirSemana(SEMANAS[0], 3); render(); }); await mira('primera semana, ronda 2');
   // Preparar la entrevista: todas las respuestas modelo abiertas, el simulacro y su resumen
   await page.evaluate(() => { ir('entrevista'); for (const q of ENTREVISTA) entEstado().ver[q.id] = true; render(); document.querySelectorAll('details').forEach(d => { d.open = true; }); }); await mira('entrevista');
   await page.evaluate(() => ACT.entSim()); await mira('simulacro');
