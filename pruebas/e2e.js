@@ -291,7 +291,11 @@ async function hallazgo(page, crits, evs, control) {
   // Preparar la entrevista, desde la interfaz
   await page.evaluate(() => ir('entrevista'));
   await page.click('[data-act="entCat"][data-arg="star"]');
-  ok(await page.locator('.ent').count() === 4, 'entrevista: el filtro STAR deja las 4 preguntas de comportamiento');
+  ok(await page.locator('.ent').count() === 5, 'entrevista: el filtro STAR deja las 5 preguntas de comportamiento');
+  await page.click('[data-act="entCat"][data-arg="iso"]');
+  ok(await page.evaluate(() => document.querySelectorAll('.ent').length === 3 && [...document.querySelectorAll('.ent')].every(li => /no conformidad|Aplicabilidad|etapa 1/i.test(li.textContent))), 'entrevista: el filtro de ISO/IEC 27001 deja sus 3 preguntas');
+  await axe(page, 'entrevista: preguntas de ISO/IEC 27001');
+  await page.click('[data-act="entCat"][data-arg="star"]');
   await page.click('[data-entd="q10"] > summary');
   ok(await page.evaluate(() => document.querySelector('#mod-q10').hidden && document.querySelector('[data-act="entVer"][data-arg="q10"]').getAttribute('aria-expanded') === 'false'), 'la respuesta modelo empieza oculta');
   await page.fill('#ent-q10', 'Situación: en un proyecto de práctica de auditoría de un asistente de IA (laboratorio) rechacé una corrección incompleta con evidencia de la batería de variantes y verifiqué la buena.');
@@ -306,7 +310,7 @@ async function hallazgo(page, crits, evs, control) {
   for (const i of [0, 1, 2]) await page.check(`[data-entc="q1"][value="${i}"]`);
   await page.focus('#ent-q1'); await page.keyboard.type('El inherente es el riesgo sin controles; el residual, el que queda tras ellos. Lo acepta la dirección.', { delay: 2 });
   await page.waitForTimeout(150);
-  ok(await page.evaluate(() => document.querySelector('[data-entd="q1"]').closest('.ent').classList.contains('is-done') && /2 de 15/.test(document.querySelector('#ent-cnt').textContent) && document.activeElement.id === 'ent-q1'), 'al pasar el mínimo escribiendo, la pregunta se marca lista y el contador sube sin perder el foco');
+  ok(await page.evaluate(() => document.querySelector('[data-entd="q1"]').closest('.ent').classList.contains('is-done') && /2 de 19/.test(document.querySelector('#ent-cnt').textContent) && document.activeElement.id === 'ent-q1'), 'al pasar el mínimo escribiendo, la pregunta se marca lista y el contador sube sin perder el foco');
   await page.click('[data-act="entSim"]');
   ok(await page.evaluate(() => document.activeElement.id === 'h-simq' && /^[12]:\d\d$/.test(document.querySelector('#sim-reloj').textContent)), 'el simulacro empieza con el reloj en 2:00 y el foco en la pregunta');
   await page.waitForTimeout(1300);
@@ -320,7 +324,7 @@ async function hallazgo(page, crits, evs, control) {
   const enth = fs.readFileSync(await ent.path(), 'utf8');
   ok(/Laura Gómez Ruiz/.test(enth) && /rechacé una corrección incompleta/.test(enth) && /Respuesta modelo/.test(enth) && !/<script/i.test(enth), 'la descarga lleva tus respuestas junto a la respuesta modelo, sin scripts');
   await page.evaluate(() => { for (const q of ENTREVISTA) { entEstado().resp[q.id] = 'x'.repeat(MIN_RESP); entEstado().chk[q.id] = { 0: true, 1: true, 2: true }; } render(); dlgPerfil(false); });
-  ok(await page.evaluate(() => entrevistaHecha() && document.querySelectorAll('#dlg .badges .badge.on').length === 7), 'con las 15 listas se gana la insignia de la entrevista (7 insignias)');
+  ok(await page.evaluate(() => entrevistaHecha() && document.querySelectorAll('#dlg .badges .badge.on').length === 7), 'con las 19 listas se gana la insignia de la entrevista (7 insignias)');
   await page.evaluate(() => cerrarDlg());
 
   // Tu segunda semana (auditoría de ISO/IEC 27001), hecha desde la interfaz
@@ -362,6 +366,12 @@ async function hallazgo(page, crits, evs, control) {
   const [ins2] = await Promise.all([page.waitForEvent('download'), page.click('#dlg [data-act="insPNG"][data-arg="semana2"]')]);
   const png2 = fs.readFileSync(await ins2.path());
   ok(png2.readUInt32BE(16) === 1200 && png2.readUInt32BE(20) === 630, 'la insignia de la segunda semana se descarga en PNG de 1200×630');
+  // De una pregunta de la entrevista a la tarea donde se practica
+  await page.evaluate(() => { cerrarDlg(); ir('entrevista'); ACT.entCat('iso'); });
+  await page.click('[data-entd="q16"] > summary');
+  await page.click('[data-act="entPractica"][data-arg="u9"]');
+  ok(await page.evaluate(() => S.vista === 'semana2' && /Los hallazgos/.test(document.querySelector('#h-dia').textContent) && document.activeElement.id === 'h-u9'), 'desde la pregunta de no conformidades se llega al jueves de la segunda semana, con el foco en «Clasificar los hallazgos»');
+  await page.evaluate(() => dlgPerfil(false));
   await page.evaluate(() => cerrarDlg());
 
   // axe en todas las vistas, oscuro y claro, con datos
@@ -412,6 +422,8 @@ async function hallazgo(page, crits, evs, control) {
   const m2 = await browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true }); const mp2 = await nueva(m2);
   await mp2.evaluate(() => { S.visto.perfil = S.visto.bienvenida = true; cerrarDlg(); });
   for (const v of VISTAS) { await mp2.evaluate(v => ir(v), v); ok(await mp2.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `390 px sin desbordar: ${v}`); }
+  for (const v of VISTAS) ok(await mp2.evaluate(v => { ir(v); document.querySelectorAll('details').forEach(d => { d.open = true; }); return document.documentElement.scrollWidth <= innerWidth; }, v), `390 px sin desbordar con todo desplegado: ${v}`);
+  ok(await mp2.evaluate(() => { ir('entrevista'); for (const q of ENTREVISTA) entEstado().ver[q.id] = true; render(); document.querySelectorAll('details').forEach(d => { d.open = true; }); return document.documentElement.scrollWidth <= innerWidth; }), '390 px sin desbordar: entrevista con todas las preguntas abiertas y sus respuestas modelo');
   ok(await mp2.evaluate(() => { ir('semana2'); const l = document.querySelector('.sem-lock'); return !!l && l.querySelector('button').dataset.arg === 'semana' && !document.querySelector('[data-act="semResponder"]'); }), 'sin terminar la primera semana, la segunda se ve cerrada y lleva a la primera');
   await axe(mp2, 'segunda semana cerrada (móvil)');
   // Con una fuente ancha (la de los servidores de la CI): el resultado no puede depender de las fuentes instaladas

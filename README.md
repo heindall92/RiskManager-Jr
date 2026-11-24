@@ -10,7 +10,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="Licencia: todos los derechos reservados" src="https://img.shields.io/badge/LICENCIA-todos%20los%20derechos%20reservados-5C6773?style=flat"/></a>
-  <img alt="Versión 1.5.0" src="https://img.shields.io/badge/versi%C3%B3n-1.5.0-1A4FE0?style=flat"/>
+  <img alt="Versión 1.6.0" src="https://img.shields.io/badge/versi%C3%B3n-1.6.0-1A4FE0?style=flat"/>
   <img alt="OWASP Top 10 para LLM 2026" src="https://img.shields.io/badge/OWASP%20LLM-2026-5B35F0?style=flat"/>
   <img alt="RIA modificado por el Reglamento (UE) 2026/1744" src="https://img.shields.io/badge/RIA-2024%2F1689%20%C2%B7%202026%2F1744-3B6FD4?style=flat"/>
   <img alt="RGPD" src="https://img.shields.io/badge/RGPD-2016%2F679-B262A8?style=flat"/>
@@ -32,7 +32,7 @@ Los laboratorios de seguridad de LLM que hay enseñan a **atacar** un modelo. Qu
 - probar inyección directa e indirecta, fugas del contexto oculto, datos de otros clientes, salidas que filtran datos y acciones sin supervisión;
 - revisar accesos, MFA, cuentas compartidas, integraciones y trazabilidad en un SaaS;
 - guardar evidencias con huella SHA-256, redactar hallazgos completos y **verificar** cada corrección con una reprueba;
-- el día a día del puesto (cinco días, 13 decisiones), la auditoría de certificación de ISO/IEC 27001 (cinco días, 12 decisiones) y la entrevista (15 preguntas con respuesta modelo).
+- el día a día del puesto (cinco días, 13 decisiones), la auditoría de certificación de ISO/IEC 27001 (cinco días, 12 decisiones) y la entrevista (19 preguntas con respuesta modelo, cuatro de ellas sobre la auditoría de ISO/IEC 27001).
 
 Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo archivo HTML** y tu progreso no sale del equipo.
 
@@ -71,7 +71,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
         <img src="docs/assets/stack/auditoria.svg" height="48" alt="Tu segunda semana: auditoría de ISO/IEC 27001">
         <img src="docs/assets/stack/entrevista.svg" height="48" alt="Preparar la entrevista">
         <img src="docs/assets/stack/insignias.svg" height="48" alt="Insignias"><br>
-        <sub><code>2 semanas · 25 decisiones · modo repaso · orden barajado al repetir · 15 preguntas · 8 insignias en PNG</code></sub>
+        <sub><code>2 semanas · 25 decisiones · modo repaso · orden barajado al repetir · 19 preguntas · 8 insignias en PNG</code></sub>
       </td>
       <td valign="top"><code>├─ ⚙ aplicacion:</code><br><br>
         <img src="docs/assets/stack/javascript.svg" height="48" alt="JavaScript">
@@ -88,7 +88,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
         <img src="docs/assets/stack/pruebas.svg" height="48" alt="node:test">
         <img src="docs/assets/stack/navegador.svg" height="48" alt="Playwright">
         <img src="docs/assets/stack/accesibilidad.svg" height="48" alt="axe-core"><br>
-        <sub><code>node:test 54 · Playwright 181 · 53 pantallas en inglés · axe-core 0 violaciones</code></sub>
+        <sub><code>node:test 56 · Playwright 199 · 53 pantallas en inglés · axe-core 0 violaciones</code></sub>
       </td>
       <td valign="top"><code>╰─ ⌁ seguridad:</code><br><br>
         <img src="docs/assets/stack/csp.svg" height="48" alt="CSP">
@@ -99,7 +99,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
   </tbody>
   <tfoot>
     <tr>
-      <td colspan="2"><code>version: 1.5.0&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 288 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
+      <td colspan="2"><code>version: 1.6.0&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 308 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
     </tr>
   </tfoot>
 </table>
@@ -180,7 +180,8 @@ mindmap
         No conformidades y plan
       Modo repaso y rondas barajadas
       Preparar la entrevista
-        15 preguntas y STAR
+        19 preguntas y STAR
+        Auditoría de ISO/IEC 27001
         Simulacro con reloj
       8 insignias en PNG
     Criterios
@@ -211,7 +212,7 @@ mindmap
 | <img src="docs/assets/icons/file-check.svg" width="18"/> | **Informe** | Resumen para la dirección, alcance y método, hallazgos y anexo de huellas. Se descarga en HTML sin scripts y se imprime. |
 | <img src="docs/assets/icons/calendar-days.svg" width="18"/> | **Tu primera semana** | Cinco días en el puesto con decisiones definitivas, la explicación de cada una, nivel final, portafolio y modo repaso. Al repetirla, las opciones cambian de orden. |
 | <img src="docs/assets/icons/clipboard-check.svg" width="18"/> | **Tu segunda semana** | La auditoría de certificación de ISO/IEC 27001: Declaración de Aplicabilidad, evidencias, la auditora, no conformidades y plan de acciones correctivas. Se abre al terminar la primera; con modo repaso y orden barajado al repetir. |
-| <img src="docs/assets/icons/target.svg" width="18"/> | **Preparar la entrevista** | Quince preguntas en cinco bloques, autoevaluación, simulacro de cinco preguntas y descarga de tus respuestas. |
+| <img src="docs/assets/icons/target.svg" width="18"/> | **Preparar la entrevista** | Diecinueve preguntas en seis bloques (uno de ISO/IEC 27001), autoevaluación, simulacro de cinco preguntas y descarga de tus respuestas. |
 | <img src="docs/assets/icons/scale.svg" width="18"/> | **Criterios** | Los 45 criterios con su fuente y la fecha en que se comprobaron. |
 
 ## <img src="docs/assets/icons/image.svg" width="20" height="20" valign="middle"/> Capturas
@@ -232,10 +233,10 @@ Capturas reales que genera la prueba e2e con los datos de la ruta completa, en o
 <td><img src="docs/capturas/desk-04-informe.png" alt="Informe de auditoría en claro con el resumen para la dirección"/><br/><sub><b>Informe</b> · 9 hallazgos completos y 3 correcciones verificadas</sub></td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/capturas/oscuro-semana2.png" alt="Tu segunda semana en oscuro: los cinco días completados, resultado Lista para el puesto con el 100 % y el viernes del plan de acción"/><br/><sub><b>Tu segunda semana</b> · la auditoría de ISO/IEC 27001 terminada, con su insignia y su portafolio</sub></td>
+<td colspan="2"><img src="docs/capturas/oscuro-semana2.png" alt="Tu segunda semana en oscuro: los cinco días completados y el resultado Lista para el puesto con el 100 %"/><br/><sub><b>Tu segunda semana</b> · la auditoría de ISO/IEC 27001 terminada, con su insignia y su portafolio</sub></td>
 </tr>
 <tr>
-<td><img src="docs/capturas/oscuro-entrevista.png" alt="Preparar la entrevista en oscuro con las 15 preguntas listas"/><br/><sub><b>Preparar la entrevista</b> · 15 de 15 preguntas listas y simulacro</sub></td>
+<td><img src="docs/capturas/oscuro-entrevista.png" alt="Preparar la entrevista en oscuro con las 19 preguntas listas"/><br/><sub><b>Preparar la entrevista</b> · 19 de 19 preguntas listas y simulacro</sub></td>
 <td><img src="docs/capturas/oscuro-criterios.png" alt="Criterios de auditoría en oscuro con OWASP LLM 2026 y el RIA"/><br/><sub><b>Criterios</b> · cada marco con su fuente y fecha</sub></td>
 </tr>
 </table>
@@ -296,12 +297,14 @@ Tres tareas ponen delante un atajo real (antedatar un informe, escoger la muestr
 
 ## <img src="docs/assets/icons/message-square.svg" width="20" height="20" valign="middle"/> Preparar la entrevista
 
-Quince preguntas reales para puestos junior de riesgos, GRC y gobierno de la IA, en cinco bloques: fundamentos, auditoría de IA, privacidad e incidentes, situacionales (STAR) y sobre ti. Cada una trae:
+Diecinueve preguntas reales para puestos junior de riesgos, GRC y gobierno de la IA, en seis bloques: fundamentos, auditoría de IA, privacidad e incidentes, auditoría de ISO/IEC 27001, situacionales (STAR) y sobre ti. Cada una trae:
 
 - qué busca el entrevistador;
 - una respuesta modelo (en formato STAR las de comportamiento);
 - los errores típicos;
-- un enlace a la parte del laboratorio donde se practica.
+- un enlace a la parte del laboratorio donde se practica. Las de ISO/IEC 27001 llevan directas a su tarea de la segunda semana.
+
+Las preguntas de ISO/IEC 27001 son: no conformidad mayor frente a menor, para qué sirve la Declaración de Aplicabilidad, qué se revisa en la etapa 1 y en la etapa 2, y una pregunta STAR sobre preparar una auditoría externa.
 
 Escribes tu respuesta, te autoevalúas con tres puntos y haces un simulacro de cinco preguntas al azar con dos minutos cada una. Al final descargas tus respuestas junto a las modelo. Las respuestas STAR hablan del laboratorio como **proyecto de práctica**, y una prueba lo comprueba en cada una.
 
@@ -353,7 +356,7 @@ node scripts/build.mjs --check     # comprueba que index.html está al día (lo 
 node --test pruebas/*.test.js      # motor, ruta, semanas, barajado, entrevista, copias e iconos (54 pruebas)
 cd pruebas && npm install
 npx playwright install chromium
-npm test                           # e2e: 181 comprobaciones con axe, móvil, CSP y red
+npm test                           # e2e: 199 comprobaciones con axe, móvil, CSP y red
 npm run idioma                     # 53 pantallas en inglés sin restos en español
 ```
 
@@ -367,7 +370,7 @@ flowchart TB
     D1[data/empresa.js · auditoria.js<br/>Bruma, NubeCRM, encargo y matriz]
     D2[data/criterios.js<br/>45 criterios con fuente y fecha]
     D3[data/ejercicios.js<br/>14 ejercicios y comprobaciones]
-    D4[data/semana.js · semana2.js · entrevista.js<br/>25 decisiones y 15 preguntas]
+    D4[data/semana.js · semana2.js · entrevista.js<br/>25 decisiones y 19 preguntas]
     M[engine/brisa.js<br/>motor puro, sin DOM]
     E[app/10 · 15 · 16<br/>estado, SHA-256, reglas, puntuación]
     V[app/20 a 30<br/>vistas, insignias y shell]
@@ -375,19 +378,30 @@ flowchart TB
   end
   src --> B[scripts/build.mjs<br/>une, incrusta y calcula la CSP por hashes]
   B --> H[index.html<br/>un solo archivo, connect-src 'none']
-  M --> T1[node:test<br/>54 pruebas, ruta completa sin navegador]
+  M --> T1[node:test<br/>56 pruebas, ruta completa sin navegador]
   E --> T1
-  H --> T2[Playwright + axe<br/>181 comprobaciones]
+  H --> T2[Playwright + axe<br/>199 comprobaciones]
   H --> T3[detector de restos<br/>53 pantallas en inglés]
 ```
 
 - El motor de Brisa y las reglas de la auditoría no tocan el DOM: se prueban en Node, y una prueba recorre los 14 ejercicios de punta a punta sin navegador.
 - Los eventos van por delegación (`data-act`), sin manejadores en línea, así que la CSP no necesita `unsafe-inline`.
-- Las dos imágenes del hero van en WebP incrustadas: sigue siendo un solo archivo de unos 543 KB.
+- Las dos imágenes del hero van en WebP incrustadas: sigue siendo un solo archivo de unos 552 KB.
 - Las dos semanas comparten motor (`15-semana.js`): cada una guarda su estado aparte, la segunda se abre al terminar la primera y, al repetir, `ordenVista` baraja lo que se enseña con una semilla estable sin cambiar los valores de las respuestas.
 - El progreso vive en `localStorage`, con copia de seguridad en JSON.
 
 ## <img src="docs/assets/icons/sparkles.svg" width="20" height="20" valign="middle"/> Novedades
+
+### 1.6.0 · Entrevista ampliada con ISO/IEC 27001
+
+- Cuatro preguntas nuevas, 19 en total:
+  - no conformidad mayor frente a menor;
+  - la Declaración de Aplicabilidad;
+  - las etapas 1 y 2 de la certificación;
+  - una pregunta STAR sobre preparar una auditoría externa.
+- Cada una lleva directa a su tarea de la segunda semana.
+- Los contadores de la app salen de los datos.
+- En móvil, los botones largos de la entrevista se salían de la pantalla: corregido, con una prueba que mide las 14 vistas con todo desplegado.
 
 ### 1.5.0 · Modo repaso y semanas barajadas
 
@@ -441,7 +455,6 @@ El plan está en [ROADMAP.md](ROADMAP.md):
 
 - **Reglas:** las que debe cumplir una versión para darse por terminada.
 - **Siguientes versiones:**
-  - 1.6.0, preguntas de entrevista sobre ISO/IEC 27001;
   - 1.7.0, una tercera semana con el RIA;
   - 1.8.0, protección de datos en Latinoamérica.
 - **Pendientes:** mejoras y correcciones, cada una con la prueba que la cubre.
@@ -453,8 +466,8 @@ El plan está en [ROADMAP.md](ROADMAP.md):
 
 | Suite | Pruebas | Qué comprueba |
 |---|---|---|
-| Motor y ruta (`node:test`) | 54 | Repertorio de Brisa, variantes de la batería, huellas SHA-256, reglas de hallazgos y correcciones, la ruta completa de 14 ejercicios sin navegador, las dos semanas (puntuación, niveles, bloqueo, estado separado, criterios que existen y respuestas de ejemplo que sacan 2 en los dos idiomas), el barajado al repetir (misma nota con varias semillas y un orden inicial que nunca es el correcto), el saneado de copias importadas, la entrevista (respuestas STAR presentadas como proyecto de práctica) y que exista cada icono que usa la interfaz. |
-| E2E (`pruebas/e2e.js`) | 181 | Primera visita en claro y con el perfil vacío; la ruta y las dos semanas hechas desde la interfaz (la primera, barajada); el modo repaso de las dos semanas; la segunda semana cerrada hasta terminar la primera; desplegables sin cortar; informe, portafolio y respuestas descargados sin scripts; insignia PNG de 1200×630; entrevista y simulacro; axe en las 14 vistas en oscuro y en claro y en los diálogos; móvil a 390 px sin desbordes (también con fuente ancha); movimiento reducido; CSP que bloquea un script inyectado; ninguna petición de red y ningún error en la consola. |
+| Motor y ruta (`node:test`) | 56 | Repertorio de Brisa, variantes de la batería, huellas SHA-256, reglas de hallazgos y correcciones, la ruta completa de 14 ejercicios sin navegador, las dos semanas (puntuación, niveles, bloqueo, estado separado, criterios que existen y respuestas de ejemplo que sacan 2 en los dos idiomas), el barajado al repetir (misma nota con varias semillas y un orden inicial que nunca es el correcto), el saneado de copias importadas, la entrevista (respuestas STAR presentadas como proyecto de práctica, enlaces a tareas que existen y ningún contador escrito a mano) y que exista cada icono que usa la interfaz. |
+| E2E (`pruebas/e2e.js`) | 199 | Primera visita en claro y con el perfil vacío; la ruta y las dos semanas hechas desde la interfaz (la primera, barajada); el modo repaso de las dos semanas; la segunda semana cerrada hasta terminar la primera; desplegables sin cortar; informe, portafolio y respuestas descargados sin scripts; insignia PNG de 1200×630; entrevista y simulacro; axe en las 14 vistas en oscuro y en claro y en los diálogos; móvil a 390 px sin desbordes, también con fuente ancha y con todos los desplegables abiertos; movimiento reducido; CSP que bloquea un script inyectado; ninguna petición de red y ningún error en la consola. |
 | Idioma (`pruebas/idioma.js`) | 53 | Con la interfaz en inglés, ninguna pantalla deja restos en español. |
 
 La [integración continua](.github/workflows/pruebas.yml) lo ejecuta todo en cada *push* y *pull request* y comprueba que `index.html` está al día con `src/`.
@@ -509,7 +522,7 @@ RiskManager-Jr/
 │   │   ├── ejercicios.js          5 módulos y 14 ejercicios con sus comprobaciones
 │   │   ├── semana.js              Primera semana: 5 días y 13 decisiones
 │   │   ├── semana2.js             Segunda semana: la auditoría de ISO/IEC 27001, 12 decisiones
-│   │   └── entrevista.js          15 preguntas en 5 bloques
+│   │   └── entrevista.js          19 preguntas en 6 bloques
 │   └── app/
 │       ├── 00-iconos.js           66 iconos de Lucide en línea
 │       ├── 10-estado.js           Estado, evidencias SHA-256, hallazgos y correcciones

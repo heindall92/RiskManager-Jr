@@ -14,7 +14,8 @@ function tarjetaEnt(q, n) {
     <p class="muted sm"><span id="entn-${q.id}" class="num">${r.trim().length}</span>/${MIN_RESP} ${LG('caracteres como mínimo', 'characters minimum')}</p>
     <fieldset class="fs-plain"><legend class="lbl">${LG('Autoevaluación', 'Self-assessment')}</legend>${q.rubrica.map((x, i) => `<label class="opt sm"><input type="checkbox" data-entc="${q.id}" value="${i}" ${(e.chk[q.id] || {})[i] ? 'checked' : ''}><span>${esc(tx(x))}</span></label>`).join('')}</fieldset>
     <div class="row"><button class="btn sm" data-act="entVer" data-arg="${q.id}" aria-expanded="${ver}" aria-controls="mod-${q.id}">${ic(ver ? 'eye' : 'book')}${ver ? LG('Ocultar la respuesta modelo', 'Hide the model answer') : LG('Ver la respuesta modelo', 'See the model answer')}</button>
-      <button class="btn sm" data-act="nav" data-arg="${q.practica}">${ic('target')}${LG('Practícalo en', 'Practise it in')}: ${esc(nombreVista(q.practica))}</button></div>
+      ${q.tarea ? `<button class="btn sm" data-act="entPractica" data-arg="${q.tarea}">${ic('target')}${LG('Practícalo en', 'Practise it in')}: ${esc(nombreVista(q.practica))} · ${esc(tx(tareaSemana(q.tarea).de))}</button>`
+        : `<button class="btn sm" data-act="nav" data-arg="${q.practica}">${ic('target')}${LG('Practícalo en', 'Practise it in')}: ${esc(nombreVista(q.practica))}</button>`}</div>
     <div id="mod-${q.id}" class="modelo-r" ${ver ? '' : 'hidden'}><p class="eyebrow">${LG('Respuesta modelo', 'Model answer')}</p>${modeloEnt(q)}
       <p class="eyebrow err-h">${LG('Errores típicos', 'Common mistakes')}</p><ul>${q.errores.map(x => `<li>${esc(tx(x))}</li>`).join('')}</ul></div>
   </div></details></li>`;
@@ -36,7 +37,7 @@ function vistaSim() {
 function V_entrevista() {
   const e = entEstado(), qs = ENTREVISTA.filter(q => e.cat === 'todas' || q.cat === e.cat);
   return `${cab(LG('Practicar · Preparar la entrevista', 'Practise · Interview prep'), LG('Preparar la entrevista', 'Interview prep'),
-    LG('Quince preguntas reales para puestos junior de riesgos, GRC y gobierno de la IA. Escribe tu respuesta, compárala con la respuesta modelo y haz un simulacro con tiempo.', 'Fifteen real questions for junior risk, GRC and AI governance roles. Write your answer, compare it with the model answer and do a timed mock interview.'))}
+    LG(`${ENTREVISTA.length} preguntas reales para puestos junior de riesgos, GRC y gobierno de la IA. Escribe tu respuesta, compárala con la respuesta modelo y haz un simulacro con tiempo.`, `${ENTREVISTA.length} real questions for junior risk, GRC and AI governance roles. Write your answer, compare it with the model answer and do a timed mock interview.`))}
   ${e.sim ? vistaSim() : `
   <section class="card ent-top" aria-labelledby="h-entp"><div><h2 id="h-entp" class="h3">${ic('target')}${LG('Tu preparación', 'Your preparation')}</h2>
     <p class="muted sm" id="ent-cnt">${LG(`${entListas()} de ${ENTREVISTA.length} preguntas listas`, `${entListas()} of ${ENTREVISTA.length} questions ready`)}</p>

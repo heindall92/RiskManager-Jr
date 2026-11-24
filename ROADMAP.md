@@ -36,23 +36,11 @@ Una versión solo se da por terminada cuando cumple todo esto:
 | ✅ 1.3.1–1.3.2 | README con la estructura de Rosetta; la portada del README siempre en claro. |
 | ✅ 1.4.0 | «Tu segunda semana»: la auditoría de certificación de ISO/IEC 27001 (12 decisiones). Además: motor común de semanas, respuestas de ejemplo, criterios por tarea, saneado de copias importadas y las correcciones del apartado 🐞. |
 | ✅ 1.5.0 | Modo repaso, semanas barajadas al repetir (misma nota), criterios en la primera semana, textos de nivel por semana, mejor nota y mapa del código en `CLAUDE.md`. |
+| ✅ 1.6.0 | Entrevista ampliada: bloque de ISO/IEC 27001 (no conformidades, Declaración de Aplicabilidad, etapas 1 y 2) y una pregunta STAR de auditoría; 19 preguntas, enlaces directos a las tareas y contadores que salen de los datos. |
 
 ## Siguientes versiones
 
-### ⏭️ 1.6.0 · Entrevista ampliada con ISO/IEC 27001
-
-- Cuatro preguntas nuevas:
-  - no conformidad mayor frente a menor;
-  - para qué sirve la Declaración de Aplicabilidad;
-  - qué se mira en la etapa 1 y qué en la etapa 2;
-  - una pregunta STAR sobre preparar una auditoría, con el laboratorio como proyecto de práctica.
-- Cada pregunta enlaza con la tarea de la segunda semana donde se practica.
-
-**Aceptación**
-- La prueba de honestidad de las respuestas STAR cubre las nuevas.
-- Los contadores («15 preguntas») salen de los datos, no del texto.
-
-### 💡 1.7.0 · Tercera semana: preparar a Bruma para el RIA
+### ⏭️ 1.7.0 · Tercera semana: preparar a Bruma para el RIA
 
 - Una semana para dejar a Brisa lista para las obligaciones del Reglamento de IA, con las fechas de `criterios.js`:
   - art. 50, desde el 2-8-2026;
@@ -92,6 +80,7 @@ Una versión solo se da por terminada cuando cumple todo esto:
 
 | Estado | Corrección | Prueba que la cubre |
 |---|---|---|
+| ✅ 1.6.0 | En móvil, el botón «Practícalo en…» de una pregunta abierta sacaba la entrevista de la pantalla; la prueba medía las vistas con todo cerrado. | e2e: «390 px sin desbordar con todo desplegado» (14 vistas) y la entrevista con todas las respuestas modelo. |
 | ✅ 1.5.0 | Al volver del modo repaso el foco se perdía (el título del resultado no podía recibirlo). | e2e: «volver del repaso deja el foco en el resultado de la semana». |
 | ✅ 1.5.0 | Repetir una semana superada quitaba su insignia hasta volver a terminarla. | `repaso.test.js`: «rondas y mejor nota». |
 | ✅ 1.4.0 | La ayuda decía «Doce ejercicios» desde la 1.2 (son 14). Ahora sale de los datos. | e2e: «la ayuda cuenta los ejercicios que hay de verdad». |

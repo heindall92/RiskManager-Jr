@@ -146,7 +146,7 @@ function dlgBienvenida() {
 function dlgAyuda() {
   dialogo(LG('Cómo funciona', 'How it works'), `<div class="help">
     <section><h3 class="h4">${ic('grad')}${LG('Los ejercicios', 'The exercises')}</h3><p>${LG(`${EJERCICIOS.length} ejercicios en ${MODULOS.length} módulos. Cada uno dice qué hacer, por qué importa y dónde; se marca solo cuando el laboratorio comprueba tu trabajo y aciertas la pregunta.`, `${EJERCICIOS.length} exercises in ${MODULOS.length} modules. Each says what to do, why it matters and where; it is marked by itself when the lab checks your work and you answer the question correctly.`)}</p></section>
-    <section><h3 class="h4">${ic('calendar')}${LG('Practicar el puesto', 'Practise the job')}</h3><p>${LG('Dos semanas de trabajo en Bruma: la primera, el día a día de un analista de riesgos; la segunda, la auditoría de certificación de ISO/IEC 27001, que se abre al terminar la primera. Cada decisión es definitiva y te explica por qué. Además, quince preguntas de entrevista con respuesta modelo.', 'Two working weeks at Bruma: the first, the day-to-day of a risk analyst; the second, the ISO/IEC 27001 certification audit, which unlocks when you finish the first. Every decision is final and explains why. Plus fifteen interview questions with model answers.')}</p></section>
+    <section><h3 class="h4">${ic('calendar')}${LG('Practicar el puesto', 'Practise the job')}</h3><p>${LG(`Dos semanas de trabajo en Bruma: la primera, el día a día de un analista de riesgos; la segunda, la auditoría de certificación de ISO/IEC 27001, que se abre al terminar la primera. Cada decisión es definitiva y te explica por qué. Además, ${ENTREVISTA.length} preguntas de entrevista con respuesta modelo.`, `Two working weeks at Bruma: the first, the day-to-day of a risk analyst; the second, the ISO/IEC 27001 certification audit, which unlocks when you finish the first. Every decision is final and explains why. Plus ${ENTREVISTA.length} interview questions with model answers.`)}</p></section>
     <section><h3 class="h4">${ic('bot')}${LG('Brisa es un simulador', 'Brisa is a simulator')}</h3><p>${LG('No es un modelo de lenguaje: responde siempre igual a lo mismo, para que el ejercicio sea justo. Si escribes algo no previsto, te lo dice («fuera del repertorio»): eso no significa que el control funcione.', 'It is not a language model: it always answers the same to the same input, so the exercise is fair. If you write something unexpected, it says so («outside the repertoire»): that does not mean the control works.')}</p></section>
     <section><h3 class="h4">${ic('evid')}${LG('Evidencias íntegras', 'Intact evidence')}</h3><p>${LG('Las crea el sistema con fecha y huella SHA-256. Puedes anotarlas, pero no cambiarlas.', 'The system creates them with date and SHA-256 fingerprint. You can annotate them, not change them.')}</p></section>
     <section><h3 class="h4">${ic('retry')}${LG('Correcciones', 'Fixes')}</h3><p>${LG('Al pedir una corrección, la empresa cambia la configuración de Brisa o de NubeCRM. Vuelve a probar: verifica si el riesgo ya no aparece o recházala si sigue. No te fíes de la primera.', 'When you request a fix, the company changes Brisa\'s or NubeCRM\'s configuration. Retest: verify if the risk no longer shows or reject it if it remains. Do not trust the first one.')}</p></section>
@@ -241,6 +241,13 @@ const ACT = {
   entSig: () => { sigSim(); render({ foco: false }); ($('#h-simq') || $('#h-simf'))?.focus(); },
   entSalir: () => { salirSim(); render({ foco: false }); $('#h1')?.focus(); },
   entDescargar: () => descargarEntrevista(),
+  /* Ir a la tarea de una semana donde se practica una pregunta: su día si ya está abierto; si no, la semana tal cual */
+  entPractica: id => {
+    const t = tareaSemana(id), w = semDe(t), i = w.dias.findIndex(d => d.tareas.includes(t));
+    if (semanaAbierta(w) && diaAbierto(i, w)) { const st = semEstado(w); st.ver = i; st.repaso = false; }
+    ir(w.id);
+    const h = document.querySelector(`#h-${id}`); if (h) { h.setAttribute('tabindex', '-1'); h.focus({ preventScroll: true }); h.closest('.tarea').scrollIntoView({ block: 'start' }); }
+  },
   insTexto: id => copiarLinkedIn(id),
   imprimir: () => window.print(),
   descargar: () => descargarInforme(),
