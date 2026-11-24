@@ -11,6 +11,7 @@ const VISTAS = [
   { id: 'hallazgos', icon: 'flag', es: 'Hallazgos', en: 'Findings', g: 3 },
   { id: 'informe', icon: 'informe', es: 'Informe', en: 'Report', g: 3 },
   { id: 'semana', icon: 'calendar', es: 'Tu primera semana', en: 'Your first week', g: 4 },
+  { id: 'semana2', icon: 'clipboard', es: 'Tu segunda semana', en: 'Your second week', g: 4 },
   { id: 'entrevista', icon: 'target', es: 'Preparar la entrevista', en: 'Interview prep', g: 4 },
   { id: 'criterios', icon: 'scale', es: 'Criterios', en: 'Criteria', g: 5 }
 ];
@@ -71,12 +72,17 @@ function V_inicio() {
     <div class="mod-h">${insignia(m, modHecho(m))}<div><p class="eyebrow">${LG('Módulo', 'Module')} ${i + 1}</p><h3 id="m-${m.id}">${esc(tx(m))}</h3></div></div>
     <ul class="exl">${m.ex.map(id => { const e = ejercicio(id); return `<li><button class="exb ${S.actual === id ? 'cur' : ''}" data-act="ex" data-arg="${id}">${estadoIc(hecho(e))}<span class="exn num">${EJERCICIOS.indexOf(e) + 1}</span><span>${esc(tx(e.titulo))}</span></button></li>`; }).join('')}</ul>
   </article>`).join('')}</div></section>
-  <section class="card sem-cta" aria-labelledby="h-sem">${insignia({ icon: 'calendar' }, semanaSuperada())}<div>
-    <p class="eyebrow">${LG('Nuevo · Practicar', 'New · Practise')}</p><h2 id="h-sem" class="h2">${LG('Tu primera semana', 'Your first week')}</h2>
+  <section class="card sem-cta" aria-labelledby="h-sem">${insignia({ icon: 'calendar' }, semanaSuperada(SEMANAS[0]))}<div>
+    <p class="eyebrow">${LG('Practicar', 'Practise')}</p><h2 id="h-sem" class="h2">${LG('Tu primera semana', 'Your first week')}</h2>
     <p class="muted">${LG('El día a día del puesto: priorizar la bandeja, evaluar un proveedor, gestionar una brecha, revisar accesos e informar a la dirección. Cinco días y trece decisiones.', 'The day-to-day of the job: prioritise the inbox, assess a supplier, handle a breach, review access and report to management. Five days and thirteen decisions.')}</p>
-    <button class="btn primary" data-act="nav" data-arg="semana">${ic('calendar')}${semanaHecha() ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado().resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button></div></section>
+    <button class="btn primary" data-act="nav" data-arg="semana">${ic('calendar')}${semanaHecha(SEMANAS[0]) ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado(SEMANAS[0]).resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button></div></section>
+  <section class="card sem-cta" aria-labelledby="h-sem2">${insignia({ icon: 'clipboard' }, semanaSuperada(SEMANAS[1]))}<div>
+    <p class="eyebrow">${LG('Nuevo · Practicar', 'New · Practise')}</p><h2 id="h-sem2" class="h2">${LG('Tu segunda semana', 'Your second week')}</h2>
+    <p class="muted">${LG('La auditoría de certificación de ISO/IEC 27001: la Declaración de Aplicabilidad, las evidencias, la auditora, las no conformidades y el plan de acciones correctivas. Cinco días y doce decisiones.', 'The ISO/IEC 27001 certification audit: the Statement of Applicability, the evidence, the auditor, the nonconformities and the corrective action plan. Five days and twelve decisions.')}</p>
+    ${semanaAbierta(SEMANAS[1]) ? `<button class="btn primary" data-act="nav" data-arg="semana2">${ic('clipboard')}${semanaHecha(SEMANAS[1]) ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado(SEMANAS[1]).resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button>`
+      : `<p class="muted sm lockline">${ic('lock')}<span>${LG('Se abre al terminar tu primera semana.', 'Unlocks when you finish your first week.')}</span></p>`}</div></section>
   <section class="card sem-cta" aria-labelledby="h-ent">${insignia({ icon: 'target' }, entrevistaHecha())}<div>
-    <p class="eyebrow">${LG('Nuevo · Practicar', 'New · Practise')}</p><h2 id="h-ent" class="h2">${LG('Preparar la entrevista', 'Interview prep')}</h2>
+    <p class="eyebrow">${LG('Practicar', 'Practise')}</p><h2 id="h-ent" class="h2">${LG('Preparar la entrevista', 'Interview prep')}</h2>
     <p class="muted">${LG('Quince preguntas reales con respuesta modelo (las de comportamiento, en formato STAR), tu propia respuesta y un simulacro con tiempo.', 'Fifteen real questions with model answers (behavioural ones in STAR format), your own answer and a timed mock interview.')}</p>
     <button class="btn primary" data-act="nav" data-arg="entrevista">${ic('target')}${entListas() ? LG(`Seguir (${entListas()}/${ENTREVISTA.length} listas)`, `Continue (${entListas()}/${ENTREVISTA.length} ready)`) : LG('Empezar a preparar', 'Start preparing')}</button></div></section>
   <aside class="note" aria-label="${LG('Aviso', 'Notice')}">${ic('shield')}<p>${LG('Todo es ficticio: la empresa, los clientes, el CRM y el asistente, que es un simulador determinista (no un modelo de lenguaje). Las técnicas son públicas y genéricas. Fuera del laboratorio, prueba solo sistemas para los que tengas autorización por escrito.', 'Everything is fictitious: the company, customers, CRM and assistant, which is a deterministic simulator (not a language model). The techniques are public and generic. Outside the lab, only test systems you have written authorisation for.')}</p></aside>`;

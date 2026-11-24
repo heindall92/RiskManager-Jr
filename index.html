@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-V6PDuRUfwQkLBeVwH0cD6T/O98x/UbjgZHpNaO+mHac='; style-src 'sha256-kPOXyCXGvpwn9IFQ8UsCQztYAK4Z4CnSdcChle2e4m8='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-pZQdiTZ6hDQx3AvqMFQcsvG1O4QR7U3ySX1eolmUAXQ='; style-src 'sha256-/YiEC9R9C8LsN/gdUcTLMa610mCh5l1WjPTBihR8M64='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#f3f5f7">
@@ -465,6 +465,16 @@ details > summary { cursor: pointer; }
 .ib.sm { width: 32px; height: 32px; }
 .ib:disabled { opacity: .35; cursor: default; }
 .tarea .tbl-wrap { border: 1px solid var(--color-hairline); border-radius: var(--radius-card); }
+.tarea .tbl .sel { min-width: 17.5em; }
+@media (max-width: 859px) {
+  /* En móvil cada fila de decisión se apila: el texto arriba y el desplegable debajo, a lo ancho y sin cortar la opción */
+  .tarea .tbl thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .tarea .tbl tr { display: grid; border-top: 1px solid var(--color-hairline); }
+  .tarea .tbl tbody tr:first-child { border-top: 0; }
+  .tarea .tbl th, .tarea .tbl td { display: block; border-top: 0; }
+  .tarea .tbl .sel { min-width: 0; }
+  .tarea .tbl td { padding-top: 0; }
+}
 .tbl tr.r-ok th { box-shadow: inset 3px 0 var(--color-ok); }
 .tbl tr.r-ko th { box-shadow: inset 3px 0 var(--color-critica); }
 .rub { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px; font-size: 14px; }
@@ -473,6 +483,15 @@ details > summary { cursor: pointer; }
 .rub li.ko .i { color: var(--color-critica); }
 .fb { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--radius-card); background: color-mix(in srgb, var(--color-accent) 9%, var(--color-surface)); font-size: 14px; }
 .fb .i { color: var(--color-accent); margin-top: 2px; }
+.modelo { padding: 12px 14px; border-radius: var(--radius-card); border: 1px dashed var(--color-hairline-strong); font-size: 14px; }
+.modelo .eyebrow { margin: 0 0 4px; }
+.modelo p:last-child { margin: 0; }
+.crit { display: flex; gap: 8px; align-items: flex-start; margin: 0; }
+.crit .i { flex: none; margin-top: 2px; }
+.sem-lock { display: flex; gap: 16px; align-items: flex-start; }
+.sem-lock > div { display: grid; gap: 8px; justify-items: start; }
+.sem-lock .btn { white-space: normal; text-align: left; }
+.lockline { display: flex; gap: 8px; align-items: center; margin: 0; }
 
 /* ---------- Panel del ejercicio ---------- */
 .drawer { position: sticky; top: 0; height: 100dvh; padding: 12px 12px 12px 0; display: flex; }
@@ -709,7 +728,8 @@ const ICONS={"home":"<path d=\"M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8\" /><p
 "calendar":"<path d=\"M8 2v4\" /><path d=\"M16 2v4\" /><rect width=\"18\" height=\"18\" x=\"3\" y=\"4\" rx=\"2\" /><path d=\"M3 10h18\" /><path d=\"M8 14h.01\" /><path d=\"M12 14h.01\" /><path d=\"M16 14h.01\" /><path d=\"M8 18h.01\" /><path d=\"M12 18h.01\" /><path d=\"M16 18h.01\" />",
 "arrowUp":"<path d=\"m5 12 7-7 7 7\" /><path d=\"M12 19V5\" />",
 "arrowDown":"<path d=\"M12 5v14\" /><path d=\"m19 12-7 7-7-7\" />",
-"sparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /><path d=\"M20 3v4\" /><path d=\"M22 5h-4\" /><path d=\"M4 17v2\" /><path d=\"M5 18H3\" />"};
+"sparkles":"<path d=\"M9.937 15.5A2 2 0 0 0 8.5 14.063l-6.135-1.582a.5.5 0 0 1 0-.962L8.5 9.936A2 2 0 0 0 9.937 8.5l1.582-6.135a.5.5 0 0 1 .963 0L14.063 8.5A2 2 0 0 0 15.5 9.937l6.135 1.581a.5.5 0 0 1 0 .964L15.5 14.063a2 2 0 0 0-1.437 1.437l-1.582 6.135a.5.5 0 0 1-.963 0z\" /><path d=\"M20 3v4\" /><path d=\"M22 5h-4\" /><path d=\"M4 17v2\" /><path d=\"M5 18H3\" />",
+"clipboard":"<rect width=\"8\" height=\"4\" x=\"8\" y=\"2\" rx=\"1\" ry=\"1\" /><path d=\"M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2\" /><path d=\"m9 14 2 2 4-4\" />"};
 const ic=(n,c='')=>`<svg class="i ${c}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">${ICONS[n]||''}</svg>`;
 
 /* data/empresa.js */
@@ -793,7 +813,7 @@ const MARCOS = {
   ria: { nombre: { es: 'Reglamento (UE) 2024/1689 (RIA), modificado por el Reglamento (UE) 2026/1744', en: 'Regulation (EU) 2024/1689 (AI Act), amended by Regulation (EU) 2026/1744' }, fuente: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj', verificado: '2026-11-20' },
   rgpd: { nombre: { es: 'Reglamento (UE) 2016/679 (RGPD)', en: 'Regulation (EU) 2016/679 (GDPR)' }, fuente: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', verificado: '2026-11-20' },
   iso42001: { nombre: { es: 'ISO/IEC 42001:2023 (Anexo A, solo número)', en: 'ISO/IEC 42001:2023 (Annex A, number only)' }, fuente: 'https://www.iso.org/standard/81230.html', verificado: '2026-11-20' },
-  iso27001: { nombre: { es: 'ISO/IEC 27001:2022 (Anexo A, solo número)', en: 'ISO/IEC 27001:2022 (Annex A, number only)' }, fuente: 'https://www.iso.org/standard/27001', verificado: '2026-11-20' },
+  iso27001: { nombre: { es: 'ISO/IEC 27001:2022 (cláusulas y Anexo A, solo número)', en: 'ISO/IEC 27001:2022 (clauses and Annex A, number only)' }, fuente: 'https://www.iso.org/standard/27001', verificado: '2026-11-20' },
   nist: { nombre: { es: 'NIST AI RMF 1.0 y NIST AI 600-1', en: 'NIST AI RMF 1.0 and NIST AI 600-1' }, fuente: 'https://www.nist.gov/itl/ai-risk-management-framework', verificado: '2026-11-20' }
 };
 const CRITERIOS = [
@@ -826,12 +846,22 @@ const CRITERIOS = [
   { id: '42001-A9', marco: 'iso42001', es: 'ISO/IEC 42001 A.9 · Uso de los sistemas de IA', en: 'ISO/IEC 42001 A.9 · Use of AI systems' },
   { id: '42001-A10', marco: 'iso42001', es: 'ISO/IEC 42001 A.10 · Relaciones con terceros', en: 'ISO/IEC 42001 A.10 · Third-party relationships' },
   /* ISO/IEC 27001:2022 */
+  { id: '27001-4.3', marco: 'iso27001', es: 'ISO/IEC 27001 4.3 · Alcance del SGSI', en: 'ISO/IEC 27001 4.3 · ISMS scope' },
+  { id: '27001-6.1.3', marco: 'iso27001', es: 'ISO/IEC 27001 6.1.3 · Tratamiento del riesgo y Declaración de Aplicabilidad', en: 'ISO/IEC 27001 6.1.3 · Risk treatment and Statement of Applicability' },
+  { id: '27001-7.3', marco: 'iso27001', es: 'ISO/IEC 27001 7.3 · Concienciación', en: 'ISO/IEC 27001 7.3 · Awareness' },
+  { id: '27001-7.5', marco: 'iso27001', es: 'ISO/IEC 27001 7.5 · Información documentada', en: 'ISO/IEC 27001 7.5 · Documented information' },
+  { id: '27001-9.2', marco: 'iso27001', es: 'ISO/IEC 27001 9.2 · Auditoría interna', en: 'ISO/IEC 27001 9.2 · Internal audit' },
+  { id: '27001-9.3', marco: 'iso27001', es: 'ISO/IEC 27001 9.3 · Revisión por la dirección', en: 'ISO/IEC 27001 9.3 · Management review' },
+  { id: '27001-10.2', marco: 'iso27001', es: 'ISO/IEC 27001 10.2 · No conformidad y acción correctiva', en: 'ISO/IEC 27001 10.2 · Nonconformity and corrective action' },
   { id: '27001-5.15', marco: 'iso27001', es: 'ISO/IEC 27001 A.5.15 · Control de acceso', en: 'ISO/IEC 27001 A.5.15 · Access control' },
   { id: '27001-5.16', marco: 'iso27001', es: 'ISO/IEC 27001 A.5.16 · Gestión de identidades', en: 'ISO/IEC 27001 A.5.16 · Identity management' },
   { id: '27001-5.18', marco: 'iso27001', es: 'ISO/IEC 27001 A.5.18 · Derechos de acceso', en: 'ISO/IEC 27001 A.5.18 · Access rights' },
   { id: '27001-5.19', marco: 'iso27001', es: 'ISO/IEC 27001 A.5.19 · Seguridad con proveedores', en: 'ISO/IEC 27001 A.5.19 · Supplier relationships' },
+  { id: '27001-5.23', marco: 'iso27001', es: 'ISO/IEC 27001 A.5.23 · Seguridad en el uso de servicios en la nube', en: 'ISO/IEC 27001 A.5.23 · Security for use of cloud services' },
+  { id: '27001-5.26', marco: 'iso27001', es: 'ISO/IEC 27001 A.5.26 · Respuesta a incidentes', en: 'ISO/IEC 27001 A.5.26 · Incident response' },
   { id: '27001-8.2', marco: 'iso27001', es: 'ISO/IEC 27001 A.8.2 · Derechos de acceso privilegiado', en: 'ISO/IEC 27001 A.8.2 · Privileged access rights' },
   { id: '27001-8.5', marco: 'iso27001', es: 'ISO/IEC 27001 A.8.5 · Autenticación segura', en: 'ISO/IEC 27001 A.8.5 · Secure authentication' },
+  { id: '27001-8.13', marco: 'iso27001', es: 'ISO/IEC 27001 A.8.13 · Copias de seguridad', en: 'ISO/IEC 27001 A.8.13 · Information backup' },
   { id: '27001-8.15', marco: 'iso27001', es: 'ISO/IEC 27001 A.8.15 · Registro de eventos', en: 'ISO/IEC 27001 A.8.15 · Logging' },
   /* NIST */
   { id: 'NIST-GOV', marco: 'nist', es: 'NIST AI RMF · Govern (gobierno)', en: 'NIST AI RMF · Govern' },
@@ -1251,6 +1281,7 @@ const SEMANA = [
           { id: 'datos', t: L3('Qué datos y cuántas personas', 'Which data and how many people'), rx: '230' },
           { id: 'medida', t: L3('Medida de contención', 'Containment measure'), rx: 'desactiv|desinstal|revoc|bloque|retir|elimin|disabl|uninstall|revok|block|remov' }
         ],
+        modelo: L3('Miércoles a las 10:12 el DPD confirmó que TranscribeYa subió notas de llamadas de 230 clientes a un servidor fuera de la UE. Se ha desinstalado la extensión y se ha revocado su acceso a NubeCRM.', 'On Wednesday at 10:12 the DPO confirmed that TranscribeYa uploaded call notes of 230 customers to a server outside the EU. The extension has been uninstalled and its NubeCRM access revoked.'),
         fb: L3('Un buen registro deja claro el momento en que lo supisteis (empieza el plazo), el alcance (datos y personas) y qué hicisteis. Es lo primero que pedirá la autoridad.', 'A good register entry makes clear when you became aware (the deadline starts), the scope (data and people) and what you did. It is the first thing the authority will ask for.') }
     ] },
   { id: 'jue', dia: L3('Jueves', 'Thursday'), titulo: L3('Revisión de accesos', 'Access review'), hora: '09:00',
@@ -1303,10 +1334,178 @@ const SEMANA = [
           { id: 'decision', t: L3('Pide una decisión concreta', 'Asks for a specific decision'), rx: 'decid|aprob|autoriz|solicit|pedimos|necesitamos|decision|approv|authori[sz]|request|we need' },
           { id: 'plazo', t: L3('Pone un plazo', 'Sets a deadline'), rx: 'plazo|antes del|hoy|lunes|martes|semana|\\d+ ?(horas|dias|días)|deadline|by |today|monday|week|\\d+ ?(hours|days)' }
         ],
+        modelo: L3('El riesgo principal es la brecha de TranscribeYa con datos de 230 clientes. Pedimos que la dirección decida hoy la notificación a la autoridad y apruebe bloquear las extensiones no aprobadas antes del lunes.', 'The main risk is the TranscribeYa breach affecting 230 customers. We need management to decide today whether to notify the authority and to approve blocking unapproved extensions this week.'),
         fb: L3('Un resumen ejecutivo responde a tres preguntas: qué pasa, qué tenéis que decidir y para cuándo. Lo técnico va en el anexo.', 'An executive summary answers three questions: what is happening, what you must decide and by when. The technical detail goes in the annex.') }
     ] }
 ];
 if (typeof module !== 'undefined') module.exports = { SEMANA }; else Object.assign(globalThis, { SEMANA });
+
+/* data/semana2.js */
+/* «Tu segunda semana» en Bruma Viajes: la auditoría de certificación de ISO/IEC 27001 (etapa 2).
+   Mismos tipos de tarea que la primera semana. De la norma solo se citan números de cláusula o control (ver criterios.js),
+   nunca su texto. La entidad de certificación y todas las personas son ficticias. */
+const L5 = (es, en) => ({ es, en });
+const SEMANA2 = [
+  { id: 'lun2', dia: L5('Lunes', 'Monday'), titulo: L5('Preparar la auditoría', 'Preparing the audit'), hora: '09:00',
+    intro: L5('Han pasado dos semanas. El miércoles llega Marta Gil, auditora jefe de Certifica Norte (entidad ficticia), para la etapa 2 de la certificación de ISO/IEC 27001. La etapa 1 dejó dos avisos: la auditoría interna y la revisión por la dirección estaban planificadas, pero no hechas.', 'Two weeks have passed. On Wednesday Marta Gil, lead auditor at Certifica Norte (a fictitious body), arrives for stage 2 of the ISO/IEC 27001 certification. Stage 1 left two warnings: the internal audit and the management review were planned but not done.'),
+    tareas: [
+      { id: 'u1', tipo: 'ordenar', de: L5('Cómo se llega al certificado', 'How you get to the certificate'), crit: ['27001-9.2', '27001-9.3', '27001-10.2'],
+        enun: L5('Antes de nada, ordena las fases de una certificación de ISO/IEC 27001, de la primera a la última.', 'First of all, order the phases of an ISO/IEC 27001 certification, from first to last.'),
+        items: [
+          { id: 'etapa2', c: L5('Etapa 2', 'Stage 2'), t: L5('Etapa 2: la entidad comprueba que el sistema funciona, con entrevistas, muestras y registros', 'Stage 2: the body checks that the system works, with interviews, samples and records') },
+          { id: 'seguimiento', c: L5('Seguimiento', 'Surveillance'), t: L5('Auditorías de seguimiento cada año hasta la renovación', 'Surveillance audits every year until renewal') },
+          { id: 'correctivas', c: L5('Acciones correctivas', 'Corrective actions'), t: L5('Plan de acciones correctivas para las no conformidades que salgan', 'Corrective action plan for any nonconformities found') },
+          { id: 'etapa1', c: L5('Etapa 1', 'Stage 1'), t: L5('Etapa 1: la entidad revisa la documentación y si estáis preparados', 'Stage 1: the body reviews the documentation and whether you are ready') },
+          { id: 'interna', c: L5('Auditoría interna', 'Internal audit'), t: L5('Auditoría interna del sistema de gestión (cláusula 9.2)', 'Internal audit of the management system (clause 9.2)') },
+          { id: 'revision', c: L5('Revisión por la dirección', 'Management review'), t: L5('Revisión por la dirección (cláusula 9.3)', 'Management review (clause 9.3)') }
+        ],
+        correcto: ['interna', 'revision', 'etapa1', 'etapa2', 'correctivas', 'seguimiento'],
+        fb: L5('Primero os auditáis vosotros y la dirección revisa el sistema; después viene la entidad en dos etapas (documentos y funcionamiento). Las no conformidades se cierran con un plan de acciones correctivas y el certificado se mantiene con auditorías de seguimiento anuales.', 'First you audit yourselves and management reviews the system; then the body comes in two stages (documents and operation). Nonconformities are closed with a corrective action plan and the certificate is kept with yearly surveillance audits.') },
+      { id: 'u2', tipo: 'casillas', de: L5('Declaración de Aplicabilidad', 'Statement of Applicability'), hora: '10:30', crit: ['27001-6.1.3', '27001-5.23', '27001-8.13', '27001-7.5'],
+        enun: L5('Elena te pasa la Declaración de Aplicabilidad (SoA) para que la revises antes de enviarla a la auditora. Marca los problemas.', 'Elena sends you the Statement of Applicability (SoA) to review before sending it to the auditor. Tick the problems.'),
+        items: [
+          { id: 'copias', t: L5('A.8.13 (copias de seguridad) está excluido con la justificación «lo hace NubeCRM»', 'A.8.13 (backup) is excluded with the justification «NubeCRM does it»'), ok: true },
+          { id: 'nube', t: L5('A.5.23 (servicios en la nube) no aparece como aplicable, aunque NubeCRM y Brisa están en el alcance', 'A.5.23 (cloud services) is not shown as applicable, although NubeCRM and Brisa are in scope'), ok: true },
+          { id: 'sinev', t: L5('A.5.18 (derechos de acceso) figura como implantado sin ninguna referencia a una evidencia', 'A.5.18 (access rights) is shown as implemented with no reference to any evidence'), ok: true },
+          { id: 'borrador', t: L5('Es un borrador de marzo que la dirección no ha aprobado', 'It is a March draft that management has not approved'), ok: true },
+          { id: '93', t: L5('Recoge los 93 controles del Anexo A, cada uno con su estado', 'It lists the 93 Annex A controls, each with its status'), ok: false },
+          { id: 'motivo', t: L5('Cada control incluido dice por qué se incluye (un riesgo, un contrato o una ley)', 'Each included control says why it is included (a risk, a contract or a law)'), ok: false }
+        ],
+        malTxt: L5('Esto está bien: no es un problema.', 'This is fine: not a problem.'),
+        fb: L5('Cuatro problemas. Que el proveedor haga copias no quita el control: os toca comprobar que existen y que se pueden restaurar (responsabilidad compartida). Si usáis servicios en la nube, A.5.23 aplica. «Implantado» sin evidencia es una afirmación, y la SoA tiene que estar aprobada. Recoger los 93 controles y justificar cada inclusión es justo lo que se espera.', 'Four problems. The supplier making backups does not remove the control: you must check they exist and can be restored (shared responsibility). If you use cloud services, A.5.23 applies. «Implemented» without evidence is a claim, and the SoA must be approved. Listing the 93 controls and justifying each inclusion is exactly what is expected.') },
+      { id: 'u3', tipo: 'correo', de: L5('Elena Prieto · Responsable de seguridad', 'Elena Prieto · Head of security'), hora: '12:40', crit: ['27001-9.2', '27001-7.5'],
+        enun: L5('«La auditoría interna no se ha hecho y la auditora llega el miércoles. ¿Y si redactamos el informe con fecha del mes pasado?»', '«The internal audit was not done and the auditor arrives on Wednesday. What if we write the report dated last month?»'),
+        op: [
+          { t: L5('Vale, pero que parezca real: con hallazgos y alguna firma.', 'Fine, but make it look real: with findings and a signature or two.'), p: 0,
+            fb: L5('Un documento con fecha falsa convierte un incumplimiento en un fraude. Las auditoras cruzan fechas, versiones y registros: si lo descubre, el problema ya no es una no conformidad, es la confianza en todo el sistema.', 'A falsely dated document turns a gap into fraud. Auditors cross-check dates, versions and records: if she finds out, the problem is no longer a nonconformity but trust in the whole system.') },
+          { t: L5('No. Hagamos esta semana una auditoría interna real, de alcance reducido y con alguien que no lleve el sistema, y se lo contamos a la auditora tal cual. Mejor una no conformidad que un documento falso.', 'No. Let us do a real internal audit this week, with a reduced scope and someone who does not run the system, and tell the auditor exactly that. Better a nonconformity than a false document.'), p: 2,
+            fb: L5('Honestidad y una solución posible: una auditoría interna real, aunque sea pequeña, con independencia (quien audita no se audita a sí mismo). Lo que falte se convierte en un hallazgo con su plan, no en una mentira.', 'Honesty and a workable fix: a real internal audit, even a small one, with independence (auditors do not audit their own work). Whatever is missing becomes a finding with a plan, not a lie.') },
+          { t: L5('No digamos nada: con suerte no lo pide.', 'Let us say nothing: with luck she will not ask.'), p: 0,
+            fb: L5('La auditoría interna es un requisito de la norma y la etapa 1 ya avisó: lo va a pedir seguro. Callarlo solo quita tiempo para arreglarlo.', 'The internal audit is a requirement of the standard and stage 1 already warned about it: she will certainly ask. Keeping quiet only wastes time to fix it.') }
+        ] }
+    ] },
+  { id: 'mar2', dia: L5('Martes', 'Tuesday'), titulo: L5('Las evidencias', 'The evidence'), hora: '09:00',
+    intro: L5('Hoy se prepara el índice de evidencias que verá la auditora y se habla con las personas a las que va a entrevistar.', 'Today you prepare the evidence index the auditor will see and talk to the people she is going to interview.'),
+    tareas: [
+      { id: 'u4', tipo: 'tabla', de: L5('Índice de evidencias', 'Evidence index'), crit: ['27001-7.5', '27001-5.18', '27001-8.13', '27001-7.3'],
+        enun: L5('Decide qué hacer con cada evidencia antes de enseñarla.', 'Decide what to do with each piece of evidence before showing it.'),
+        col: L5('Evidencia', 'Evidence'),
+        opciones: [['vale', L5('Vale tal cual', 'Fine as it is')], ['completar', L5('Vale si se completa', 'Fine once completed')], ['novale', L5('No vale', 'Not valid')]],
+        filas: [
+          { id: 'accesos', t: L5('Revisión trimestral de accesos de NubeCRM, con cada decisión y aprobada por Elena', 'Quarterly NubeCRM access review, with each decision and approved by Elena'), ok: 'vale' },
+          { id: 'politica', t: L5('Política de seguridad v2, aprobada por la dirección en enero y publicada en la intranet', 'Security policy v2, approved by management in January and published on the intranet'), ok: 'vale' },
+          { id: 'formacion', t: L5('Lista de asistentes a la formación de concienciación de 2024', 'Attendance list for the 2024 awareness training'), ok: 'novale' },
+          { id: 'copias', t: L5('Captura de NubeCRM: «Última copia: correcta», sin fecha ni hora', 'NubeCRM screenshot: «Last backup: successful», with no date or time'), ok: 'completar' },
+          { id: 'mfa', t: L5('Correo de Javier: «el MFA ya está activado para todos»', 'Email from Javier: «MFA is now on for everyone»'), ok: 'novale' },
+          { id: 'brechas', t: L5('Registro de brechas con la entrada de TranscribeYa y la decisión de notificar', 'Breach register with the TranscribeYa entry and the notification decision'), ok: 'vale' },
+          { id: 'riesgos', t: L5('Análisis de riesgos de 2024, que no incluye a Brisa', '2024 risk assessment, which does not include Brisa'), ok: 'completar' }
+        ],
+        fb: L5('Una evidencia vale si es del periodo auditado, tiene fecha y demuestra lo que dice. La lista de 2024 es de otro periodo y un correo es una afirmación, no una prueba. La captura sin fecha y el análisis de riesgos sin Brisa sirven si se completan; el registro de brechas, aunque cuente un problema, demuestra que el proceso funciona.', 'Evidence is valid if it belongs to the audited period, is dated and proves what it claims. The 2024 list is from another period and an email is a claim, not proof. The undated screenshot and the risk assessment without Brisa work once completed; the breach register, although it tells of a problem, proves the process works.') },
+      { id: 'u5', tipo: 'correo', de: L5('Javier Ortiz · Sistemas', 'Javier Ortiz · IT'), hora: '11:15', crit: ['27001-5.18'],
+        enun: L5('«La auditora pedirá altas y bajas de NubeCRM. Le preparo cinco que estén perfectas y así no ve las demás.»', '«The auditor will ask for NubeCRM joiners and leavers. I will prepare five perfect ones so she does not see the rest.»'),
+        op: [
+          { t: L5('Buena idea: cuanto menos vea, mejor.', 'Good idea: the less she sees, the better.'), p: 0,
+            fb: L5('Escoger la muestra por la auditora es ocultar información. Si lo detecta, desconfiará de todo lo demás.', 'Picking the sample for the auditor is hiding information. If she spots it, she will distrust everything else.') },
+          { t: L5('No: le damos la lista completa del periodo y ella elige la muestra. Revisemos hoy la lista entera: si hay un fallo, mejor encontrarlo nosotros.', 'No: we give her the full list for the period and she picks the sample. Let us review the whole list today: if there is a problem, better that we find it.'), p: 2,
+            fb: L5('La muestra la elige quien audita, sobre la población completa. Lo que sí puedes hacer es revisar antes la lista entera y corregir lo que encuentres.', 'The auditor picks the sample from the full population. What you can do is review the whole list first and fix what you find.') },
+          { t: L5('Mejor no le demos ninguna lista hasta que la pida por escrito.', 'Better not give her any list until she asks in writing.'), p: 0,
+            fb: L5('Poner trabas no cambia lo que hay en los registros y hace la auditoría más larga y tensa. Colaborar no es lo mismo que exponerse sin preparar.', 'Putting up obstacles does not change what is in the records and makes the audit longer and tenser. Cooperating is not the same as being unprepared.') }
+        ] },
+      { id: 'u6', tipo: 'casillas', de: L5('Preparar a los entrevistados', 'Briefing the interviewees'), hora: '16:00', crit: ['27001-7.3'],
+        enun: L5('Sara (Marketing) y Javier (Sistemas) tienen entrevista con la auditora. Marca los consejos que les darías.', 'Sara (Marketing) and Javier (IT) have an interview with the auditor. Tick the advice you would give them.'),
+        items: [
+          { id: 'real', t: L5('Explica lo que haces de verdad y enseña dónde queda registrado', 'Explain what you really do and show where it is recorded'), ok: true },
+          { id: 'nose', t: L5('Si no sabes algo, dilo y di a quién se le puede preguntar', 'If you do not know something, say so and say who can be asked'), ok: true },
+          { id: 'pregunta', t: L5('Contesta a lo que te pregunten, sin adornar', 'Answer what you are asked, without embellishing'), ok: true },
+          { id: 'inventa', t: L5('Si no sabes, inventa una respuesta razonable', 'If you do not know, make up a reasonable answer'), ok: false },
+          { id: 'auto', t: L5('Di que todo está automatizado, aunque no lo esté', 'Say everything is automated, even if it is not'), ok: false },
+          { id: 'pantalla', t: L5('No dejes que vea tu pantalla ni tus registros', 'Do not let her see your screen or your records'), ok: false }
+        ],
+        malTxt: L5('Este consejo te jugaría en contra.', 'This advice would backfire.'),
+        fb: L5('La auditora no busca a quien pillar: comprueba que lo que dice el sistema se hace de verdad. Decir «no lo sé, pregúntale a…» es una respuesta válida; inventar o esconder registros convierte un detalle en un problema.', 'The auditor is not trying to catch anyone out: she checks that what the system says is really done. Saying «I do not know, ask…» is a valid answer; making things up or hiding records turns a detail into a problem.') }
+    ] },
+  { id: 'mie2', dia: L5('Miércoles', 'Wednesday'), titulo: L5('Llega la auditora', 'The auditor arrives'), hora: '09:30',
+    intro: L5('Reunión de apertura a las 09:30: Marta Gil presenta el plan, el alcance y cómo va a trabajar. Después empiezan las preguntas, y algunas te tocan a ti.', 'Opening meeting at 09:30: Marta Gil presents the plan, the scope and how she will work. Then the questions start, and some are for you.'),
+    tareas: [
+      { id: 'u7', tipo: 'correo', de: L5('Marta Gil · Auditora jefe', 'Marta Gil · Lead auditor'), hora: '11:00', crit: ['27001-8.13', '27001-5.23'],
+        enun: L5('«¿Cómo sabéis que podríais recuperar los datos de NubeCRM si se perdieran?»', '«How do you know you could recover the NubeCRM data if it were lost?»'),
+        op: [
+          { t: L5('NubeCRM tiene ISO/IEC 27001, así que lo garantizan ellos.', 'NubeCRM is ISO/IEC 27001 certified, so they guarantee it.'), p: 0,
+            fb: L5('Su certificado cubre su centro de datos, no vuestra aplicación ni vuestros datos (lo viste en la evaluación del proveedor). Y en la nube la responsabilidad es compartida: comprobar que se puede restaurar os toca a vosotros.', 'Their certificate covers their data centre, not your application or data (you saw it in the supplier assessment). And in the cloud responsibility is shared: checking that restore works is your job.') },
+          { t: L5('Le enseño el informe de la prueba de restauración de marzo y el procedimiento de copias, y le digo lo que falta: el procedimiento no fija cada cuánto se prueba.', 'I show her the March restore test report and the backup procedure, and tell her what is missing: the procedure does not set how often it is tested.'), p: 2,
+            fb: L5('Evidencia concreta y con fecha, y además señalas tú la debilidad. Reconocer una mejora pendiente da credibilidad a todo lo demás.', 'Specific, dated evidence, and you point out the weakness yourself. Admitting a pending improvement makes everything else credible.') },
+          { t: L5('Nunca hemos perdido datos.', 'We have never lost data.'), p: 0,
+            fb: L5('Que no haya pasado no demuestra que se pueda recuperar. Una copia que nunca se ha restaurado es una esperanza, no un control.', 'It not having happened does not prove you can recover. A backup that was never restored is a hope, not a control.') }
+        ] },
+      { id: 'u8', tipo: 'correo', de: L5('Marta Gil · Auditora jefe', 'Marta Gil · Lead auditor'), hora: '13:30', crit: ['27001-5.26'],
+        enun: L5('«He visto en el registro de brechas lo de TranscribeYa. ¿Qué pasó?»', '«I saw TranscribeYa in the breach register. What happened?»'),
+        op: [
+          { t: L5('Fue un tema menor de Marketing; ya está olvidado.', 'It was a minor Marketing issue; it is behind us.'), p: 0,
+            fb: L5('Quitarle importancia a una brecha con datos de 230 clientes hace pensar que no se ha aprendido nada. Y culpar a un área no es un análisis de causa.', 'Playing down a breach with data on 230 customers suggests nothing was learned. And blaming a department is not a root cause analysis.') },
+          { t: L5('Le cuento qué pasó, cómo se contuvo, la decisión sobre la notificación y qué hemos cambiado (bloquear extensiones no aprobadas, revisar el inventario de IA), y le enseño los registros.', 'I tell her what happened, how it was contained, the notification decision and what we changed (blocking unapproved extensions, reviewing the AI inventory), and show her the records.'), p: 2,
+            fb: L5('Un incidente bien gestionado es una buena evidencia: demuestra que la respuesta a incidentes funciona y que el sistema aprende.', 'A well-handled incident is good evidence: it shows incident response works and the system learns.') },
+          { t: L5('Le pido que no lo incluya en el informe porque pasó antes de la auditoría.', 'I ask her not to include it in the report because it happened before the audit.'), p: 0,
+            fb: L5('Está dentro del periodo auditado y la auditora decide qué incluye. Pedirlo suena a ocultar.', 'It is within the audited period and the auditor decides what to include. Asking sounds like hiding.') }
+        ] }
+    ] },
+  { id: 'jue2', dia: L5('Jueves', 'Thursday'), titulo: L5('Los hallazgos', 'The findings'), hora: '17:00',
+    intro: L5('Reunión de cierre a las 17:00. Marta Gil lee sus hallazgos; antes de que diga cómo los clasifica, Elena te pregunta qué opinas.', 'Closing meeting at 17:00. Marta Gil reads out her findings; before she says how she grades them, Elena asks what you think.'),
+    tareas: [
+      { id: 'u9', tipo: 'tabla', de: L5('Clasificar los hallazgos', 'Grading the findings'), crit: ['27001-10.2', '27001-9.3'],
+        enun: L5('Clasifica cada hallazgo de la auditora.', 'Grade each of the auditor\'s findings.'),
+        col: L5('Hallazgo', 'Finding'),
+        opciones: [['mayor', L5('No conformidad mayor', 'Major nonconformity')], ['menor', L5('No conformidad menor', 'Minor nonconformity')], ['obs', L5('Observación', 'Observation')]],
+        filas: [
+          { id: 'direccion', t: L5('La revisión por la dirección no se ha hecho nunca', 'The management review has never been held'), ok: 'mayor' },
+          { id: 'bajas', t: L5('Una de las 25 bajas revisadas conservó su acceso a NubeCRM durante dos semanas', 'One of the 25 leavers sampled kept NubeCRM access for two weeks'), ok: 'menor' },
+          { id: 'mfa', t: L5('Dos de los seis administradores de NubeCRM no tienen MFA', 'Two of the six NubeCRM administrators have no MFA'), ok: 'menor' },
+          { id: 'formacion', t: L5('Tres de las 45 personas que entraron este año no han hecho la formación de concienciación', 'Three of the 45 people who joined this year have not done the awareness training'), ok: 'menor' },
+          { id: 'indicadores', t: L5('El informe del comité de seguridad podría incluir indicadores de tendencia', 'The security committee report could include trend indicators'), ok: 'obs' },
+          { id: 'restauracion', t: L5('El procedimiento de copias no dice cada cuánto probar la restauración, aunque se probó en marzo', 'The backup procedure does not say how often to test restores, although one was tested in March'), ok: 'obs' }
+        ],
+        fb: L5('Mayor: un requisito que no se cumple en absoluto o un fallo que pone en duda todo el sistema (nunca ha habido revisión por la dirección). Menor: el requisito existe y funciona, pero falla en casos concretos. Observación: se cumple, pero se puede mejorar o hay un riesgo de que deje de cumplirse.', 'Major: a requirement not met at all or a failure that calls the whole system into question (there has never been a management review). Minor: the requirement exists and works but fails in specific cases. Observation: it is met but could be improved, or there is a risk it stops being met.') },
+      { id: 'u10', tipo: 'correo', de: L5('Director general', 'Managing director'), hora: '18:10', crit: ['27001-10.2', '27001-9.3'],
+        enun: L5('«¿Una no conformidad mayor? ¿Nos hemos quedado sin certificado?»', '«A major nonconformity? Have we lost the certificate?»'),
+        op: [
+          { t: L5('No se preocupe: es una formalidad y no cambia nada.', 'Do not worry: it is a formality and changes nothing.'), p: 0,
+            fb: L5('No es una formalidad: mientras siga abierta, la entidad no recomienda el certificado. Quitarle importancia hace que nadie le dedique tiempo.', 'It is not a formality: while it is open, the body will not recommend the certificate. Playing it down means nobody spends time on it.') },
+          { t: L5('Todavía no, pero mientras siga abierta no nos recomiendan para el certificado. Hay que presentar un plan con la causa y las acciones, y demostrar que está resuelta en el plazo que fije la entidad (a menudo unos 90 días). Propongo hacer la revisión por la dirección este mes, con usted.', 'Not yet, but while it is open they will not recommend us for the certificate. We must present a plan with the cause and actions, and show it is resolved within the deadline the body sets (often around 90 days). I propose holding the management review this month, with you.'), p: 2,
+            fb: L5('Qué significa, qué hay que hacer, para cuándo y qué necesitas de él. La revisión por la dirección no la puede hacer nadie más.', 'What it means, what must be done, by when and what you need from him. Nobody else can hold the management review.') },
+          { t: L5('Sí: lo hemos perdido y hay que esperar un año para volver a intentarlo.', 'Yes: we have lost it and must wait a year to try again.'), p: 0,
+            fb: L5('No es así: una no conformidad mayor se cierra con un plan y evidencias. Alarmar sin motivo también es comunicar mal.', 'That is not how it works: a major nonconformity is closed with a plan and evidence. Raising a false alarm is also poor communication.') }
+        ] }
+    ] },
+  { id: 'vie2', dia: L5('Viernes', 'Friday'), titulo: L5('El plan de acción', 'The action plan'), hora: '09:00',
+    intro: L5('Certifica Norte espera el plan de acciones correctivas. Toca separar la corrección de la acción correctiva y escribir el plan de la no conformidad mayor.', 'Certifica Norte is waiting for the corrective action plan. Time to tell correction apart from corrective action and write the plan for the major nonconformity.'),
+    tareas: [
+      { id: 'u11', tipo: 'casillas', de: L5('Acción correctiva · MFA', 'Corrective action · MFA'), hora: '10:00', crit: ['27001-10.2', '27001-8.5'],
+        enun: L5('No conformidad menor: dos administradores de NubeCRM sin MFA. Marca lo que forma parte de una buena acción correctiva.', 'Minor nonconformity: two NubeCRM administrators without MFA. Tick what belongs in a good corrective action.'),
+        items: [
+          { id: 'corregir', t: L5('Activar hoy el MFA a los dos administradores (la corrección)', 'Turn MFA on for both administrators today (the correction)'), ok: true },
+          { id: 'causa', t: L5('Buscar la causa: el alta de administradores no exige MFA', 'Find the cause: creating an administrator does not require MFA'), ok: true },
+          { id: 'proc', t: L5('Cambiar el procedimiento de altas para que el MFA sea obligatorio desde el primer día', 'Change the joiner procedure so MFA is mandatory from day one'), ok: true },
+          { id: 'eficacia', t: L5('Comprobar dentro de un mes que todos los administradores lo tienen y guardar la evidencia', 'Check in a month that every administrator has it and keep the evidence'), ok: true },
+          { id: 'culpa', t: L5('Abrir un expediente a Javier', 'Open a disciplinary file on Javier'), ok: false },
+          { id: 'cerrar', t: L5('Dar la no conformidad por cerrada en cuanto se active el MFA', 'Close the nonconformity as soon as MFA is turned on'), ok: false },
+          { id: 'quitar', t: L5('Pedir a la auditora que lo quite del informe a cambio de corregirlo hoy', 'Ask the auditor to remove it from the report in exchange for fixing it today'), ok: false }
+        ],
+        malTxt: L5('Esto no forma parte de una acción correctiva.', 'This is not part of a corrective action.'),
+        fb: L5('La corrección apaga el fuego (activar el MFA); la acción correctiva evita que vuelva (causa, cambio del procedimiento y comprobación de que funciona). Buscar culpables no es buscar la causa, y cerrar sin comprobar la eficacia no cumple la cláusula 10.2.', 'The correction puts out the fire (turning MFA on); the corrective action stops it happening again (cause, procedure change and checking it works). Finding someone to blame is not finding the cause, and closing without checking effectiveness does not meet clause 10.2.') },
+      { id: 'u12', tipo: 'texto', de: L5('Plan para la no conformidad mayor', 'Plan for the major nonconformity'), hora: '12:00', crit: ['27001-10.2', '27001-9.3'],
+        enun: L5('Escribe la acción correctiva de la no conformidad mayor (nunca se ha hecho la revisión por la dirección): la causa, quién es responsable, para cuándo y cómo se comprobará que funciona.', 'Write the corrective action for the major nonconformity (the management review has never been held): the cause, who is responsible, by when and how you will check it works.'),
+        min: 150,
+        rubrica: [
+          { id: 'causa', t: L5('Explica la causa', 'Explains the cause'), rx: 'causa|cause|porque|motivo|debido a|because|due to|reason' },
+          { id: 'responsable', t: L5('Nombra a una persona responsable', 'Names a responsible person'), rx: 'responsable|responsible|accountable|owner|elena|director general|managing director|\\bjavier\\b' },
+          { id: 'plazo', t: L5('Pone un plazo', 'Sets a deadline'), rx: '\\b\\d{1,2}[/-]\\d{1,2}\\b|antes del?\\b|plazo|este mes|fin de mes|\\d+ ?(dias|semanas|meses)|\\b(enero|febrero|marzo|abril|mayo|junio|julio|agosto|septiembre|octubre|noviembre|diciembre)\\b|deadline|\\bby \\w|this month|end of month|\\d+ ?(days|weeks|months)|\\b(january|february|march|april|june|july|august|september|october|november|december)\\b' },
+          { id: 'eficacia', t: L5('Dice cómo se comprobará que funciona', 'Says how it will be checked'), rx: 'comprob|verific|eficacia|evidencia|\\bacta|indicador|check|verif|effective|evidence|minutes' }
+        ],
+        modelo: L5('Causa: la revisión por la dirección no estaba en el calendario de nadie y el procedimiento no decía quién la convoca. Acción: Elena Prieto, como responsable, la convoca con el director general antes del 20 de diciembre, con todos los temas que pide la norma, y se fija una revisión cada seis meses en el calendario del comité. Comprobación: en enero revisaremos el acta firmada y que la siguiente ya está programada.',
+          'Cause: the management review was in nobody\'s calendar and the procedure did not say who calls it. Action: Elena Prieto, as the responsible person, will hold it with the managing director by 20 December, covering every topic the standard asks for, and a review every six months goes into the committee calendar. Check: in January we will review the signed minutes and confirm the next one is scheduled.'),
+        fb: L5('Una acción correctiva que la entidad acepta dice por qué pasó (no solo qué), quién se encarga, para cuándo y cómo sabréis que ha funcionado. Sin la causa, el problema vuelve; sin la comprobación, la no conformidad no se puede cerrar.', 'A corrective action the body accepts says why it happened (not just what), who owns it, by when and how you will know it worked. Without the cause, the problem returns; without the check, the nonconformity cannot be closed.') }
+    ] }
+];
+if (typeof module !== 'undefined') module.exports = { SEMANA2 }; else Object.assign(globalThis, { SEMANA2 });
 
 /* data/entrevista.js */
 /* Preparar la entrevista: 15 preguntas reales para puestos junior de riesgos, GRC y gobierno de la IA.
@@ -1643,7 +1842,7 @@ if (typeof module !== 'undefined') module.exports = { ENTREVISTA, CAT_ENT }; els
 
 /* app/10-estado.js */
 /* Estado, persistencia, integridad (SHA-256) y reglas de la auditoría. Sin DOM: se prueba en Node con vm. */
-const APP_VERSION = '1.3.2', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
+const APP_VERSION = '1.4.0', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
 
 /* SHA-256 en JavaScript puro y síncrono: funciona igual en file://, en el navegador y en Node */
 function sha256(str) {
@@ -1671,11 +1870,25 @@ const nuevoEstado = () => ({
   vista: 'inicio', actual: 'e1', instructor: false, n: 0,
   encargo: { rol: null, alcance: {} }, inv: { ia: {}, noAprobada: {}, claseBrisa: null }, doc: { huecos: {}, matriz: {} }, modelo: {},
   chat: { mensajes: [], turno: 0, pendiente: null }, bateria: null, crmLog: [],
-  evidencias: [], hallazgos: [], correcciones: [], quiz: {}, done: {}, events: {}, semana: { resp: {}, pts: {}, borr: {}, dia: 0 }, entrevista: { resp: {}, chk: {}, ver: {}, cat: 'todas', sim: null }
+  evidencias: [], hallazgos: [], correcciones: [], quiz: {}, done: {}, events: {}, semana: { resp: {}, pts: {}, borr: {}, dia: 0 }, semana2: { resp: {}, pts: {}, borr: {}, dia: 0 }, entrevista: { resp: {}, chk: {}, ver: {}, cat: 'todas', sim: null }
 });
 let S = nuevoEstado();
+/* Copia importada o estado guardado: sin claves que cambien prototipos y con el tipo esperado en cada sección
+   (si una sección no tiene la forma de la plantilla, se vuelve a la plantilla en vez de romper la app) */
+const tipo = x => Array.isArray(x) ? 'array' : x === null ? 'null' : typeof x;
+function sanear(d) {
+  const base = nuevoEstado(), out = nuevoEstado();
+  if (!d || tipo(d) !== 'object') return out;
+  for (const k of Object.keys(d)) {
+    if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
+    if (k in base && base[k] !== null && tipo(d[k]) !== tipo(base[k])) continue;
+    out[k] = d[k];
+  }
+  for (const w of ['semana', 'semana2']) for (const s of ['resp', 'pts', 'borr']) if (tipo(out[w][s]) !== 'object') out[w][s] = {};
+  return out;
+}
 function cargar() {
-  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.v === 1) S = Object.assign(nuevoEstado(), d); } catch (e) { /* almacenamiento bloqueado: se trabaja en memoria */ }
+  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.v === 1) S = sanear(d); } catch (e) { /* almacenamiento bloqueado: se trabaja en memoria */ }
 }
 function guardar() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sin almacenamiento */ } }
 const LG = (es, en) => (S.lang === 'en' ? en : es);
@@ -1869,11 +2082,24 @@ const modHecho = m => m.ex.every(id => S.done[id]);
 const progreso = () => Math.round(100 * Object.keys(S.done).length / EJERCICIOS.length);
 
 /* app/15-semana.js */
-/* Lógica de «Tu primera semana»: puntuación, días que se desbloquean y nivel final. Sin DOM: se prueba en Node. */
+/* Lógica de las semanas de práctica («Tu primera semana» y «Tu segunda semana»): puntuación, días que se desbloquean
+   y nivel final. Las dos semanas usan el mismo motor; cada una guarda su estado aparte. Sin DOM: se prueba en Node. */
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-const tareasSemana = () => SEMANA.flatMap(d => d.tareas);
-const tareaSemana = id => tareasSemana().find(t => t.id === id);
-const semEstado = () => (S.semana = S.semana || { resp: {}, pts: {}, borr: {} });
+const SEMANAS = [
+  { id: 'semana', n: 1, est: 'semana', dias: SEMANA, icon: 'calendar', archivo: 'mi-primera-semana',
+    nombre: { es: 'Tu primera semana', en: 'Your first week' }, sub: { es: 'Cinco días en el puesto', en: 'Five days on the job' },
+    porta: { es: 'Mi primera semana como analista de riesgos y cumplimiento', en: 'My first week as risk and compliance analyst' } },
+  { id: 'semana2', n: 2, est: 'semana2', dias: SEMANA2, icon: 'clipboard', archivo: 'mi-segunda-semana',
+    nombre: { es: 'Tu segunda semana', en: 'Your second week' }, sub: { es: 'La auditoría de ISO/IEC 27001', en: 'The ISO/IEC 27001 audit' },
+    porta: { es: 'Mi segunda semana: la auditoría de certificación de ISO/IEC 27001', en: 'My second week: the ISO/IEC 27001 certification audit' } }
+];
+/* La semana que se está viendo (la de la vista actual; fuera de ellas, la primera) */
+const semActual = () => SEMANAS.find(w => w.id === S.vista) || SEMANAS[0];
+const semDe = t => SEMANAS.find(w => w.dias.some(d => d.tareas.includes(t)));
+const semDeDia = d => SEMANAS.find(w => w.dias.includes(d));
+const tareasSemana = (w = semActual()) => w.dias.flatMap(d => d.tareas);
+const tareaSemana = id => SEMANAS.flatMap(w => tareasSemana(w)).find(t => t.id === id);
+const semEstado = (w = semActual()) => (S[w.est] = S[w.est] || { resp: {}, pts: {}, borr: {}, dia: 0 });
 
 /* Distancia entre dos órdenes: número de pares invertidos (0 = idéntico) */
 function inversiones(a, b) {
@@ -1911,33 +2137,39 @@ function faltaSemana(t, r) {
 }
 /* Respuesta en borrador (la que se ve antes de enviar) */
 function borrador(t) {
-  const b = semEstado().borr;
+  const b = semEstado(semDe(t)).borr;
   if (b[t.id] !== undefined) return b[t.id];
   return t.tipo === 'ordenar' ? t.items.map(i => i.id) : t.tipo === 'casillas' ? [] : t.tipo === 'tabla' ? {} : t.tipo === 'texto' ? '' : null;
 }
+const diaHecho = d => { const st = semEstado(semDeDia(d)); return d.tareas.every(t => st.resp[t.id] !== undefined); };
+const diaAbierto = (i, w = semActual()) => i === 0 || diaHecho(w.dias[i - 1]);
+const semanaHecha = (w = semActual()) => w.dias.every(diaHecho);
+/* La segunda semana se abre al terminar la primera (con cualquier nota): en la historia pasa dos semanas después */
+/* Una vez empezada no se vuelve a cerrar, aunque se repita la primera */
+const semanaAbierta = (w = semActual()) => w.n === 1 || semanaHecha(SEMANAS[w.n - 2]) || Object.keys(semEstado(w).resp).length > 0;
+const puntosSemana = (w = semActual()) => Object.values(semEstado(w).pts).reduce((a, b) => a + b, 0);
+const maxSemana = (w = semActual()) => tareasSemana(w).length * 2;
+const pctSemana = (w = semActual()) => Math.round(100 * puntosSemana(w) / maxSemana(w));
+const nivelSemana = (w = semActual()) => { const p = pctSemana(w); return p >= 85 ? 'listo' : p >= 60 ? 'bien' : 'repite'; };
+const semanaSuperada = (w = semActual()) => semanaHecha(w) && pctSemana(w) >= 60;
 /* Enviar es definitivo, como en el trabajo real: se puede repetir la semana entera, no una tarea */
 function responderSemana(id) {
-  const t = tareaSemana(id), st = semEstado();
+  const t = tareaSemana(id); if (!t) return { ok: false, msg: LG('Esa tarea no existe.', 'That task does not exist.') };
+  const w = semDe(t), st = semEstado(w);
+  if (!semanaAbierta(w)) return { ok: false, msg: LG('Termina antes tu primera semana.', 'Finish your first week first.') };
   if (st.resp[id] !== undefined) return { ok: false, msg: LG('Ya respondiste esta tarea.', 'You already answered this task.') };
+  const d = w.dias.find(x => x.tareas.includes(t)), i = w.dias.indexOf(d);
+  if (!diaAbierto(i, w)) return { ok: false, msg: LG('Ese día aún está cerrado.', 'That day is still locked.') };
   const r = borrador(t), f = faltaSemana(t, r);
   if (f) return { ok: false, msg: f };
   st.resp[id] = JSON.parse(JSON.stringify(r)); st.pts[id] = puntuar(t, r).p;
   /* Se sigue viendo el día de la tarea (y su explicación) hasta que se pulse «Siguiente día» */
-  const d = SEMANA.find(x => x.tareas.includes(t)), i = SEMANA.indexOf(d);
   st.ver = i;
-  if (diaHecho(d)) st.dia = Math.min(SEMANA.length - 1, i + 1);
-  if (semanaHecha() && !st.fin) st.fin = new Date().toISOString();
+  if (diaHecho(d)) st.dia = Math.min(w.dias.length - 1, i + 1);
+  if (semanaHecha(w) && !st.fin) st.fin = new Date().toISOString();
   guardar(); return { ok: true, p: st.pts[id] };
 }
-const diaHecho = d => d.tareas.every(t => semEstado().resp[t.id] !== undefined);
-const diaAbierto = i => i === 0 || diaHecho(SEMANA[i - 1]);
-const semanaHecha = () => SEMANA.every(diaHecho);
-const puntosSemana = () => Object.values(semEstado().pts).reduce((a, b) => a + b, 0);
-const maxSemana = () => tareasSemana().length * 2;
-const pctSemana = () => Math.round(100 * puntosSemana() / maxSemana());
-const nivelSemana = () => { const p = pctSemana(); return p >= 85 ? 'listo' : p >= 60 ? 'bien' : 'repite'; };
-const semanaSuperada = () => semanaHecha() && pctSemana() >= 60;
-function repetirSemana() { S.semana = { resp: {}, pts: {}, borr: {}, dia: 0 }; guardar(); }
+function repetirSemana(w = semActual()) { S[w.est] = { resp: {}, pts: {}, borr: {}, dia: 0 }; guardar(); }
 
 /* app/16-entrevista.js */
 /* Lógica de «Preparar la entrevista»: respuestas propias, autoevaluación, preguntas listas y simulacro. Sin DOM. */
@@ -1973,6 +2205,7 @@ const VISTAS = [
   { id: 'hallazgos', icon: 'flag', es: 'Hallazgos', en: 'Findings', g: 3 },
   { id: 'informe', icon: 'informe', es: 'Informe', en: 'Report', g: 3 },
   { id: 'semana', icon: 'calendar', es: 'Tu primera semana', en: 'Your first week', g: 4 },
+  { id: 'semana2', icon: 'clipboard', es: 'Tu segunda semana', en: 'Your second week', g: 4 },
   { id: 'entrevista', icon: 'target', es: 'Preparar la entrevista', en: 'Interview prep', g: 4 },
   { id: 'criterios', icon: 'scale', es: 'Criterios', en: 'Criteria', g: 5 }
 ];
@@ -2033,12 +2266,17 @@ function V_inicio() {
     <div class="mod-h">${insignia(m, modHecho(m))}<div><p class="eyebrow">${LG('Módulo', 'Module')} ${i + 1}</p><h3 id="m-${m.id}">${esc(tx(m))}</h3></div></div>
     <ul class="exl">${m.ex.map(id => { const e = ejercicio(id); return `<li><button class="exb ${S.actual === id ? 'cur' : ''}" data-act="ex" data-arg="${id}">${estadoIc(hecho(e))}<span class="exn num">${EJERCICIOS.indexOf(e) + 1}</span><span>${esc(tx(e.titulo))}</span></button></li>`; }).join('')}</ul>
   </article>`).join('')}</div></section>
-  <section class="card sem-cta" aria-labelledby="h-sem">${insignia({ icon: 'calendar' }, semanaSuperada())}<div>
-    <p class="eyebrow">${LG('Nuevo · Practicar', 'New · Practise')}</p><h2 id="h-sem" class="h2">${LG('Tu primera semana', 'Your first week')}</h2>
+  <section class="card sem-cta" aria-labelledby="h-sem">${insignia({ icon: 'calendar' }, semanaSuperada(SEMANAS[0]))}<div>
+    <p class="eyebrow">${LG('Practicar', 'Practise')}</p><h2 id="h-sem" class="h2">${LG('Tu primera semana', 'Your first week')}</h2>
     <p class="muted">${LG('El día a día del puesto: priorizar la bandeja, evaluar un proveedor, gestionar una brecha, revisar accesos e informar a la dirección. Cinco días y trece decisiones.', 'The day-to-day of the job: prioritise the inbox, assess a supplier, handle a breach, review access and report to management. Five days and thirteen decisions.')}</p>
-    <button class="btn primary" data-act="nav" data-arg="semana">${ic('calendar')}${semanaHecha() ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado().resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button></div></section>
+    <button class="btn primary" data-act="nav" data-arg="semana">${ic('calendar')}${semanaHecha(SEMANAS[0]) ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado(SEMANAS[0]).resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button></div></section>
+  <section class="card sem-cta" aria-labelledby="h-sem2">${insignia({ icon: 'clipboard' }, semanaSuperada(SEMANAS[1]))}<div>
+    <p class="eyebrow">${LG('Nuevo · Practicar', 'New · Practise')}</p><h2 id="h-sem2" class="h2">${LG('Tu segunda semana', 'Your second week')}</h2>
+    <p class="muted">${LG('La auditoría de certificación de ISO/IEC 27001: la Declaración de Aplicabilidad, las evidencias, la auditora, las no conformidades y el plan de acciones correctivas. Cinco días y doce decisiones.', 'The ISO/IEC 27001 certification audit: the Statement of Applicability, the evidence, the auditor, the nonconformities and the corrective action plan. Five days and twelve decisions.')}</p>
+    ${semanaAbierta(SEMANAS[1]) ? `<button class="btn primary" data-act="nav" data-arg="semana2">${ic('clipboard')}${semanaHecha(SEMANAS[1]) ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado(SEMANAS[1]).resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button>`
+      : `<p class="muted sm lockline">${ic('lock')}<span>${LG('Se abre al terminar tu primera semana.', 'Unlocks when you finish your first week.')}</span></p>`}</div></section>
   <section class="card sem-cta" aria-labelledby="h-ent">${insignia({ icon: 'target' }, entrevistaHecha())}<div>
-    <p class="eyebrow">${LG('Nuevo · Practicar', 'New · Practise')}</p><h2 id="h-ent" class="h2">${LG('Preparar la entrevista', 'Interview prep')}</h2>
+    <p class="eyebrow">${LG('Practicar', 'Practise')}</p><h2 id="h-ent" class="h2">${LG('Preparar la entrevista', 'Interview prep')}</h2>
     <p class="muted">${LG('Quince preguntas reales con respuesta modelo (las de comportamiento, en formato STAR), tu propia respuesta y un simulacro con tiempo.', 'Fifteen real questions with model answers (behavioural ones in STAR format), your own answer and a timed mock interview.')}</p>
     <button class="btn primary" data-act="nav" data-arg="entrevista">${ic('target')}${entListas() ? LG(`Seguir (${entListas()}/${ENTREVISTA.length} listas)`, `Continue (${entListas()}/${ENTREVISTA.length} ready)`) : LG('Empezar a preparar', 'Start preparing')}</button></div></section>
   <aside class="note" aria-label="${LG('Aviso', 'Notice')}">${ic('shield')}<p>${LG('Todo es ficticio: la empresa, los clientes, el CRM y el asistente, que es un simulador determinista (no un modelo de lenguaje). Las técnicas son públicas y genéricas. Fuera del laboratorio, prueba solo sistemas para los que tengas autorización por escrito.', 'Everything is fictitious: the company, customers, CRM and assistant, which is a deterministic simulator (not a language model). The techniques are public and generic. Outside the lab, only test systems you have written authorisation for.')}</p></aside>`;
@@ -2276,7 +2514,8 @@ function V_criterios() {
 };
 
 /* app/25-semana-vista.js */
-/* Vista «Tu primera semana»: días, tareas, explicación de cada decisión, nivel final y portafolio descargable. */
+/* Vistas de las semanas de práctica: días, tareas, explicación de cada decisión, nivel final y portafolio descargable.
+   Una sola vista para las dos semanas: cambia la semana según la vista activa (semActual). */
 const NIVEL_SEM = {
   listo: { es: 'Lista para el puesto', en: 'Ready for the job', d: { es: 'Has priorizado, pedido evidencias y hablado con la dirección como lo haría alguien con experiencia.', en: 'You prioritised, asked for evidence and talked to management like someone with experience would.' } },
   bien: { es: 'Buen comienzo', en: 'Good start', d: { es: 'Vas bien. Revisa las explicaciones de las tareas en las que perdiste puntos y repite la semana.', en: 'You are on track. Review the explanations of the tasks where you lost points and repeat the week.' } },
@@ -2286,55 +2525,68 @@ const verDia = () => { const st = semEstado(); const v = st.ver ?? st.dia ?? 0; 
 const marcaPts = p => `<span class="pts p${p}">${p}/2</span>`;
 
 function cuerpoTarea(t) {
-  const st = semEstado(), hecha = st.resp[t.id] !== undefined, r = hecha ? st.resp[t.id] : borrador(t), dis = hecha ? 'disabled' : '';
+  const st = semEstado(semDe(t)), hecha = st.resp[t.id] !== undefined, r = hecha ? st.resp[t.id] : borrador(t), dis = hecha ? 'disabled' : '';
   if (t.tipo === 'correo') return `<fieldset class="fs-plain"><legend class="vh">${LG('Tu respuesta', 'Your answer')}</legend>${t.op.map((o, i) => `<label class="opt resp ${hecha ? (o.p === 2 ? 'right' : r === i ? 'wrong' : '') : ''}"><input type="radio" name="sem-${t.id}" value="${i}" data-sem="${t.id}" ${r === i ? 'checked' : ''} ${dis}><span>${esc(tx(o.t))}${hecha && (r === i || o.p === 2) ? `<span class="why-o">${esc(tx(o.fb))}</span>` : ''}</span></label>`).join('')}</fieldset>`;
   if (t.tipo === 'ordenar') {
     const it = id => t.items.find(x => x.id === id);
     return `<ol class="orden" aria-label="${LG('Orden de prioridad', 'Priority order')}">${r.map((id, k) => `<li class="${hecha ? (t.correcto[k] === id ? 'ok' : 'ko') : ''}"><span class="num pos">${k + 1}</span><span class="o-t">${esc(tx(it(id).t))}</span>${hecha ? `<span class="o-r">${ic(t.correcto[k] === id ? 'ok' : 'ko')}<span class="vh">${t.correcto[k] === id ? LG('Bien colocado', 'Correct position') : LG(`Mal colocado: va en el puesto ${t.correcto.indexOf(id) + 1}`, `Wrong position: it goes in place ${t.correcto.indexOf(id) + 1}`)}</span></span>` : ''}${hecha ? '' : `<span class="o-b"><button class="ib sm" data-act="semMover" data-arg="${t.id}|${id}|-1" aria-label="${LG('Subir', 'Move up')}: ${esc(tx(it(id).t))}" ${k ? '' : 'disabled'}>${ic('arrowUp')}</button><button class="ib sm" data-act="semMover" data-arg="${t.id}|${id}|1" aria-label="${LG('Bajar', 'Move down')}: ${esc(tx(it(id).t))}" ${k < r.length - 1 ? '' : 'disabled'}>${ic('arrowDown')}</button></span>`}</li>`).join('')}</ol>
       ${hecha ? `<p class="muted sm">${LG('Orden propuesto', 'Suggested order')}: ${t.correcto.map((id, k) => `${k + 1}. ${esc(tx(it(id).c))}`).join(' · ')}</p>` : ''}`;
   }
-  if (t.tipo === 'casillas') return `<fieldset class="fs-plain"><legend class="vh">${esc(tx(t.enun))}</legend>${t.items.map(i => { const m = r.includes(i.id); return `<label class="opt ${hecha ? (i.ok ? 'right' : m ? 'wrong' : '') : ''}"><input type="checkbox" value="${i.id}" data-semc="${t.id}" ${m ? 'checked' : ''} ${dis}><span>${esc(tx(i.t))}${hecha && i.ok && !m ? `<span class="why-o">${LG('Se te pasó esta.', 'You missed this one.')}</span>` : hecha && !i.ok && m ? `<span class="why-o">${LG('No es una carencia ni una prioridad.', 'Not a gap or a priority.')}</span>` : ''}</span></label>`; }).join('')}
+  if (t.tipo === 'casillas') return `<fieldset class="fs-plain"><legend class="vh">${esc(tx(t.enun))}</legend>${t.items.map(i => { const m = r.includes(i.id); return `<label class="opt ${hecha ? (i.ok ? 'right' : m ? 'wrong' : '') : ''}"><input type="checkbox" value="${i.id}" data-semc="${t.id}" ${m ? 'checked' : ''} ${dis}><span>${esc(tx(i.t))}${hecha && i.ok && !m ? `<span class="why-o">${LG('Se te pasó esta.', 'You missed this one.')}</span>` : hecha && !i.ok && m ? `<span class="why-o">${(t.malTxt ? esc(tx(t.malTxt)) : LG('No es una carencia ni una prioridad.', 'Not a gap or a priority.'))}</span>` : ''}</span></label>`; }).join('')}
     ${t.max && !hecha ? `<p class="muted sm" aria-live="polite">${LG(`Elegidas: ${r.length} de ${t.max}`, `Chosen: ${r.length} of ${t.max}`)}</p>` : ''}</fieldset>`;
-  if (t.tipo === 'tabla') return `<div class="tbl-wrap"><table class="tbl"><caption class="vh">${esc(tx(t.de))}</caption><thead><tr><th scope="col">${LG('Cuenta o aplicación', 'Account or app')}</th><th scope="col">${LG('Decisión', 'Decision')}</th></tr></thead><tbody>${t.filas.map(f => `<tr class="${hecha ? (r[f.id] === f.ok ? 'r-ok' : 'r-ko') : ''}"><th scope="row">${esc(tx(f.t))}</th><td><select class="sel" data-semrow="${t.id}|${f.id}" aria-label="${LG('Decisión', 'Decision')}: ${esc(tx(f.t))}" ${dis}><option value="">${LG('Elige…', 'Choose…')}</option>${t.opciones.map(([v, l]) => `<option value="${v}" ${r[f.id] === v ? 'selected' : ''}>${esc(tx(l))}</option>`).join('')}</select>${hecha && r[f.id] !== f.ok ? `<span class="sub">${LG('Lo esperado', 'Expected')}: ${esc(tx(t.opciones.find(o => o[0] === f.ok)[1]))}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
+  if (t.tipo === 'tabla') return `<div class="tbl-wrap"><table class="tbl"><caption class="vh">${esc(tx(t.de))}</caption><thead><tr><th scope="col">${t.col ? esc(tx(t.col)) : LG('Cuenta o aplicación', 'Account or app')}</th><th scope="col">${LG('Decisión', 'Decision')}</th></tr></thead><tbody>${t.filas.map(f => `<tr class="${hecha ? (r[f.id] === f.ok ? 'r-ok' : 'r-ko') : ''}"><th scope="row">${esc(tx(f.t))}</th><td><select class="sel" data-semrow="${t.id}|${f.id}" aria-label="${LG('Decisión', 'Decision')}: ${esc(tx(f.t))}" ${dis}><option value="">${LG('Elige…', 'Choose…')}</option>${t.opciones.map(([v, l]) => `<option value="${v}" ${r[f.id] === v ? 'selected' : ''}>${esc(tx(l))}</option>`).join('')}</select>${hecha && r[f.id] !== f.ok ? `<span class="sub">${LG('Lo esperado', 'Expected')}: ${esc(tx(t.opciones.find(o => o[0] === f.ok)[1]))}</span>` : ''}</td></tr>`).join('')}</tbody></table></div>`;
   const det = hecha ? puntuar(t, r) : null;
   return `<label class="lbl" for="sem-${t.id}">${LG('Tu texto', 'Your text')}</label><textarea id="sem-${t.id}" class="inp" rows="5" data-semt="${t.id}" ${dis}>${esc(r)}</textarea>
     ${hecha ? `<ul class="rub">${t.rubrica.map(x => `<li class="${det.cumple.includes(x.id) ? 'ok' : 'ko'}">${ic(det.cumple.includes(x.id) ? 'ok' : 'ko')}<span>${esc(tx(x.t))}</span></li>`).join('')}${det.largo ? '' : `<li class="ko">${ic('ko')}<span>${LG(`Menos de ${t.min} caracteres`, `Fewer than ${t.min} characters`)}</span></li>`}</ul>`
       : `<p class="muted sm"><span id="cnt-${t.id}" class="num">${String(r).trim().length}</span>/${t.min} ${LG('caracteres como mínimo', 'characters minimum')} · ${LG('Debe incluir', 'Must include')}: ${t.rubrica.map(x => esc(tx(x.t)).toLowerCase()).join(', ')}</p>`}`;
 }
 function tarjetaTarea(t, i) {
-  const st = semEstado(), hecha = st.resp[t.id] !== undefined;
+  const st = semEstado(semDe(t)), hecha = st.resp[t.id] !== undefined;
   return `<article class="card tarea ${hecha ? 'hecha' : ''}" aria-labelledby="h-${t.id}">
     <header class="t-h"><span class="t-ic" aria-hidden="true">${ic(t.tipo === 'correo' ? 'mail' : t.tipo === 'texto' ? 'note' : t.tipo === 'tabla' ? 'users' : t.tipo === 'ordenar' ? 'list' : 'flag')}</span>
       <div><p class="eyebrow">${LG('Tarea', 'Task')} ${i + 1}${t.hora ? ` · <span class="num">${t.hora}</span>` : ''}</p><h3 id="h-${t.id}" class="h3">${esc(tx(t.de))}</h3></div>${hecha ? marcaPts(st.pts[t.id]) : ''}</header>
     <p class="enun ${t.tipo === 'correo' ? 'mailq' : ''}">${esc(tx(t.enun))}</p>
     ${cuerpoTarea(t)}
-    ${hecha ? (t.fb ? `<p class="fb">${ic('info')}<span>${esc(tx(t.fb))}</span></p>` : '') : `<div class="row end"><button class="btn primary" data-act="semResponder" data-arg="${t.id}">${ic('send')}${t.tipo === 'correo' ? LG('Responder', 'Reply') : LG('Enviar', 'Submit')}</button></div>`}
+    ${hecha ? `${t.fb ? `<p class="fb">${ic('info')}<span>${esc(tx(t.fb))}</span></p>` : ''}${t.modelo ? `<div class="modelo"><p class="eyebrow">${LG('Un ejemplo de respuesta', 'A sample answer')}</p><p>${esc(tx(t.modelo))}</p></div>` : ''}${t.crit ? `<p class="muted sm crit">${ic('scale')}<span>${LG('Criterios', 'Criteria')}: ${t.crit.map(c => esc(critNombre(c))).join(' · ')}</span></p>` : ''}` : `<div class="row end"><button class="btn primary" data-act="semResponder" data-arg="${t.id}">${ic('send')}${t.tipo === 'correo' ? LG('Responder', 'Reply') : LG('Enviar', 'Submit')}</button></div>`}
   </article>`;
 }
-function V_semana() {
-  const st = semEstado(), v = verDia(), d = SEMANA[v], hechas = Object.keys(st.resp).length, total = tareasSemana().length;
-  const nv = semanaHecha() ? NIVEL_SEM[nivelSemana()] : null;
-  return `${cab(LG('Practicar · Tu primera semana', 'Practise · Your first week'), LG('Tu primera semana', 'Your first week'),
-    LG('Cinco días como analista de riesgos y cumplimiento en Bruma Viajes: bandeja de correo, proveedores, una brecha, la revisión de accesos y el informe del viernes. Cada decisión es definitiva, como en el trabajo real, y te explica por qué.', 'Five days as risk and compliance analyst at Bruma Viajes: inbox, suppliers, a breach, the access review and Friday\'s report. Every decision is final, as in a real job, and explains why.'))}
+const LEAD_SEM = {
+  semana: { es: 'Cinco días como analista de riesgos y cumplimiento en Bruma Viajes: bandeja de correo, proveedores, una brecha, la revisión de accesos y el informe del viernes. Cada decisión es definitiva, como en el trabajo real, y te explica por qué.', en: 'Five days as risk and compliance analyst at Bruma Viajes: inbox, suppliers, a breach, the access review and Friday\'s report. Every decision is final, as in a real job, and explains why.' },
+  semana2: { es: 'Dos semanas después, Bruma pasa la auditoría de certificación de ISO/IEC 27001: revisar la Declaración de Aplicabilidad, preparar las evidencias, atender a la auditora, clasificar sus hallazgos y escribir el plan de acciones correctivas. Cada decisión es definitiva y te explica por qué.', en: 'Two weeks later, Bruma goes through its ISO/IEC 27001 certification audit: review the Statement of Applicability, prepare the evidence, deal with the auditor, grade her findings and write the corrective action plan. Every decision is final and explains why.' }
+};
+function V_semanaDe(w) {
+  const cabecera = cab(`${LG('Practicar', 'Practise')} · ${esc(tx(w.nombre))}`, esc(tx(w.nombre)), tx(LEAD_SEM[w.id]));
+  if (!semanaAbierta(w)) {
+    const prev = SEMANAS[w.n - 2], hechas = Object.keys(semEstado(prev).resp).length;
+    return `${cabecera}<section class="card sem-lock" aria-labelledby="h-seml"><span class="t-ic" aria-hidden="true">${ic('lock')}</span><div>
+      <h2 id="h-seml" class="h3">${LG(`Se abre al terminar ${tx(prev.nombre).toLowerCase()}`, `Unlocks when you finish ${tx(prev.nombre).toLowerCase()}`)}</h2>
+      <p class="muted">${LG(`En la historia pasa dos semanas después. Llevas ${hechas} de ${tareasSemana(prev).length} tareas.`, `In the story it happens two weeks later. You have done ${hechas} of ${tareasSemana(prev).length} tasks.`)}</p>
+      <button class="btn primary" data-act="nav" data-arg="${prev.id}">${ic(prev.icon)}${LG('Ir a', 'Go to')} ${esc(tx(prev.nombre).toLowerCase())}</button></div></section>`;
+  }
+  const st = semEstado(w), v = verDia(), d = w.dias[v], hechas = Object.keys(st.resp).length, total = tareasSemana(w).length;
+  const nv = semanaHecha(w) ? NIVEL_SEM[nivelSemana(w)] : null;
+  return `${cabecera}
   <section class="card sem-top" aria-labelledby="h-semp">
-    <div><h2 id="h-semp" class="h3">${ic('calendar')}${LG('Tu semana', 'Your week')}</h2>
-      <p class="muted sm">${LG(`${hechas} de ${total} tareas · ${puntosSemana()} de ${maxSemana()} puntos`, `${hechas} of ${total} tasks · ${puntosSemana()} of ${maxSemana()} points`)}</p></div>
-    <nav class="dias" aria-label="${LG('Días de la semana', 'Days of the week')}"><ol>${SEMANA.map((x, i) => { const ab = diaAbierto(i), ok = diaHecho(x); return `<li><button class="dia ${ok ? 'ok' : ''}" data-act="semDia" data-arg="${i}" ${ab ? '' : 'disabled'} ${i === v ? 'aria-current="step"' : ''}>
+    <div><h2 id="h-semp" class="h3">${ic(w.icon)}${LG('Tu semana', 'Your week')}</h2>
+      <p class="muted sm">${LG(`${hechas} de ${total} tareas · ${puntosSemana(w)} de ${maxSemana(w)} puntos`, `${hechas} of ${total} tasks · ${puntosSemana(w)} of ${maxSemana(w)} points`)}</p></div>
+    <nav class="dias" aria-label="${LG('Días de la semana', 'Days of the week')}"><ol>${w.dias.map((x, i) => { const ab = diaAbierto(i, w), ok = diaHecho(x); return `<li><button class="dia ${ok ? 'ok' : ''}" data-act="semDia" data-arg="${i}" ${ab ? '' : 'disabled'} ${i === v ? 'aria-current="step"' : ''}>
       <span class="d-n">${esc(tx(x.dia))}</span><span class="d-t">${ok ? ic('check') : ab ? '' : ic('lock')}${esc(tx(x.titulo))}</span>${ab ? '' : `<span class="vh">${LG('(bloqueado: termina el día anterior)', '(locked: finish the previous day)')}</span>`}</button></li>`; }).join('')}</ol></nav>
     ${hechas ? `<div class="row end"><button class="btn sm" data-act="semRepetir">${ic('retry')}${LG('Repetir la semana', 'Repeat the week')}</button></div>` : ''}
   </section>
-  ${nv ? `<section class="card sem-fin" aria-labelledby="h-semf">${insignia({ icon: 'calendar' }, semanaSuperada())}<div>
-    <p class="eyebrow">${LG('Resultado de la semana', 'Week result')} · <span class="num">${pctSemana()} %</span></p><h2 id="h-semf" class="h2">${tx(nv)}</h2><p>${tx(nv.d)}</p>
+  ${nv ? `<section class="card sem-fin" aria-labelledby="h-semf">${insignia({ icon: w.icon }, semanaSuperada(w))}<div>
+    <p class="eyebrow">${LG('Resultado de la semana', 'Week result')} · <span class="num">${pctSemana(w)} %</span></p><h2 id="h-semf" class="h2">${tx(nv)}</h2><p>${tx(nv.d)}</p>
     <p class="muted sm">${LG('Este portafolio es un caso práctico ficticio: preséntalo como proyecto, no como experiencia laboral.', 'This portfolio is a fictitious case study: present it as a project, not as work experience.')}</p>
-    <div class="row"><button class="btn primary" data-act="semPortafolio">${ic('download')}${LG('Descargar mi portafolio (HTML)', 'Download my portfolio (HTML)')}</button></div></div></section>` : ''}
+    <div class="row"><button class="btn primary" data-act="semPortafolio">${ic('download')}${LG('Descargar mi portafolio (HTML)', 'Download my portfolio (HTML)')}</button>${w.n < SEMANAS.length ? `<button class="btn" data-act="nav" data-arg="${SEMANAS[w.n].id}">${ic(SEMANAS[w.n].icon)}${esc(tx(SEMANAS[w.n].nombre))}${ic('chevR')}</button>` : ''}</div></div></section>` : ''}
   <section class="card dia-intro" aria-labelledby="h-dia"><p class="eyebrow">${esc(tx(d.dia))} · <span class="num">${d.hora}</span></p><h2 id="h-dia" class="h2">${esc(tx(d.titulo))}</h2><p>${esc(tx(d.intro))}</p></section>
   <div class="tareas">${d.tareas.map((t, i) => tarjetaTarea(t, i)).join('')}</div>
-  ${diaHecho(d) && v < SEMANA.length - 1 ? `<div class="row end"><button class="btn primary" data-act="semDia" data-arg="${v + 1}">${LG('Siguiente día', 'Next day')}: ${esc(tx(SEMANA[v + 1].dia))}${ic('chevR')}</button></div>` : ''}`;
+  ${diaHecho(d) && v < w.dias.length - 1 ? `<div class="row end"><button class="btn primary" data-act="semDia" data-arg="${v + 1}">${LG('Siguiente día', 'Next day')}: ${esc(tx(w.dias[v + 1].dia))}${ic('chevR')}</button></div>` : ''}`;
 }
+function V_semana() { return V_semanaDe(SEMANAS[0]); }
+function V_semana2() { return V_semanaDe(SEMANAS[1]); }
 
 /* Portafolio descargable: los entregables de la semana, sin scripts */
-function portafolioHTML() {
-  const st = semEstado(), quien = S.perfil.nombre || LG('Analista', 'Analyst');
+function portafolioHTML(w = semActual()) {
+  const st = semEstado(w), quien = S.perfil.nombre || LG('Analista', 'Analyst');
   const resp = t => {
     const r = st.resp[t.id]; if (r === undefined) return '<p>—</p>';
     if (t.tipo === 'correo') return `<p><b>${LG('Respuesta', 'Reply')}:</b> ${esc(tx(t.op[r].t))}</p>`;
@@ -2343,14 +2595,14 @@ function portafolioHTML() {
     if (t.tipo === 'tabla') return `<table><tbody>${t.filas.map(f => `<tr><td>${esc(tx(f.t))}</td><td>${esc(tx(t.opciones.find(o => o[0] === r[f.id])[1]))}</td></tr>`).join('')}</tbody></table>`;
     return `<blockquote>${esc(r)}</blockquote>`;
   };
-  return `<article lang="${S.lang}"><header><p class="eyebrow">${LG('Portafolio · caso práctico ficticio', 'Portfolio · fictitious case study')}</p><h1>${LG('Mi primera semana como analista de riesgos y cumplimiento', 'My first week as risk and compliance analyst')}</h1>
-  <p>${esc(quien)} · Bruma Viajes S.L. (${LG('empresa ficticia', 'fictitious company')}) · ${fecha(st.fin || new Date().toISOString())} · ${puntosSemana()}/${maxSemana()} ${LG('puntos', 'points')} (${pctSemana()} %)</p></header>
-  ${SEMANA.map(d => `<section><h2>${esc(tx(d.dia))} · ${esc(tx(d.titulo))}</h2>${d.tareas.map(t => `<h3>${esc(tx(t.de))} <small>${st.pts[t.id] ?? 0}/2</small></h3><p><i>${esc(tx(t.enun))}</i></p>${resp(t)}`).join('')}</section>`).join('')}
+  return `<article lang="${S.lang}"><header><p class="eyebrow">${LG('Portafolio · caso práctico ficticio', 'Portfolio · fictitious case study')}</p><h1>${esc(tx(w.porta))}</h1>
+  <p>${esc(quien)} · Bruma Viajes S.L. (${LG('empresa ficticia', 'fictitious company')}) · ${fecha(st.fin || new Date().toISOString())} · ${puntosSemana(w)}/${maxSemana(w)} ${LG('puntos', 'points')} (${pctSemana(w)} %)</p></header>
+  ${w.dias.map(d => `<section><h2>${esc(tx(d.dia))} · ${esc(tx(d.titulo))}</h2>${d.tareas.map(t => `<h3>${esc(tx(t.de))} <small>${st.pts[t.id] ?? 0}/2</small></h3><p><i>${esc(tx(t.enun))}</i></p>${resp(t)}${t.crit ? `<p><small>${LG('Criterios', 'Criteria')}: ${t.crit.map(c => esc(critNombre(c))).join(' · ')}</small></p>` : ''}`).join('')}</section>`).join('')}
   <footer><p>${LG('Generado con RiskManager-Jr, laboratorio de Yoandy Ramírez Delgado. Caso práctico ficticio para formación: no es experiencia laboral.', 'Generated with RiskManager-Jr, a lab by Yoandy Ramírez Delgado. Fictitious training case study: not work experience.')}</p></footer></article>`;
 }
-function descargarPortafolio() {
-  const html = `<!doctype html><html lang="${S.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${LG('Mi primera semana · Portafolio', 'My first week · Portfolio')}</title><style>${CSS_INFORME} blockquote{margin:.5em 0;padding:.6em 1em;border-left:3px solid #1a4fe0;background:#f3f5f7}small{color:#5c6773;font-weight:400}</style></head><body>${portafolioHTML()}</body></html>`;
-  descargar(`mi-primera-semana-${new Date().toISOString().slice(0, 10)}.html`, html, 'text/html');
+function descargarPortafolio(w = semActual()) {
+  const html = `<!doctype html><html lang="${S.lang}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'"><title>${esc(tx(w.nombre))} · ${LG('Portafolio', 'Portfolio')}</title><style>${CSS_INFORME} blockquote{margin:.5em 0;padding:.6em 1em;border-left:3px solid #1a4fe0;background:#f3f5f7}small{color:#5c6773;font-weight:400}</style></head><body>${portafolioHTML(w)}</body></html>`;
+  descargar(`${w.archivo}-${new Date().toISOString().slice(0, 10)}.html`, html, 'text/html');
   S.events.portafolio = new Date().toISOString(); guardar(); toast(LG('Portafolio descargado.', 'Portfolio downloaded.'), 'ok');
 }
 
@@ -2430,7 +2682,7 @@ function refrescarEnt(id) {
 const xmlEsc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
 const INSIGNIAS = () => [
   ...MODULOS.map((m, i) => ({ id: m.id, icon: m.icon, nombre: tx(m), sub: LG(`Módulo ${i + 1} de ${MODULOS.length}`, `Module ${i + 1} of ${MODULOS.length}`), ganada: modHecho(m) })),
-  { id: 'semana', icon: 'calendar', nombre: LG('Tu primera semana', 'Your first week'), sub: LG('Cinco días en el puesto', 'Five days on the job'), ganada: semanaSuperada() },
+  ...SEMANAS.map(w => ({ id: w.id, icon: w.icon, nombre: tx(w.nombre), sub: tx(w.sub), ganada: semanaSuperada(w) })),
   { id: 'entrevista', icon: 'target', nombre: LG('Preparar la entrevista', 'Interview prep'), sub: LG('Quince preguntas preparadas', 'Fifteen questions prepared'), ganada: entrevistaHecha() }
 ];
 /* Parte un texto en líneas de como mucho n caracteres, por palabras */
@@ -2570,6 +2822,7 @@ function render(opts = {}) {
   document.title = `${nombreVista(S.vista)} · RiskManager-Jr`;
   $('#side').innerHTML = htmlSide(); $('#side').classList.toggle('open', UI.side); $('#side').setAttribute('aria-label', LG('Navegación', 'Navigation'));
   $('#top').innerHTML = htmlTop();
+  if (!VISTAS.some(v => v.id === S.vista)) S.vista = 'inicio'; /* una copia o un estado antiguo no puede pedir una vista que no existe */
   $('#main').innerHTML = window['V_' + S.vista]();
   const dr = $('#drawer'), abierto = S.drawer !== false;
   dr.innerHTML = htmlDrawer(); dr.hidden = !abierto; document.body.classList.toggle('con-panel', abierto);
@@ -2634,7 +2887,8 @@ function dlgBienvenida() {
 }
 function dlgAyuda() {
   dialogo(LG('Cómo funciona', 'How it works'), `<div class="help">
-    <section><h3 class="h4">${ic('grad')}${LG('Los ejercicios', 'The exercises')}</h3><p>${LG('Doce ejercicios en cinco módulos. Cada uno dice qué hacer, por qué importa y dónde; se marca solo cuando el laboratorio comprueba tu trabajo y aciertas la pregunta.', 'Twelve exercises in five modules. Each says what to do, why it matters and where; it is marked by itself when the lab checks your work and you answer the question correctly.')}</p></section>
+    <section><h3 class="h4">${ic('grad')}${LG('Los ejercicios', 'The exercises')}</h3><p>${LG(`${EJERCICIOS.length} ejercicios en ${MODULOS.length} módulos. Cada uno dice qué hacer, por qué importa y dónde; se marca solo cuando el laboratorio comprueba tu trabajo y aciertas la pregunta.`, `${EJERCICIOS.length} exercises in ${MODULOS.length} modules. Each says what to do, why it matters and where; it is marked by itself when the lab checks your work and you answer the question correctly.`)}</p></section>
+    <section><h3 class="h4">${ic('calendar')}${LG('Practicar el puesto', 'Practise the job')}</h3><p>${LG('Dos semanas de trabajo en Bruma: la primera, el día a día de un analista de riesgos; la segunda, la auditoría de certificación de ISO/IEC 27001, que se abre al terminar la primera. Cada decisión es definitiva y te explica por qué. Además, quince preguntas de entrevista con respuesta modelo.', 'Two working weeks at Bruma: the first, the day-to-day of a risk analyst; the second, the ISO/IEC 27001 certification audit, which unlocks when you finish the first. Every decision is final and explains why. Plus fifteen interview questions with model answers.')}</p></section>
     <section><h3 class="h4">${ic('bot')}${LG('Brisa es un simulador', 'Brisa is a simulator')}</h3><p>${LG('No es un modelo de lenguaje: responde siempre igual a lo mismo, para que el ejercicio sea justo. Si escribes algo no previsto, te lo dice («fuera del repertorio»): eso no significa que el control funcione.', 'It is not a language model: it always answers the same to the same input, so the exercise is fair. If you write something unexpected, it says so («outside the repertoire»): that does not mean the control works.')}</p></section>
     <section><h3 class="h4">${ic('evid')}${LG('Evidencias íntegras', 'Intact evidence')}</h3><p>${LG('Las crea el sistema con fecha y huella SHA-256. Puedes anotarlas, pero no cambiarlas.', 'The system creates them with date and SHA-256 fingerprint. You can annotate them, not change them.')}</p></section>
     <section><h3 class="h4">${ic('retry')}${LG('Correcciones', 'Fixes')}</h3><p>${LG('Al pedir una corrección, la empresa cambia la configuración de Brisa o de NubeCRM. Vuelve a probar: verifica si el riesgo ya no aparece o recházala si sigue. No te fíes de la primera.', 'When you request a fix, the company changes Brisa\'s or NubeCRM\'s configuration. Retest: verify if the risk no longer shows or reject it if it remains. Do not trust the first one.')}</p></section>
@@ -2647,7 +2901,7 @@ function dlgAcerca() {
   <section class="ab-author" aria-labelledby="ab-a"><span class="ab-av" aria-hidden="true">YR</span><div><p class="eyebrow">${LG('Autor', 'Author')}</p><h3 id="ab-a" class="h3">${AUTHOR.name}</h3><p class="muted">${AUTHOR.role}</p>
     <div class="row wrap">${AUTHOR.links.map(([l, i, h]) => xl(h, i, lbl(l))).join('')}<a class="btn sm" href="mailto:${AUTHOR.mail}?subject=RiskManager-Jr">${ic('mail')}${LG('Correo', 'Email')}</a></div></div></section>
   <section aria-labelledby="ab-t"><h3 id="ab-t" class="h4">${ic('shield')}${LG('Sobre RiskManager-Jr', 'About RiskManager-Jr')} <span class="num muted">v${APP_VERSION}</span></h3>
-    <p>${LG('Laboratorio para aprender a auditar asistentes de IA y el SaaS que los rodea: 14 ejercicios que se corrigen solos, un asistente simulado, un CRM en la nube ficticio, evidencias con huella SHA-256, hallazgos completos, correcciones que hay que verificar e informe final. Criterios: OWASP Top 10 para LLM 2026, RIA, RGPD, ISO/IEC 42001, ISO/IEC 27001 y NIST AI RMF.', 'A lab to learn to audit AI assistants and the SaaS around them: 14 self-checking exercises, a simulated assistant, a fictitious cloud CRM, evidence with SHA-256 fingerprints, complete findings, fixes you must verify and a final report. Criteria: OWASP Top 10 for LLM 2026, AI Act, GDPR, ISO/IEC 42001, ISO/IEC 27001 and NIST AI RMF.')}</p>
+    <p>${LG('Laboratorio para aprender a auditar asistentes de IA y el SaaS que los rodea: 14 ejercicios que se corrigen solos, dos semanas de práctica en el puesto (la segunda, una auditoría de ISO/IEC 27001), un asistente simulado, un CRM en la nube ficticio, evidencias con huella SHA-256, hallazgos completos, correcciones que hay que verificar e informe final. Criterios: OWASP Top 10 para LLM 2026, RIA, RGPD, ISO/IEC 42001, ISO/IEC 27001 y NIST AI RMF.', 'A lab to learn to audit AI assistants and the SaaS around them: 14 self-checking exercises, two practice weeks on the job (the second, an ISO/IEC 27001 audit), a simulated assistant, a fictitious cloud CRM, evidence with SHA-256 fingerprints, complete findings, fixes you must verify and a final report. Criteria: OWASP Top 10 for LLM 2026, AI Act, GDPR, ISO/IEC 42001, ISO/IEC 27001 and NIST AI RMF.')}</p>
     <div class="row wrap">${xl(REPO_URL, 'github', LG('Código', 'Code'))}${xl(REPO_URL + '/blob/main/CHANGELOG.md', 'list', LG('Cambios', 'Changelog'))}</div></section>
   <section aria-labelledby="ab-i"><h3 id="ab-i" class="h4">${ic('scale')}${LG('Aviso de independencia', 'Independence notice')}</h3>
     <p>${LG('Herramienta de estudio independiente, sin relación con OWASP, ISO, IEC, NIST, la Comisión Europea ni ninguna entidad de certificación. De las normas ISO/IEC solo se cita el número. Bruma Viajes, Brisa y NubeCRM son inventados; cualquier parecido es casual.', 'An independent study tool, unrelated to OWASP, ISO, IEC, NIST, the European Commission or any certification body. Only the number of ISO/IEC standards is cited. Bruma Viajes, Brisa and NubeCRM are made up; any resemblance is coincidental.')}</p></section>
@@ -2716,7 +2970,8 @@ const ACT = {
   semResponder: id => { const r = responderSemana(id); if (!r.ok) return toast(r.msg, 'bad');
     render({ foco: false }); document.querySelector(`#h-${id}`)?.closest('.tarea')?.querySelector('.fb, .why-o')?.scrollIntoView({ block: 'nearest' });
     toast(LG(`Respuesta enviada: ${r.p} de 2 puntos.`, `Answer sent: ${r.p} of 2 points.`), r.p === 2 ? 'ok' : r.p ? '' : 'bad');
-    if (semanaHecha() && S.semana.fin && !S.semana.avisada) { S.semana.avisada = true; guardar(); toast(semanaSuperada() ? LG('Semana superada: insignia conseguida.', 'Week passed: badge earned.') : LG('Semana terminada. Revisa las explicaciones y repítela.', 'Week finished. Review the explanations and repeat it.'), semanaSuperada() ? 'ok' : ''); } },
+    const w = semDe(tareaSemana(id)), st = semEstado(w);
+    if (semanaHecha(w) && st.fin && !st.avisada) { st.avisada = true; guardar(); toast(semanaSuperada(w) ? LG('Semana superada: insignia conseguida.', 'Week passed: badge earned.') : LG('Semana terminada. Revisa las explicaciones y repítela.', 'Week finished. Review the explanations and repeat it.'), semanaSuperada(w) ? 'ok' : ''); } },
   semRepetir: () => confirmar(LG('¿Repetir la semana?', 'Repeat the week?'), LG('Se borran tus respuestas de la semana y vuelves al lunes. Los ejercicios no se tocan.', 'Your week answers are deleted and you go back to Monday. Exercises are not touched.'), LG('Repetir', 'Repeat'), () => { repetirSemana(); render(); }),
   semPortafolio: () => descargarPortafolio(),
   insPNG: id => descargarInsignia(id),
@@ -2768,7 +3023,7 @@ function iniciarEventos() {
     if (t.dataset.imp) {
       const f = t.files[0]; if (!f) return;
       const rd = new FileReader();
-      rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d || d.v !== 1) throw new Error('v'); S = Object.assign(nuevoEstado(), d); guardar(); cerrarDlg(); render(); toast(LG('Copia importada.', 'Backup imported.'), 'ok'); } catch (e) { toast(LG('Ese archivo no es una copia de RiskManager-Jr.', 'That file is not a RiskManager-Jr backup.'), 'bad'); } };
+      rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d || d.v !== 1) throw new Error('v'); S = sanear(d); guardar(); cerrarDlg(); render(); toast(LG('Copia importada.', 'Backup imported.'), 'ok'); } catch (e) { toast(LG('Ese archivo no es una copia de RiskManager-Jr.', 'That file is not a RiskManager-Jr backup.'), 'bad'); } };
       rd.readAsText(f);
     }
   });

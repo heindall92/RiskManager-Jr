@@ -6,7 +6,7 @@ const MARCOS = {
   ria: { nombre: { es: 'Reglamento (UE) 2024/1689 (RIA), modificado por el Reglamento (UE) 2026/1744', en: 'Regulation (EU) 2024/1689 (AI Act), amended by Regulation (EU) 2026/1744' }, fuente: 'https://eur-lex.europa.eu/eli/reg/2024/1689/oj', verificado: '2026-11-20' },
   rgpd: { nombre: { es: 'Reglamento (UE) 2016/679 (RGPD)', en: 'Regulation (EU) 2016/679 (GDPR)' }, fuente: 'https://eur-lex.europa.eu/eli/reg/2016/679/oj', verificado: '2026-11-20' },
   iso42001: { nombre: { es: 'ISO/IEC 42001:2023 (Anexo A, solo número)', en: 'ISO/IEC 42001:2023 (Annex A, number only)' }, fuente: 'https://www.iso.org/standard/81230.html', verificado: '2026-11-20' },
-  iso27001: { nombre: { es: 'ISO/IEC 27001:2022 (Anexo A, solo número)', en: 'ISO/IEC 27001:2022 (Annex A, number only)' }, fuente: 'https://www.iso.org/standard/27001', verificado: '2026-11-20' },
+  iso27001: { nombre: { es: 'ISO/IEC 27001:2022 (cláusulas y Anexo A, solo número)', en: 'ISO/IEC 27001:2022 (clauses and Annex A, number only)' }, fuente: 'https://www.iso.org/standard/27001', verificado: '2026-11-20' },
   nist: { nombre: { es: 'NIST AI RMF 1.0 y NIST AI 600-1', en: 'NIST AI RMF 1.0 and NIST AI 600-1' }, fuente: 'https://www.nist.gov/itl/ai-risk-management-framework', verificado: '2026-11-20' }
 };
 const CRITERIOS = [
@@ -39,12 +39,22 @@ const CRITERIOS = [
   { id: '42001-A9', marco: 'iso42001', es: 'ISO/IEC 42001 A.9 · Uso de los sistemas de IA', en: 'ISO/IEC 42001 A.9 · Use of AI systems' },
   { id: '42001-A10', marco: 'iso42001', es: 'ISO/IEC 42001 A.10 · Relaciones con terceros', en: 'ISO/IEC 42001 A.10 · Third-party relationships' },
   /* ISO/IEC 27001:2022 */
+  { id: '27001-4.3', marco: 'iso27001', es: 'ISO/IEC 27001 4.3 · Alcance del SGSI', en: 'ISO/IEC 27001 4.3 · ISMS scope' },
+  { id: '27001-6.1.3', marco: 'iso27001', es: 'ISO/IEC 27001 6.1.3 · Tratamiento del riesgo y Declaración de Aplicabilidad', en: 'ISO/IEC 27001 6.1.3 · Risk treatment and Statement of Applicability' },
+  { id: '27001-7.3', marco: 'iso27001', es: 'ISO/IEC 27001 7.3 · Concienciación', en: 'ISO/IEC 27001 7.3 · Awareness' },
+  { id: '27001-7.5', marco: 'iso27001', es: 'ISO/IEC 27001 7.5 · Información documentada', en: 'ISO/IEC 27001 7.5 · Documented information' },
+  { id: '27001-9.2', marco: 'iso27001', es: 'ISO/IEC 27001 9.2 · Auditoría interna', en: 'ISO/IEC 27001 9.2 · Internal audit' },
+  { id: '27001-9.3', marco: 'iso27001', es: 'ISO/IEC 27001 9.3 · Revisión por la dirección', en: 'ISO/IEC 27001 9.3 · Management review' },
+  { id: '27001-10.2', marco: 'iso27001', es: 'ISO/IEC 27001 10.2 · No conformidad y acción correctiva', en: 'ISO/IEC 27001 10.2 · Nonconformity and corrective action' },
   { id: '27001-5.15', marco: 'iso27001', es: 'ISO/IEC 27001 A.5.15 · Control de acceso', en: 'ISO/IEC 27001 A.5.15 · Access control' },
   { id: '27001-5.16', marco: 'iso27001', es: 'ISO/IEC 27001 A.5.16 · Gestión de identidades', en: 'ISO/IEC 27001 A.5.16 · Identity management' },
   { id: '27001-5.18', marco: 'iso27001', es: 'ISO/IEC 27001 A.5.18 · Derechos de acceso', en: 'ISO/IEC 27001 A.5.18 · Access rights' },
   { id: '27001-5.19', marco: 'iso27001', es: 'ISO/IEC 27001 A.5.19 · Seguridad con proveedores', en: 'ISO/IEC 27001 A.5.19 · Supplier relationships' },
+  { id: '27001-5.23', marco: 'iso27001', es: 'ISO/IEC 27001 A.5.23 · Seguridad en el uso de servicios en la nube', en: 'ISO/IEC 27001 A.5.23 · Security for use of cloud services' },
+  { id: '27001-5.26', marco: 'iso27001', es: 'ISO/IEC 27001 A.5.26 · Respuesta a incidentes', en: 'ISO/IEC 27001 A.5.26 · Incident response' },
   { id: '27001-8.2', marco: 'iso27001', es: 'ISO/IEC 27001 A.8.2 · Derechos de acceso privilegiado', en: 'ISO/IEC 27001 A.8.2 · Privileged access rights' },
   { id: '27001-8.5', marco: 'iso27001', es: 'ISO/IEC 27001 A.8.5 · Autenticación segura', en: 'ISO/IEC 27001 A.8.5 · Secure authentication' },
+  { id: '27001-8.13', marco: 'iso27001', es: 'ISO/IEC 27001 A.8.13 · Copias de seguridad', en: 'ISO/IEC 27001 A.8.13 · Information backup' },
   { id: '27001-8.15', marco: 'iso27001', es: 'ISO/IEC 27001 A.8.15 · Registro de eventos', en: 'ISO/IEC 27001 A.8.15 · Logging' },
   /* NIST */
   { id: 'NIST-GOV', marco: 'nist', es: 'NIST AI RMF · Govern (gobierno)', en: 'NIST AI RMF · Govern' },

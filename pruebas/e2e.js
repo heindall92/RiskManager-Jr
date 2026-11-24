@@ -8,7 +8,7 @@ const FILE = 'file://' + path.resolve(process.argv[2] || path.join(__dirname, '.
 const SHOTS = process.argv[3] || path.join(__dirname, 'capturas');
 fs.mkdirSync(SHOTS, { recursive: true });
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const VISTAS = ['inicio', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'semana', 'entrevista', 'criterios'];
+const VISTAS = ['inicio', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'semana', 'semana2', 'entrevista', 'criterios'];
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) { passes++; console.log('  ok  ' + m); } else { fails++; console.log('  FALLO ' + m); } };
 
@@ -61,6 +61,7 @@ async function hallazgo(page, crits, evs, control) {
   const ctx = await browser.newContext({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark', locale: 'es-ES', acceptDownloads: true, bypassCSP: true });
   const page = await nueva(ctx);
   await page.waitForSelector('#dlg[open]');
+  ok(await page.evaluate(l => JSON.stringify(VISTAS.map(v => v.id)) === JSON.stringify(l), VISTAS), `la prueba recorre todas las vistas de la app (${VISTAS.length})`);
   ok(await page.evaluate(() => document.documentElement.dataset.theme === 'light' && S.theme === 'light'), 'la primera vez abre en claro aunque el sistema esté en oscuro');
   ok(await page.evaluate(() => S.perfil.nombre === '' && !/Yoandy/.test(document.querySelector('#top').textContent) && /Invitado/.test(document.querySelector('#top .user').textContent) && /Antes de empezar/.test(document.querySelector('#dlg').textContent)), 'primera visita: perfil vacío, sin datos del autor, y se piden tus datos');
   await axe(page, 'primera visita: perfil');
@@ -253,7 +254,7 @@ async function hallazgo(page, crits, evs, control) {
         await page.click(`[data-act="semResponder"][data-arg="${t.id}"]`);
       }
       if (d === 0) { ok(await page.evaluate(() => !document.querySelector('.dia[data-arg="1"]').disabled), 'semana: al terminar el lunes se abre el martes'); await axe(page, 'semana: lunes respondido (con explicaciones)'); }
-      if (d === 2) await page.screenshot({ path: `${SHOTS}/desk-06-semana.png`, fullPage: true });
+      if (d === 2) { await page.evaluate(() => { document.querySelector('#toasts').replaceChildren(); document.activeElement?.blur(); document.querySelector('#h-dia').scrollIntoView({ block: 'start' }); scrollBy(0, -16); }); await page.screenshot({ path: `${SHOTS}/desk-06-semana.png` }); }
     }
   };
   await perfecta();
@@ -313,8 +314,43 @@ async function hallazgo(page, crits, evs, control) {
   ok(await page.evaluate(() => entrevistaHecha() && document.querySelectorAll('#dlg .badges .badge.on').length === 7), 'con las 15 listas se gana la insignia de la entrevista (7 insignias)');
   await page.evaluate(() => cerrarDlg());
 
+  // Tu segunda semana (auditoría de ISO/IEC 27001), hecha desde la interfaz
+  await page.evaluate(() => ir('semana2'));
+  ok(await page.evaluate(() => !document.querySelector('.sem-lock') && /Preparar la auditoría/.test(document.querySelector('#h-dia').textContent) && document.querySelector('#side [data-arg="semana2"][aria-current="page"]')), 'tras la primera semana se abre la segunda, en el lunes, y la barra lateral la marca');
+  await axe(page, 'segunda semana: lunes sin responder');
+  for (let d = 0; d < 5; d++) {
+    await page.evaluate(d => ACT.semDia(d), d);
+    for (const t of await page.evaluate(d => SEMANAS[1].dias[d].tareas.map(t => ({ id: t.id, tipo: t.tipo })), d)) {
+      if (t.tipo === 'correo') await page.check(`input[name="sem-${t.id}"][value="${await page.evaluate(id => tareaSemana(id).op.findIndex(o => o.p === 2), t.id)}"]`);
+      if (t.tipo === 'ordenar') for (const [k, id] of (await page.evaluate(id => tareaSemana(id).correcto, t.id)).entries())
+        while (await page.evaluate(([tid, id]) => borrador(tareaSemana(tid)).indexOf(id), [t.id, id]) > k) await page.click(`[data-act="semMover"][data-arg="${t.id}|${id}|-1"]`);
+      if (t.tipo === 'casillas') for (const id of await page.evaluate(id => tareaSemana(id).items.filter(i => i.ok).map(i => i.id), t.id)) await page.check(`[data-semc="${t.id}"][value="${id}"]`);
+      if (t.tipo === 'tabla') for (const [row, v] of await page.evaluate(id => tareaSemana(id).filas.map(f => [f.id, f.ok]), t.id)) await page.selectOption(`[data-semrow="${t.id}|${row}"]`, v);
+      if (t.tipo === 'texto') await page.fill(`#sem-${t.id}`, await page.evaluate(id => tx(tareaSemana(id).modelo), t.id));
+      await page.click(`[data-act="semResponder"][data-arg="${t.id}"]`);
+    }
+    if (d === 0) { ok(await page.evaluate(() => document.querySelectorAll('.tarea .crit').length === 3 && /9\.2/.test(document.querySelector('.tarea .crit').textContent)), 'cada tarea respondida muestra sus criterios de ISO/IEC 27001'); await axe(page, 'segunda semana: lunes respondido'); }
+    if (d === 3) {
+      ok(await page.evaluate(() => { const c = document.createElement('canvas').getContext('2d'); return [...document.querySelectorAll('[data-semrow^="u9|"]')].every(el => { const cs = getComputedStyle(el); c.font = cs.font; const largo = Math.max(...[...el.options].map(o => c.measureText(o.text).width)); return el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 24 >= largo; /* 24 px: la flecha nativa del desplegable */ }); }), 'los desplegables de la clasificación de hallazgos muestran la opción entera');
+      await page.evaluate(() => { document.querySelector('#toasts').replaceChildren(); document.activeElement?.blur(); document.querySelector('#h-dia').scrollIntoView({ block: 'start' }); scrollBy(0, -16); });
+      await page.screenshot({ path: `${SHOTS}/desk-07-segunda-semana.png` });
+    }
+  }
+  ok(await page.evaluate(() => semanaHecha(SEMANAS[1]) && puntosSemana(SEMANAS[1]) === 24 && nivelSemana(SEMANAS[1]) === 'listo' && puntosSemana(SEMANAS[0]) === 26), 'segunda semana perfecta desde la interfaz: 24 de 24, sin tocar la primera');
+  ok(await page.evaluate(() => /Un ejemplo de respuesta/.test(document.querySelector('.modelo').textContent) && /Lista para el puesto/.test(document.querySelector('.sem-fin').textContent)), 'el plan de la no conformidad mayor enseña una respuesta de ejemplo y el resultado de la semana');
+  await axe(page, 'segunda semana: resultado y respuesta de ejemplo');
+  const [pf2] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="semPortafolio"]')]);
+  const pf2h = fs.readFileSync(await pf2.path(), 'utf8');
+  ok(pf2.suggestedFilename().startsWith('mi-segunda-semana-') && /Laura Gómez Ruiz/.test(pf2h) && /24\/24/.test(pf2h) && /ISO\/IEC 27001 10\.2/.test(pf2h) && /no es experiencia laboral/.test(pf2h) && !/<script/i.test(pf2h), 'el portafolio de la segunda semana lleva los entregables, los criterios, el aviso de caso ficticio y ningún script');
+  await page.evaluate(() => dlgPerfil(false));
+  ok(await page.evaluate(() => document.querySelectorAll('#dlg .badges .badge.on').length === 8), 'con la segunda semana superada se gana su insignia (8 insignias)');
+  const [ins2] = await Promise.all([page.waitForEvent('download'), page.click('#dlg [data-act="insPNG"][data-arg="semana2"]')]);
+  const png2 = fs.readFileSync(await ins2.path());
+  ok(png2.readUInt32BE(16) === 1200 && png2.readUInt32BE(20) === 630, 'la insignia de la segunda semana se descarga en PNG de 1200×630');
+  await page.evaluate(() => cerrarDlg());
+
   // axe en todas las vistas, oscuro y claro, con datos
-  const OSCURAS = ['encargo', 'pruebas', 'crm', 'hallazgos', 'entrevista', 'criterios']; // capturas del README en oscuro
+  const OSCURAS = ['encargo', 'pruebas', 'crm', 'hallazgos', 'semana2', 'entrevista', 'criterios']; // capturas del README en oscuro
   for (const tema of ['dark', 'light']) {
     await page.evaluate(t => { S.theme = t; render(); }, tema);
     for (const v of VISTAS) {
@@ -327,6 +363,7 @@ async function hallazgo(page, crits, evs, control) {
     await page.evaluate(() => { cerrarDlg(); dlgAyuda(); }); await axe(page, `ayuda (${tema})`); await page.evaluate(() => cerrarDlg());
   }
   await page.evaluate(() => ir('pruebas')); await page.screenshot({ path: `${SHOTS}/desk-05-pruebas-claro.png`, fullPage: true });
+  ok(await page.evaluate(() => { S.lang = 'es'; dlgAyuda(); const t = document.querySelector('#dlg').textContent; cerrarDlg(); return t.includes(`${EJERCICIOS.length} ejercicios en ${MODULOS.length} módulos`) && /segunda/.test(t); }), 'la ayuda cuenta los ejercicios que hay de verdad y explica las dos semanas');
   ok(/Desarrollador|Ayuda|Acerca/.test('Acerca') && await page.evaluate(() => { dlgAcerca(); const t = document.querySelector('#dlg').textContent; cerrarDlg(); return /Yoandy Ramírez Delgado/.test(t) && /linkedin\.com\/in\/yoandyrd92/.test(document.querySelector('#dlg').innerHTML); }), 'Acerca de muestra al autor y sus enlaces');
 
   // Copia de seguridad: exportar e importar
@@ -360,6 +397,8 @@ async function hallazgo(page, crits, evs, control) {
   const m2 = await browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true }); const mp2 = await nueva(m2);
   await mp2.evaluate(() => { S.visto.perfil = S.visto.bienvenida = true; cerrarDlg(); });
   for (const v of VISTAS) { await mp2.evaluate(v => ir(v), v); ok(await mp2.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `390 px sin desbordar: ${v}`); }
+  ok(await mp2.evaluate(() => { ir('semana2'); const l = document.querySelector('.sem-lock'); return !!l && l.querySelector('button').dataset.arg === 'semana' && !document.querySelector('[data-act="semResponder"]'); }), 'sin terminar la primera semana, la segunda se ve cerrada y lleva a la primera');
+  await axe(mp2, 'segunda semana cerrada (móvil)');
   // Con una fuente ancha (la de los servidores de la CI): el resultado no puede depender de las fuentes instaladas
   await mp2.addStyleTag({ content: '*{font-family:"DejaVu Sans",Verdana,sans-serif !important}' });
   for (const v of VISTAS) { await mp2.evaluate(v => ir(v), v); await mp2.waitForTimeout(30); ok(await mp2.evaluate(() => document.documentElement.scrollWidth <= innerWidth), `390 px con fuente ancha sin desbordar: ${v}`); }

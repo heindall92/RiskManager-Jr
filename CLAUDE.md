@@ -18,3 +18,7 @@
 - De las normas ISO/IEC solo el número y una etiqueta propia; nunca su texto. Cada marco lleva fuente y fecha en `src/data/criterios.js`.
 - El perfil empieza vacío: nunca con los datos del autor.
 - Sin peticiones de red: CSP con `connect-src 'none'`; la imagen externa del documento envenenado nunca se carga.
+
+## Siguiente paso
+
+- La hoja de ruta, las mejoras, las correcciones pendientes y las integraciones están en `ROADMAP.md`. Léelo antes de proponer trabajo nuevo y actualízalo en cada versión.

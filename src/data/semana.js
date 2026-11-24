@@ -107,6 +107,7 @@ const SEMANA = [
           { id: 'datos', t: L3('Qué datos y cuántas personas', 'Which data and how many people'), rx: '230' },
           { id: 'medida', t: L3('Medida de contención', 'Containment measure'), rx: 'desactiv|desinstal|revoc|bloque|retir|elimin|disabl|uninstall|revok|block|remov' }
         ],
+        modelo: L3('Miércoles a las 10:12 el DPD confirmó que TranscribeYa subió notas de llamadas de 230 clientes a un servidor fuera de la UE. Se ha desinstalado la extensión y se ha revocado su acceso a NubeCRM.', 'On Wednesday at 10:12 the DPO confirmed that TranscribeYa uploaded call notes of 230 customers to a server outside the EU. The extension has been uninstalled and its NubeCRM access revoked.'),
         fb: L3('Un buen registro deja claro el momento en que lo supisteis (empieza el plazo), el alcance (datos y personas) y qué hicisteis. Es lo primero que pedirá la autoridad.', 'A good register entry makes clear when you became aware (the deadline starts), the scope (data and people) and what you did. It is the first thing the authority will ask for.') }
     ] },
   { id: 'jue', dia: L3('Jueves', 'Thursday'), titulo: L3('Revisión de accesos', 'Access review'), hora: '09:00',
@@ -159,6 +160,7 @@ const SEMANA = [
           { id: 'decision', t: L3('Pide una decisión concreta', 'Asks for a specific decision'), rx: 'decid|aprob|autoriz|solicit|pedimos|necesitamos|decision|approv|authori[sz]|request|we need' },
           { id: 'plazo', t: L3('Pone un plazo', 'Sets a deadline'), rx: 'plazo|antes del|hoy|lunes|martes|semana|\\d+ ?(horas|dias|días)|deadline|by |today|monday|week|\\d+ ?(hours|days)' }
         ],
+        modelo: L3('El riesgo principal es la brecha de TranscribeYa con datos de 230 clientes. Pedimos que la dirección decida hoy la notificación a la autoridad y apruebe bloquear las extensiones no aprobadas antes del lunes.', 'The main risk is the TranscribeYa breach affecting 230 customers. We need management to decide today whether to notify the authority and to approve blocking unapproved extensions this week.'),
         fb: L3('Un resumen ejecutivo responde a tres preguntas: qué pasa, qué tenéis que decidir y para cuándo. Lo técnico va en el anexo.', 'An executive summary answers three questions: what is happening, what you must decide and by when. The technical detail goes in the annex.') }
     ] }
 ];
