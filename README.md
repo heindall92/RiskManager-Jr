@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="Licencia: todos los derechos reservados" src="https://img.shields.io/badge/LICENCIA-todos%20los%20derechos%20reservados-5C6773?style=flat"/></a>
-  <img alt="Versión 1.7.2" src="https://img.shields.io/badge/versi%C3%B3n-1.7.2-1A4FE0?style=flat"/>
+  <img alt="Versión 1.7.3" src="https://img.shields.io/badge/versi%C3%B3n-1.7.3-1A4FE0?style=flat"/>
   <img alt="OWASP Top 10 para LLM 2026" src="https://img.shields.io/badge/OWASP%20LLM-2026-5B35F0?style=flat"/>
   <img alt="RIA modificado por el Reglamento (UE) 2026/1744" src="https://img.shields.io/badge/RIA-2024%2F1689%20%C2%B7%202026%2F1744-3B6FD4?style=flat"/>
   <img alt="RGPD" src="https://img.shields.io/badge/RGPD-2016%2F679-B262A8?style=flat"/>
@@ -104,7 +104,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
   </tbody>
   <tfoot>
     <tr>
-      <td colspan="2"><code>version: 1.7.2&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20 y el 24-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 396 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
+      <td colspan="2"><code>version: 1.7.3&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20 y el 24-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 409 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
     </tr>
   </tfoot>
 </table>
@@ -431,6 +431,10 @@ flowchart TB
 
 ## <img src="docs/assets/icons/sparkles.svg" width="20" height="20" valign="middle"/> Novedades
 
+### 1.7.3 · Novedades en el móvil
+
+- En el móvil, los botones del pie de «Novedades» se salían del diálogo. Ahora se reparten en filas, y quien se salta una versión ve todo lo publicado desde su última visita.
+
 ### 1.7.2 · El ejercicio 1 en el móvil y el inventario de IA con responsables
 
 - **Corregido:** en el móvil (y en cualquier pantalla de menos de 1100 px) el ejercicio 1 no dejaba responder. «Dónde se hace» dejaba el panel del ejercicio encima de «Encargo», y con el panel cerrado la vista no enseñaba ni la pregunta ni lo que se comprueba. Ahora el panel se cierra al cambiar de vista y cada vista con ejercicios termina con una tarjeta que dice cómo vas y abre el panel en la pregunta.
@@ -530,7 +534,7 @@ El plan está en [ROADMAP.md](ROADMAP.md):
 | Suite | Pruebas | Qué comprueba |
 |---|---|---|
 | Motor y ruta (`node:test`) | 76 | Repertorio de Brisa, variantes de la batería, huellas SHA-256, reglas de hallazgos y correcciones, la ruta completa de 14 ejercicios sin navegador, las tres semanas (puntuación, niveles, bloqueo, estado separado, criterios que existen y respuestas de ejemplo que sacan 2 en los dos idiomas), el barajado al repetir (misma nota con varias semillas y un orden inicial que nunca es el correcto), el saneado de copias importadas, la entrevista (respuestas STAR presentadas como proyecto de práctica, enlaces a tareas que existen y ningún contador escrito a mano) y que exista cada icono que usa la interfaz; el modo demostración (abre todo, no toca el progreso, se recuerda y se quita), textos neutros y el presupuesto de tamaño, que coincide con `docs/ALCANCE.md` y detecta cada exceso. |
-| E2E (`pruebas/e2e.js`) | 253 | Primera visita en claro y con el perfil vacío; el ejercicio 1 hecho entero desde un teléfono (el panel no tapa la vista y la vista lleva a la pregunta); las novedades una vez por versión a quien vuelve; la ruta y las tres semanas hechas desde la interfaz (la primera, barajada); el modo repaso de las tres semanas; la segunda semana cerrada hasta terminar la primera; el modo demostración desde el candado y desde Inicio (foco, recarga, inglés y móvil); días de la semana sin cortar con el panel abierto; desplegables sin cortar; informe, portafolio y respuestas descargados sin scripts; insignia PNG de 1200×630; entrevista y simulacro; axe en las 15 vistas en oscuro y en claro y en los diálogos; móvil a 390 px sin desbordes, también con fuente ancha y con todos los desplegables abiertos; movimiento reducido; CSP que bloquea un script inyectado; ninguna petición de red y ningún error en la consola. |
+| E2E (`pruebas/e2e.js`) | 266 | Primera visita en claro y con el perfil vacío; el ejercicio 1 hecho entero desde un teléfono (el panel no tapa la vista y la vista lleva a la pregunta); las novedades una vez por versión a quien vuelve; los botones del pie de los seis diálogos enteros a 390 px; la ruta y las tres semanas hechas desde la interfaz (la primera, barajada); el modo repaso de las tres semanas; la segunda semana cerrada hasta terminar la primera; el modo demostración desde el candado y desde Inicio (foco, recarga, inglés y móvil); días de la semana sin cortar con el panel abierto; desplegables sin cortar; informe, portafolio y respuestas descargados sin scripts; insignia PNG de 1200×630; entrevista y simulacro; axe en las 15 vistas en oscuro y en claro y en los diálogos; móvil a 390 px sin desbordes, también con fuente ancha y con todos los desplegables abiertos; movimiento reducido; CSP que bloquea un script inyectado; ninguna petición de red y ningún error en la consola. |
 | Idioma (`pruebas/idioma.js`) | 67 | Con la interfaz en inglés, ninguna pantalla deja restos en español. |
 
 | Presupuesto (`scripts/presupuesto.mjs`) | 9 límites | Tamaño de `index.html` (y con gzip), imágenes, cada semana, cada archivo de `src/`, número de semanas y líneas del e2e. |

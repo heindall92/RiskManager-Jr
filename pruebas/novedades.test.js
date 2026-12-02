@@ -22,15 +22,16 @@ test('cada versión está en el CHANGELOG con la misma fecha (una sola fuente: a
   assert.equal(CHANGELOG.match(/^## ([\d.]+) ·/m)[1], NOV[0].v, 'la última versión del CHANGELOG también está en las novedades');
 });
 
-test('de 3 a 5 puntos por versión, en los dos idiomas, con su tipo y sin pasarse de largo', () => {
+test('de 1 a 5 puntos por versión (un parche puede tener uno), en los dos idiomas, con su tipo y sin pasarse de largo', () => {
   for (const n of NOV) {
-    assert.ok(n.puntos.length >= 3 && n.puntos.length <= 5, `${n.v}: ${n.puntos.length} puntos`);
+    assert.ok(n.puntos.length >= 1 && n.puntos.length <= 5, `${n.v}: ${n.puntos.length} puntos`);
     for (const p of n.puntos) {
       assert.ok(['nuevo', 'corregido'].includes(p.tipo), p.tipo);
       assert.ok(p.t.es && p.t.en && p.t.es !== p.t.en, `${n.v}: falta un idioma`);
       assert.ok(p.t.es.length <= 200 && p.t.en.length <= 200, `${n.v}: un punto es un resumen, no el CHANGELOG`);
     }
   }
-  assert.ok(NOV[0].puntos.some(p => p.tipo === 'corregido' && /ejercicio 1/i.test(p.t.es)), 'la 1.7.2 cuenta el arreglo del ejercicio 1');
-  assert.ok(NOV[0].puntos.some(p => /42001/.test(p.t.es) && /inventario/i.test(p.t.es)), 'y el inventario de IA con responsables');
+  const v172 = NOV.find(n => n.v === '1.7.2');
+  assert.ok(v172.puntos.some(p => p.tipo === 'corregido' && /ejercicio 1/i.test(p.t.es)), 'la 1.7.2 cuenta el arreglo del ejercicio 1');
+  assert.ok(v172.puntos.some(p => /42001/.test(p.t.es) && /inventario/i.test(p.t.es)), 'y el inventario de IA con responsables');
 });

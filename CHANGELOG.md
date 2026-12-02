@@ -1,5 +1,19 @@
 # Cambios
 
+## 1.7.3 · 02-12-2026
+
+### Corrección
+
+- En el móvil, el pie de «Novedades» tenía tres botones en una fila que no cabía: «Registro de cambios» se salía del diálogo por la izquierda. Lo encontró el autor en la demo, a 390 px. Ahora los botones del pie de cualquier diálogo se reparten en filas a lo ancho por debajo de 560 px.
+- Quien vuelve tras saltarse una versión ve todas las novedades desde la última que vio, no solo la última. Sin ninguna guardada (quien venía de la 1.7.1), desde la 1.7.1.
+
+### Calidad
+
+- e2e: los botones del pie caben enteros en los seis diálogos (perfil, bienvenida, ayuda, acerca de y las dos vistas de novedades), en español y en inglés, a 390 px. Fallaban las dos de «Novedades de la versión» con la 1.7.2. Y quien ya vio la versión anterior solo ve la nueva.
+- Las novedades admiten de 1 a 5 puntos: un parche puede tener uno.
+- axe detectó que, con varias versiones, el cuerpo del diálogo se desplaza y no se podía alcanzar con el teclado. El cuerpo de todos los diálogos es ahora una región que recibe el foco (con su contorno hacia dentro).
+- 76 pruebas con `node:test`, 266 comprobaciones e2e (13 nuevas) y 67 pantallas en inglés.
+
 ## 1.7.2 · 02-12-2026
 
 ### Corrección: el ejercicio 1 no dejaba responder en el móvil

@@ -1,8 +1,11 @@
 /* Novedades por versión, de la más reciente a la más antigua: lo que enseña el aviso «Novedades».
-   Es el resumen del CHANGELOG.md (3–5 puntos por versión, en los dos idiomas). Una prueba comprueba que cada versión
+   Es el resumen del CHANGELOG.md (1–5 puntos por versión, en los dos idiomas; un parche puede tener uno). Una prueba comprueba que cada versión
    de aquí está en el CHANGELOG con la misma fecha y que la primera es APP_VERSION: al publicar, se actualizan los dos. */
 const L7 = (es, en) => ({ es, en });
 const NOVEDADES = [
+  { v: '1.7.3', fecha: '02-12-2026', puntos: [
+    { tipo: 'corregido', t: L7('En el móvil, los botones de esta ventana se salían por el borde. Ahora se reparten en filas.', 'On a phone, the buttons of this window went past the edge. They now wrap into rows.') }
+  ] },
   { v: '1.7.2', fecha: '02-12-2026', puntos: [
     { tipo: 'corregido', t: L7('El ejercicio 1 ya se puede responder en el móvil. Cada vista con ejercicios termina con una tarjeta que dice cómo vas y te lleva a la pregunta.', 'Exercise 1 can now be answered on a phone. Every view with exercises ends with a card that shows your progress and takes you to the question.') },
     { tipo: 'nuevo', t: L7('Tercera semana: el inventario de IA y quién responde de cada sistema (ISO/IEC 42001). La primera corrección llega incompleta y hay que rechazarla.', 'Third week: the AI inventory and who answers for each system (ISO/IEC 42001). The first fix arrives incomplete and you have to reject it.') },
