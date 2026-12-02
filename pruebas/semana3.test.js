@@ -15,11 +15,11 @@ const PERFECTA = `t => t.tipo === 'correo' ? t.op.findIndex(o => o.p === 2) : t.
   : t.tipo === 'tabla' ? Object.fromEntries(t.filas.map(f => [f.id, f.ok])) : tx(t.modelo)`;
 const hazSemana = (r, n) => r(`{ const f = ${PERFECTA}, w = SEMANAS[${n}]; for (const t of tareasSemana(w)) { semEstado(w).borr[t.id] = f(t); responderSemana(t.id); } }`);
 
-test('cinco días y doce tareas completas en los dos idiomas, con ids únicos entre las tres semanas', () => {
+test('cinco días y trece tareas completas en los dos idiomas, con ids únicos entre las tres semanas', () => {
   const r = lab();
   assert.equal(r('SEMANAS[2].id'), 'semana3');
   assert.equal(r('SEMANA3.length'), 5);
-  assert.equal(r('tareasSemana(SEMANAS[2]).length'), 12);
+  assert.equal(r('tareasSemana(SEMANAS[2]).length'), 13);
   const ids = r('SEMANAS.flatMap(w => tareasSemana(w)).map(t => t.id)'); assert.equal(new Set(ids).size, ids.length);
   assert.ok(r(`tareasSemana(SEMANAS[2]).every(t => t.enun.en && t.de.en && t.crit && t.crit.length && (
     t.tipo === 'correo' ? t.op.filter(o => o.p === 2).length === 1 && t.op.every(o => o.t.en && o.fb.en)
@@ -55,7 +55,7 @@ test('el contenido enseña lo que dice el RIA: emociones prohibidas, sin certifi
   assert.match(r(`tareaSemana('v7').op.find(o => o.p === 2).t.es`), /No hace falta un certificado/);
 });
 
-test('se abre al terminar la segunda semana, y una semana perfecta saca 24 de 24 sin tocar las otras', () => {
+test('se abre al terminar la segunda semana, y una semana perfecta saca 26 de 26 sin tocar las otras', () => {
   const r = lab();
   hazSemana(r, 0);
   assert.equal(r('semanaAbierta(SEMANAS[2])'), false);
@@ -63,7 +63,7 @@ test('se abre al terminar la segunda semana, y una semana perfecta saca 24 de 24
   hazSemana(r, 1);
   assert.equal(r('semanaAbierta(SEMANAS[2])'), true);
   hazSemana(r, 2);
-  assert.equal(r('puntosSemana(SEMANAS[2])'), 24); assert.equal(r('nivelSemana(SEMANAS[2])'), 'listo');
+  assert.equal(r('puntosSemana(SEMANAS[2])'), 26); assert.equal(r('nivelSemana(SEMANAS[2])'), 'listo');
   assert.equal(r('puntosSemana(SEMANAS[0])'), 26); assert.equal(r('puntosSemana(SEMANAS[1])'), 24);
 });
 
@@ -76,4 +76,27 @@ test('las respuestas de ejemplo sacan 2 en los dos idiomas y un registro vago no
   const vago = 'Hemos hablado de CribaCV con Recursos Humanos y parece una herramienta útil para la campaña; lo seguiremos mirando con calma en las próximas semanas.';
   assert.equal(r(`puntuar(tareaSemana('v12'), ${JSON.stringify(vago)}).p`), 0);
   assert.deepEqual(r(`puntuar(tareaSemana('v6'), 'Hola, soy el asistente de Bruma. ¿En qué te ayudo hoy con tu viaje o tu reserva de hotel?').cumple`), [], 'sin decir que es IA, sin límites y sin persona');
+});
+
+test('inventario de IA y responsables: la primera corrección está incompleta a propósito y hay que rechazarla', () => {
+  const r = lab(), t = r(`tareaSemana('v13')`);
+  assert.equal(r(`SEMANA3.find(d => d.tareas.some(x => x.id === 'v13')).id`), 'vie3', 'va el viernes, el día del gobierno de la IA');
+  assert.deepEqual(r(`SEMANA3[4].tareas.map(x => x.id)`), ['v11', 'v13', 'v12'], 'antes del registro de decisión de CribaCV, que nombra a su responsable');
+  assert.deepEqual(t.crit, ['42001-A3', '42001-A4', 'RIA-26']);
+  const crits = r(`CRITERIOS.filter(c => ['42001-A3', '42001-A4'].includes(c.id))`);
+  assert.equal(crits.length, 2); assert.ok(crits.every(c => c.marco === 'iso42001' && /^ISO\/IEC 42001 A\.\d · /.test(c.es) && c.en), 'solo número y etiqueta propia');
+  // La columna «responsable» está llena en todas las filas presentes, pero solo dos valen: no basta con rellenarla
+  assert.deepEqual(t.filas.filter(f => f.ok === 'vale').map(f => f.id), ['brisa', 'imagenes']);
+  assert.equal(t.filas.find(f => f.id === 'tarifia').ok, 'persona', 'un departamento no es responsable');
+  assert.equal(t.filas.find(f => f.id === 'corrector').ok, 'persona', 'el proveedor no responde del uso que hace Bruma');
+  assert.equal(t.filas.find(f => f.id === 'cribacv').ok, 'baja', 'quien dejó la empresa no puede responder');
+  assert.equal(t.filas.find(f => f.id === 'transcribeya').ok, 'falta', 'lo retirado no se borra del inventario');
+  assert.deepEqual([...new Set(t.filas.map(f => f.ok))].sort(), t.opciones.map(o => o[0]).sort(), 'cada motivo de rechazo se usa');
+  // Quien da la corrección por buena, o la rechaza entera sin mirar, no saca la nota
+  assert.equal(r(`puntuar(tareaSemana('v13'), Object.fromEntries(tareaSemana('v13').filas.map(f => [f.id, 'vale']))).p`), 0, 'aceptar la corrección tal cual');
+  assert.equal(r(`puntuar(tareaSemana('v13'), Object.fromEntries(tareaSemana('v13').filas.map(f => [f.id, 'persona']))).p`), 0, 'rechazarlo todo con el mismo motivo');
+  assert.equal(r(`puntuar(tareaSemana('v13'), Object.fromEntries(tareaSemana('v13').filas.map(f => [f.id, f.ok]))).p`), 2);
+  // La explicación enseña el criterio y cierra el círculo: no se cierra la acción, se devuelve y se vuelve a revisar
+  assert.match(t.fb.es, /persona con nombre/); assert.match(t.fb.es, /No cierras la acción/); assert.match(t.fb.en, /You do not close the action/);
+  assert.match(r(`tx(SEMANA3[4].intro)`), /quién responde de cada sistema/);
 });

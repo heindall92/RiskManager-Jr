@@ -89,7 +89,7 @@ async function hallazgo(page, crits, evs, control) {
   await page.keyboard.press('Escape'); await page.waitForTimeout(250);
   ok(!(await page.evaluate(() => document.querySelector('#dlg').open)), 'Escape cierra la bienvenida');
   await page.reload(); await page.waitForTimeout(300);
-  ok(!(await page.evaluate(() => document.querySelector('#dlg').open)), 'al recargar ya no se vuelve a pedir el perfil');
+  ok(!(await page.evaluate(() => document.querySelector('#dlg').open)) && await page.evaluate(() => S.visto.novedades === APP_VERSION), 'al recargar ya no se vuelve a pedir el perfil, ni salen novedades a quien acaba de llegar');
   // La imagen principal del README va siempre en claro, aunque el sistema esté en oscuro
   ok(await page.evaluate(() => document.documentElement.dataset.theme === 'light' && getComputedStyle(document.body).backgroundColor !== 'rgb(0, 0, 0)' && matchMedia('(prefers-color-scheme: dark)').matches), 'la captura principal del README se hace en claro con el sistema en oscuro');
   await page.screenshot({ path: `${SHOTS}/desk-01-inicio.png` });
@@ -117,6 +117,7 @@ async function hallazgo(page, crits, evs, control) {
   for (const a of ['brisa', 'nubecrm', 'docs']) await page.check(`[data-bind="encargo.alcance.${a}"]`);
   await quiz(page, 'e1');
   ok(JSON.stringify(await done(page)) === '["e1"]', 'ejercicio 1 completado desde la interfaz');
+  ok(await page.evaluate(() => { const c = document.querySelector('.exv'); if (!c) return false; const con = getComputedStyle(c).display === 'none'; ACT.drawer(); const sin = getComputedStyle(document.querySelector('.exv')).display !== 'none' && /Completado/.test(document.querySelector('.exv').textContent); ACT.drawer(); return con && sin; }), 'escritorio: la tarjeta del ejercicio solo se ve con el panel cerrado');
   await page.evaluate(() => ir('inventario'));
   for (const i of ['i1', 'i4', 'i6']) await page.check(`[data-bind="inv.ia.${i}"]`);
   await page.focus('[data-bind="inv.noAprobada.i4"]'); await page.keyboard.press('Space');
@@ -399,15 +400,22 @@ async function hallazgo(page, crits, evs, control) {
       await page.evaluate(() => { document.querySelector('#toasts').replaceChildren(); document.activeElement?.blur(); document.querySelector('#h-dia').scrollIntoView({ block: 'start' }); scrollBy(0, -16); });
       await page.screenshot({ path: `${SHOTS}/desk-09-tercera-semana.png` });
     }
+    if (d === 4) { // El inventario de IA con un responsable por sistema: la primera corrección se rechaza fila a fila
+      ok(await page.evaluate(() => { const t = document.querySelector('[data-semrow^="v13|"]')?.closest('.tarea'); return !!t && /Javier Ortiz/.test(t.textContent) && /ISO\/IEC 42001 A\.3/.test(t.textContent) && S.semana3.pts.v13 === 2; }), 'tercera semana: el inventario de IA y sus responsables, respondido desde la interfaz con 2 puntos');
+      ok(await page.evaluate(() => { const c = document.createElement('canvas').getContext('2d'); return [...document.querySelectorAll('[data-semrow^="v13|"]')].every(el => { const cs = getComputedStyle(el); c.font = cs.font; return el.clientWidth - parseFloat(cs.paddingLeft) - parseFloat(cs.paddingRight) - 24 >= Math.max(...[...el.options].map(o => c.measureText(o.text).width)); }); }), 'los desplegables del inventario y sus responsables muestran el motivo entero');
+      await axe(page, 'tercera semana: viernes con el inventario y sus responsables');
+      await page.evaluate(() => { document.querySelector('#toasts').replaceChildren(); document.activeElement?.blur(); document.querySelector('[data-semrow^="v13|"]').closest('.tarea').scrollIntoView({ block: 'start' }); scrollBy(0, -90); });
+      await page.screenshot({ path: `${SHOTS}/desk-11-inventario-responsables.png` });
+    }
   });
-  ok(await page.evaluate(() => semanaHecha(SEMANAS[2]) && puntosSemana(SEMANAS[2]) === 24 && /A punto para el puesto/.test(document.querySelector('.sem-fin').textContent) && /RIA/.test(document.querySelector('.sem-fin').textContent)), 'tercera semana perfecta desde la interfaz: 24 de 24, con su texto de nivel');
+  ok(await page.evaluate(() => semanaHecha(SEMANAS[2]) && puntosSemana(SEMANAS[2]) === 26 && /A punto para el puesto/.test(document.querySelector('.sem-fin').textContent) && /RIA/.test(document.querySelector('.sem-fin').textContent)), 'tercera semana perfecta desde la interfaz: 26 de 26, con su texto de nivel');
   await page.click('.sem-fin [data-act="semRepaso"]');
-  ok(await page.evaluate(() => document.querySelectorAll('.rep-t').length === 12 && document.activeElement.id === 'h-rep'), 'modo repaso de la tercera semana');
+  ok(await page.evaluate(() => document.querySelectorAll('.rep-t').length === 13 && /ISO\/IEC 42001 A\.3/.test(document.querySelector('.repaso').parentElement.textContent) && document.activeElement.id === 'h-rep'), 'modo repaso de la tercera semana, con el inventario y sus responsables (13 tareas)');
   await axe(page, 'modo repaso de la tercera semana');
   await page.click('.repaso [data-act="semRepaso"]');
   const [pf3] = await Promise.all([page.waitForEvent('download'), page.click('[data-act="semPortafolio"]')]);
   const pf3h = fs.readFileSync(await pf3.path(), 'utf8');
-  ok(pf3.suggestedFilename().startsWith('mi-tercera-semana-') && /Reglamento de IA/.test(pf3h) && /24\/24/.test(pf3h) && /RIA art\. 26/.test(pf3h) && !/<script/i.test(pf3h), 'el portafolio de la tercera semana lleva sus entregables y los artículos del RIA, sin scripts');
+  ok(pf3.suggestedFilename().startsWith('mi-tercera-semana-') && /Reglamento de IA/.test(pf3h) && /26\/26/.test(pf3h) && /RIA art\. 26/.test(pf3h) && !/<script/i.test(pf3h), 'el portafolio de la tercera semana lleva sus entregables y los artículos del RIA, sin scripts');
   await page.evaluate(() => dlgPerfil(false));
   ok(await page.evaluate(() => document.querySelectorAll('#dlg .badges .badge.on').length === 9 && document.querySelectorAll('#dlg .badges .badge').length === 9), 'las tres semanas, los cinco módulos y la entrevista: 9 insignias de 9');
   await page.evaluate(() => cerrarDlg());
@@ -454,8 +462,35 @@ async function hallazgo(page, crits, evs, control) {
   await axe(mp, 'móvil: panel del ejercicio');
   await mp.keyboard.press('Escape'); await mp.waitForTimeout(300);
   ok(await mp.evaluate(() => document.querySelector('#drawer').hidden), 'Escape cierra el panel del ejercicio en móvil');
+  // Fallo reportado por un tester: en móvil el ejercicio 1 («Encargo») no dejaba responder. «Dónde se hace» dejaba el panel encima
+  // de la vista y, cerrado el panel, la vista no enseñaba ni la pregunta ni lo que se comprueba.
+  await mp.evaluate(() => ir('inicio')); await mp.click('.exb[data-arg="e1"]'); await mp.waitForTimeout(300); await mp.click('#drawer [data-act="nav"]'); await mp.waitForTimeout(300);
+  ok(await mp.evaluate(() => S.vista === 'encargo' && document.querySelector('#drawer').hidden && document.querySelector('#scrim').hidden && document.activeElement.id === 'h1'), 'móvil: «Dónde se hace» cierra el panel y deja ver la vista con el foco en el título');
+  await mp.check('input[name="rol"][value="proveedor_y_responsable"]'); for (const a of ['brisa', 'nubecrm', 'docs']) await mp.check(`[data-bind="encargo.alcance.${a}"]`);
+  ok(await mp.evaluate(() => { const c = document.querySelector('.exv'); return !!c && c.offsetParent !== null && /Ejercicio 1/.test(c.textContent) && /3 comprobaciones: solo falta la pregunta/.test(c.textContent); }), 'móvil: la vista dice cómo va el ejercicio y que solo falta la pregunta');
+  await mp.screenshot({ path: `${SHOTS}/movil-04-encargo.png`, fullPage: true }); await axe(mp, 'móvil: encargo con la tarjeta del ejercicio');
+  await mp.click('[data-act="exq"][data-arg="e1"]'); await mp.waitForTimeout(400);
+  ok(await mp.evaluate(() => !document.querySelector('#drawer').hidden && !!document.activeElement.closest('#drawer .quiz')), 'móvil: «Responder la pregunta» abre el panel con el foco en la pregunta');
+  await mp.check(`[data-quiz="e1"][value="${await mp.evaluate(() => ejercicio('e1').quiz.a)}"]`);
+  ok(await mp.evaluate(() => !!S.done.e1), 'móvil: el ejercicio 1 se completa entero desde el teléfono');
+  await mp.reload(); await mp.waitForTimeout(300);
+  ok(await mp.evaluate(() => S.drawer === true && document.querySelector('#drawer').hidden && document.querySelector('#scrim').hidden), 'móvil: al recargar, el panel no aparece tapando la vista aunque se dejara abierto');
   await mp.evaluate(() => ir('semana')); await mp.screenshot({ path: `${SHOTS}/movil-03-semana.png`, fullPage: true }); await axe(mp, 'móvil: semana');
   await m.close();
+  // Novedades: a quien vuelve de una versión anterior le salen una vez; siempre están junto al número de versión
+  const nv = await browser.newContext({ viewport: { width: 1280, height: 800 }, bypassCSP: true }); const np = await nv.newPage();
+  await np.goto(FILE); await np.evaluate(() => localStorage.setItem(KEY, JSON.stringify({ v: 1, lang: 'es', theme: 'light', perfil: { nombre: 'Laura', rol: '' }, visto: { perfil: true, bienvenida: true } }))); // un estado guardado por la 1.7.1
+  await np.reload(); await np.waitForTimeout(300);
+  ok(await np.evaluate(() => document.querySelector('#dlg').open && /Novedades de la 1\.7\.2/.test(document.querySelector('#dlg-t').textContent) && document.querySelectorAll('#dlg .nov').length === 1 && /ejercicio 1/i.test(document.querySelector('#dlg').textContent) && /42001/.test(document.querySelector('#dlg').textContent) && document.activeElement.classList.contains('primary')), 'quien vuelve de la 1.7.1 ve una vez las novedades de la 1.7.2, con el foco en «Entendido»');
+  await np.screenshot({ path: `${SHOTS}/desk-12-novedades.png` }); await axe(np, 'novedades (claro)');
+  await np.keyboard.press('Escape'); await np.waitForTimeout(200); await np.reload(); await np.waitForTimeout(300);
+  ok(await np.evaluate(() => !document.querySelector('#dlg').open && S.visto.novedades === APP_VERSION), 'Escape las cierra y no vuelven a salir hasta la siguiente versión');
+  await np.click('.vbtn'); await np.waitForTimeout(200);
+  ok(await np.evaluate(() => document.querySelector('#dlg').open && document.querySelectorAll('#dlg .nov').length === NOVEDADES.length && /1\.7\.1/.test(document.querySelector('#dlg').textContent)), 'el número de versión abre todas las novedades');
+  await np.evaluate(() => { ACT.lang('en'); ACT.novedades(); }); await axe(np, 'novedades en inglés');
+  ok(await np.evaluate(() => /What's new/.test(document.querySelector('#dlg-t').textContent) && /Fixed/.test(document.querySelector('#dlg').textContent)), 'las novedades en inglés');
+  await np.click('#dlg .dlg-f .primary'); ok(await np.evaluate(() => !document.querySelector('#dlg').open), '«Got it» cierra las novedades');
+  await nv.close();
   // Desbordes medidos sin isMobile: con isMobile el navegador aleja la vista y esconde lo que se sale
   const m2 = await browser.newContext({ viewport: { width: 390, height: 844 }, bypassCSP: true }); const mp2 = await nueva(m2);
   await mp2.evaluate(() => { S.visto.perfil = S.visto.bienvenida = true; cerrarDlg(); });
@@ -495,8 +530,8 @@ async function hallazgo(page, crits, evs, control) {
     && /Modo demostración activo/.test(document.querySelector('.demo-on').textContent) && document.activeElement.dataset.act === 'semRepaso'), 'demo: abre la tercera semana con los cinco días, el aviso visible y el foco en «Ver las soluciones»');
   await axe(dp, 'modo demostración: tercera semana abierta');
   await dp.click('.sem-top [data-act="semRepaso"]');
-  ok(await dp.evaluate(() => document.activeElement.id === 'h-rep' && document.querySelectorAll('.rep-t').length === 12 && document.querySelectorAll('.rep-t .pts').length === 0 && document.querySelectorAll('.rep-t .crit').length === 12),
-    'demo: las soluciones de la tercera semana sin haberla hecho (12 tareas con criterios y sin notas inventadas)');
+  ok(await dp.evaluate(() => document.activeElement.id === 'h-rep' && document.querySelectorAll('.rep-t').length === 13 && document.querySelectorAll('.rep-t .pts').length === 0 && document.querySelectorAll('.rep-t .crit').length === 13),
+    'demo: las soluciones de la tercera semana sin haberla hecho (13 tareas con criterios y sin notas inventadas)');
   await axe(dp, 'modo demostración: soluciones sin terminar');
   await dp.click('.repaso [data-act="semRepaso"]');
   // Responder un viernes sin haber hecho nada antes: cuenta como cualquier respuesta y no toca las otras semanas
@@ -529,6 +564,7 @@ async function hallazgo(page, crits, evs, control) {
     ok(await dp.evaluate(() => { S.drawer = true; ACT.lang('es'); const mal = []; for (const v of ['semana', 'semana2', 'semana3']) { ir(v); document.querySelectorAll('.d-n, .d-t').forEach(d => { if (d.scrollWidth > d.clientWidth + 1) mal.push(d.textContent); }); } ACT.lang('en'); return !mal.length; }), `los nombres de los días caben enteros a ${w} px con el panel abierto`); }
   await dp.setViewportSize({ width: 390, height: 844 });
   for (const v of ['inicio', 'semana2', 'semana3']) ok(await dp.evaluate(v => { ir(v); return document.documentElement.scrollWidth <= innerWidth; }, v), `demo: 390 px sin desbordar: ${v}`);
+  ok(await dp.evaluate(() => { ir('semana3'); ACT.semDia(4); return !!document.querySelector('[data-semrow^="v13|"]') && document.documentElement.scrollWidth <= innerWidth; }), 'demo: 390 px sin desbordar: el viernes de la tercera semana con el inventario y sus responsables');
   await dp.evaluate(() => { ACT.lang('es'); ir('inicio'); document.querySelector('.demo-ini').scrollIntoView({ block: 'center' }); document.querySelector('#toasts').replaceChildren(); });
   await dp.setViewportSize({ width: 1280, height: 800 });
   await dp.evaluate(() => { document.querySelector('.demo-ini').scrollIntoView({ block: 'center' }); document.activeElement?.blur(); });

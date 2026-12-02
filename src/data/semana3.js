@@ -131,7 +131,7 @@ const SEMANA3 = [
         ] }
     ] },
   { id: 'vie3', dia: L6('Viernes', 'Friday'), titulo: L6('Gobierno de la IA', 'AI governance'), hora: '09:00',
-    intro: L6('Toca dejarlo ordenado: el plan de cumplimiento del RIA y la decisión sobre CribaCV en el registro de gobierno de la IA, al estilo de ISO/IEC 42001.', 'Time to put it in order: the AI Act compliance plan and the CribaCV decision in the AI governance register, in the style of ISO/IEC 42001.'),
+    intro: L6('Toca dejarlo ordenado: el plan de cumplimiento del RIA, quién responde de cada sistema del inventario y la decisión sobre CribaCV en el registro de gobierno de la IA, al estilo de ISO/IEC 42001.', 'Time to put it in order: the AI Act compliance plan, who answers for each system in the inventory and the CribaCV decision in the AI governance register, in the style of ISO/IEC 42001.'),
     tareas: [
       { id: 'v11', tipo: 'ordenar', de: L6('El plan del RIA', 'The AI Act plan'), crit: ['RIA-5', 'RIA-50', 'RIA-4', 'RIA-26', '42001-A2'],
         enun: L6('Ordena el plan de cumplimiento, de lo primero a lo último.', 'Order the compliance plan, from first to last.'),
@@ -145,6 +145,21 @@ const SEMANA3 = [
         ],
         correcto: ['inventario', 'prohibido', 'transparencia', 'alfabetizacion', 'alto', 'revision'],
         fb: L6('Sin inventario no sabes qué cumplir. Después va lo que ya es exigible, empezando por lo prohibido (lo más grave), luego transparencia y alfabetización, y por último lo que tiene fecha futura. La revisión periódica mantiene el plan vivo.', 'Without an inventory you do not know what to comply with. Then what is already enforceable, starting with what is prohibited (the most serious), then transparency and literacy, and finally what has a future date. Periodic review keeps the plan alive.') },
+      /* Escenario propuesto por un auditor jefe de ISO/IEC 27001 que prepara auditorías de ISO/IEC 42001: el inventario de IA y quién
+         responde de cada sistema. Como en el ejercicio 7 de la ruta, la primera corrección llega incompleta a propósito y hay que rechazarla. */
+      { id: 'v13', tipo: 'tabla', de: L6('Javier Ortiz · Sistemas', 'Javier Ortiz · IT'), hora: '10:30', crit: ['42001-A3', '42001-A4', 'RIA-26'],
+        enun: L6('«Corregido: el inventario de IA ya tiene un responsable para cada sistema. ¿Me cierras la acción?» Revisa la corrección fila a fila: acepta lo que vale y rechaza lo que no, con el motivo.', '«Fixed: the AI inventory now has an owner for every system. Can you close the action?» Review the fix row by row: accept what is valid and reject what is not, with the reason.'),
+        col: L6('Sistema y responsable', 'System and owner'),
+        opciones: [['vale', L6('Aceptar', 'Accept')], ['persona', L6('Rechazar: sin persona', 'Reject: no person')], ['baja', L6('Rechazar: ya no está', 'Reject: has left')], ['falta', L6('Rechazar: falta', 'Reject: missing')]],
+        filas: [
+          { id: 'brisa', t: L6('Brisa · Elena Prieto (Seguridad), designada por la dirección, con autoridad para pararla', 'Brisa · Elena Prieto (Security), appointed by management, with authority to stop it'), ok: 'vale' },
+          { id: 'tarifia', t: L6('TarifIA · «Departamento Comercial»', 'TarifIA · «Sales Department»'), ok: 'persona' },
+          { id: 'imagenes', t: L6('Generador de imágenes · Sara Molina (Marketing), que aprueba cada campaña antes de publicarla', 'Image generator · Sara Molina (Marketing), who approves every campaign before it is published'), ok: 'vale' },
+          { id: 'corrector', t: L6('Corrector de estilo · «el proveedor del correo, que es quien lo actualiza»', 'Style checker · «the email provider, who updates it»'), ok: 'persona' },
+          { id: 'cribacv', t: L6('CribaCV (en evaluación) · Pablo Ruiz, que pidió la demo antes de dejar Bruma en septiembre', 'CribaCV (under evaluation) · Pablo Ruiz, who requested the demo before leaving Bruma in September'), ok: 'baja' },
+          { id: 'transcribeya', t: L6('TranscribeYa · no aparece: «la desinstalamos tras la brecha»', 'TranscribeYa · not listed: «we uninstalled it after the breach»'), ok: 'falta' }
+        ],
+        fb: L6('La primera corrección está a medias: la columna está llena, pero solo dos filas valen. Responsable es una persona con nombre, que sigue en la empresa y tiene autoridad sobre el sistema: un departamento no responde, y un proveedor responde de su producto, no del uso que hace Bruma. Lo retirado no se borra: TranscribeYa queda como retirada, con quién lo decidió y la prueba de que se desinstaló. No cierras la acción: la devuelves con lo que falta y la vuelves a revisar.', 'The first fix is only half done: the column is filled in, but only two rows are valid. An owner is a named person who is still at the company and has authority over the system: a department cannot answer for it, and a provider answers for its product, not for how Bruma uses it. What is retired is not deleted: TranscribeYa stays as retired, with who decided it and proof that it was uninstalled. You do not close the action: you send it back with what is missing and review it again.') },
       { id: 'v12', tipo: 'texto', de: L6('Registro de decisión: CribaCV', 'Decision record: CribaCV'), hora: '12:00', crit: ['RIA-6', 'RIA-26', '42001-A5', '42001-A6'],
         enun: L6('Escribe la entrada del registro de gobierno de la IA sobre CribaCV: su clasificación, la decisión, las condiciones y quién la revisa y cuándo.', 'Write the AI governance register entry for CribaCV: its classification, the decision, the conditions and who reviews it and when.'),
         min: 150,

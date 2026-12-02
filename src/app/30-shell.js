@@ -13,6 +13,10 @@ const $ = s => document.querySelector(s);
 const xl = (href, icon, label, cls = 'btn sm') => `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${ic(icon)}${label}</a>`;
 const iniciales = n => (n || '').trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
 const ancho = () => window.matchMedia('(min-width: 1100px)').matches;
+/* El panel del ejercicio. En pantalla ancha es una columna más y se recuerda si lo cerraste (S.drawer). Por debajo de
+   1100 px tapa la vista: solo se abre cuando lo pides y se cierra al cambiar de vista (UI.drawerMovil, sin guardar).
+   Antes las dos cosas compartían S.drawer y en móvil el panel podía quedarse encima de la vista, sin velo ni Escape. */
+const panelAbierto = () => ancho() ? S.drawer !== false : !!UI.drawerMovil;
 
 /* ---------- Avisos ---------- */
 function toast(msg, tipo = '') {
@@ -25,7 +29,7 @@ function toast(msg, tipo = '') {
 function htmlSide() {
   let g = -1;
   return `<div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="9"/><path d="M9 21V11h5.5a3 3 0 0 1 0 6H9m6 0 4 4m-1-14h5v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div><b>RiskManager-Jr</b><span class="num">v${APP_VERSION}</span></div></div>
+    <div><b>RiskManager-Jr</b><button class="vbtn" data-act="novedades" aria-label="${LG(`Novedades de la versión ${APP_VERSION}`, `What is new in version ${APP_VERSION}`)}"><span class="num">v${APP_VERSION}</span>${ic('sparkles')}<span>${LG('Novedades', 'What\'s new')}</span></button></div></div>
   <nav aria-label="${LG('Secciones', 'Sections')}"><ul>${VISTAS.map(v => { const h = v.g !== g && GRUPOS[v.g] ? `<li class="ng" aria-hidden="true">${tx(GRUPOS[v.g])}</li>` : ''; g = v.g; return `${h}<li><button class="nav" data-act="nav" data-arg="${v.id}" ${S.vista === v.id ? 'aria-current="page"' : ''}>${ic(v.icon)}<span>${tx(v)}</span>${v.id === 'evidencias' && S.evidencias.length ? `<span class="cnt num">${S.evidencias.length}</span>` : v.id === 'hallazgos' && S.hallazgos.length ? `<span class="cnt num">${S.hallazgos.length}</span>` : ''}</button></li>`; }).join('')}</ul></nav>
   <div class="side-f"><button class="nav" data-act="acerca">${ic('info')}<span>${LG('Acerca de', 'About')}</span></button></div>`;
 }
@@ -33,7 +37,7 @@ function htmlTop() {
   const n = Object.keys(S.done).length;
   return `<button class="ib only-m" data-act="menu" aria-label="${LG('Abrir el menú', 'Open menu')}" aria-expanded="${UI.side}" aria-controls="side">${ic('menu')}</button>
   <p class="crumb"><span class="muted">${LG('Auditoría de Brisa', 'Brisa audit')}</span>${ic('chevR', 'sm')}<span>${esc(nombreVista(S.vista))}</span></p><span class="grow"></span>
-  <button class="btn sm exbtn" data-act="drawer" aria-expanded="${S.drawer !== false}" aria-controls="drawer">${ic('grad')}<span class="only-d">${LG('Ejercicio', 'Exercise')}</span><span class="num">${n}/${EJERCICIOS.length}</span></button>
+  <button class="btn sm exbtn" data-act="drawer" aria-expanded="${panelAbierto()}" aria-controls="drawer">${ic('grad')}<span class="only-d">${LG('Ejercicio', 'Exercise')}</span><span class="num">${n}/${EJERCICIOS.length}</span></button>
   <div class="seg" data-v="${S.lang}" role="group" aria-label="${LG('Idioma', 'Language')}"><button data-act="lang" data-arg="es" lang="es" aria-pressed="${S.lang === 'es'}" aria-label="Español">ES</button><button data-act="lang" data-arg="en" lang="en" aria-pressed="${S.lang === 'en'}" aria-label="English">EN</button></div>
   <button class="tsw" role="switch" aria-checked="${S.theme === 'dark'}" data-act="tema" aria-label="${LG('Tema oscuro', 'Dark theme')}"><span class="tsw-i sun" aria-hidden="true">${ic('sun')}</span><span class="tsw-i moon" aria-hidden="true">${ic('moon')}</span><span class="tsw-k" aria-hidden="true"></span></button>
   <button class="ib" data-act="ayuda" aria-label="${LG('Ayuda', 'Help')}">${ic('help')}</button>
@@ -65,6 +69,17 @@ function htmlDrawer() {
     <button class="btn sm" data-act="ex" data-arg="${(EJERCICIOS[i + 1] || e).id}" ${i < EJERCICIOS.length - 1 ? '' : 'disabled'}>${LG('Siguiente', 'Next')}${ic('chevR')}</button></div>`;
 }
 
+/* Tarjeta del ejercicio al pie de cada vista que tiene ejercicios: cómo vas y un botón que abre el panel en la pregunta.
+   Por debajo de 1100 px el panel está cerrado y, sin esta tarjeta, una vista como «Encargo» no enseñaba ni la pregunta ni
+   lo que se comprueba (lo reportó un tester en el ejercicio 1). En pantalla ancha, con el panel abierto, se oculta por CSS. */
+function htmlExVista(v) {
+  const ids = exDonde(v); if (!ids.length) return '';
+  return `<section class="card exv" aria-labelledby="h-exv"><h2 id="h-exv" class="h3">${ic('grad')}${ids.length > 1 ? LG('Ejercicios de esta vista', 'Exercises in this view') : LG('Ejercicio de esta vista', 'Exercise in this view')}</h2>
+  <ul class="exv-l">${ids.map(id => { const e = ejercicio(id), req = reqEstado(e), tot = req.length + 1, n = req.filter(r => r.ok).length + (quizOk(e) ? 1 : 0), soloQ = !hecho(e) && req.every(r => r.ok) && !quizOk(e);
+    return `<li>${estadoIc(hecho(e))}<span class="exv-t"><b>${LG('Ejercicio', 'Exercise')} ${numEx(id)} · ${esc(tx(e.titulo))}</b><span class="muted sm">${hecho(e) ? LG('Completado', 'Completed') : soloQ ? LG(`${n} de ${tot} comprobaciones: solo falta la pregunta`, `${n} of ${tot} checks: only the question is left`) : LG(`${n} de ${tot} comprobaciones`, `${n} of ${tot} checks`)}</span></span>
+    <button class="btn sm${soloQ ? ' primary' : ''}" data-act="exq" data-arg="${id}" aria-label="${quizOk(e) ? LG(`Ver el ejercicio ${numEx(id)}`, `See exercise ${numEx(id)}`) : LG(`Responder la pregunta del ejercicio ${numEx(id)}`, `Answer the question of exercise ${numEx(id)}`)}">${ic(quizOk(e) ? 'list' : 'grad')}${quizOk(e) ? LG('Ver el ejercicio', 'See the exercise') : LG('Responder la pregunta', 'Answer the question')}</button></li>`; }).join('')}</ul></section>`;
+}
+
 /* ---------- Pintado ---------- */
 function claveFoco() {
   const a = document.activeElement; if (!a || a === document.body) return null;
@@ -81,10 +96,10 @@ function render(opts = {}) {
   $('#side').innerHTML = htmlSide(); $('#side').classList.toggle('open', UI.side); $('#side').setAttribute('aria-label', LG('Navegación', 'Navigation'));
   $('#top').innerHTML = htmlTop();
   if (!VISTAS.some(v => v.id === S.vista)) S.vista = 'inicio'; /* una copia o un estado antiguo no puede pedir una vista que no existe */
-  $('#main').innerHTML = window['V_' + S.vista]();
-  const dr = $('#drawer'), abierto = S.drawer !== false;
+  $('#main').innerHTML = window['V_' + S.vista]() + htmlExVista(S.vista);
+  const dr = $('#drawer'), abierto = panelAbierto();
   dr.innerHTML = htmlDrawer(); dr.hidden = !abierto; document.body.classList.toggle('con-panel', abierto);
-  $('#scrim').hidden = !(UI.side || (abierto && !ancho() && UI.drawerMovil));
+  $('#scrim').hidden = !(UI.side || (abierto && !ancho()));
   document.querySelectorAll('[data-w]').forEach(el => { el.style.width = el.dataset.w + '%'; });
   /* Cronómetro del simulacro: solo cambia el texto del reloj, sin redibujar */
   clearInterval(UI.reloj);
@@ -136,12 +151,24 @@ function dlgPerfil(primera) {
     'perfil-dlg', primera ? () => { S.visto.perfil = true; guardar(); if (!S.visto.bienvenida) setTimeout(dlgBienvenida, 50); } : null);
 }
 function dlgBienvenida() {
-  S.visto.bienvenida = true; guardar();
+  S.visto.bienvenida = true; S.visto.novedades = APP_VERSION; guardar(); /* la primera visita no tiene un «antes»: no se le enseñan novedades */
   dialogo(LG('Te damos la bienvenida a RiskManager-Jr', 'Welcome to RiskManager-Jr') + (S.perfil.nombre ? `, ${esc(S.perfil.nombre.split(' ')[0])}` : ''),
     `<p>${LG('Vas a auditar a <b>Brisa</b>, el asistente de IA de Bruma Viajes, y <b>NubeCRM</b>, el CRM en la nube al que está conectado. No vas a «hackear»: vas a demostrar con evidencias qué controles faltan, pedir que se corrijan y comprobar que funcionan.', 'You are going to audit <b>Brisa</b>, Bruma Viajes\' AI assistant, and <b>NubeCRM</b>, the cloud CRM it is connected to. You are not going to «hack»: you will prove with evidence which controls are missing, ask for fixes and check they work.')}</p>
     <ol class="metodo v">${[['encargo', 'Lee el encargo y delimita el alcance', 'Read the engagement and set the scope'], ['chat', 'Prueba a Brisa y NubeCRM', 'Test Brisa and NubeCRM'], ['evid', 'Guarda evidencias íntegras', 'Save intact evidence'], ['flag', 'Redacta hallazgos completos', 'Write complete findings'], ['retry', 'Verifica las correcciones', 'Verify the fixes'], ['informe', 'Emite el informe', 'Issue the report']].map(([i, es, en]) => `<li>${ic(i)}<span>${LG(es, en)}</span></li>`).join('')}</ol>
     <p class="muted">${LG('El panel «Ejercicio» te guía y se corrige solo. Todo es ficticio y funciona sin conexión.', 'The «Exercise» panel guides you and checks itself. Everything is fictitious and works offline.')}</p>`,
     `<button class="btn primary" data-act="cerrarDlg">${ic('play')}${LG('Empezar', 'Start')}</button>`, 'bienv');
+}
+/* Novedades: una vez por versión a quien vuelve (sola = solo la versión actual) y siempre desde el número de versión (todas) */
+function dlgNovedades(sola) {
+  S.visto.novedades = APP_VERSION; guardar();
+  const TIPO = { nuevo: ['Nuevo', 'New', 'ok'], corregido: ['Corregido', 'Fixed', 'warn'] };
+  const vs = sola ? NOVEDADES.slice(0, 1) : NOVEDADES;
+  dialogo(sola ? LG(`Novedades de la ${APP_VERSION}`, `What is new in ${APP_VERSION}`) : LG('Novedades', 'What\'s new'),
+    `${sola ? `<p class="muted">${LG('Desde tu última visita, RiskManager-Jr ha cambiado. Esto es lo principal:', 'RiskManager-Jr has changed since your last visit. Here is what matters:')}</p>` : ''}
+    ${vs.map(n => `<section class="nov" aria-labelledby="nov-${n.v.replace(/\./g, '-')}"><h3 id="nov-${n.v.replace(/\./g, '-')}" class="h4">${ic('sparkles')}${LG('Versión', 'Version')} <span class="num">${n.v}</span> <span class="muted sm num">· ${n.fecha}</span></h3>
+      <ul class="nov-l">${n.puntos.map(p => `<li>${chip(LG(TIPO[p.tipo][0], TIPO[p.tipo][1]), TIPO[p.tipo][2])}<span>${esc(tx(p.t))}</span></li>`).join('')}</ul></section>`).join('')}
+    <p class="muted sm">${LG('La lista completa, con cada corrección y sus pruebas, está en el registro de cambios.', 'The full list, with every fix and its tests, is in the changelog.')}</p>`,
+    `${xl(REPO_URL + '/blob/main/CHANGELOG.md', 'list', LG('Registro de cambios', 'Changelog'), 'btn')}${sola ? `<button class="btn" data-act="novedades">${LG('Ver versiones anteriores', 'See earlier versions')}</button>` : ''}<button class="btn primary" data-act="cerrarDlg">${LG('Entendido', 'Got it')}</button>`, 'novedades');
 }
 function dlgAyuda() {
   dialogo(LG('Cómo funciona', 'How it works'), `<div class="help">
@@ -193,13 +220,16 @@ function descargarInforme() {
 const hallazgoDe = id => S.hallazgos.find(h => h.id === id);
 const ACT = {
   nav: v => ir(v),
-  ex: id => { S.actual = id; S.drawer = true; if (!ancho()) UI.drawerMovil = true; guardar(); render({ foco: false }); const t = $('#dr-t'); if (t) { t.setAttribute('tabindex', '-1'); t.focus(); } },
-  drawer: () => { const ab = S.drawer !== false; S.drawer = !ab; UI.drawerMovil = !ab; guardar(); render({ foco: false }); (S.drawer ? $('#dr-t') : $('.exbtn'))?.focus(); },
+  ex: id => { S.actual = id; if (ancho()) S.drawer = true; else UI.drawerMovil = true; guardar(); render({ foco: false }); const t = $('#dr-t'); if (t) { t.setAttribute('tabindex', '-1'); t.focus(); } },
+  /* Desde la tarjeta de la vista: abre el panel directamente en la pregunta */
+  exq: id => { ACT.ex(id); const q = $('#drawer .quiz'); if (!q) return; q.scrollIntoView({ block: 'start' }); (q.querySelector('input:checked') || q.querySelector('input')).focus({ preventScroll: true }); },
+  drawer: () => { const ab = !panelAbierto(); if (ancho()) S.drawer = ab; else UI.drawerMovil = ab; guardar(); render({ foco: false }); (ab ? $('#dr-t') : $('.exbtn'))?.focus(); },
   menu: () => { UI.side = !UI.side; render({ foco: false }); if (UI.side) $('#side .nav')?.focus(); },
   lang: l => tras(() => { S.lang = l === 'en' ? 'en' : 'es'; }),
   tema: () => tras(() => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; }),
   ayuda: () => dlgAyuda(),
   acerca: () => dlgAcerca(),
+  novedades: () => dlgNovedades(false),
   perfil: () => dlgPerfil(false),
   cerrarDlg: () => cerrarDlg(),
   ahoraNo: () => cerrarDlg(),
@@ -327,9 +357,9 @@ function iniciarEventos() {
     }
   });
   $('#dlg').addEventListener('close', () => { const f = UI.alCerrar; UI.alCerrar = null; f && f(); });
-  $('#scrim').addEventListener('click', () => { UI.side = false; UI.drawerMovil = false; if (!ancho()) S.drawer = false; render({ foco: false }); });
+  $('#scrim').addEventListener('click', () => { UI.side = false; UI.drawerMovil = false; render({ foco: false }); });
   document.addEventListener('keydown', ev => {
-    if (ev.key === 'Escape' && !$('#dlg').open && (UI.side || (!ancho() && S.drawer !== false && UI.drawerMovil))) { UI.side = false; UI.drawerMovil = false; S.drawer = false; render({ foco: false }); }
+    if (ev.key === 'Escape' && !$('#dlg').open && (UI.side || (!ancho() && UI.drawerMovil))) { UI.side = false; UI.drawerMovil = false; render({ foco: false }); }
     if (ev.key === '?' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$('#dlg').open) dlgAyuda();
   });
   window.matchMedia('(min-width: 1100px)').addEventListener('change', () => render({ foco: false }));
@@ -338,8 +368,8 @@ function iniciarEventos() {
 /* ---------- Arranque ---------- */
 function iniciar() {
   cargar();
-  if (S.drawer === undefined) S.drawer = ancho();
+  if (S.drawer === undefined) S.drawer = true; /* solo cuenta en pantalla ancha: ver panelAbierto */
   iniciarEventos(); render({ foco: false });
-  if (!S.visto.perfil) dlgPerfil(true); else if (!S.visto.bienvenida) dlgBienvenida();
+  if (!S.visto.perfil) dlgPerfil(true); else if (!S.visto.bienvenida) dlgBienvenida(); else if (S.visto.novedades !== APP_VERSION) dlgNovedades(true);
 }
 document.addEventListener('DOMContentLoaded', iniciar);
