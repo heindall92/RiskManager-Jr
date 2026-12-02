@@ -9,7 +9,7 @@ Este documento guía el trabajo de RiskManager-Jr: lo que ya está publicado, lo
 Una versión solo se da por terminada cuando cumple todo esto:
 
 1. Rama `version/X.Y.Z` desde `main` y una PR hacia `main` que fusiona el autor.
-2. `node scripts/build.mjs --check` en verde: el `index.html` subido es el que sale de `src/`.
+2. `node scripts/build.mjs --check` en verde: el `index.html` subido es el que sale de `src/`. `node scripts/presupuesto.mjs` en verde: cabe en el techo de [docs/ALCANCE.md](docs/ALCANCE.md).
 3. Pruebas en verde:
    - `node --test pruebas/*.test.js`;
    - `pruebas/e2e.js`, con axe (WCAG 2.2 AA) en claro y en oscuro;
@@ -38,6 +38,7 @@ Una versión solo se da por terminada cuando cumple todo esto:
 | ✅ 1.5.0 | Modo repaso, semanas barajadas al repetir (misma nota), criterios en la primera semana, textos de nivel por semana, mejor nota y mapa del código en `CLAUDE.md`. |
 | ✅ 1.6.0 | Entrevista ampliada: bloque de ISO/IEC 27001 (no conformidades, Declaración de Aplicabilidad, etapas 1 y 2) y una pregunta STAR de auditoría; 19 preguntas, enlaces directos a las tareas y contadores que salen de los datos. |
 | ✅ 1.7.0 | «Tu tercera semana»: preparar a Bruma para el Reglamento de IA (12 decisiones), con las fechas comprobadas en EUR-Lex y el art. 4 en la redacción del Reglamento (UE) 2026/1744; 49 criterios y 9 insignias. |
+| ✅ 1.7.1 | Demo en vivo en el README, modo demostración para abrir las semanas sin hacerlas, textos neutros y techo de tamaño y alcance del monolito ([docs/ALCANCE.md](docs/ALCANCE.md)) comprobado en la CI. |
 
 ## Siguientes versiones
 
@@ -48,6 +49,8 @@ Una versión solo se da por terminada cuando cumple todo esto:
 
 **Aceptación:** cada norma, con su fuente oficial y la fecha de comprobación en `criterios.js`.
 
+**Antes de empezarla:** cabe en el presupuesto de [docs/ALCANCE.md](docs/ALCANCE.md) (una semana de cinco días y 12–13 decisiones con los cinco tipos de tarea de siempre, ≤ 36 KB y sin imágenes). Con ella el archivo quedará en unos 625 KB; la quinta semana obliga a partir el monolito, empezando por aligerar el hero.
+
 ## Mejoras pendientes
 
 | Estado | Mejora | Por qué |
@@ -56,6 +59,7 @@ Una versión solo se da por terminada cuando cumple todo esto:
 | 💡 | Portafolio de las dos semanas en un solo archivo | Para enseñar el trabajo completo en una entrevista. |
 | 💡 | Repaso imprimible o descargable (HTML sin scripts, como el portafolio) | Para estudiar sin la app abierta. |
 | 💡 | Rúbricas de texto con contraejemplos | Las rúbricas buscan palabras clave: un texto que las nombre sin sentido aún puede puntuar. Se puede mitigar con frases que deben faltar y un mínimo de frases. |
+| 💡 | Hero sin imágenes WebP (SVG o CSS) | Son 165 KB de los 590 KB del archivo: la palanca más barata para ganar margen antes de partir el monolito (ver `docs/ALCANCE.md`). |
 | 💡 | Separar `pruebas/e2e.js` por áreas: ruta, semanas, entrevista, móvil, seguridad | Supera las 400 líneas y una sola sesión de navegador encadena todo. |
 | 💡 | Validación de copias campo a campo (esquema) y límite de tamaño | La 1.4.0 ya quita claves de prototipo y corrige secciones con otro tipo; falta validar cada campo. |
 | 💡 | Cifrado opcional del progreso con contraseña | El progreso vive sin cifrar en `localStorage`. |
@@ -66,6 +70,9 @@ Una versión solo se da por terminada cuando cumple todo esto:
 
 | Estado | Corrección | Prueba que la cubre |
 |---|---|---|
+| ✅ 1.7.1 | La tercera semana cerrada respondía «Termina antes tu primera semana». | `demo.test.js`: «una semana cerrada explica qué semana falta». |
+| ✅ 1.7.1 | Con el panel del ejercicio abierto se cortaban los nombres de algunos días. | e2e: «los nombres de los días caben enteros… con el panel abierto». |
+| ✅ 1.7.1 | Textos con género fijo («Lista para el puesto», «Bienvenida»). | `demo.test.js`: «textos neutros». |
 | ✅ 1.6.0 | En móvil, el botón «Practícalo en…» de una pregunta abierta sacaba la entrevista de la pantalla; la prueba medía las vistas con todo cerrado. | e2e: «390 px sin desbordar con todo desplegado» (14 vistas) y la entrevista con todas las respuestas modelo. |
 | ✅ 1.5.0 | Al volver del modo repaso el foco se perdía (el título del resultado no podía recibirlo). | e2e: «volver del repaso deja el foco en el resultado de la semana». |
 | ✅ 1.5.0 | Repetir una semana superada quitaba su insignia hasta volver a terminarla. | `repaso.test.js`: «rondas y mejor nota». |

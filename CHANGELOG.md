@@ -1,5 +1,32 @@
 # Cambios
 
+## 1.7.1 · 02-12-2026
+
+### Para quien evalúa el proyecto
+
+- **Demo en vivo:** el botón principal del README abre [riskmanager-jr.vercel.app](https://riskmanager-jr.vercel.app/); descargar `index.html` para usarlo sin conexión queda como segunda opción. La URL también está en «Cómo se usa» y en «Arranque rápido».
+- **Modo demostración / desbloquear todo:** un interruptor en Inicio y un botón en cada semana cerrada abren las tres semanas, todos sus días y sus soluciones sin terminarlas.
+  - Avisa de que lo recomendado es seguir el orden.
+  - Se recuerda en el navegador y se quita con el mismo interruptor o con «Volver al orden recomendado».
+  - No cambia respuestas, puntos, mejor nota ni insignias.
+
+### Correcciones
+
+- El nivel final de las semanas decía «Lista para el puesto», en femenino fijo. Ahora es «A punto para el puesto». La bienvenida dice «Te damos la bienvenida» (diálogo y correo del lunes).
+- Responder una tarea de la tercera semana cerrada decía «Termina antes tu primera semana»; ahora nombra la segunda.
+- Con el panel del ejercicio abierto, los nombres de algunos días («Miércoles», «Transparencia») se cortaban.
+
+### Alcance
+
+- [docs/ALCANCE.md](docs/ALCANCE.md): medida del monolito (590 KB, de los que 165 KB son las dos imágenes del hero), crecimiento por versión, presupuesto (700 KB, 300 KB con gzip, 36 KB por semana, cinco semanas), qué entra, cuándo partirlo y cómo.
+- `scripts/presupuesto.mjs` y un paso nuevo de la CI que falla al superar el presupuesto.
+
+### Calidad
+
+- 72 pruebas con `node:test` (10 nuevas: modo demostración, textos neutros y presupuesto).
+- 235 comprobaciones e2e: el modo demostración desde el candado y desde Inicio, con axe, foco, recarga, inglés y móvil, y los días sin cortar.
+- 65 pantallas revisadas en inglés.
+
 ## 1.7.0 · 24-11-2026
 
 ### Tu tercera semana: preparar a Bruma para el Reglamento de IA

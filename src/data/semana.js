@@ -28,7 +28,7 @@ const SEMANA = [
             fb: L3('Borrar destruye la evidencia que necesitas para saber el alcance y para demostrar qué hicisteis.', 'Deleting destroys the evidence you need to know the scope and to show what you did.') }
         ] },
       { id: 't3', crit: ['27001-5.15', '27001-5.18'], tipo: 'correo', de: L3('Elena Prieto · Responsable de seguridad', 'Elena Prieto · Head of security'), hora: '11:30',
-        enun: L3('«Bienvenida. ¿Qué accesos necesitas para empezar esta semana?»', '«Welcome. What access do you need to start this week?»'),
+        enun: L3('«Te damos la bienvenida. ¿Qué accesos necesitas para empezar esta semana?»', '«Welcome. What access do you need to start this week?»'),
         op: [
           { t: L3('Administración en todo, por si acaso, y ya iré viendo.', 'Admin on everything, just in case, and I will see.'), p: 0,
             fb: L3('Pedir más de lo que necesitas es justo lo que vas a auditar en otros. Mínimo privilegio también para ti.', 'Asking for more than you need is exactly what you will audit in others. Least privilege applies to you too.') },

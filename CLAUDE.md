@@ -10,7 +10,7 @@
 
 - Una PR por versión: rama `version/X.Y.Z` desde `main`, pruebas y axe en verde, PR hacia `main`. La fusiona Yoandy.
 - Se edita `src/`; `index.html` se genera con `node scripts/build.mjs` y se sube generado (la CI comprueba que está al día).
-- Antes de cada push: `node --test pruebas/*.test.js`, `cd pruebas && npm test && npm run idioma`.
+- Antes de cada push: `node scripts/presupuesto.mjs`, `node --test pruebas/*.test.js`, `cd pruebas && npm test && npm run idioma`.
 
 ## Mapa del código
 
@@ -26,6 +26,8 @@ Para ir directo al archivo correcto sin explorar el repositorio. Actualízalo cu
 | Las semanas de práctica | Datos: `src/data/semana.js` (1), `src/data/semana2.js` (2, ISO/IEC 27001) y `src/data/semana3.js` (3, RIA). Para añadir una semana: su archivo de datos, una entrada en `SEMANAS`, la vista en `VISTAS` y `V_<id>`, su estado en `nuevoEstado`/`sanear`, la tarjeta de Inicio y su `id` en la lista de vistas de `pruebas/e2e.js`. Motor común: `src/app/15-semana.js` (`SEMANAS`, `puntuar`, `ordenVista`, `repetirSemana`). Vista, repaso y portafolio: `src/app/25-semana-vista.js` |
 | La entrevista | `src/data/entrevista.js`, `src/app/16-entrevista.js`, `src/app/26-entrevista-vista.js` |
 | Vistas de la ruta e Inicio | `src/app/20-vistas.js` (`VISTAS`, `V_<id>`) |
+| Modo demostración (desbloquear todo) | `modoDemo`, `ponerDemo` y `puedeRepasar` en `src/app/15-semana.js`; interruptor y aviso (`demoSwitch`, `demoAviso`) en `src/app/25-semana-vista.js`; acción `demo` y `cambiarDemo` en `30-shell.js` |
+| Techo de tamaño y alcance | `docs/ALCANCE.md` y `scripts/presupuesto.mjs` (`PRESUPUESTO`). Si cambias un límite, cambia los dos: `pruebas/presupuesto.test.js` lo comprueba |
 | Insignias PNG | `src/app/27-insignias.js` |
 | Barra lateral, diálogos, acciones `data-act`, eventos, importar copias | `src/app/30-shell.js` (`ACT`, `render`, `iniciarEventos`); saneado de copias en `sanear()` de `10-estado.js` |
 | Iconos | `scripts/iconos.mjs` (`MAPA`) → genera `src/app/00-iconos.js`. Solo Lucide |
@@ -36,6 +38,7 @@ Para ir directo al archivo correcto sin explorar el repositorio. Actualízalo cu
 
 ```bash
 node scripts/build.mjs        # genera index.html
+node scripts/presupuesto.mjs  # tamaño y alcance frente al techo
 node --test pruebas/*.test.js # pruebas sin navegador
 cd pruebas && npm test        # e2e con axe
 cd pruebas && npm run idioma  # sin restos en español

@@ -47,6 +47,11 @@ async function restos(page) {
   // La semana: un día sin responder y después todos respondidos (con explicaciones)
   await page.evaluate(() => ir('semana2')); await mira('segunda semana cerrada');
   await page.evaluate(() => ir('semana3')); await mira('tercera semana cerrada');
+  // Modo demostración: el botón de la semana cerrada, el aviso, las soluciones sin terminar, el interruptor de Inicio y sus avisos
+  await page.evaluate(() => ACT.demo('1')); await page.waitForTimeout(80); await mira('modo demostración: tercera semana abierta');
+  await page.evaluate(() => ACT.semRepaso()); await mira('modo demostración: soluciones sin terminar'); await page.evaluate(() => ACT.semRepaso());
+  await page.evaluate(() => ir('inicio')); await mira('modo demostración: interruptor en Inicio');
+  await page.evaluate(() => { ir('semana3'); ACT.demo('0'); }); await page.waitForTimeout(80); await mira('modo demostración desactivado');
   await page.evaluate(() => ir('semana')); await mira('semana (lunes sin responder)');
   await page.evaluate(() => { for (const t of tareasSemana()) { S.semana.borr[t.id] = t.tipo === 'correo' ? 1 : t.tipo === 'ordenar' ? t.items.map(i => i.id) : t.tipo === 'casillas' ? t.items.slice(0, t.max || 2).map(i => i.id)
       : t.tipo === 'tabla' ? Object.fromEntries(t.filas.map(f => [f.id, 'revisar'])) : 'On Wednesday at 10:12 we learned that 230 customers were affected; we disabled the tool and we need a decision today. ' + 'x'.repeat(t.min); responderSemana(t.id); } });

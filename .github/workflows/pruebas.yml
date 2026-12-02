@@ -19,6 +19,8 @@ jobs:
           node-version: 22
       - name: index.html al día con src/
         run: node scripts/build.mjs --check
+      - name: Presupuesto de tamaño y alcance (docs/ALCANCE.md)
+        run: node scripts/presupuesto.mjs
       - name: Motor y ruta completa (node:test)
         run: node --test pruebas/*.test.js
       - working-directory: pruebas

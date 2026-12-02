@@ -412,6 +412,7 @@ details > summary { cursor: pointer; }
 .sem-cta .badge, .sem-fin .badge { width: 64px; height: 64px; }
 .sem-top { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 .dias { min-width: 0; }
+.dias { container-type: inline-size; }
 .dias ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .dia { position: relative; display: grid; gap: 2px; width: 100%; padding: 10px 12px; border: 1px solid var(--color-hairline-strong); border-radius: var(--radius-card); background: var(--color-surface-2); color: var(--color-ink); text-align: left; cursor: pointer; transition: border-color .15s, transform .12s var(--ease-out), background .15s; }
 .dia:hover:not(:disabled) { border-color: var(--color-accent); }
@@ -419,8 +420,10 @@ details > summary { cursor: pointer; }
 .dia:disabled { cursor: not-allowed; color: var(--color-ink-3); background: none; }
 .dia[aria-current='step'] { border-color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface)); }
 .d-n { font: 600 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-3); }
-.d-t { display: flex; gap: 5px; align-items: center; font-size: 13.5px; font-weight: 600; }
+.d-t { display: flex; gap: 5px; align-items: center; font-size: 13.5px; font-weight: 600; min-width: 0; hyphens: auto; overflow-wrap: anywhere; }
 .d-t .i { width: 14px; height: 14px; }
+/* Con el panel del ejercicio abierto la fila de días se estrecha: letra más compacta y guiones para no cortar «Miércoles» ni «Transparencia» */
+@container (max-width: 600px) { .dias .dia { padding: 9px 8px; } .dias .d-n { font-size: 10px; letter-spacing: .03em; } .dias .d-t { font-size: 12.5px; } }
 .dia.ok .d-t .i { color: var(--color-ok); }
 .dia-intro p:last-child { margin-top: 6px; max-width: 72ch; color: var(--color-ink-2); }
 .tareas { display: grid; gap: 14px; }
@@ -479,6 +482,13 @@ details > summary { cursor: pointer; }
 .sem-lock > div { display: grid; gap: 8px; justify-items: start; }
 .sem-lock .btn { white-space: normal; text-align: left; }
 .lockline { display: flex; gap: 8px; align-items: center; margin: 0; }
+/* Modo demostración: un interruptor discreto en Inicio y un aviso en las semanas mientras está activo */
+.lnk { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.demo-ini { display: grid; gap: 4px; padding: 4px 2px; }
+.demo-ini p { margin: 0 0 0 50px; max-width: 72ch; }
+.demo-on { border-style: solid; border-color: var(--color-accent); margin-bottom: 16px; }
+.demo-on p { margin: 0; }
+@media (max-width: 859px) { .demo-ini p { margin-left: 0; } }
 .ronda { display: flex; gap: 6px; align-items: center; margin: 4px 0 0; }
 .ronda .i { flex: none; }
 .repaso { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
