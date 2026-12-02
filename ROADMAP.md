@@ -39,6 +39,7 @@ Una versión solo se da por terminada cuando cumple todo esto:
 | ✅ 1.6.0 | Entrevista ampliada: bloque de ISO/IEC 27001 (no conformidades, Declaración de Aplicabilidad, etapas 1 y 2) y una pregunta STAR de auditoría; 19 preguntas, enlaces directos a las tareas y contadores que salen de los datos. |
 | ✅ 1.7.0 | «Tu tercera semana»: preparar a Bruma para el Reglamento de IA (12 decisiones), con las fechas comprobadas en EUR-Lex y el art. 4 en la redacción del Reglamento (UE) 2026/1744; 49 criterios y 9 insignias. |
 | ✅ 1.7.1 | Demo en vivo en el README, modo demostración para abrir las semanas sin hacerlas, textos neutros y techo de tamaño y alcance del monolito ([docs/ALCANCE.md](docs/ALCANCE.md)) comprobado en la CI. |
+| ✅ 1.7.2 | El ejercicio 1 se puede responder en el móvil (tarjeta del ejercicio en cada vista) y, en la tercera semana, el inventario de IA con un responsable por sistema, cuya primera corrección hay que rechazar (ISO/IEC 42001 A.3 y A.4). «Novedades» una vez por versión a quien vuelve. |
 
 ## Siguientes versiones
 
@@ -65,11 +66,14 @@ Una versión solo se da por terminada cuando cumple todo esto:
 | 💡 | Cifrado opcional del progreso con contraseña | El progreso vive sin cifrar en `localStorage`. |
 | 💡 | Revisión de la tercera semana por una persona experta en el RIA y vigilancia de los actos delegados y guías de la Comisión | El contenido sigue el texto de EUR-Lex a 24-11-2026; las guías y los actos delegados pueden matizar la clasificación de algunos casos. |
 | 💡 | Revisión de la segunda semana por una persona auditora jefe de ISO/IEC 27001 | Las clasificaciones de no conformidades se han escrito con criterio común del sector. Conviene contrastarlas con alguien que audite. |
+| 💡 | Revisión del inventario de IA con responsables (tercera semana, viernes) por quien lo propuso | Lo sugirió un auditor jefe de ISO/IEC 27001 que prepara auditorías de ISO/IEC 42001; su revisión cerraría el círculo. |
+| 💡 | El mismo patrón de «corrección incompleta» en un ejercicio de la ruta sobre el inventario | Hoy está en la tercera semana (decisión única); en la ruta tendría reprueba con evidencia, como el ejercicio 7. Cuesta un ejercicio 15 y su insignia. |
 
 ## 🐞 Correcciones
 
 | Estado | Corrección | Prueba que la cubre |
 |---|---|---|
+| ✅ 1.7.2 | Por debajo de 1100 px, el ejercicio 1 no dejaba responder: «Dónde se hace» dejaba el panel encima de «Encargo» (sin velo ni Escape), al recargar volvía a taparla y, cerrado el panel, la vista no llevaba a la pregunta. Reportado por un tester. | e2e: «móvil: «Dónde se hace» cierra el panel…», «…solo falta la pregunta», «el ejercicio 1 se completa entero desde el teléfono» y «al recargar, el panel no aparece tapando la vista». Con la 1.7.1 fallan. |
 | ✅ 1.7.1 | La tercera semana cerrada respondía «Termina antes tu primera semana». | `demo.test.js`: «una semana cerrada explica qué semana falta». |
 | ✅ 1.7.1 | Con el panel del ejercicio abierto se cortaban los nombres de algunos días. | e2e: «los nombres de los días caben enteros… con el panel abierto». |
 | ✅ 1.7.1 | Textos con género fijo («Lista para el puesto», «Bienvenida»). | `demo.test.js`: «textos neutros». |

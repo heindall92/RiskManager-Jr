@@ -38,6 +38,8 @@ const CRITERIOS = [
   { id: 'RGPD-35', marco: 'rgpd', es: 'RGPD art. 35 · Evaluación de impacto (EIPD)', en: 'GDPR Art. 35 · Data protection impact assessment (DPIA)' },
   /* ISO/IEC 42001: objetivos del Anexo A, con etiqueta propia */
   { id: '42001-A2', marco: 'iso42001', es: 'ISO/IEC 42001 A.2 · Políticas de IA', en: 'ISO/IEC 42001 A.2 · AI policies' },
+  { id: '42001-A3', marco: 'iso42001', es: 'ISO/IEC 42001 A.3 · Organización interna: funciones y responsabilidades', en: 'ISO/IEC 42001 A.3 · Internal organisation: roles and responsibilities' },
+  { id: '42001-A4', marco: 'iso42001', es: 'ISO/IEC 42001 A.4 · Recursos de los sistemas de IA', en: 'ISO/IEC 42001 A.4 · Resources for AI systems' },
   { id: '42001-A5', marco: 'iso42001', es: 'ISO/IEC 42001 A.5 · Evaluación del impacto de los sistemas de IA', en: 'ISO/IEC 42001 A.5 · AI system impact assessment' },
   { id: '42001-A6', marco: 'iso42001', es: 'ISO/IEC 42001 A.6 · Ciclo de vida del sistema de IA', en: 'ISO/IEC 42001 A.6 · AI system life cycle' },
   { id: '42001-A9', marco: 'iso42001', es: 'ISO/IEC 42001 A.9 · Uso de los sistemas de IA', en: 'ISO/IEC 42001 A.9 · Use of AI systems' },

@@ -1,7 +1,7 @@
 {
   "name": "riskmanager-jr-pruebas",
   "private": true,
-  "version": "1.7.1",
+  "version": "1.7.2",
   "description": "Pruebas de RiskManager-Jr: motor y ruta (node:test), e2e con axe en navegador real y detector de restos en español.",
   "scripts": {
     "test": "node e2e.js",

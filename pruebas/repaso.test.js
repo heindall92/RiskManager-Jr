@@ -66,9 +66,9 @@ test('rondas y mejor nota: repetir una semana superada no quita la insignia ni a
   assert.equal(r('S.semana.repaso'), undefined, 'repetir sale del modo repaso');
 });
 
-test('las 37 tareas de las tres semanas citan criterios que existen en criterios.js', () => {
+test('las 38 tareas de las tres semanas citan criterios que existen en criterios.js', () => {
   const r = lab();
-  assert.equal(r(`${todas}.length`), 37);
+  assert.equal(r(`${todas}.length`), 38);
   assert.deepEqual(r(`${todas}.filter(t => !t.crit || !t.crit.length).map(t => t.id)`), []);
   assert.deepEqual(r(`${todas}.flatMap(t => t.crit).filter(c => !CRITERIOS.some(x => x.id === c))`), []);
 });

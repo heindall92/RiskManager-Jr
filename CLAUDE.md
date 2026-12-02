@@ -30,6 +30,8 @@ Para ir directo al archivo correcto sin explorar el repositorio. Actualízalo cu
 | Techo de tamaño y alcance | `docs/ALCANCE.md` y `scripts/presupuesto.mjs` (`PRESUPUESTO`). Si cambias un límite, cambia los dos: `pruebas/presupuesto.test.js` lo comprueba |
 | Insignias PNG | `src/app/27-insignias.js` |
 | Barra lateral, diálogos, acciones `data-act`, eventos, importar copias | `src/app/30-shell.js` (`ACT`, `render`, `iniciarEventos`); saneado de copias en `sanear()` de `10-estado.js` |
+| Panel del ejercicio y tarjeta del ejercicio al pie de cada vista | `src/app/30-shell.js`: `panelAbierto()` (columna ≥ 1100 px con `S.drawer`; capa por debajo con `UI.drawerMovil`, que se cierra al cambiar de vista), `htmlDrawer`, `htmlExVista` y `ACT.exq` (abre el panel en la pregunta) |
+| Novedades (aviso una vez por versión) | `src/data/novedades.js` (`NOVEDADES`, resumen del CHANGELOG: al publicar una versión, añade su entrada arriba; `pruebas/novedades.test.js` lo exige) y `dlgNovedades` en `30-shell.js` |
 | Iconos | `scripts/iconos.mjs` (`MAPA`) → genera `src/app/00-iconos.js`. Solo Lucide |
 | Estilos | `src/styles.css` (tokens `--color-*`; móvil por debajo de 860 px) |
 | Imágenes del README | `scripts/readme-assets.mjs` → `docs/assets/`; capturas en `pruebas/capturas/` (las genera `pruebas/e2e.js`) y se copian a `docs/capturas/` |
@@ -55,4 +57,5 @@ Cuando una función nueva tenga vista, añade su `id` a `VISTAS` en `pruebas/e2e
 
 ## Siguiente paso
 
+- Cada versión: su entrada en `CHANGELOG.md` y su resumen (3–5 puntos, ES/EN) en `src/data/novedades.js`.
 - La hoja de ruta, las mejoras, las correcciones pendientes y las integraciones están en `ROADMAP.md`. Léelo antes de proponer trabajo nuevo y actualízalo en cada versión.

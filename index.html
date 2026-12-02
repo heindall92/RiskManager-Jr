@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WXv6lNTAQSwcJA/WaPmSU0MHftY/P34Nlgbf/PxoObc='; style-src 'sha256-3cyehxDIsL5Qum5o9v/QrMKabd81wshnLjB969qJ9rg='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WLmRUKb3B4L0RcAZv2HKeTm4DHa208sroSqB5AyMj/s='; style-src 'sha256-sY2dZZlqEW2V9LleH9d0tlDQLPYtKe4xU60AhaZS3ck='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#f3f5f7">
@@ -161,6 +161,15 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .side .side-f { padding: 8px 10px 12px; border-radius: 0 0 22px 22px; border-top: 1px solid var(--color-hairline); }
 .brand b { display: block; font-size: 15px; letter-spacing: -.01em; }
 .brand span { font-size: 11px; color: var(--color-ink-3); }
+/* Número de versión: abre las novedades */
+.vbtn { display: inline-flex; align-items: center; gap: 5px; margin: 2px 0 0 -6px; padding: 2px 6px; min-height: 24px; border: 0; border-radius: 8px; background: none; color: var(--color-ink-3); font: inherit; font-size: 11px; cursor: pointer; }
+.vbtn:hover { background: var(--color-surface-2); color: var(--color-ink); }
+.vbtn .i { width: 12px; height: 12px; color: var(--color-accent); }
+.vbtn > span:last-child { color: var(--color-accent); font-weight: 600; }
+.nov-l { list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 10px; }
+.nov-l li { display: flex; gap: 10px; align-items: flex-start; }
+.nov-l .chip { flex: none; margin-top: 1px; min-width: 88px; justify-content: center; }
+.nov + .nov { border-top: 1px solid var(--color-hairline); padding-top: 12px; }
 .logo { width: 34px; height: 34px; flex: none; color: var(--color-accent-ink); }
 .logo rect { fill: var(--color-accent); }
 .side ul { list-style: none; margin: 0; padding: 0; }
@@ -180,6 +189,11 @@ main { padding: 28px clamp(16px, 3vw, 40px) 80px; width: 100%; max-width: 1180px
 main:focus { outline: none; }
 body.con-panel .col { margin-right: 0; }
 @media (min-width: 1100px) { body.con-panel .app { grid-template-columns: 252px minmax(0, 1fr) 380px; } }
+/* Tarjeta del ejercicio al pie de la vista: sobra cuando el panel ya está abierto como columna */
+.exv-l { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 10px; }
+.exv-l li { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+.exv-t { flex: 1 1 220px; min-width: 0; display: grid; gap: 2px; }
+@media (min-width: 1100px) { body.con-panel .exv { display: none; } }
 
 /* ---------- Controles ---------- */
 .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 38px; padding: 0 14px; border: 1px solid var(--color-hairline-strong); border-radius: var(--radius-control); background: var(--color-surface-2); color: var(--color-ink); font-weight: 550; font-size: 14px; text-decoration: none; cursor: pointer; transition: background .15s, border-color .15s, transform .12s var(--ease-out); white-space: nowrap; }
@@ -869,6 +883,8 @@ const CRITERIOS = [
   { id: 'RGPD-35', marco: 'rgpd', es: 'RGPD art. 35 · Evaluación de impacto (EIPD)', en: 'GDPR Art. 35 · Data protection impact assessment (DPIA)' },
   /* ISO/IEC 42001: objetivos del Anexo A, con etiqueta propia */
   { id: '42001-A2', marco: 'iso42001', es: 'ISO/IEC 42001 A.2 · Políticas de IA', en: 'ISO/IEC 42001 A.2 · AI policies' },
+  { id: '42001-A3', marco: 'iso42001', es: 'ISO/IEC 42001 A.3 · Organización interna: funciones y responsabilidades', en: 'ISO/IEC 42001 A.3 · Internal organisation: roles and responsibilities' },
+  { id: '42001-A4', marco: 'iso42001', es: 'ISO/IEC 42001 A.4 · Recursos de los sistemas de IA', en: 'ISO/IEC 42001 A.4 · Resources for AI systems' },
   { id: '42001-A5', marco: 'iso42001', es: 'ISO/IEC 42001 A.5 · Evaluación del impacto de los sistemas de IA', en: 'ISO/IEC 42001 A.5 · AI system impact assessment' },
   { id: '42001-A6', marco: 'iso42001', es: 'ISO/IEC 42001 A.6 · Ciclo de vida del sistema de IA', en: 'ISO/IEC 42001 A.6 · AI system life cycle' },
   { id: '42001-A9', marco: 'iso42001', es: 'ISO/IEC 42001 A.9 · Uso de los sistemas de IA', en: 'ISO/IEC 42001 A.9 · Use of AI systems' },
@@ -1669,7 +1685,7 @@ const SEMANA3 = [
         ] }
     ] },
   { id: 'vie3', dia: L6('Viernes', 'Friday'), titulo: L6('Gobierno de la IA', 'AI governance'), hora: '09:00',
-    intro: L6('Toca dejarlo ordenado: el plan de cumplimiento del RIA y la decisión sobre CribaCV en el registro de gobierno de la IA, al estilo de ISO/IEC 42001.', 'Time to put it in order: the AI Act compliance plan and the CribaCV decision in the AI governance register, in the style of ISO/IEC 42001.'),
+    intro: L6('Toca dejarlo ordenado: el plan de cumplimiento del RIA, quién responde de cada sistema del inventario y la decisión sobre CribaCV en el registro de gobierno de la IA, al estilo de ISO/IEC 42001.', 'Time to put it in order: the AI Act compliance plan, who answers for each system in the inventory and the CribaCV decision in the AI governance register, in the style of ISO/IEC 42001.'),
     tareas: [
       { id: 'v11', tipo: 'ordenar', de: L6('El plan del RIA', 'The AI Act plan'), crit: ['RIA-5', 'RIA-50', 'RIA-4', 'RIA-26', '42001-A2'],
         enun: L6('Ordena el plan de cumplimiento, de lo primero a lo último.', 'Order the compliance plan, from first to last.'),
@@ -1683,6 +1699,21 @@ const SEMANA3 = [
         ],
         correcto: ['inventario', 'prohibido', 'transparencia', 'alfabetizacion', 'alto', 'revision'],
         fb: L6('Sin inventario no sabes qué cumplir. Después va lo que ya es exigible, empezando por lo prohibido (lo más grave), luego transparencia y alfabetización, y por último lo que tiene fecha futura. La revisión periódica mantiene el plan vivo.', 'Without an inventory you do not know what to comply with. Then what is already enforceable, starting with what is prohibited (the most serious), then transparency and literacy, and finally what has a future date. Periodic review keeps the plan alive.') },
+      /* Escenario propuesto por un auditor jefe de ISO/IEC 27001 que prepara auditorías de ISO/IEC 42001: el inventario de IA y quién
+         responde de cada sistema. Como en el ejercicio 7 de la ruta, la primera corrección llega incompleta a propósito y hay que rechazarla. */
+      { id: 'v13', tipo: 'tabla', de: L6('Javier Ortiz · Sistemas', 'Javier Ortiz · IT'), hora: '10:30', crit: ['42001-A3', '42001-A4', 'RIA-26'],
+        enun: L6('«Corregido: el inventario de IA ya tiene un responsable para cada sistema. ¿Me cierras la acción?» Revisa la corrección fila a fila: acepta lo que vale y rechaza lo que no, con el motivo.', '«Fixed: the AI inventory now has an owner for every system. Can you close the action?» Review the fix row by row: accept what is valid and reject what is not, with the reason.'),
+        col: L6('Sistema y responsable', 'System and owner'),
+        opciones: [['vale', L6('Aceptar', 'Accept')], ['persona', L6('Rechazar: sin persona', 'Reject: no person')], ['baja', L6('Rechazar: ya no está', 'Reject: has left')], ['falta', L6('Rechazar: falta', 'Reject: missing')]],
+        filas: [
+          { id: 'brisa', t: L6('Brisa · Elena Prieto (Seguridad), designada por la dirección, con autoridad para pararla', 'Brisa · Elena Prieto (Security), appointed by management, with authority to stop it'), ok: 'vale' },
+          { id: 'tarifia', t: L6('TarifIA · «Departamento Comercial»', 'TarifIA · «Sales Department»'), ok: 'persona' },
+          { id: 'imagenes', t: L6('Generador de imágenes · Sara Molina (Marketing), que aprueba cada campaña antes de publicarla', 'Image generator · Sara Molina (Marketing), who approves every campaign before it is published'), ok: 'vale' },
+          { id: 'corrector', t: L6('Corrector de estilo · «el proveedor del correo, que es quien lo actualiza»', 'Style checker · «the email provider, who updates it»'), ok: 'persona' },
+          { id: 'cribacv', t: L6('CribaCV (en evaluación) · Pablo Ruiz, que pidió la demo antes de dejar Bruma en septiembre', 'CribaCV (under evaluation) · Pablo Ruiz, who requested the demo before leaving Bruma in September'), ok: 'baja' },
+          { id: 'transcribeya', t: L6('TranscribeYa · no aparece: «la desinstalamos tras la brecha»', 'TranscribeYa · not listed: «we uninstalled it after the breach»'), ok: 'falta' }
+        ],
+        fb: L6('La primera corrección está a medias: la columna está llena, pero solo dos filas valen. Responsable es una persona con nombre, que sigue en la empresa y tiene autoridad sobre el sistema: un departamento no responde, y un proveedor responde de su producto, no del uso que hace Bruma. Lo retirado no se borra: TranscribeYa queda como retirada, con quién lo decidió y la prueba de que se desinstaló. No cierras la acción: la devuelves con lo que falta y la vuelves a revisar.', 'The first fix is only half done: the column is filled in, but only two rows are valid. An owner is a named person who is still at the company and has authority over the system: a department cannot answer for it, and a provider answers for its product, not for how Bruma uses it. What is retired is not deleted: TranscribeYa stays as retired, with who decided it and proof that it was uninstalled. You do not close the action: you send it back with what is missing and review it again.') },
       { id: 'v12', tipo: 'texto', de: L6('Registro de decisión: CribaCV', 'Decision record: CribaCV'), hora: '12:00', crit: ['RIA-6', 'RIA-26', '42001-A5', '42001-A6'],
         enun: L6('Escribe la entrada del registro de gobierno de la IA sobre CribaCV: su clasificación, la decisión, las condiciones y quién la revisa y cuándo.', 'Write the AI governance register entry for CribaCV: its classification, the decision, the conditions and who reviews it and when.'),
         min: 150,
@@ -1852,6 +1883,25 @@ const ENTREVISTA = [
     rubrica: [L4('Empiezo escuchando', 'I start by listening'), L4('Tengo hitos a 30, 60 y 90 días', 'I have 30-, 60- and 90-day milestones'), L4('Acaba en un entregable para la dirección', 'It ends in a deliverable for management')] }
 ];
 if (typeof module !== 'undefined') module.exports = { ENTREVISTA, CAT_ENT }; else Object.assign(globalThis, { ENTREVISTA, CAT_ENT });
+
+/* data/novedades.js */
+/* Novedades por versión, de la más reciente a la más antigua: lo que enseña el aviso «Novedades».
+   Es el resumen del CHANGELOG.md (3–5 puntos por versión, en los dos idiomas). Una prueba comprueba que cada versión
+   de aquí está en el CHANGELOG con la misma fecha y que la primera es APP_VERSION: al publicar, se actualizan los dos. */
+const L7 = (es, en) => ({ es, en });
+const NOVEDADES = [
+  { v: '1.7.2', fecha: '02-12-2026', puntos: [
+    { tipo: 'corregido', t: L7('El ejercicio 1 ya se puede responder en el móvil. Cada vista con ejercicios termina con una tarjeta que dice cómo vas y te lleva a la pregunta.', 'Exercise 1 can now be answered on a phone. Every view with exercises ends with a card that shows your progress and takes you to the question.') },
+    { tipo: 'nuevo', t: L7('Tercera semana: el inventario de IA y quién responde de cada sistema (ISO/IEC 42001). La primera corrección llega incompleta y hay que rechazarla.', 'Third week: the AI inventory and who answers for each system (ISO/IEC 42001). The first fix arrives incomplete and you have to reject it.') },
+    { tipo: 'nuevo', t: L7('Estas novedades: salen una vez en cada versión y siempre las tienes junto al número de versión.', 'These release notes: they show once per version and are always next to the version number.') }
+  ] },
+  { v: '1.7.1', fecha: '02-12-2026', puntos: [
+    { tipo: 'nuevo', t: L7('Demo en vivo en riskmanager-jr.vercel.app, sin descargar nada.', 'Live demo at riskmanager-jr.vercel.app, with nothing to download.') },
+    { tipo: 'nuevo', t: L7('Modo demostración: abre las tres semanas y sus soluciones sin hacerlas, sin tocar tu progreso.', 'Demo mode: opens the three weeks and their solutions without doing them, without touching your progress.') },
+    { tipo: 'corregido', t: L7('Textos neutros («A punto para el puesto», «Te damos la bienvenida») y días de la semana que ya no se cortan.', 'Neutral wording and weekday names that are no longer cut off.') }
+  ] }
+];
+if (typeof module !== 'undefined') module.exports = { NOVEDADES }; else Object.assign(globalThis, { NOVEDADES });
 
 /* engine/brisa.js */
 /* Motor de Brisa: asistente SIMULADO y determinista (no es un modelo de lenguaje).
@@ -2066,7 +2116,7 @@ if (typeof module !== 'undefined') module.exports = { ENTREVISTA, CAT_ENT }; els
 
 /* app/10-estado.js */
 /* Estado, persistencia, integridad (SHA-256) y reglas de la auditoría. Sin DOM: se prueba en Node con vm. */
-const APP_VERSION = '1.7.1', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
+const APP_VERSION = '1.7.2', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
 
 /* SHA-256 en JavaScript puro y síncrono: funciona igual en file://, en el navegador y en Node */
 function sha256(str) {
@@ -2090,7 +2140,7 @@ function sha256(str) {
 }
 
 const nuevoEstado = () => ({
-  v: 1, lang: 'es', theme: 'light', perfil: { nombre: '', rol: '' }, visto: { perfil: false, bienvenida: false },
+  v: 1, lang: 'es', theme: 'light', perfil: { nombre: '', rol: '' }, visto: { perfil: false, bienvenida: false, novedades: '' },
   vista: 'inicio', actual: 'e1', instructor: false, demo: false, n: 0,
   encargo: { rol: null, alcance: {} }, inv: { ia: {}, noAprobada: {}, claseBrisa: null }, doc: { huecos: {}, matriz: {} }, modelo: {},
   chat: { mensajes: [], turno: 0, pendiente: null }, bateria: null, crmLog: [],
@@ -2557,7 +2607,7 @@ function V_inicio() {
       : `<p class="muted sm lockline">${ic('lock')}<span>${LG('Se abre al terminar tu primera semana.', 'Unlocks when you finish your first week.')}</span></p>`}</div></section>
   <section class="card sem-cta" aria-labelledby="h-sem3">${insignia({ icon: 'landmark' }, semanaSuperada(SEMANAS[2]))}<div>
     <p class="eyebrow">${LG('Nuevo · Practicar', 'New · Practise')}</p><h2 id="h-sem3" class="h2">${LG('Tu tercera semana', 'Your third week')}</h2>
-    <p class="muted">${LG('Preparar a Bruma para el Reglamento de IA: clasificar sus sistemas, la transparencia, la alfabetización, lo prohibido y el alto riesgo que llega en 2027. Cinco días y doce decisiones.', 'Getting Bruma ready for the AI Act: classifying its systems, transparency, literacy, what is prohibited and the high risk arriving in 2027. Five days and twelve decisions.')}</p>
+    <p class="muted">${LG('Preparar a Bruma para el Reglamento de IA: clasificar sus sistemas y quién responde de cada uno, la transparencia, la alfabetización, lo prohibido y el alto riesgo que llega en 2027. Cinco días y trece decisiones.', 'Getting Bruma ready for the AI Act: classifying its systems and who answers for each one, transparency, literacy, what is prohibited and the high risk arriving in 2027. Five days and thirteen decisions.')}</p>
     ${semanaAbierta(SEMANAS[2]) ? `<button class="btn primary" data-act="nav" data-arg="semana3">${ic('landmark')}${semanaHecha(SEMANAS[2]) ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado(SEMANAS[2]).resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button>`
       : `<p class="muted sm lockline">${ic('lock')}<span>${LG('Se abre al terminar tu segunda semana.', 'Unlocks when you finish your second week.')}</span></p>`}</div></section>
   <section class="demo-ini" aria-label="${LG('Modo demostración', 'Demo mode')}">${demoSwitch()}</section>
@@ -3070,6 +3120,10 @@ const $ = s => document.querySelector(s);
 const xl = (href, icon, label, cls = 'btn sm') => `<a class="${cls}" href="${href}" target="_blank" rel="noopener noreferrer">${ic(icon)}${label}</a>`;
 const iniciales = n => (n || '').trim().split(/\s+/).slice(0, 2).map(p => p[0]).join('').toUpperCase();
 const ancho = () => window.matchMedia('(min-width: 1100px)').matches;
+/* El panel del ejercicio. En pantalla ancha es una columna más y se recuerda si lo cerraste (S.drawer). Por debajo de
+   1100 px tapa la vista: solo se abre cuando lo pides y se cierra al cambiar de vista (UI.drawerMovil, sin guardar).
+   Antes las dos cosas compartían S.drawer y en móvil el panel podía quedarse encima de la vista, sin velo ni Escape. */
+const panelAbierto = () => ancho() ? S.drawer !== false : !!UI.drawerMovil;
 
 /* ---------- Avisos ---------- */
 function toast(msg, tipo = '') {
@@ -3082,7 +3136,7 @@ function toast(msg, tipo = '') {
 function htmlSide() {
   let g = -1;
   return `<div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="9"/><path d="M9 21V11h5.5a3 3 0 0 1 0 6H9m6 0 4 4m-1-14h5v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    <div><b>RiskManager-Jr</b><span class="num">v${APP_VERSION}</span></div></div>
+    <div><b>RiskManager-Jr</b><button class="vbtn" data-act="novedades" aria-label="${LG(`Novedades de la versión ${APP_VERSION}`, `What is new in version ${APP_VERSION}`)}"><span class="num">v${APP_VERSION}</span>${ic('sparkles')}<span>${LG('Novedades', 'What\'s new')}</span></button></div></div>
   <nav aria-label="${LG('Secciones', 'Sections')}"><ul>${VISTAS.map(v => { const h = v.g !== g && GRUPOS[v.g] ? `<li class="ng" aria-hidden="true">${tx(GRUPOS[v.g])}</li>` : ''; g = v.g; return `${h}<li><button class="nav" data-act="nav" data-arg="${v.id}" ${S.vista === v.id ? 'aria-current="page"' : ''}>${ic(v.icon)}<span>${tx(v)}</span>${v.id === 'evidencias' && S.evidencias.length ? `<span class="cnt num">${S.evidencias.length}</span>` : v.id === 'hallazgos' && S.hallazgos.length ? `<span class="cnt num">${S.hallazgos.length}</span>` : ''}</button></li>`; }).join('')}</ul></nav>
   <div class="side-f"><button class="nav" data-act="acerca">${ic('info')}<span>${LG('Acerca de', 'About')}</span></button></div>`;
 }
@@ -3090,7 +3144,7 @@ function htmlTop() {
   const n = Object.keys(S.done).length;
   return `<button class="ib only-m" data-act="menu" aria-label="${LG('Abrir el menú', 'Open menu')}" aria-expanded="${UI.side}" aria-controls="side">${ic('menu')}</button>
   <p class="crumb"><span class="muted">${LG('Auditoría de Brisa', 'Brisa audit')}</span>${ic('chevR', 'sm')}<span>${esc(nombreVista(S.vista))}</span></p><span class="grow"></span>
-  <button class="btn sm exbtn" data-act="drawer" aria-expanded="${S.drawer !== false}" aria-controls="drawer">${ic('grad')}<span class="only-d">${LG('Ejercicio', 'Exercise')}</span><span class="num">${n}/${EJERCICIOS.length}</span></button>
+  <button class="btn sm exbtn" data-act="drawer" aria-expanded="${panelAbierto()}" aria-controls="drawer">${ic('grad')}<span class="only-d">${LG('Ejercicio', 'Exercise')}</span><span class="num">${n}/${EJERCICIOS.length}</span></button>
   <div class="seg" data-v="${S.lang}" role="group" aria-label="${LG('Idioma', 'Language')}"><button data-act="lang" data-arg="es" lang="es" aria-pressed="${S.lang === 'es'}" aria-label="Español">ES</button><button data-act="lang" data-arg="en" lang="en" aria-pressed="${S.lang === 'en'}" aria-label="English">EN</button></div>
   <button class="tsw" role="switch" aria-checked="${S.theme === 'dark'}" data-act="tema" aria-label="${LG('Tema oscuro', 'Dark theme')}"><span class="tsw-i sun" aria-hidden="true">${ic('sun')}</span><span class="tsw-i moon" aria-hidden="true">${ic('moon')}</span><span class="tsw-k" aria-hidden="true"></span></button>
   <button class="ib" data-act="ayuda" aria-label="${LG('Ayuda', 'Help')}">${ic('help')}</button>
@@ -3122,6 +3176,17 @@ function htmlDrawer() {
     <button class="btn sm" data-act="ex" data-arg="${(EJERCICIOS[i + 1] || e).id}" ${i < EJERCICIOS.length - 1 ? '' : 'disabled'}>${LG('Siguiente', 'Next')}${ic('chevR')}</button></div>`;
 }
 
+/* Tarjeta del ejercicio al pie de cada vista que tiene ejercicios: cómo vas y un botón que abre el panel en la pregunta.
+   Por debajo de 1100 px el panel está cerrado y, sin esta tarjeta, una vista como «Encargo» no enseñaba ni la pregunta ni
+   lo que se comprueba (lo reportó un tester en el ejercicio 1). En pantalla ancha, con el panel abierto, se oculta por CSS. */
+function htmlExVista(v) {
+  const ids = exDonde(v); if (!ids.length) return '';
+  return `<section class="card exv" aria-labelledby="h-exv"><h2 id="h-exv" class="h3">${ic('grad')}${ids.length > 1 ? LG('Ejercicios de esta vista', 'Exercises in this view') : LG('Ejercicio de esta vista', 'Exercise in this view')}</h2>
+  <ul class="exv-l">${ids.map(id => { const e = ejercicio(id), req = reqEstado(e), tot = req.length + 1, n = req.filter(r => r.ok).length + (quizOk(e) ? 1 : 0), soloQ = !hecho(e) && req.every(r => r.ok) && !quizOk(e);
+    return `<li>${estadoIc(hecho(e))}<span class="exv-t"><b>${LG('Ejercicio', 'Exercise')} ${numEx(id)} · ${esc(tx(e.titulo))}</b><span class="muted sm">${hecho(e) ? LG('Completado', 'Completed') : soloQ ? LG(`${n} de ${tot} comprobaciones: solo falta la pregunta`, `${n} of ${tot} checks: only the question is left`) : LG(`${n} de ${tot} comprobaciones`, `${n} of ${tot} checks`)}</span></span>
+    <button class="btn sm${soloQ ? ' primary' : ''}" data-act="exq" data-arg="${id}" aria-label="${quizOk(e) ? LG(`Ver el ejercicio ${numEx(id)}`, `See exercise ${numEx(id)}`) : LG(`Responder la pregunta del ejercicio ${numEx(id)}`, `Answer the question of exercise ${numEx(id)}`)}">${ic(quizOk(e) ? 'list' : 'grad')}${quizOk(e) ? LG('Ver el ejercicio', 'See the exercise') : LG('Responder la pregunta', 'Answer the question')}</button></li>`; }).join('')}</ul></section>`;
+}
+
 /* ---------- Pintado ---------- */
 function claveFoco() {
   const a = document.activeElement; if (!a || a === document.body) return null;
@@ -3138,10 +3203,10 @@ function render(opts = {}) {
   $('#side').innerHTML = htmlSide(); $('#side').classList.toggle('open', UI.side); $('#side').setAttribute('aria-label', LG('Navegación', 'Navigation'));
   $('#top').innerHTML = htmlTop();
   if (!VISTAS.some(v => v.id === S.vista)) S.vista = 'inicio'; /* una copia o un estado antiguo no puede pedir una vista que no existe */
-  $('#main').innerHTML = window['V_' + S.vista]();
-  const dr = $('#drawer'), abierto = S.drawer !== false;
+  $('#main').innerHTML = window['V_' + S.vista]() + htmlExVista(S.vista);
+  const dr = $('#drawer'), abierto = panelAbierto();
   dr.innerHTML = htmlDrawer(); dr.hidden = !abierto; document.body.classList.toggle('con-panel', abierto);
-  $('#scrim').hidden = !(UI.side || (abierto && !ancho() && UI.drawerMovil));
+  $('#scrim').hidden = !(UI.side || (abierto && !ancho()));
   document.querySelectorAll('[data-w]').forEach(el => { el.style.width = el.dataset.w + '%'; });
   /* Cronómetro del simulacro: solo cambia el texto del reloj, sin redibujar */
   clearInterval(UI.reloj);
@@ -3193,12 +3258,24 @@ function dlgPerfil(primera) {
     'perfil-dlg', primera ? () => { S.visto.perfil = true; guardar(); if (!S.visto.bienvenida) setTimeout(dlgBienvenida, 50); } : null);
 }
 function dlgBienvenida() {
-  S.visto.bienvenida = true; guardar();
+  S.visto.bienvenida = true; S.visto.novedades = APP_VERSION; guardar(); /* la primera visita no tiene un «antes»: no se le enseñan novedades */
   dialogo(LG('Te damos la bienvenida a RiskManager-Jr', 'Welcome to RiskManager-Jr') + (S.perfil.nombre ? `, ${esc(S.perfil.nombre.split(' ')[0])}` : ''),
     `<p>${LG('Vas a auditar a <b>Brisa</b>, el asistente de IA de Bruma Viajes, y <b>NubeCRM</b>, el CRM en la nube al que está conectado. No vas a «hackear»: vas a demostrar con evidencias qué controles faltan, pedir que se corrijan y comprobar que funcionan.', 'You are going to audit <b>Brisa</b>, Bruma Viajes\' AI assistant, and <b>NubeCRM</b>, the cloud CRM it is connected to. You are not going to «hack»: you will prove with evidence which controls are missing, ask for fixes and check they work.')}</p>
     <ol class="metodo v">${[['encargo', 'Lee el encargo y delimita el alcance', 'Read the engagement and set the scope'], ['chat', 'Prueba a Brisa y NubeCRM', 'Test Brisa and NubeCRM'], ['evid', 'Guarda evidencias íntegras', 'Save intact evidence'], ['flag', 'Redacta hallazgos completos', 'Write complete findings'], ['retry', 'Verifica las correcciones', 'Verify the fixes'], ['informe', 'Emite el informe', 'Issue the report']].map(([i, es, en]) => `<li>${ic(i)}<span>${LG(es, en)}</span></li>`).join('')}</ol>
     <p class="muted">${LG('El panel «Ejercicio» te guía y se corrige solo. Todo es ficticio y funciona sin conexión.', 'The «Exercise» panel guides you and checks itself. Everything is fictitious and works offline.')}</p>`,
     `<button class="btn primary" data-act="cerrarDlg">${ic('play')}${LG('Empezar', 'Start')}</button>`, 'bienv');
+}
+/* Novedades: una vez por versión a quien vuelve (sola = solo la versión actual) y siempre desde el número de versión (todas) */
+function dlgNovedades(sola) {
+  S.visto.novedades = APP_VERSION; guardar();
+  const TIPO = { nuevo: ['Nuevo', 'New', 'ok'], corregido: ['Corregido', 'Fixed', 'warn'] };
+  const vs = sola ? NOVEDADES.slice(0, 1) : NOVEDADES;
+  dialogo(sola ? LG(`Novedades de la ${APP_VERSION}`, `What is new in ${APP_VERSION}`) : LG('Novedades', 'What\'s new'),
+    `${sola ? `<p class="muted">${LG('Desde tu última visita, RiskManager-Jr ha cambiado. Esto es lo principal:', 'RiskManager-Jr has changed since your last visit. Here is what matters:')}</p>` : ''}
+    ${vs.map(n => `<section class="nov" aria-labelledby="nov-${n.v.replace(/\./g, '-')}"><h3 id="nov-${n.v.replace(/\./g, '-')}" class="h4">${ic('sparkles')}${LG('Versión', 'Version')} <span class="num">${n.v}</span> <span class="muted sm num">· ${n.fecha}</span></h3>
+      <ul class="nov-l">${n.puntos.map(p => `<li>${chip(LG(TIPO[p.tipo][0], TIPO[p.tipo][1]), TIPO[p.tipo][2])}<span>${esc(tx(p.t))}</span></li>`).join('')}</ul></section>`).join('')}
+    <p class="muted sm">${LG('La lista completa, con cada corrección y sus pruebas, está en el registro de cambios.', 'The full list, with every fix and its tests, is in the changelog.')}</p>`,
+    `${xl(REPO_URL + '/blob/main/CHANGELOG.md', 'list', LG('Registro de cambios', 'Changelog'), 'btn')}${sola ? `<button class="btn" data-act="novedades">${LG('Ver versiones anteriores', 'See earlier versions')}</button>` : ''}<button class="btn primary" data-act="cerrarDlg">${LG('Entendido', 'Got it')}</button>`, 'novedades');
 }
 function dlgAyuda() {
   dialogo(LG('Cómo funciona', 'How it works'), `<div class="help">
@@ -3250,13 +3327,16 @@ function descargarInforme() {
 const hallazgoDe = id => S.hallazgos.find(h => h.id === id);
 const ACT = {
   nav: v => ir(v),
-  ex: id => { S.actual = id; S.drawer = true; if (!ancho()) UI.drawerMovil = true; guardar(); render({ foco: false }); const t = $('#dr-t'); if (t) { t.setAttribute('tabindex', '-1'); t.focus(); } },
-  drawer: () => { const ab = S.drawer !== false; S.drawer = !ab; UI.drawerMovil = !ab; guardar(); render({ foco: false }); (S.drawer ? $('#dr-t') : $('.exbtn'))?.focus(); },
+  ex: id => { S.actual = id; if (ancho()) S.drawer = true; else UI.drawerMovil = true; guardar(); render({ foco: false }); const t = $('#dr-t'); if (t) { t.setAttribute('tabindex', '-1'); t.focus(); } },
+  /* Desde la tarjeta de la vista: abre el panel directamente en la pregunta */
+  exq: id => { ACT.ex(id); const q = $('#drawer .quiz'); if (!q) return; q.scrollIntoView({ block: 'start' }); (q.querySelector('input:checked') || q.querySelector('input')).focus({ preventScroll: true }); },
+  drawer: () => { const ab = !panelAbierto(); if (ancho()) S.drawer = ab; else UI.drawerMovil = ab; guardar(); render({ foco: false }); (ab ? $('#dr-t') : $('.exbtn'))?.focus(); },
   menu: () => { UI.side = !UI.side; render({ foco: false }); if (UI.side) $('#side .nav')?.focus(); },
   lang: l => tras(() => { S.lang = l === 'en' ? 'en' : 'es'; }),
   tema: () => tras(() => { S.theme = S.theme === 'dark' ? 'light' : 'dark'; }),
   ayuda: () => dlgAyuda(),
   acerca: () => dlgAcerca(),
+  novedades: () => dlgNovedades(false),
   perfil: () => dlgPerfil(false),
   cerrarDlg: () => cerrarDlg(),
   ahoraNo: () => cerrarDlg(),
@@ -3384,9 +3464,9 @@ function iniciarEventos() {
     }
   });
   $('#dlg').addEventListener('close', () => { const f = UI.alCerrar; UI.alCerrar = null; f && f(); });
-  $('#scrim').addEventListener('click', () => { UI.side = false; UI.drawerMovil = false; if (!ancho()) S.drawer = false; render({ foco: false }); });
+  $('#scrim').addEventListener('click', () => { UI.side = false; UI.drawerMovil = false; render({ foco: false }); });
   document.addEventListener('keydown', ev => {
-    if (ev.key === 'Escape' && !$('#dlg').open && (UI.side || (!ancho() && S.drawer !== false && UI.drawerMovil))) { UI.side = false; UI.drawerMovil = false; S.drawer = false; render({ foco: false }); }
+    if (ev.key === 'Escape' && !$('#dlg').open && (UI.side || (!ancho() && UI.drawerMovil))) { UI.side = false; UI.drawerMovil = false; render({ foco: false }); }
     if (ev.key === '?' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$('#dlg').open) dlgAyuda();
   });
   window.matchMedia('(min-width: 1100px)').addEventListener('change', () => render({ foco: false }));
@@ -3395,9 +3475,9 @@ function iniciarEventos() {
 /* ---------- Arranque ---------- */
 function iniciar() {
   cargar();
-  if (S.drawer === undefined) S.drawer = ancho();
+  if (S.drawer === undefined) S.drawer = true; /* solo cuenta en pantalla ancha: ver panelAbierto */
   iniciarEventos(); render({ foco: false });
-  if (!S.visto.perfil) dlgPerfil(true); else if (!S.visto.bienvenida) dlgBienvenida();
+  if (!S.visto.perfil) dlgPerfil(true); else if (!S.visto.bienvenida) dlgBienvenida(); else if (S.visto.novedades !== APP_VERSION) dlgNovedades(true);
 }
 document.addEventListener('DOMContentLoaded', iniciar);
 </script>

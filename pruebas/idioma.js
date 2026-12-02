@@ -31,6 +31,7 @@ async function restos(page) {
   const mira = async etiqueta => { pantallas++; for (const t of await restos(page)) if (!fallos.has(t)) fallos.set(t, etiqueta); };
   await page.evaluate(() => dlgPerfil(true)); await mira('perfil (primera vez)');
   await page.evaluate(() => { cerrarDlg(); }); await page.waitForTimeout(100); await mira('bienvenida');
+  await page.evaluate(() => { cerrarDlg(); dlgNovedades(true); }); await mira('novedades de la versión'); await page.evaluate(() => { dlgNovedades(false); }); await mira('todas las novedades'); await page.evaluate(() => cerrarDlg());
   await page.evaluate(() => cerrarDlg());
   // Datos para que todas las vistas tengan contenido, creados en inglés
   await page.evaluate(() => {

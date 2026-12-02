@@ -1,5 +1,41 @@
 # Cambios
 
+## 1.7.2 · 02-12-2026
+
+### Corrección: el ejercicio 1 no dejaba responder en el móvil
+
+Lo reportó un tester: en «Encargo» las preguntas de los ejercicios iban bien, pero el ejercicio inicial no daba opción a responder. Se reproduce en cualquier pantalla de menos de 1100 px (móvil, tableta, portátil pequeño):
+
+- **«Dónde se hace» dejaba el panel encima de la vista.** El panel abierto como capa (`S.drawer`) y el velo que lo acompaña (`UI.drawerMovil`) usaban dos estados distintos: al cambiar de vista se quitaba el velo, pero el panel seguía tapando «Encargo», sin velo y sin que Escape lo cerrase. Tampoco se podía marcar el rol ni el alcance.
+- **Con el panel cerrado, la vista no llevaba a la pregunta.** La pregunta, lo que se comprueba y «Comprobar ahora» solo viven en el panel; la única entrada era el contador `0/14` de la barra superior.
+- **Al recargar,** si el panel se había quedado abierto en el móvil, volvía a aparecer encima de la vista.
+
+Arreglo:
+
+- Un solo criterio para el panel (`panelAbierto()`): en pantalla ancha es una columna y se recuerda si lo cerraste; por debajo de 1100 px solo se abre cuando lo pides y se cierra al cambiar de vista, con el velo y Escape de acuerdo.
+- Cada vista con ejercicios termina con una **tarjeta del ejercicio**: cuántas comprobaciones llevas, «solo falta la pregunta» cuando es así, y un botón que abre el panel con el foco en la pregunta. En pantalla ancha, con el panel abierto, no se ve.
+
+### Nuevo: el inventario de IA y quién responde de cada sistema (tercera semana)
+
+- Escenario propuesto por un auditor jefe de ISO/IEC 27001 que prepara auditorías de ISO/IEC 42001. El viernes, Javier da por corregido el inventario de IA «con un responsable para cada sistema» y pide cerrar la acción. Como en el ejercicio 7 de la ruta, la primera corrección es incompleta a propósito: la columna está llena, pero solo dos filas valen.
+  - «Departamento Comercial» y «el proveedor del correo» no son personas que respondan por Bruma.
+  - CribaCV figura a nombre de Pablo Ruiz, que dejó la empresa en septiembre (la cuenta que revocaste en tu primera semana).
+  - TranscribeYa ha desaparecido del inventario: lo retirado no se borra, se registra como retirado, con quién lo decidió y la prueba.
+- La semana pasa a 13 decisiones y 26 puntos. Dos criterios nuevos, solo número y etiqueta propia: ISO/IEC 42001 A.3 (organización interna: funciones y responsabilidades) y A.4 (recursos de los sistemas de IA). 51 criterios en total.
+
+### Nuevo: «Novedades»
+
+- Quien vuelve tras una versión nueva ve **una sola vez** un aviso con lo principal de esa versión (3–5 puntos, «Nuevo» o «Corregido»). Se cierra con «Entendido» o con Escape y no vuelve hasta la siguiente versión.
+- La primera visita no lo ve: no tiene un «antes», y ya pasa por el perfil y la bienvenida.
+- Siempre a mano: el número de versión de la barra lateral abre todas las novedades, con enlace a este registro.
+- Una sola fuente: `src/data/novedades.js` resume este archivo; una prueba exige que cada versión esté aquí con la misma fecha y que la primera sea la de la app.
+
+### Calidad
+
+- 76 pruebas con `node:test` (3 de las novedades): el escenario nuevo (aceptar la corrección tal cual o rechazarlo todo con el mismo motivo saca 0) y los recuentos de la semana.
+- 253 comprobaciones e2e (18 nuevas). Las del móvil reproducen el fallo: con la 1.7.1 fallan y la prueba no puede ni marcar el rol porque el panel lo tapa; con la 1.7.2 el ejercicio 1 se completa entero desde un teléfono. También: la tarjeta solo se ve con el panel cerrado, axe en las vistas nuevas y los desplegables del inventario enseñan el motivo entero.
+- 67 pantallas revisadas en inglés (dos de novedades), sin restos en español.
+
 ## 1.7.1 · 02-12-2026
 
 ### Para quien evalúa el proyecto
