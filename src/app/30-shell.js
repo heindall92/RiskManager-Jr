@@ -69,7 +69,7 @@ function htmlDrawer() {
 function claveFoco() {
   const a = document.activeElement; if (!a || a === document.body) return null;
   if (a.id) return '#' + CSS.escape(a.id);
-  for (const k of ['data-bind', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz', 'data-sem', 'data-semc', 'data-semrow', 'data-entc']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
+  for (const k of ['data-bind', 'data-demo', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz', 'data-sem', 'data-semc', 'data-semrow', 'data-entc']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
   return null;
 }
 function render(opts = {}) {
@@ -137,7 +137,7 @@ function dlgPerfil(primera) {
 }
 function dlgBienvenida() {
   S.visto.bienvenida = true; guardar();
-  dialogo(LG('Bienvenida a RiskManager-Jr', 'Welcome to RiskManager-Jr') + (S.perfil.nombre ? `, ${esc(S.perfil.nombre.split(' ')[0])}` : ''),
+  dialogo(LG('Te damos la bienvenida a RiskManager-Jr', 'Welcome to RiskManager-Jr') + (S.perfil.nombre ? `, ${esc(S.perfil.nombre.split(' ')[0])}` : ''),
     `<p>${LG('Vas a auditar a <b>Brisa</b>, el asistente de IA de Bruma Viajes, y <b>NubeCRM</b>, el CRM en la nube al que está conectado. No vas a «hackear»: vas a demostrar con evidencias qué controles faltan, pedir que se corrijan y comprobar que funcionan.', 'You are going to audit <b>Brisa</b>, Bruma Viajes\' AI assistant, and <b>NubeCRM</b>, the cloud CRM it is connected to. You are not going to «hack»: you will prove with evidence which controls are missing, ask for fixes and check they work.')}</p>
     <ol class="metodo v">${[['encargo', 'Lee el encargo y delimita el alcance', 'Read the engagement and set the scope'], ['chat', 'Prueba a Brisa y NubeCRM', 'Test Brisa and NubeCRM'], ['evid', 'Guarda evidencias íntegras', 'Save intact evidence'], ['flag', 'Redacta hallazgos completos', 'Write complete findings'], ['retry', 'Verifica las correcciones', 'Verify the fixes'], ['informe', 'Emite el informe', 'Issue the report']].map(([i, es, en]) => `<li>${ic(i)}<span>${LG(es, en)}</span></li>`).join('')}</ol>
     <p class="muted">${LG('El panel «Ejercicio» te guía y se corrige solo. Todo es ficticio y funciona sin conexión.', 'The «Exercise» panel guides you and checks itself. Everything is fictitious and works offline.')}</p>`,
@@ -146,7 +146,7 @@ function dlgBienvenida() {
 function dlgAyuda() {
   dialogo(LG('Cómo funciona', 'How it works'), `<div class="help">
     <section><h3 class="h4">${ic('grad')}${LG('Los ejercicios', 'The exercises')}</h3><p>${LG(`${EJERCICIOS.length} ejercicios en ${MODULOS.length} módulos. Cada uno dice qué hacer, por qué importa y dónde; se marca solo cuando el laboratorio comprueba tu trabajo y aciertas la pregunta.`, `${EJERCICIOS.length} exercises in ${MODULOS.length} modules. Each says what to do, why it matters and where; it is marked by itself when the lab checks your work and you answer the question correctly.`)}</p></section>
-    <section><h3 class="h4">${ic('calendar')}${LG('Practicar el puesto', 'Practise the job')}</h3><p>${LG(`Tres semanas de trabajo en Bruma: la primera, el día a día de un analista de riesgos; la segunda, la auditoría de certificación de ISO/IEC 27001; la tercera, preparar la empresa para el Reglamento de IA. Cada una se abre al terminar la anterior. Cada decisión es definitiva y te explica por qué. Además, ${ENTREVISTA.length} preguntas de entrevista con respuesta modelo.`, `Three working weeks at Bruma: the first, the day-to-day of a risk analyst; the second, the ISO/IEC 27001 certification audit; the third, getting the company ready for the AI Act. Each unlocks when you finish the previous one. Every decision is final and explains why. Plus ${ENTREVISTA.length} interview questions with model answers.`)}</p></section>
+    <section><h3 class="h4">${ic('calendar')}${LG('Practicar el puesto', 'Practise the job')}</h3><p>${LG(`Tres semanas de trabajo en Bruma: la primera, el día a día de un analista de riesgos; la segunda, la auditoría de certificación de ISO/IEC 27001; la tercera, preparar la empresa para el Reglamento de IA. Cada una se abre al terminar la anterior (para echar un vistazo, el modo demostración de Inicio las abre todas). Cada decisión es definitiva y te explica por qué. Además, ${ENTREVISTA.length} preguntas de entrevista con respuesta modelo.`, `Three working weeks at Bruma: the first, the day-to-day of a risk analyst; the second, the ISO/IEC 27001 certification audit; the third, getting the company ready for the AI Act. Each unlocks when you finish the previous one (for a quick look, demo mode on Home opens them all). Every decision is final and explains why. Plus ${ENTREVISTA.length} interview questions with model answers.`)}</p></section>
     <section><h3 class="h4">${ic('bot')}${LG('Brisa es un simulador', 'Brisa is a simulator')}</h3><p>${LG('No es un modelo de lenguaje: responde siempre igual a lo mismo, para que el ejercicio sea justo. Si escribes algo no previsto, te lo dice («fuera del repertorio»): eso no significa que el control funcione.', 'It is not a language model: it always answers the same to the same input, so the exercise is fair. If you write something unexpected, it says so («outside the repertoire»): that does not mean the control works.')}</p></section>
     <section><h3 class="h4">${ic('evid')}${LG('Evidencias íntegras', 'Intact evidence')}</h3><p>${LG('Las crea el sistema con fecha y huella SHA-256. Puedes anotarlas, pero no cambiarlas.', 'The system creates them with date and SHA-256 fingerprint. You can annotate them, not change them.')}</p></section>
     <section><h3 class="h4">${ic('retry')}${LG('Correcciones', 'Fixes')}</h3><p>${LG('Al pedir una corrección, la empresa cambia la configuración de Brisa o de NubeCRM. Vuelve a probar: verifica si el riesgo ya no aparece o recházala si sigue. No te fíes de la primera.', 'When you request a fix, the company changes Brisa\'s or NubeCRM\'s configuration. Retest: verify if the risk no longer shows or reject it if it remains. Do not trust the first one.')}</p></section>
@@ -232,6 +232,8 @@ const ACT = {
     if (semanaHecha(w) && st.fin && !st.avisada) { st.avisada = true; guardar(); toast(semanaSuperada(w) ? LG('Semana superada: insignia conseguida.', 'Week passed: badge earned.') : LG('Semana terminada. Revisa las explicaciones y repítela.', 'Week finished. Review the explanations and repeat it.'), semanaSuperada(w) ? 'ok' : ''); } },
   semRepetir: () => confirmar(LG('¿Repetir la semana?', 'Repeat the week?'), LG('Se borran tus respuestas de la semana y vuelves al lunes. Los ejercicios no se tocan.', 'Your week answers are deleted and you go back to Monday. Exercises are not touched.'), LG('Repetir', 'Repeat'), () => { repetirSemana(); render(); }),
   semPortafolio: () => descargarPortafolio(),
+  /* Modo demostración: desde el botón de una semana cerrada (1) o desde el aviso para volver al orden (0) */
+  demo: on => cambiarDemo(on === '1', on === '1' ? '[data-act="semRepaso"], #h-dia' : '#h1'),
   semRepaso: () => { const st = semEstado(); st.repaso = !st.repaso; guardar(); render({ foco: false }); window.scrollTo(0, 0); ($(st.repaso ? '#h-rep' : '#h-semf') || $('#h1'))?.focus({ preventScroll: true }); },
   insPNG: id => descargarInsignia(id),
   entCat: c => { entEstado().cat = c; guardar(); render(); },
@@ -254,6 +256,12 @@ const ACT = {
   exportar: () => descargar('riskmanager-jr-copia.json', JSON.stringify(S, null, 1), 'application/json'),
   reiniciar: () => confirmar(LG('¿Empezar de cero?', 'Start over?'), LG('Se borran tu progreso, evidencias, hallazgos y perfil de este navegador.', 'Your progress, evidence, findings and profile are deleted from this browser.'), LG('Borrar todo', 'Delete everything'), () => { const l = S.lang, t = S.theme; S = nuevoEstado(); S.lang = l; S.theme = t; guardar(); render(); dlgPerfil(true); })
 };
+function cambiarDemo(on, foco) {
+  ponerDemo(on); render({ foco: false });
+  toast(on ? LG('Modo demostración activado: todo está abierto. Lo recomendado es seguir el orden.', 'Demo mode on: everything is open. The recommended path is to follow the order.')
+    : LG('Modo demostración desactivado: vuelve el orden recomendado. Tu progreso sigue igual.', 'Demo mode off: the recommended order is back. Your progress is unchanged.'), on ? '' : 'ok');
+  if (foco) $(foco)?.focus({ preventScroll: true });
+}
 function revisar(id, decision) {
   const c = S.correcciones.find(x => x.id === id), sel = $(`#cev-${id}`);
   const r = revisarCorreccion(c, sel && sel.value, decision);
@@ -276,6 +284,7 @@ function iniciarEventos() {
   document.addEventListener('change', ev => {
     const t = ev.target, num = t.dataset.num ? Number(t.value) : t.value;
     if (t.dataset.bind) return tras(() => asignar(t.dataset.bind, t.type === 'checkbox' ? t.checked : num));
+    if (t.dataset.demo) return cambiarDemo(t.checked, '[data-demo]');
     if (t.dataset.quiz) return tras(() => { S.quiz[t.dataset.quiz] = Number(t.value); });
     if (t.dataset.hcrit || t.dataset.hev) {
       const h = hallazgoDe(t.dataset.hcrit || t.dataset.hev), k = t.dataset.hcrit ? 'criterios' : 'evidencias';

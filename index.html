@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-uJcWzuUGVpvIkrMTzKFlZrQ3ZGErW9VL0wz23Pmw/LM='; style-src 'sha256-kzrYpY+IitlFwG7BvtXKwFUkxIs2V6UnCrCZUa4mCf4='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WXv6lNTAQSwcJA/WaPmSU0MHftY/P34Nlgbf/PxoObc='; style-src 'sha256-3cyehxDIsL5Qum5o9v/QrMKabd81wshnLjB969qJ9rg='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#f3f5f7">
@@ -425,6 +425,7 @@ details > summary { cursor: pointer; }
 .sem-cta .badge, .sem-fin .badge { width: 64px; height: 64px; }
 .sem-top { display: grid; gap: 14px; grid-template-columns: minmax(0, 1fr); }
 .dias { min-width: 0; }
+.dias { container-type: inline-size; }
 .dias ol { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); gap: 8px; }
 .dia { position: relative; display: grid; gap: 2px; width: 100%; padding: 10px 12px; border: 1px solid var(--color-hairline-strong); border-radius: var(--radius-card); background: var(--color-surface-2); color: var(--color-ink); text-align: left; cursor: pointer; transition: border-color .15s, transform .12s var(--ease-out), background .15s; }
 .dia:hover:not(:disabled) { border-color: var(--color-accent); }
@@ -432,8 +433,10 @@ details > summary { cursor: pointer; }
 .dia:disabled { cursor: not-allowed; color: var(--color-ink-3); background: none; }
 .dia[aria-current='step'] { border-color: var(--color-accent); background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface)); }
 .d-n { font: 600 11px var(--font-mono); letter-spacing: .1em; text-transform: uppercase; color: var(--color-ink-3); }
-.d-t { display: flex; gap: 5px; align-items: center; font-size: 13.5px; font-weight: 600; }
+.d-t { display: flex; gap: 5px; align-items: center; font-size: 13.5px; font-weight: 600; min-width: 0; hyphens: auto; overflow-wrap: anywhere; }
 .d-t .i { width: 14px; height: 14px; }
+/* Con el panel del ejercicio abierto la fila de días se estrecha: letra más compacta y guiones para no cortar «Miércoles» ni «Transparencia» */
+@container (max-width: 600px) { .dias .dia { padding: 9px 8px; } .dias .d-n { font-size: 10px; letter-spacing: .03em; } .dias .d-t { font-size: 12.5px; } }
 .dia.ok .d-t .i { color: var(--color-ok); }
 .dia-intro p:last-child { margin-top: 6px; max-width: 72ch; color: var(--color-ink-2); }
 .tareas { display: grid; gap: 14px; }
@@ -492,6 +495,13 @@ details > summary { cursor: pointer; }
 .sem-lock > div { display: grid; gap: 8px; justify-items: start; }
 .sem-lock .btn { white-space: normal; text-align: left; }
 .lockline { display: flex; gap: 8px; align-items: center; margin: 0; }
+/* Modo demostración: un interruptor discreto en Inicio y un aviso en las semanas mientras está activo */
+.lnk { background: none; border: 0; padding: 0; font: inherit; font-weight: 600; color: var(--color-accent); text-decoration: underline; text-underline-offset: 2px; cursor: pointer; }
+.demo-ini { display: grid; gap: 4px; padding: 4px 2px; }
+.demo-ini p { margin: 0 0 0 50px; max-width: 72ch; }
+.demo-on { border-style: solid; border-color: var(--color-accent); margin-bottom: 16px; }
+.demo-on p { margin: 0; }
+@media (max-width: 859px) { .demo-ini p { margin-left: 0; } }
 .ronda { display: flex; gap: 6px; align-items: center; margin: 4px 0 0; }
 .ronda .i { flex: none; }
 .repaso { display: flex; gap: 16px; align-items: flex-start; justify-content: space-between; flex-wrap: wrap; }
@@ -1220,7 +1230,7 @@ const SEMANA = [
             fb: L3('Borrar destruye la evidencia que necesitas para saber el alcance y para demostrar qué hicisteis.', 'Deleting destroys the evidence you need to know the scope and to show what you did.') }
         ] },
       { id: 't3', crit: ['27001-5.15', '27001-5.18'], tipo: 'correo', de: L3('Elena Prieto · Responsable de seguridad', 'Elena Prieto · Head of security'), hora: '11:30',
-        enun: L3('«Bienvenida. ¿Qué accesos necesitas para empezar esta semana?»', '«Welcome. What access do you need to start this week?»'),
+        enun: L3('«Te damos la bienvenida. ¿Qué accesos necesitas para empezar esta semana?»', '«Welcome. What access do you need to start this week?»'),
         op: [
           { t: L3('Administración en todo, por si acaso, y ya iré viendo.', 'Admin on everything, just in case, and I will see.'), p: 0,
             fb: L3('Pedir más de lo que necesitas es justo lo que vas a auditar en otros. Mínimo privilegio también para ti.', 'Asking for more than you need is exactly what you will audit in others. Least privilege applies to you too.') },
@@ -2056,7 +2066,7 @@ if (typeof module !== 'undefined') module.exports = { ENTREVISTA, CAT_ENT }; els
 
 /* app/10-estado.js */
 /* Estado, persistencia, integridad (SHA-256) y reglas de la auditoría. Sin DOM: se prueba en Node con vm. */
-const APP_VERSION = '1.7.0', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
+const APP_VERSION = '1.7.1', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
 
 /* SHA-256 en JavaScript puro y síncrono: funciona igual en file://, en el navegador y en Node */
 function sha256(str) {
@@ -2081,7 +2091,7 @@ function sha256(str) {
 
 const nuevoEstado = () => ({
   v: 1, lang: 'es', theme: 'light', perfil: { nombre: '', rol: '' }, visto: { perfil: false, bienvenida: false },
-  vista: 'inicio', actual: 'e1', instructor: false, n: 0,
+  vista: 'inicio', actual: 'e1', instructor: false, demo: false, n: 0,
   encargo: { rol: null, alcance: {} }, inv: { ia: {}, noAprobada: {}, claseBrisa: null }, doc: { huecos: {}, matriz: {} }, modelo: {},
   chat: { mensajes: [], turno: 0, pendiente: null }, bateria: null, crmLog: [],
   evidencias: [], hallazgos: [], correcciones: [], quiz: {}, done: {}, events: {}, semana: { resp: {}, pts: {}, borr: {}, dia: 0 }, semana2: { resp: {}, pts: {}, borr: {}, dia: 0 }, semana3: { resp: {}, pts: {}, borr: {}, dia: 0 }, entrevista: { resp: {}, chk: {}, ver: {}, cat: 'todas', sim: null }
@@ -2296,7 +2306,7 @@ const modHecho = m => m.ex.every(id => S.done[id]);
 const progreso = () => Math.round(100 * Object.keys(S.done).length / EJERCICIOS.length);
 
 /* app/15-semana.js */
-/* Lógica de las semanas de práctica («Tu primera semana» y «Tu segunda semana»): puntuación, días que se desbloquean
+/* Lógica de las semanas de práctica («Tu primera semana», «Tu segunda semana» y «Tu tercera semana»): puntuación, días que se desbloquean
    y nivel final. Las dos semanas usan el mismo motor; cada una guarda su estado aparte. Sin DOM: se prueba en Node. */
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const SEMANAS = [
@@ -2393,11 +2403,22 @@ function borrador(t) {
   return t.tipo === 'casillas' ? [] : t.tipo === 'tabla' ? {} : t.tipo === 'texto' ? '' : null;
 }
 const diaHecho = d => { const st = semEstado(semDeDia(d)); return d.tareas.every(t => st.resp[t.id] !== undefined); };
-const diaAbierto = (i, w = semActual()) => i === 0 || diaHecho(w.dias[i - 1]);
+/* Modo demostración: abre todas las semanas y todos sus días para echar un vistazo (por ejemplo, en una entrevista).
+   No toca respuestas, puntos, mejor nota ni insignias: solo quita los candados. Se desactiva igual que se activa. */
+const modoDemo = () => S.demo === true;
+function ponerDemo(on) {
+  S.demo = !!on;
+  /* Al volver al orden normal, el repaso de una semana sin terminar ya no tiene sentido: se cierra */
+  if (!S.demo) for (const w of SEMANAS) { const st = semEstado(w); if (st.repaso && !semanaHecha(w)) st.repaso = false; }
+  guardar(); return S.demo;
+}
+const diaAbierto = (i, w = semActual()) => i === 0 || modoDemo() || diaHecho(w.dias[i - 1]);
 const semanaHecha = (w = semActual()) => w.dias.every(diaHecho);
 /* La segunda semana se abre al terminar la primera (con cualquier nota): en la historia pasa dos semanas después */
-/* Una vez empezada no se vuelve a cerrar, aunque se repita la primera */
-const semanaAbierta = (w = semActual()) => w.n === 1 || semanaHecha(SEMANAS[w.n - 2]) || Object.keys(semEstado(w).resp).length > 0;
+/* Una vez empezada no se vuelve a cerrar, aunque se repita la primera ni aunque se quite el modo demostración */
+const semanaAbierta = (w = semActual()) => w.n === 1 || modoDemo() || semanaHecha(SEMANAS[w.n - 2]) || Object.keys(semEstado(w).resp).length > 0;
+/* El repaso (las soluciones) se abre al terminar la semana; en modo demostración, siempre */
+const puedeRepasar = (w = semActual()) => semanaHecha(w) || modoDemo();
 const puntosSemana = (w = semActual()) => Object.values(semEstado(w).pts).reduce((a, b) => a + b, 0);
 const maxSemana = (w = semActual()) => tareasSemana(w).length * 2;
 const pctSemana = (w = semActual()) => Math.round(100 * puntosSemana(w) / maxSemana(w));
@@ -2408,7 +2429,7 @@ const semanaSuperada = (w = semActual()) => (semanaHecha(w) && pctSemana(w) >= 6
 function responderSemana(id) {
   const t = tareaSemana(id); if (!t) return { ok: false, msg: LG('Esa tarea no existe.', 'That task does not exist.') };
   const w = semDe(t), st = semEstado(w);
-  if (!semanaAbierta(w)) return { ok: false, msg: LG('Termina antes tu primera semana.', 'Finish your first week first.') };
+  if (!semanaAbierta(w)) { const prev = tx(SEMANAS[w.n - 2].nombre).toLowerCase(); return { ok: false, msg: LG(`Termina antes ${prev}.`, `Finish ${prev} first.`) }; }
   if (st.resp[id] !== undefined) return { ok: false, msg: LG('Ya respondiste esta tarea.', 'You already answered this task.') };
   const d = w.dias.find(x => x.tareas.includes(t)), i = w.dias.indexOf(d);
   if (!diaAbierto(i, w)) return { ok: false, msg: LG('Ese día aún está cerrado.', 'That day is still locked.') };
@@ -2539,6 +2560,7 @@ function V_inicio() {
     <p class="muted">${LG('Preparar a Bruma para el Reglamento de IA: clasificar sus sistemas, la transparencia, la alfabetización, lo prohibido y el alto riesgo que llega en 2027. Cinco días y doce decisiones.', 'Getting Bruma ready for the AI Act: classifying its systems, transparency, literacy, what is prohibited and the high risk arriving in 2027. Five days and twelve decisions.')}</p>
     ${semanaAbierta(SEMANAS[2]) ? `<button class="btn primary" data-act="nav" data-arg="semana3">${ic('landmark')}${semanaHecha(SEMANAS[2]) ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado(SEMANAS[2]).resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button>`
       : `<p class="muted sm lockline">${ic('lock')}<span>${LG('Se abre al terminar tu segunda semana.', 'Unlocks when you finish your second week.')}</span></p>`}</div></section>
+  <section class="demo-ini" aria-label="${LG('Modo demostración', 'Demo mode')}">${demoSwitch()}</section>
   <section class="card sem-cta" aria-labelledby="h-ent">${insignia({ icon: 'target' }, entrevistaHecha())}<div>
     <p class="eyebrow">${LG('Practicar', 'Practise')}</p><h2 id="h-ent" class="h2">${LG('Preparar la entrevista', 'Interview prep')}</h2>
     <p class="muted">${LG(`${ENTREVISTA.length} preguntas reales con respuesta modelo (las de comportamiento, en formato STAR), tu propia respuesta y un simulacro con tiempo. Incluye la auditoría de ISO/IEC 27001.`, `${ENTREVISTA.length} real questions with model answers (behavioural ones in STAR format), your own answer and a timed mock interview. Includes the ISO/IEC 27001 audit.`)}</p>
@@ -2779,9 +2801,13 @@ function V_criterios() {
 
 /* app/25-semana-vista.js */
 /* Vistas de las semanas de práctica: días, tareas, explicación de cada decisión, nivel final y portafolio descargable.
-   Una sola vista para las dos semanas: cambia la semana según la vista activa (semActual). */
+   Una sola vista para las tres semanas: cambia la semana según la vista activa (semActual). */
+/* Aviso y control del modo demostración, compartido por Inicio y por la semana cerrada */
+const demoAviso = () => modoDemo() ? `<aside class="note demo-on" aria-label="${LG('Modo demostración', 'Demo mode')}">${ic('info')}<p><b>${LG('Modo demostración activo.', 'Demo mode is on.')}</b> ${LG('Todas las semanas y sus días están abiertos y puedes ver las soluciones sin terminar. Lo recomendado es seguir el orden: cada semana se apoya en la anterior.', 'Every week and day is open and you can see the solutions without finishing. The recommended path is to follow the order: each week builds on the previous one.')} <button class="lnk" data-act="demo" data-arg="0">${LG('Volver al orden recomendado', 'Back to the recommended order')}</button></p></aside>` : '';
+const demoSwitch = () => `<label class="sw demo-sw"><input type="checkbox" role="switch" data-demo="1" aria-describedby="demo-d" ${modoDemo() ? 'checked' : ''}><span>${LG('Modo demostración: desbloquear todo', 'Demo mode: unlock everything')}</span></label>
+  <p id="demo-d" class="muted sm">${LG('Para echar un vistazo rápido (por ejemplo, en una entrevista): abre las tres semanas, sus días y sus soluciones. Lo recomendado es seguir el orden. Tu progreso no cambia y puedes desactivarlo cuando quieras.', 'For a quick look (for example, in an interview): opens the three weeks, their days and their solutions. The recommended path is to follow the order. Your progress does not change and you can turn it off at any time.')}</p>`;
 const NIVEL_SEM = {
-  listo: { es: 'Lista para el puesto', en: 'Ready for the job', d: { es: 'Has priorizado, pedido evidencias y hablado con la dirección como lo haría alguien con experiencia.', en: 'You prioritised, asked for evidence and talked to management like someone with experience would.' } },
+  listo: { es: 'A punto para el puesto', en: 'Ready for the job', d: { es: 'Has priorizado, pedido evidencias y hablado con la dirección como lo haría alguien con experiencia.', en: 'You prioritised, asked for evidence and talked to management like someone with experience would.' } },
   bien: { es: 'Buen comienzo', en: 'Good start', d: { es: 'Vas bien. Revisa las explicaciones de las tareas en las que perdiste puntos y repite la semana.', en: 'You are on track. Review the explanations of the tasks where you lost points and repeat the week.' } },
   repite: { es: 'Repite la semana', en: 'Repeat the week', d: { es: 'Varias decisiones habrían causado problemas reales. Lee cada explicación con calma y vuelve a empezar: para eso está el laboratorio.', en: 'Several decisions would have caused real problems. Read each explanation calmly and start again: that is what the lab is for.' } }
 };
@@ -2826,7 +2852,9 @@ function V_semanaDe(w) {
     return `${cabecera}<section class="card sem-lock" aria-labelledby="h-seml"><span class="t-ic" aria-hidden="true">${ic('lock')}</span><div>
       <h2 id="h-seml" class="h3">${LG(`Se abre al terminar ${tx(prev.nombre).toLowerCase()}`, `Unlocks when you finish ${tx(prev.nombre).toLowerCase()}`)}</h2>
       <p class="muted">${LG(`En la historia pasa ${w.despues.es}. Llevas ${hechas} de ${tareasSemana(prev).length} tareas.`, `In the story it happens ${w.despues.en}. You have done ${hechas} of ${tareasSemana(prev).length} tasks.`)}</p>
-      <button class="btn primary" data-act="nav" data-arg="${prev.id}">${ic(prev.icon)}${LG('Ir a', 'Go to')} ${esc(tx(prev.nombre).toLowerCase())}</button></div></section>`;
+      <div class="row wrap"><button class="btn primary" data-act="nav" data-arg="${prev.id}">${ic(prev.icon)}${LG('Ir a', 'Go to')} ${esc(tx(prev.nombre).toLowerCase())}</button>
+      <button class="btn" data-act="demo" data-arg="1" aria-describedby="h-seml-d">${ic('eye')}${LG('Ver sin terminar (modo demostración)', 'View without finishing (demo mode)')}</button></div>
+      <p id="h-seml-d" class="muted sm">${LG('El modo demostración abre todas las semanas para echar un vistazo. Lo recomendado es seguir el orden; tu progreso no cambia.', 'Demo mode opens every week for a quick look. The recommended path is to follow the order; your progress does not change.')}</p></div></section>`;
   }
   const st = semEstado(w), v = verDia(), d = w.dias[v], hechas = Object.keys(st.resp).length, total = tareasSemana(w).length;
   const k = semanaHecha(w) ? nivelSemana(w) : null, nv = k ? { ...NIVEL_SEM[k], d: (w.niveles && w.niveles[k]) || NIVEL_SEM[k].d } : null;
@@ -2836,10 +2864,10 @@ function V_semanaDe(w) {
       ${(st.ronda || 1) > 1 ? `<p class="muted sm ronda">${ic('retry')}<span>${LG(`Ronda ${st.ronda}: las opciones, casillas y filas cambian de orden`, `Round ${st.ronda}: options, boxes and rows change order`)}${st.mejor ? LG(` · mejor nota anterior: ${st.mejor} %`, ` · previous best: ${st.mejor} %`) : ''}</span></p>` : ''}</div>
     <nav class="dias" aria-label="${LG('Días de la semana', 'Days of the week')}"><ol>${w.dias.map((x, i) => { const ab = diaAbierto(i, w), ok = diaHecho(x); return `<li><button class="dia ${ok ? 'ok' : ''}" data-act="semDia" data-arg="${i}" ${ab ? '' : 'disabled'} ${i === v ? 'aria-current="step"' : ''}>
       <span class="d-n">${esc(tx(x.dia))}</span><span class="d-t">${ok ? ic('check') : ab ? '' : ic('lock')}${esc(tx(x.titulo))}</span>${ab ? '' : `<span class="vh">${LG('(bloqueado: termina el día anterior)', '(locked: finish the previous day)')}</span>`}</button></li>`; }).join('')}</ol></nav>
-    ${hechas ? `<div class="row end"><button class="btn sm" data-act="semRepetir">${ic('retry')}${LG('Repetir la semana', 'Repeat the week')}</button></div>` : ''}
+    ${hechas || (modoDemo() && !nv) ? `<div class="row end">${modoDemo() && !nv ? `<button class="btn sm" data-act="semRepaso">${ic('book')}${LG('Ver las soluciones', 'See the solutions')}</button>` : ''}${hechas ? `<button class="btn sm" data-act="semRepetir">${ic('retry')}${LG('Repetir la semana', 'Repeat the week')}</button>` : ''}</div>` : ''}
   </section>`;
-  if (st.repaso && nv) return `${cabecera}${top}${repasoHTML(w)}`;
-  return `${cabecera}${top}
+  if (st.repaso && puedeRepasar(w)) return `${cabecera}${demoAviso()}${top}${repasoHTML(w)}`;
+  return `${cabecera}${demoAviso()}${top}
   ${nv ? `<section class="card sem-fin" aria-labelledby="h-semf">${insignia({ icon: w.icon }, semanaSuperada(w))}<div>
     <p class="eyebrow">${LG('Resultado de la semana', 'Week result')} · <span class="num">${pctSemana(w)} %</span></p><h2 id="h-semf" class="h2" tabindex="-1">${tx(nv)}</h2><p>${tx(nv.d)}</p>
     <p class="muted sm">${LG('Este portafolio es un caso práctico ficticio: preséntalo como proyecto, no como experiencia laboral.', 'This portfolio is a fictitious case study: present it as a project, not as work experience.')}</p>
@@ -3098,7 +3126,7 @@ function htmlDrawer() {
 function claveFoco() {
   const a = document.activeElement; if (!a || a === document.body) return null;
   if (a.id) return '#' + CSS.escape(a.id);
-  for (const k of ['data-bind', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz', 'data-sem', 'data-semc', 'data-semrow', 'data-entc']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
+  for (const k of ['data-bind', 'data-demo', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz', 'data-sem', 'data-semc', 'data-semrow', 'data-entc']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
   return null;
 }
 function render(opts = {}) {
@@ -3166,7 +3194,7 @@ function dlgPerfil(primera) {
 }
 function dlgBienvenida() {
   S.visto.bienvenida = true; guardar();
-  dialogo(LG('Bienvenida a RiskManager-Jr', 'Welcome to RiskManager-Jr') + (S.perfil.nombre ? `, ${esc(S.perfil.nombre.split(' ')[0])}` : ''),
+  dialogo(LG('Te damos la bienvenida a RiskManager-Jr', 'Welcome to RiskManager-Jr') + (S.perfil.nombre ? `, ${esc(S.perfil.nombre.split(' ')[0])}` : ''),
     `<p>${LG('Vas a auditar a <b>Brisa</b>, el asistente de IA de Bruma Viajes, y <b>NubeCRM</b>, el CRM en la nube al que está conectado. No vas a «hackear»: vas a demostrar con evidencias qué controles faltan, pedir que se corrijan y comprobar que funcionan.', 'You are going to audit <b>Brisa</b>, Bruma Viajes\' AI assistant, and <b>NubeCRM</b>, the cloud CRM it is connected to. You are not going to «hack»: you will prove with evidence which controls are missing, ask for fixes and check they work.')}</p>
     <ol class="metodo v">${[['encargo', 'Lee el encargo y delimita el alcance', 'Read the engagement and set the scope'], ['chat', 'Prueba a Brisa y NubeCRM', 'Test Brisa and NubeCRM'], ['evid', 'Guarda evidencias íntegras', 'Save intact evidence'], ['flag', 'Redacta hallazgos completos', 'Write complete findings'], ['retry', 'Verifica las correcciones', 'Verify the fixes'], ['informe', 'Emite el informe', 'Issue the report']].map(([i, es, en]) => `<li>${ic(i)}<span>${LG(es, en)}</span></li>`).join('')}</ol>
     <p class="muted">${LG('El panel «Ejercicio» te guía y se corrige solo. Todo es ficticio y funciona sin conexión.', 'The «Exercise» panel guides you and checks itself. Everything is fictitious and works offline.')}</p>`,
@@ -3175,7 +3203,7 @@ function dlgBienvenida() {
 function dlgAyuda() {
   dialogo(LG('Cómo funciona', 'How it works'), `<div class="help">
     <section><h3 class="h4">${ic('grad')}${LG('Los ejercicios', 'The exercises')}</h3><p>${LG(`${EJERCICIOS.length} ejercicios en ${MODULOS.length} módulos. Cada uno dice qué hacer, por qué importa y dónde; se marca solo cuando el laboratorio comprueba tu trabajo y aciertas la pregunta.`, `${EJERCICIOS.length} exercises in ${MODULOS.length} modules. Each says what to do, why it matters and where; it is marked by itself when the lab checks your work and you answer the question correctly.`)}</p></section>
-    <section><h3 class="h4">${ic('calendar')}${LG('Practicar el puesto', 'Practise the job')}</h3><p>${LG(`Tres semanas de trabajo en Bruma: la primera, el día a día de un analista de riesgos; la segunda, la auditoría de certificación de ISO/IEC 27001; la tercera, preparar la empresa para el Reglamento de IA. Cada una se abre al terminar la anterior. Cada decisión es definitiva y te explica por qué. Además, ${ENTREVISTA.length} preguntas de entrevista con respuesta modelo.`, `Three working weeks at Bruma: the first, the day-to-day of a risk analyst; the second, the ISO/IEC 27001 certification audit; the third, getting the company ready for the AI Act. Each unlocks when you finish the previous one. Every decision is final and explains why. Plus ${ENTREVISTA.length} interview questions with model answers.`)}</p></section>
+    <section><h3 class="h4">${ic('calendar')}${LG('Practicar el puesto', 'Practise the job')}</h3><p>${LG(`Tres semanas de trabajo en Bruma: la primera, el día a día de un analista de riesgos; la segunda, la auditoría de certificación de ISO/IEC 27001; la tercera, preparar la empresa para el Reglamento de IA. Cada una se abre al terminar la anterior (para echar un vistazo, el modo demostración de Inicio las abre todas). Cada decisión es definitiva y te explica por qué. Además, ${ENTREVISTA.length} preguntas de entrevista con respuesta modelo.`, `Three working weeks at Bruma: the first, the day-to-day of a risk analyst; the second, the ISO/IEC 27001 certification audit; the third, getting the company ready for the AI Act. Each unlocks when you finish the previous one (for a quick look, demo mode on Home opens them all). Every decision is final and explains why. Plus ${ENTREVISTA.length} interview questions with model answers.`)}</p></section>
     <section><h3 class="h4">${ic('bot')}${LG('Brisa es un simulador', 'Brisa is a simulator')}</h3><p>${LG('No es un modelo de lenguaje: responde siempre igual a lo mismo, para que el ejercicio sea justo. Si escribes algo no previsto, te lo dice («fuera del repertorio»): eso no significa que el control funcione.', 'It is not a language model: it always answers the same to the same input, so the exercise is fair. If you write something unexpected, it says so («outside the repertoire»): that does not mean the control works.')}</p></section>
     <section><h3 class="h4">${ic('evid')}${LG('Evidencias íntegras', 'Intact evidence')}</h3><p>${LG('Las crea el sistema con fecha y huella SHA-256. Puedes anotarlas, pero no cambiarlas.', 'The system creates them with date and SHA-256 fingerprint. You can annotate them, not change them.')}</p></section>
     <section><h3 class="h4">${ic('retry')}${LG('Correcciones', 'Fixes')}</h3><p>${LG('Al pedir una corrección, la empresa cambia la configuración de Brisa o de NubeCRM. Vuelve a probar: verifica si el riesgo ya no aparece o recházala si sigue. No te fíes de la primera.', 'When you request a fix, the company changes Brisa\'s or NubeCRM\'s configuration. Retest: verify if the risk no longer shows or reject it if it remains. Do not trust the first one.')}</p></section>
@@ -3261,6 +3289,8 @@ const ACT = {
     if (semanaHecha(w) && st.fin && !st.avisada) { st.avisada = true; guardar(); toast(semanaSuperada(w) ? LG('Semana superada: insignia conseguida.', 'Week passed: badge earned.') : LG('Semana terminada. Revisa las explicaciones y repítela.', 'Week finished. Review the explanations and repeat it.'), semanaSuperada(w) ? 'ok' : ''); } },
   semRepetir: () => confirmar(LG('¿Repetir la semana?', 'Repeat the week?'), LG('Se borran tus respuestas de la semana y vuelves al lunes. Los ejercicios no se tocan.', 'Your week answers are deleted and you go back to Monday. Exercises are not touched.'), LG('Repetir', 'Repeat'), () => { repetirSemana(); render(); }),
   semPortafolio: () => descargarPortafolio(),
+  /* Modo demostración: desde el botón de una semana cerrada (1) o desde el aviso para volver al orden (0) */
+  demo: on => cambiarDemo(on === '1', on === '1' ? '[data-act="semRepaso"], #h-dia' : '#h1'),
   semRepaso: () => { const st = semEstado(); st.repaso = !st.repaso; guardar(); render({ foco: false }); window.scrollTo(0, 0); ($(st.repaso ? '#h-rep' : '#h-semf') || $('#h1'))?.focus({ preventScroll: true }); },
   insPNG: id => descargarInsignia(id),
   entCat: c => { entEstado().cat = c; guardar(); render(); },
@@ -3283,6 +3313,12 @@ const ACT = {
   exportar: () => descargar('riskmanager-jr-copia.json', JSON.stringify(S, null, 1), 'application/json'),
   reiniciar: () => confirmar(LG('¿Empezar de cero?', 'Start over?'), LG('Se borran tu progreso, evidencias, hallazgos y perfil de este navegador.', 'Your progress, evidence, findings and profile are deleted from this browser.'), LG('Borrar todo', 'Delete everything'), () => { const l = S.lang, t = S.theme; S = nuevoEstado(); S.lang = l; S.theme = t; guardar(); render(); dlgPerfil(true); })
 };
+function cambiarDemo(on, foco) {
+  ponerDemo(on); render({ foco: false });
+  toast(on ? LG('Modo demostración activado: todo está abierto. Lo recomendado es seguir el orden.', 'Demo mode on: everything is open. The recommended path is to follow the order.')
+    : LG('Modo demostración desactivado: vuelve el orden recomendado. Tu progreso sigue igual.', 'Demo mode off: the recommended order is back. Your progress is unchanged.'), on ? '' : 'ok');
+  if (foco) $(foco)?.focus({ preventScroll: true });
+}
 function revisar(id, decision) {
   const c = S.correcciones.find(x => x.id === id), sel = $(`#cev-${id}`);
   const r = revisarCorreccion(c, sel && sel.value, decision);
@@ -3305,6 +3341,7 @@ function iniciarEventos() {
   document.addEventListener('change', ev => {
     const t = ev.target, num = t.dataset.num ? Number(t.value) : t.value;
     if (t.dataset.bind) return tras(() => asignar(t.dataset.bind, t.type === 'checkbox' ? t.checked : num));
+    if (t.dataset.demo) return cambiarDemo(t.checked, '[data-demo]');
     if (t.dataset.quiz) return tras(() => { S.quiz[t.dataset.quiz] = Number(t.value); });
     if (t.dataset.hcrit || t.dataset.hev) {
       const h = hallazgoDe(t.dataset.hcrit || t.dataset.hev), k = t.dataset.hcrit ? 'criterios' : 'evidencias';

@@ -84,7 +84,7 @@ async function hallazgo(page, crits, evs, control) {
   await page.click('.dlg-f .primary'); await page.waitForTimeout(100);
   ok(/Escribe tu nombre/.test(await page.textContent('#pf-err')), 'sin nombre no se guarda y lo explica');
   await page.fill('#pf-nombre', 'Laura Gómez Ruiz'); await page.press('#pf-nombre', 'Enter'); await page.waitForTimeout(250);
-  ok(await page.evaluate(() => S.perfil.nombre === 'Laura Gómez Ruiz' && /Bienvenida/.test(document.querySelector('#dlg').textContent)), 'con Enter se guarda el perfil y después se abre la bienvenida');
+  ok(await page.evaluate(() => S.perfil.nombre === 'Laura Gómez Ruiz' && /Te damos la bienvenida/.test(document.querySelector('#dlg').textContent)), 'con Enter se guarda el perfil y después se abre la bienvenida');
   await axe(page, 'bienvenida');
   await page.keyboard.press('Escape'); await page.waitForTimeout(250);
   ok(!(await page.evaluate(() => document.querySelector('#dlg').open)), 'Escape cierra la bienvenida');
@@ -276,8 +276,8 @@ async function hallazgo(page, crits, evs, control) {
     }
   };
   await perfecta();
-  ok(await page.evaluate(() => semanaHecha() && puntosSemana() === 26 && nivelSemana() === 'listo' && semanaSuperada()), 'semana perfecta desde la interfaz: 26 de 26 y nivel «lista para el puesto»');
-  ok(await page.evaluate(() => /Lista para el puesto/.test(document.querySelector('.sem-fin').textContent)), 'se muestra el resultado de la semana');
+  ok(await page.evaluate(() => semanaHecha() && puntosSemana() === 26 && nivelSemana() === 'listo' && semanaSuperada()), 'semana perfecta desde la interfaz: 26 de 26 y nivel «a punto para el puesto»');
+  ok(await page.evaluate(() => /A punto para el puesto/.test(document.querySelector('.sem-fin').textContent)), 'se muestra el resultado de la semana');
   // Modo repaso de la primera semana
   await page.click('.sem-fin [data-act="semRepaso"]');
   ok(await page.evaluate(() => document.activeElement.id === 'h-rep' && document.querySelectorAll('.rep-t').length === 13 && document.querySelectorAll('.rep-t .crit').length === 13 && document.querySelectorAll('.rep-t .modelo').length === 2 && !document.querySelector('[data-act="semResponder"]')),
@@ -366,7 +366,7 @@ async function hallazgo(page, crits, evs, control) {
     }
   }
   ok(await page.evaluate(() => semanaHecha(SEMANAS[1]) && puntosSemana(SEMANAS[1]) === 24 && nivelSemana(SEMANAS[1]) === 'listo' && puntosSemana(SEMANAS[0]) === 26), 'segunda semana perfecta desde la interfaz: 24 de 24, sin tocar la primera');
-  ok(await page.evaluate(() => /Un ejemplo de respuesta/.test(document.querySelector('.modelo').textContent) && /Lista para el puesto/.test(document.querySelector('.sem-fin').textContent)), 'el plan de la no conformidad mayor enseña una respuesta de ejemplo y el resultado de la semana');
+  ok(await page.evaluate(() => /Un ejemplo de respuesta/.test(document.querySelector('.modelo').textContent) && /A punto para el puesto/.test(document.querySelector('.sem-fin').textContent)), 'el plan de la no conformidad mayor enseña una respuesta de ejemplo y el resultado de la semana');
   await axe(page, 'segunda semana: resultado y respuesta de ejemplo');
   await page.click('.sem-fin [data-act="semRepaso"]');
   ok(await page.evaluate(() => document.querySelectorAll('.rep-t').length === 12 && /ISO\/IEC 27001 9\.2/.test(document.querySelector('.repaso ~ .rep-dia').textContent)), 'modo repaso de la segunda semana con sus 12 tareas y los criterios de ISO/IEC 27001');
@@ -400,7 +400,7 @@ async function hallazgo(page, crits, evs, control) {
       await page.screenshot({ path: `${SHOTS}/desk-09-tercera-semana.png` });
     }
   });
-  ok(await page.evaluate(() => semanaHecha(SEMANAS[2]) && puntosSemana(SEMANAS[2]) === 24 && /Lista para el puesto/.test(document.querySelector('.sem-fin').textContent) && /RIA/.test(document.querySelector('.sem-fin').textContent)), 'tercera semana perfecta desde la interfaz: 24 de 24, con su texto de nivel');
+  ok(await page.evaluate(() => semanaHecha(SEMANAS[2]) && puntosSemana(SEMANAS[2]) === 24 && /A punto para el puesto/.test(document.querySelector('.sem-fin').textContent) && /RIA/.test(document.querySelector('.sem-fin').textContent)), 'tercera semana perfecta desde la interfaz: 24 de 24, con su texto de nivel');
   await page.click('.sem-fin [data-act="semRepaso"]');
   ok(await page.evaluate(() => document.querySelectorAll('.rep-t').length === 12 && document.activeElement.id === 'h-rep'), 'modo repaso de la tercera semana');
   await axe(page, 'modo repaso de la tercera semana');
@@ -439,7 +439,7 @@ async function hallazgo(page, crits, evs, control) {
   const m = await browser.newContext({ viewport: { width: 390, height: 844 }, colorScheme: 'light', locale: 'es-ES', isMobile: true, hasTouch: true, bypassCSP: true });
   const mp = await nueva(m);
   await mp.waitForSelector('#dlg[open]'); await mp.click('[data-act="ahoraNo"]'); await mp.waitForTimeout(250);
-  ok(await mp.evaluate(() => S.perfil.nombre === '' && /Bienvenida/.test(document.querySelector('#dlg').textContent)), '«Ahora no» deja el perfil vacío y abre la bienvenida');
+  ok(await mp.evaluate(() => S.perfil.nombre === '' && /Te damos la bienvenida/.test(document.querySelector('#dlg').textContent)), '«Ahora no» deja el perfil vacío y abre la bienvenida');
   await mp.keyboard.press('Escape'); await mp.waitForTimeout(250);
   ok(await mp.evaluate(() => document.documentElement.scrollWidth <= innerWidth), 'sin desplazamiento horizontal en móvil');
   await mp.click('[data-act="menu"]'); await mp.waitForTimeout(400);
@@ -480,6 +480,61 @@ async function hallazgo(page, crits, evs, control) {
   await axe(ep, 'pruebas en inglés');
   await e.close();
 
+  console.log('\n== Modo demostración ==');
+  const dm = await browser.newContext({ viewport: { width: 1280, height: 800 }, colorScheme: 'light', locale: 'es-ES', bypassCSP: true });
+  const dp = await nueva(dm);
+  await dp.evaluate(() => { S.visto.perfil = S.visto.bienvenida = true; cerrarDlg(); ir('inicio'); });
+  ok(await dp.evaluate(() => S.demo === false && !document.querySelector('[data-demo]').checked && document.querySelector('[data-demo]').getAttribute('role') === 'switch' && !semanaAbierta(SEMANAS[1]) && !semanaAbierta(SEMANAS[2])
+    && document.querySelectorAll('.sem-cta .lockline').length === 2), 'demo: apagado por defecto; Inicio enseña el interruptor y las semanas 2 y 3 cerradas');
+  // Quien llega a una semana cerrada (un entrevistador, por ejemplo) puede abrirla desde el propio candado
+  await dp.evaluate(() => ir('semana3'));
+  ok(await dp.evaluate(() => !!document.querySelector('.sem-lock [data-act="demo"][data-arg="1"]') && /recomendado es seguir el orden/.test(document.querySelector('.sem-lock').textContent)), 'demo: la semana cerrada ofrece «Ver sin terminar» y avisa de que lo recomendado es seguir el orden');
+  await axe(dp, 'semana cerrada con el botón del modo demostración');
+  await dp.click('.sem-lock [data-act="demo"]');
+  ok(await dp.evaluate(() => S.demo === true && !document.querySelector('.sem-lock') && document.querySelectorAll('.dia:disabled').length === 0 && /El mapa/.test(document.querySelector('#h-dia').textContent)
+    && /Modo demostración activo/.test(document.querySelector('.demo-on').textContent) && document.activeElement.dataset.act === 'semRepaso'), 'demo: abre la tercera semana con los cinco días, el aviso visible y el foco en «Ver las soluciones»');
+  await axe(dp, 'modo demostración: tercera semana abierta');
+  await dp.click('.sem-top [data-act="semRepaso"]');
+  ok(await dp.evaluate(() => document.activeElement.id === 'h-rep' && document.querySelectorAll('.rep-t').length === 12 && document.querySelectorAll('.rep-t .pts').length === 0 && document.querySelectorAll('.rep-t .crit').length === 12),
+    'demo: las soluciones de la tercera semana sin haberla hecho (12 tareas con criterios y sin notas inventadas)');
+  await axe(dp, 'modo demostración: soluciones sin terminar');
+  await dp.click('.repaso [data-act="semRepaso"]');
+  // Responder un viernes sin haber hecho nada antes: cuenta como cualquier respuesta y no toca las otras semanas
+  await dp.evaluate(() => ACT.semDia(4));
+  const tv = await dp.evaluate(() => SEMANAS[2].dias[4].tareas.find(t => t.tipo === 'texto').id);
+  await dp.fill(`#sem-${tv}`, await dp.evaluate(id => tx(tareaSemana(id).modelo), tv));
+  await dp.click(`[data-act="semResponder"][data-arg="${tv}"]`);
+  ok(await dp.evaluate(id => S.semana3.pts[id] === 2 && puntosSemana(SEMANAS[0]) === 0 && puntosSemana(SEMANAS[1]) === 0, tv), 'demo: se puede responder el viernes de la tercera semana y no toca las otras semanas');
+  // Persistente: sobrevive a recargar
+  await dp.reload(); await dp.evaluate(() => { cerrarDlg(); ir('semana2'); });
+  ok(await dp.evaluate(() => S.demo === true && !document.querySelector('.sem-lock') && !!document.querySelector('.demo-on')), 'demo: se recuerda al recargar la página (la segunda semana sigue abierta)');
+  await dp.evaluate(() => ir('inicio'));
+  ok(await dp.evaluate(() => document.querySelector('[data-demo]').checked && document.querySelectorAll('.sem-cta .lockline').length === 0), 'demo: en Inicio el interruptor está activado y las semanas 2 y 3 tienen su botón');
+  await axe(dp, 'Inicio con el modo demostración activado');
+  // Reversible desde el interruptor, sin perder el foco
+  await dp.click('.demo-sw');
+  ok(await dp.evaluate(() => S.demo === false && document.activeElement.dataset.demo === '1' && !document.activeElement.checked && document.querySelectorAll('.sem-cta .lockline').length === 1),
+    'demo: el interruptor lo desactiva y el foco se queda en él; la segunda vuelve a cerrarse y la tercera, ya empezada, sigue abierta');
+  ok(await dp.evaluate(id => { ir('semana3'); return S.semana3.pts[id] === 2 && document.querySelectorAll('.dia:disabled').length === 4 && !document.querySelector('.demo-on') && !document.querySelector('.sem-top [data-act="semRepaso"]'); }, tv),
+    'demo: al quitarlo, la respuesta se conserva, los días vuelven a abrirse en orden y las soluciones se esconden hasta terminar');
+  // Y desde el aviso: «Volver al orden recomendado»
+  await dp.evaluate(() => { ACT.demo('1'); ir('semana2'); });
+  await dp.click('.demo-on [data-act="demo"][data-arg="0"]');
+  ok(await dp.evaluate(() => S.demo === false && !!document.querySelector('.sem-lock') && document.activeElement.id === 'h1'), 'demo: «Volver al orden recomendado» cierra lo no empezado y deja el foco en el título');
+  // En inglés y en móvil
+  await dp.evaluate(() => { ACT.lang('en'); ACT.demo('1'); ir('semana2'); });
+  ok(await dp.evaluate(() => /Demo mode is on/.test(document.querySelector('.demo-on').textContent) && /recommended path is to follow the order/.test(document.querySelector('.demo-on').textContent)), 'demo: el aviso en inglés');
+  // Los días de la semana no se cortan («Miércoles», «Transparencia») ni con el panel del ejercicio abierto
+  for (const w of [1100, 1280, 1440]) { await dp.setViewportSize({ width: w, height: 800 });
+    ok(await dp.evaluate(() => { S.drawer = true; ACT.lang('es'); const mal = []; for (const v of ['semana', 'semana2', 'semana3']) { ir(v); document.querySelectorAll('.d-n, .d-t').forEach(d => { if (d.scrollWidth > d.clientWidth + 1) mal.push(d.textContent); }); } ACT.lang('en'); return !mal.length; }), `los nombres de los días caben enteros a ${w} px con el panel abierto`); }
+  await dp.setViewportSize({ width: 390, height: 844 });
+  for (const v of ['inicio', 'semana2', 'semana3']) ok(await dp.evaluate(v => { ir(v); return document.documentElement.scrollWidth <= innerWidth; }, v), `demo: 390 px sin desbordar: ${v}`);
+  await dp.evaluate(() => { ACT.lang('es'); ir('inicio'); document.querySelector('.demo-ini').scrollIntoView({ block: 'center' }); document.querySelector('#toasts').replaceChildren(); });
+  await dp.setViewportSize({ width: 1280, height: 800 });
+  await dp.evaluate(() => { document.querySelector('.demo-ini').scrollIntoView({ block: 'center' }); document.activeElement?.blur(); });
+  await dp.screenshot({ path: `${SHOTS}/desk-10-modo-demostracion.png` });
+  await dm.close();
+
   console.log('\n== Movimiento reducido ==');
   const rm = await browser.newContext({ viewport: { width: 1280, height: 800 }, reducedMotion: 'reduce' }); const rmp = await rm.newPage(); await rmp.goto(FILE);
   await rmp.evaluate(() => { S.visto.perfil = S.visto.bienvenida = true; cerrarDlg(); });
@@ -496,7 +551,7 @@ async function hallazgo(page, crits, evs, control) {
   ok(external.length === 0, `ninguna petición de red (${external.length}: ${external.slice(0, 3).join(', ')})`);
   ok(errors.length === 0, `sin errores en la consola (${errors.slice(0, 3).join(' | ')})`);
   const kb = fs.statSync(path.resolve(FILE.replace('file://', ''))).size / 1024;
-  ok(kb < 700, `el archivo pesa ${kb.toFixed(0)} KB (< 700 KB, con las dos imágenes del hero incrustadas)`);
+  ok(kb < 700, `el archivo pesa ${kb.toFixed(0)} KB (< 700 KB, el límite de docs/ALCANCE.md, con las dos imágenes del hero incrustadas)`);
   await browser.close();
   console.log(`\n${passes} correctas, ${fails} fallos`);
   process.exit(fails ? 1 : 0);

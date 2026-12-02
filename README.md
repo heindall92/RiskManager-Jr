@@ -5,12 +5,16 @@
 </p>
 
 <p align="center">
-  <a href="index.html"><img alt="Abrir RiskManager-Jr: descarga index.html y ábrelo en el navegador" src="https://img.shields.io/badge/ABRIR-index.html%20%C2%B7%20sin%20instalar%20nada-1A4FE0?style=for-the-badge"/></a>
+  <a href="https://riskmanager-jr.vercel.app/"><img alt="Probar en vivo en Vercel: se abre en el navegador, sin instalar nada" src="https://img.shields.io/badge/PROBAR%20EN%20VIVO-riskmanager--jr.vercel.app-1A4FE0?style=for-the-badge&logo=vercel&logoColor=white"/></a>
+</p>
+
+<p align="center">
+  <sub>o <a href="index.html">descarga <code>index.html</code></a> para usarlo sin conexión · ¿solo quieres ver las semanas 2 y 3? Activa el <b>modo demostración</b> en Inicio</sub>
 </p>
 
 <p align="center">
   <a href="LICENSE"><img alt="Licencia: todos los derechos reservados" src="https://img.shields.io/badge/LICENCIA-todos%20los%20derechos%20reservados-5C6773?style=flat"/></a>
-  <img alt="Versión 1.7.0" src="https://img.shields.io/badge/versi%C3%B3n-1.7.0-1A4FE0?style=flat"/>
+  <img alt="Versión 1.7.1" src="https://img.shields.io/badge/versi%C3%B3n-1.7.1-1A4FE0?style=flat"/>
   <img alt="OWASP Top 10 para LLM 2026" src="https://img.shields.io/badge/OWASP%20LLM-2026-5B35F0?style=flat"/>
   <img alt="RIA modificado por el Reglamento (UE) 2026/1744" src="https://img.shields.io/badge/RIA-2024%2F1689%20%C2%B7%202026%2F1744-3B6FD4?style=flat"/>
   <img alt="RGPD" src="https://img.shields.io/badge/RGPD-2016%2F679-B262A8?style=flat"/>
@@ -100,7 +104,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
   </tbody>
   <tfoot>
     <tr>
-      <td colspan="2"><code>version: 1.7.0&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20 y el 24-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 337 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
+      <td colspan="2"><code>version: 1.7.1&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20 y el 24-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 372 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
     </tr>
   </tfoot>
 </table>
@@ -139,12 +143,13 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
 
 ## <img src="docs/assets/icons/route.svg" width="20" height="20" valign="middle"/> Cómo se usa
 
-1. **Abre `index.html`.** La primera vez se abre en claro y te pide tu nombre (puedes dejarlo para luego). El perfil empieza vacío.
+1. **Ábrelo.** En vivo en [riskmanager-jr.vercel.app](https://riskmanager-jr.vercel.app/) o, sin conexión, con el `index.html` descargado. La primera vez se abre en claro y te pide tu nombre (puedes dejarlo para luego). El perfil empieza vacío.
 2. **Sigue la ruta.** El panel de la derecha te dice en cada ejercicio qué hacer, por qué importa y dónde se hace, con pistas y comprobaciones en vivo.
 3. **Prueba y documenta.** Habla con Brisa, revisa NubeCRM, guarda evidencias y redacta hallazgos con condición, criterio, causa, efecto, severidad y recomendación.
 4. **Pide la corrección y verifícala.** La empresa la aplica; tú repruebas con evidencia nueva y la verificas o la rechazas.
 5. **Entrega.** Descarga el informe en HTML, las insignias en PNG para LinkedIn y, si haces la semana, tu portafolio.
-6. **Practica el puesto.** «Tu primera semana» y «Preparar la entrevista» se abren cuando quieras, sin terminar la ruta.
+6. **Practica el puesto.** «Tu primera semana» y «Preparar la entrevista» se abren cuando quieras, sin terminar la ruta. La segunda y la tercera semana se abren al terminar la anterior.
+7. **¿Solo quieres echar un vistazo?** El interruptor **«Modo demostración: desbloquear todo»** de Inicio (o el botón de una semana cerrada) abre las tres semanas, sus días y sus soluciones. Pensado para quien evalúa el proyecto con poco tiempo: lo recomendado es seguir el orden. No cambia tu progreso, se recuerda en el navegador y se quita con el mismo interruptor.
 
 Interruptor claro/oscuro y selector ES/EN al estilo Apple en la barra superior. El progreso se guarda en el navegador y se puede exportar e importar en JSON.
 
@@ -239,7 +244,10 @@ Capturas reales que genera la prueba e2e con los datos de la ruta completa, en o
 <td><img src="docs/capturas/desk-04-informe.png" alt="Informe de auditoría en claro con el resumen para la dirección"/><br/><sub><b>Informe</b> · 9 hallazgos completos y 3 correcciones verificadas</sub></td>
 </tr>
 <tr>
-<td colspan="2"><img src="docs/capturas/oscuro-semana2.png" alt="Tu segunda semana en oscuro: los cinco días completados y el resultado Lista para el puesto con el 100 %"/><br/><sub><b>Tu segunda semana</b> · la auditoría de ISO/IEC 27001 terminada, con su insignia y su portafolio</sub></td>
+<td colspan="2"><img src="docs/capturas/oscuro-semana2.png" alt="Tu segunda semana en oscuro: los cinco días completados y el resultado A punto para el puesto con el 100 %"/><br/><sub><b>Tu segunda semana</b> · la auditoría de ISO/IEC 27001 terminada, con su insignia y su portafolio</sub></td>
+</tr>
+<tr>
+<td colspan="2"><img src="docs/capturas/desk-10-modo-demostracion.png" alt="Inicio con el interruptor Modo demostración: desbloquear todo activado y el aviso de que lo recomendado es seguir el orden"/><br/><sub><b>Modo demostración</b> · para echar un vistazo a las tres semanas sin hacerlas; lo recomendado es seguir el orden</sub></td>
 </tr>
 <tr>
 <td><img src="docs/capturas/oscuro-entrevista.png" alt="Preparar la entrevista en oscuro con las 19 preguntas listas"/><br/><sub><b>Preparar la entrevista</b> · 19 de 19 preguntas listas y simulacro</sub></td>
@@ -279,7 +287,7 @@ Saber auditar no es lo mismo que saber trabajar. Cinco días como analista de ri
 | Jueves | Revisión trimestral de accesos y el plazo prometido a Marketing | Revocar, mantener o corregir cada acceso; cumplir lo que prometes |
 | Viernes | Informe para la dirección | Elegir los tres riesgos que importan y pedir una decisión con plazo |
 
-Cada decisión es definitiva, vale hasta 2 puntos, explica por qué y cita sus criterios. Al final sale un nivel («Lista para el puesto», «Buen comienzo» o «Repite la semana»), un **portafolio descargable** y el **modo repaso**, con lo correcto de cada tarea sin volver a jugar. Si repites la semana, las opciones, casillas y filas salen en otro orden (la nota no cambia) y la insignia ganada se conserva. Es un caso práctico ficticio: preséntalo como proyecto, nunca como experiencia laboral.
+Cada decisión es definitiva, vale hasta 2 puntos, explica por qué y cita sus criterios. Al final sale un nivel («A punto para el puesto», «Buen comienzo» o «Repite la semana»), un **portafolio descargable** y el **modo repaso**, con lo correcto de cada tarea sin volver a jugar. Si repites la semana, las opciones, casillas y filas salen en otro orden (la nota no cambia) y la insignia ganada se conserva. Es un caso práctico ficticio: preséntalo como proyecto, nunca como experiencia laboral.
 
 <p align="center"><img src="docs/capturas/desk-06-semana.png" alt="Tu primera semana en claro: el miércoles de la brecha con el plan de respuesta ordenado y la explicación de cada paso" width="880"/></p>
 
@@ -374,18 +382,21 @@ stateDiagram-v2
 
 ## <img src="docs/assets/icons/rocket.svg" width="20" height="20" valign="middle"/> Arranque rápido
 
-**Para usarlo:** descarga [`index.html`](index.html) y ábrelo en el navegador. No hace falta nada más, ni conexión.
+**Para probarlo ya:** [riskmanager-jr.vercel.app](https://riskmanager-jr.vercel.app/). Se abre en el navegador, sin cuenta ni instalación; tu progreso se queda en ese navegador.
+
+**Para usarlo sin conexión:** descarga [`index.html`](index.html) y ábrelo en el navegador. No hace falta nada más. Es el mismo archivo que sirve Vercel.
 
 **Para desarrollar** (Node.js 22):
 
 ```bash
 node scripts/build.mjs             # genera index.html desde src/
 node scripts/build.mjs --check     # comprueba que index.html está al día (lo hace la CI)
-node --test pruebas/*.test.js      # motor, ruta, semanas, barajado, entrevista, copias e iconos (62 pruebas)
+node scripts/presupuesto.mjs       # tamaño y alcance frente al techo de docs/ALCANCE.md (lo hace la CI)
+node --test pruebas/*.test.js      # motor, ruta, semanas, barajado, entrevista, copias e iconos (72 pruebas)
 cd pruebas && npm install
 npx playwright install chromium
-npm test                           # e2e: 214 comprobaciones con axe, móvil, CSP y red
-npm run idioma                     # 61 pantallas en inglés sin restos en español
+npm test                           # e2e: 235 comprobaciones con axe, móvil, CSP y red
+npm run idioma                     # 65 pantallas en inglés sin restos en español
 ```
 
 Los iconos de la app se regeneran con `node scripts/iconos.mjs <node_modules con lucide-static>` y las imágenes de este README (cabecera, pie, iconos y fichas), con `node scripts/readme-assets.mjs <node_modules con lucide-static>`. Las capturas las genera `npm test` en `pruebas/capturas/`.
@@ -414,11 +425,19 @@ flowchart TB
 
 - El motor de Brisa y las reglas de la auditoría no tocan el DOM: se prueban en Node, y una prueba recorre los 14 ejercicios de punta a punta sin navegador.
 - Los eventos van por delegación (`data-act`), sin manejadores en línea, así que la CSP no necesita `unsafe-inline`.
-- Las dos imágenes del hero van en WebP incrustadas: sigue siendo un solo archivo de unos 585 KB.
-- Las tres semanas comparten motor (`15-semana.js`): cada una guarda su estado aparte, se abre al terminar la anterior y, al repetir, `ordenVista` baraja lo que se enseña con una semilla estable sin cambiar los valores de las respuestas.
+- Las dos imágenes del hero van en WebP incrustadas: sigue siendo un solo archivo de unos 590 KB. El techo es de 700 KB y cinco semanas: [docs/ALCANCE.md](docs/ALCANCE.md) explica el presupuesto, cuándo partir el monolito y cómo, y la CI falla si se supera.
+- Las tres semanas comparten motor (`15-semana.js`): cada una guarda su estado aparte, se abre al terminar la anterior (o con el modo demostración, que solo quita los candados) y, al repetir, `ordenVista` baraja lo que se enseña con una semilla estable sin cambiar los valores de las respuestas.
 - El progreso vive en `localStorage`, con copia de seguridad en JSON.
 
 ## <img src="docs/assets/icons/sparkles.svg" width="20" height="20" valign="middle"/> Novedades
+
+### 1.7.1 · Demo en vivo, modo demostración y techo del monolito
+
+- **Demo en vivo** en [riskmanager-jr.vercel.app](https://riskmanager-jr.vercel.app/), como botón principal del README. La descarga para usarlo sin conexión pasa a segunda opción.
+- **Modo demostración:** un interruptor discreto en Inicio, y un botón en cada semana cerrada, abre las tres semanas, sus días y sus soluciones. Avisa de que lo recomendado es seguir el orden, se recuerda en el navegador, se quita igual y no cambia ni puntos ni insignias.
+- **Textos neutros:** el nivel final de cada semana es «A punto para el puesto» y la bienvenida, «Te damos la bienvenida».
+- **Techo de tamaño y alcance** en [docs/ALCANCE.md](docs/ALCANCE.md), con un paso de la CI que falla al superarlo.
+- Los nombres de los días ya no se cortan con el panel del ejercicio abierto.
 
 ### 1.7.0 · Tu tercera semana: el Reglamento de IA
 
@@ -504,11 +523,13 @@ El plan está en [ROADMAP.md](ROADMAP.md):
 
 | Suite | Pruebas | Qué comprueba |
 |---|---|---|
-| Motor y ruta (`node:test`) | 62 | Repertorio de Brisa, variantes de la batería, huellas SHA-256, reglas de hallazgos y correcciones, la ruta completa de 14 ejercicios sin navegador, las tres semanas (puntuación, niveles, bloqueo, estado separado, criterios que existen y respuestas de ejemplo que sacan 2 en los dos idiomas), el barajado al repetir (misma nota con varias semillas y un orden inicial que nunca es el correcto), el saneado de copias importadas, la entrevista (respuestas STAR presentadas como proyecto de práctica, enlaces a tareas que existen y ningún contador escrito a mano) y que exista cada icono que usa la interfaz. |
-| E2E (`pruebas/e2e.js`) | 214 | Primera visita en claro y con el perfil vacío; la ruta y las tres semanas hechas desde la interfaz (la primera, barajada); el modo repaso de las tres semanas; la segunda semana cerrada hasta terminar la primera; desplegables sin cortar; informe, portafolio y respuestas descargados sin scripts; insignia PNG de 1200×630; entrevista y simulacro; axe en las 15 vistas en oscuro y en claro y en los diálogos; móvil a 390 px sin desbordes, también con fuente ancha y con todos los desplegables abiertos; movimiento reducido; CSP que bloquea un script inyectado; ninguna petición de red y ningún error en la consola. |
-| Idioma (`pruebas/idioma.js`) | 61 | Con la interfaz en inglés, ninguna pantalla deja restos en español. |
+| Motor y ruta (`node:test`) | 72 | Repertorio de Brisa, variantes de la batería, huellas SHA-256, reglas de hallazgos y correcciones, la ruta completa de 14 ejercicios sin navegador, las tres semanas (puntuación, niveles, bloqueo, estado separado, criterios que existen y respuestas de ejemplo que sacan 2 en los dos idiomas), el barajado al repetir (misma nota con varias semillas y un orden inicial que nunca es el correcto), el saneado de copias importadas, la entrevista (respuestas STAR presentadas como proyecto de práctica, enlaces a tareas que existen y ningún contador escrito a mano) y que exista cada icono que usa la interfaz; el modo demostración (abre todo, no toca el progreso, se recuerda y se quita), textos neutros y el presupuesto de tamaño, que coincide con `docs/ALCANCE.md` y detecta cada exceso. |
+| E2E (`pruebas/e2e.js`) | 235 | Primera visita en claro y con el perfil vacío; la ruta y las tres semanas hechas desde la interfaz (la primera, barajada); el modo repaso de las tres semanas; la segunda semana cerrada hasta terminar la primera; el modo demostración desde el candado y desde Inicio (foco, recarga, inglés y móvil); días de la semana sin cortar con el panel abierto; desplegables sin cortar; informe, portafolio y respuestas descargados sin scripts; insignia PNG de 1200×630; entrevista y simulacro; axe en las 15 vistas en oscuro y en claro y en los diálogos; móvil a 390 px sin desbordes, también con fuente ancha y con todos los desplegables abiertos; movimiento reducido; CSP que bloquea un script inyectado; ninguna petición de red y ningún error en la consola. |
+| Idioma (`pruebas/idioma.js`) | 65 | Con la interfaz en inglés, ninguna pantalla deja restos en español. |
 
-La [integración continua](.github/workflows/pruebas.yml) lo ejecuta todo en cada *push* y *pull request* y comprueba que `index.html` está al día con `src/`.
+| Presupuesto (`scripts/presupuesto.mjs`) | 9 límites | Tamaño de `index.html` (y con gzip), imágenes, cada semana, cada archivo de `src/`, número de semanas y líneas del e2e. |
+
+La [integración continua](.github/workflows/pruebas.yml) lo ejecuta todo en cada *push* y *pull request*, comprueba que `index.html` está al día con `src/` y que cabe en su [presupuesto](docs/ALCANCE.md).
 
 ## <img src="docs/assets/icons/shield-check.svg" width="20" height="20" valign="middle"/> Seguridad y privacidad
 
@@ -565,7 +586,7 @@ RiskManager-Jr/
 │   └── app/
 │       ├── 00-iconos.js           68 iconos de Lucide en línea
 │       ├── 10-estado.js           Estado, evidencias SHA-256, hallazgos y correcciones
-│       ├── 15-semana.js           Motor común de las semanas: reglas, bloqueo, barajado y puntuación
+│       ├── 15-semana.js           Motor común de las semanas: reglas, bloqueo, modo demostración, barajado y puntuación
 │       ├── 16-entrevista.js       Respuestas, autoevaluación y simulacro
 │       ├── 20-vistas.js           Vistas de la ruta
 │       ├── 25-semana-vista.js     Vista de las tres semanas, modo repaso y portafolio
@@ -574,9 +595,9 @@ RiskManager-Jr/
 │       └── 30-shell.js            Barra lateral, barra superior, diálogos y eventos
 │
 ├── 🗺️ ROADMAP.md                  Hoja de ruta, mejoras, correcciones e integraciones
-├── 🛠️ scripts/                     build.mjs · iconos.mjs · readme-assets.mjs
+├── 🛠️ scripts/                     build.mjs · presupuesto.mjs · iconos.mjs · readme-assets.mjs
 ├── 🧪 pruebas/                     *.test.js · e2e.js · idioma.js
-├── 📄 docs/                        Capturas, diseño de cada versión e imágenes del README
+├── 📄 docs/                        ALCANCE.md (techo del monolito), capturas, diseño de cada versión e imágenes del README
 └── ⚙️ .github/workflows/           pruebas.yml
 ```
 

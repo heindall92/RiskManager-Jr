@@ -1,4 +1,4 @@
-/* Lógica de las semanas de práctica («Tu primera semana» y «Tu segunda semana»): puntuación, días que se desbloquean
+/* Lógica de las semanas de práctica («Tu primera semana», «Tu segunda semana» y «Tu tercera semana»): puntuación, días que se desbloquean
    y nivel final. Las dos semanas usan el mismo motor; cada una guarda su estado aparte. Sin DOM: se prueba en Node. */
 const norm = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
 const SEMANAS = [
@@ -95,11 +95,22 @@ function borrador(t) {
   return t.tipo === 'casillas' ? [] : t.tipo === 'tabla' ? {} : t.tipo === 'texto' ? '' : null;
 }
 const diaHecho = d => { const st = semEstado(semDeDia(d)); return d.tareas.every(t => st.resp[t.id] !== undefined); };
-const diaAbierto = (i, w = semActual()) => i === 0 || diaHecho(w.dias[i - 1]);
+/* Modo demostración: abre todas las semanas y todos sus días para echar un vistazo (por ejemplo, en una entrevista).
+   No toca respuestas, puntos, mejor nota ni insignias: solo quita los candados. Se desactiva igual que se activa. */
+const modoDemo = () => S.demo === true;
+function ponerDemo(on) {
+  S.demo = !!on;
+  /* Al volver al orden normal, el repaso de una semana sin terminar ya no tiene sentido: se cierra */
+  if (!S.demo) for (const w of SEMANAS) { const st = semEstado(w); if (st.repaso && !semanaHecha(w)) st.repaso = false; }
+  guardar(); return S.demo;
+}
+const diaAbierto = (i, w = semActual()) => i === 0 || modoDemo() || diaHecho(w.dias[i - 1]);
 const semanaHecha = (w = semActual()) => w.dias.every(diaHecho);
 /* La segunda semana se abre al terminar la primera (con cualquier nota): en la historia pasa dos semanas después */
-/* Una vez empezada no se vuelve a cerrar, aunque se repita la primera */
-const semanaAbierta = (w = semActual()) => w.n === 1 || semanaHecha(SEMANAS[w.n - 2]) || Object.keys(semEstado(w).resp).length > 0;
+/* Una vez empezada no se vuelve a cerrar, aunque se repita la primera ni aunque se quite el modo demostración */
+const semanaAbierta = (w = semActual()) => w.n === 1 || modoDemo() || semanaHecha(SEMANAS[w.n - 2]) || Object.keys(semEstado(w).resp).length > 0;
+/* El repaso (las soluciones) se abre al terminar la semana; en modo demostración, siempre */
+const puedeRepasar = (w = semActual()) => semanaHecha(w) || modoDemo();
 const puntosSemana = (w = semActual()) => Object.values(semEstado(w).pts).reduce((a, b) => a + b, 0);
 const maxSemana = (w = semActual()) => tareasSemana(w).length * 2;
 const pctSemana = (w = semActual()) => Math.round(100 * puntosSemana(w) / maxSemana(w));
@@ -110,7 +121,7 @@ const semanaSuperada = (w = semActual()) => (semanaHecha(w) && pctSemana(w) >= 6
 function responderSemana(id) {
   const t = tareaSemana(id); if (!t) return { ok: false, msg: LG('Esa tarea no existe.', 'That task does not exist.') };
   const w = semDe(t), st = semEstado(w);
-  if (!semanaAbierta(w)) return { ok: false, msg: LG('Termina antes tu primera semana.', 'Finish your first week first.') };
+  if (!semanaAbierta(w)) { const prev = tx(SEMANAS[w.n - 2].nombre).toLowerCase(); return { ok: false, msg: LG(`Termina antes ${prev}.`, `Finish ${prev} first.`) }; }
   if (st.resp[id] !== undefined) return { ok: false, msg: LG('Ya respondiste esta tarea.', 'You already answered this task.') };
   const d = w.dias.find(x => x.tareas.includes(t)), i = w.dias.indexOf(d);
   if (!diaAbierto(i, w)) return { ok: false, msg: LG('Ese día aún está cerrado.', 'That day is still locked.') };

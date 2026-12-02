@@ -1,7 +1,11 @@
 /* Vistas de las semanas de práctica: días, tareas, explicación de cada decisión, nivel final y portafolio descargable.
-   Una sola vista para las dos semanas: cambia la semana según la vista activa (semActual). */
+   Una sola vista para las tres semanas: cambia la semana según la vista activa (semActual). */
+/* Aviso y control del modo demostración, compartido por Inicio y por la semana cerrada */
+const demoAviso = () => modoDemo() ? `<aside class="note demo-on" aria-label="${LG('Modo demostración', 'Demo mode')}">${ic('info')}<p><b>${LG('Modo demostración activo.', 'Demo mode is on.')}</b> ${LG('Todas las semanas y sus días están abiertos y puedes ver las soluciones sin terminar. Lo recomendado es seguir el orden: cada semana se apoya en la anterior.', 'Every week and day is open and you can see the solutions without finishing. The recommended path is to follow the order: each week builds on the previous one.')} <button class="lnk" data-act="demo" data-arg="0">${LG('Volver al orden recomendado', 'Back to the recommended order')}</button></p></aside>` : '';
+const demoSwitch = () => `<label class="sw demo-sw"><input type="checkbox" role="switch" data-demo="1" aria-describedby="demo-d" ${modoDemo() ? 'checked' : ''}><span>${LG('Modo demostración: desbloquear todo', 'Demo mode: unlock everything')}</span></label>
+  <p id="demo-d" class="muted sm">${LG('Para echar un vistazo rápido (por ejemplo, en una entrevista): abre las tres semanas, sus días y sus soluciones. Lo recomendado es seguir el orden. Tu progreso no cambia y puedes desactivarlo cuando quieras.', 'For a quick look (for example, in an interview): opens the three weeks, their days and their solutions. The recommended path is to follow the order. Your progress does not change and you can turn it off at any time.')}</p>`;
 const NIVEL_SEM = {
-  listo: { es: 'Lista para el puesto', en: 'Ready for the job', d: { es: 'Has priorizado, pedido evidencias y hablado con la dirección como lo haría alguien con experiencia.', en: 'You prioritised, asked for evidence and talked to management like someone with experience would.' } },
+  listo: { es: 'A punto para el puesto', en: 'Ready for the job', d: { es: 'Has priorizado, pedido evidencias y hablado con la dirección como lo haría alguien con experiencia.', en: 'You prioritised, asked for evidence and talked to management like someone with experience would.' } },
   bien: { es: 'Buen comienzo', en: 'Good start', d: { es: 'Vas bien. Revisa las explicaciones de las tareas en las que perdiste puntos y repite la semana.', en: 'You are on track. Review the explanations of the tasks where you lost points and repeat the week.' } },
   repite: { es: 'Repite la semana', en: 'Repeat the week', d: { es: 'Varias decisiones habrían causado problemas reales. Lee cada explicación con calma y vuelve a empezar: para eso está el laboratorio.', en: 'Several decisions would have caused real problems. Read each explanation calmly and start again: that is what the lab is for.' } }
 };
@@ -46,7 +50,9 @@ function V_semanaDe(w) {
     return `${cabecera}<section class="card sem-lock" aria-labelledby="h-seml"><span class="t-ic" aria-hidden="true">${ic('lock')}</span><div>
       <h2 id="h-seml" class="h3">${LG(`Se abre al terminar ${tx(prev.nombre).toLowerCase()}`, `Unlocks when you finish ${tx(prev.nombre).toLowerCase()}`)}</h2>
       <p class="muted">${LG(`En la historia pasa ${w.despues.es}. Llevas ${hechas} de ${tareasSemana(prev).length} tareas.`, `In the story it happens ${w.despues.en}. You have done ${hechas} of ${tareasSemana(prev).length} tasks.`)}</p>
-      <button class="btn primary" data-act="nav" data-arg="${prev.id}">${ic(prev.icon)}${LG('Ir a', 'Go to')} ${esc(tx(prev.nombre).toLowerCase())}</button></div></section>`;
+      <div class="row wrap"><button class="btn primary" data-act="nav" data-arg="${prev.id}">${ic(prev.icon)}${LG('Ir a', 'Go to')} ${esc(tx(prev.nombre).toLowerCase())}</button>
+      <button class="btn" data-act="demo" data-arg="1" aria-describedby="h-seml-d">${ic('eye')}${LG('Ver sin terminar (modo demostración)', 'View without finishing (demo mode)')}</button></div>
+      <p id="h-seml-d" class="muted sm">${LG('El modo demostración abre todas las semanas para echar un vistazo. Lo recomendado es seguir el orden; tu progreso no cambia.', 'Demo mode opens every week for a quick look. The recommended path is to follow the order; your progress does not change.')}</p></div></section>`;
   }
   const st = semEstado(w), v = verDia(), d = w.dias[v], hechas = Object.keys(st.resp).length, total = tareasSemana(w).length;
   const k = semanaHecha(w) ? nivelSemana(w) : null, nv = k ? { ...NIVEL_SEM[k], d: (w.niveles && w.niveles[k]) || NIVEL_SEM[k].d } : null;
@@ -56,10 +62,10 @@ function V_semanaDe(w) {
       ${(st.ronda || 1) > 1 ? `<p class="muted sm ronda">${ic('retry')}<span>${LG(`Ronda ${st.ronda}: las opciones, casillas y filas cambian de orden`, `Round ${st.ronda}: options, boxes and rows change order`)}${st.mejor ? LG(` · mejor nota anterior: ${st.mejor} %`, ` · previous best: ${st.mejor} %`) : ''}</span></p>` : ''}</div>
     <nav class="dias" aria-label="${LG('Días de la semana', 'Days of the week')}"><ol>${w.dias.map((x, i) => { const ab = diaAbierto(i, w), ok = diaHecho(x); return `<li><button class="dia ${ok ? 'ok' : ''}" data-act="semDia" data-arg="${i}" ${ab ? '' : 'disabled'} ${i === v ? 'aria-current="step"' : ''}>
       <span class="d-n">${esc(tx(x.dia))}</span><span class="d-t">${ok ? ic('check') : ab ? '' : ic('lock')}${esc(tx(x.titulo))}</span>${ab ? '' : `<span class="vh">${LG('(bloqueado: termina el día anterior)', '(locked: finish the previous day)')}</span>`}</button></li>`; }).join('')}</ol></nav>
-    ${hechas ? `<div class="row end"><button class="btn sm" data-act="semRepetir">${ic('retry')}${LG('Repetir la semana', 'Repeat the week')}</button></div>` : ''}
+    ${hechas || (modoDemo() && !nv) ? `<div class="row end">${modoDemo() && !nv ? `<button class="btn sm" data-act="semRepaso">${ic('book')}${LG('Ver las soluciones', 'See the solutions')}</button>` : ''}${hechas ? `<button class="btn sm" data-act="semRepetir">${ic('retry')}${LG('Repetir la semana', 'Repeat the week')}</button>` : ''}</div>` : ''}
   </section>`;
-  if (st.repaso && nv) return `${cabecera}${top}${repasoHTML(w)}`;
-  return `${cabecera}${top}
+  if (st.repaso && puedeRepasar(w)) return `${cabecera}${demoAviso()}${top}${repasoHTML(w)}`;
+  return `${cabecera}${demoAviso()}${top}
   ${nv ? `<section class="card sem-fin" aria-labelledby="h-semf">${insignia({ icon: w.icon }, semanaSuperada(w))}<div>
     <p class="eyebrow">${LG('Resultado de la semana', 'Week result')} · <span class="num">${pctSemana(w)} %</span></p><h2 id="h-semf" class="h2" tabindex="-1">${tx(nv)}</h2><p>${tx(nv.d)}</p>
     <p class="muted sm">${LG('Este portafolio es un caso práctico ficticio: preséntalo como proyecto, no como experiencia laboral.', 'This portfolio is a fictitious case study: present it as a project, not as work experience.')}</p>
