@@ -40,6 +40,7 @@ Una versión solo se da por terminada cuando cumple todo esto:
 | ✅ 1.7.0 | «Tu tercera semana»: preparar a Bruma para el Reglamento de IA (12 decisiones), con las fechas comprobadas en EUR-Lex y el art. 4 en la redacción del Reglamento (UE) 2026/1744; 49 criterios y 9 insignias. |
 | ✅ 1.7.1 | Demo en vivo en el README, modo demostración para abrir las semanas sin hacerlas, textos neutros y techo de tamaño y alcance del monolito ([docs/ALCANCE.md](docs/ALCANCE.md)) comprobado en la CI. |
 | ✅ 1.7.2 | El ejercicio 1 se puede responder en el móvil (tarjeta del ejercicio en cada vista) y, en la tercera semana, el inventario de IA con un responsable por sistema, cuya primera corrección hay que rechazar (ISO/IEC 42001 A.3 y A.4). «Novedades» una vez por versión a quien vuelve. |
+| ✅ 1.7.3 | Parche: el pie de «Novedades» cabe en el móvil y quien se salta una versión ve todo lo publicado desde su última visita. |
 
 ## Siguientes versiones
 
@@ -73,6 +74,7 @@ Una versión solo se da por terminada cuando cumple todo esto:
 
 | Estado | Corrección | Prueba que la cubre |
 |---|---|---|
+| ✅ 1.7.3 | A 390 px, el pie de «Novedades de la versión» (tres botones) se salía del diálogo y «Registro de cambios» quedaba cortado. Lo encontró el autor en la demo. | e2e: «390 px: los botones del pie caben enteros en el diálogo» (seis diálogos, ES y EN). Con la 1.7.2 fallan las dos de novedades. |
 | ✅ 1.7.2 | Por debajo de 1100 px, el ejercicio 1 no dejaba responder: «Dónde se hace» dejaba el panel encima de «Encargo» (sin velo ni Escape), al recargar volvía a taparla y, cerrado el panel, la vista no llevaba a la pregunta. Reportado por un tester. | e2e: «móvil: «Dónde se hace» cierra el panel…», «…solo falta la pregunta», «el ejercicio 1 se completa entero desde el teléfono» y «al recargar, el panel no aparece tapando la vista». Con la 1.7.1 fallan. |
 | ✅ 1.7.1 | La tercera semana cerrada respondía «Termina antes tu primera semana». | `demo.test.js`: «una semana cerrada explica qué semana falta». |
 | ✅ 1.7.1 | Con el panel del ejercicio abierto se cortaban los nombres de algunos días. | e2e: «los nombres de los días caben enteros… con el panel abierto». |

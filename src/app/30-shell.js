@@ -130,7 +130,7 @@ function ir(vista) {
 function dialogo(titulo, cuerpo, pie, cls = '', alCerrar) {
   const d = $('#dlg');
   d.className = 'dlg ' + cls;
-  d.innerHTML = `<div class="dlg-h"><h2 id="dlg-t" class="h2">${titulo}</h2><button class="ib" data-act="cerrarDlg" aria-label="${LG('Cerrar', 'Close')}">${ic('x')}</button></div><div class="dlg-b">${cuerpo}</div>${pie ? `<div class="dlg-f">${pie}</div>` : ''}`;
+  d.innerHTML = `<div class="dlg-h"><h2 id="dlg-t" class="h2">${titulo}</h2><button class="ib" data-act="cerrarDlg" aria-label="${LG('Cerrar', 'Close')}">${ic('x')}</button></div><div class="dlg-b" tabindex="0" role="region" aria-labelledby="dlg-t">${cuerpo}</div>${pie ? `<div class="dlg-f">${pie}</div>` : ''}`;
   UI.alCerrar = alCerrar || null;
   if (!d.open) d.showModal();
   const p = d.querySelector('[autofocus]') || d.querySelector('.dlg-b input, .dlg-b button, .dlg-f .primary'); if (p) p.focus();
@@ -160,10 +160,12 @@ function dlgBienvenida() {
 }
 /* Novedades: una vez por versión a quien vuelve (sola = solo la versión actual) y siempre desde el número de versión (todas) */
 function dlgNovedades(sola) {
+  /* Al volver se enseña todo lo publicado desde la última versión vista; sin ninguna guardada, se vio la 1.7.1 (antes no había novedades) */
+  const previo = S.visto.novedades || '1.7.1', hasta = NOVEDADES.findIndex(n => n.v === previo);
   S.visto.novedades = APP_VERSION; guardar();
   const TIPO = { nuevo: ['Nuevo', 'New', 'ok'], corregido: ['Corregido', 'Fixed', 'warn'] };
-  const vs = sola ? NOVEDADES.slice(0, 1) : NOVEDADES;
-  dialogo(sola ? LG(`Novedades de la ${APP_VERSION}`, `What is new in ${APP_VERSION}`) : LG('Novedades', 'What\'s new'),
+  const vs = sola ? NOVEDADES.slice(0, hasta > 0 ? hasta : 1) : NOVEDADES;
+  dialogo(sola ? (vs.length > 1 ? LG(`Novedades desde la ${previo}`, `What is new since ${previo}`) : LG(`Novedades de la ${APP_VERSION}`, `What is new in ${APP_VERSION}`)) : LG('Novedades', 'What\'s new'),
     `${sola ? `<p class="muted">${LG('Desde tu última visita, RiskManager-Jr ha cambiado. Esto es lo principal:', 'RiskManager-Jr has changed since your last visit. Here is what matters:')}</p>` : ''}
     ${vs.map(n => `<section class="nov" aria-labelledby="nov-${n.v.replace(/\./g, '-')}"><h3 id="nov-${n.v.replace(/\./g, '-')}" class="h4">${ic('sparkles')}${LG('Versión', 'Version')} <span class="num">${n.v}</span> <span class="muted sm num">· ${n.fecha}</span></h3>
       <ul class="nov-l">${n.puntos.map(p => `<li>${chip(LG(TIPO[p.tipo][0], TIPO[p.tipo][1]), TIPO[p.tipo][2])}<span>${esc(tx(p.t))}</span></li>`).join('')}</ul></section>`).join('')}

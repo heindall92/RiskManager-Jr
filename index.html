@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-WLmRUKb3B4L0RcAZv2HKeTm4DHa208sroSqB5AyMj/s='; style-src 'sha256-sY2dZZlqEW2V9LleH9d0tlDQLPYtKe4xU60AhaZS3ck='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-8UmSDSGgUPWg2+I+hyOrd5GkReY/ZjqXG7l1xyk/LMw='; style-src 'sha256-kDNGtRgMPsN6gMVsM9cGTf8qPgSPBqKM8JEk5MuPVa4='; img-src data: blob:; connect-src 'none'; font-src 'none'; object-src 'none'; frame-src 'none'; base-uri 'none'; form-action 'none'">
 <meta name="referrer" content="no-referrer">
 <meta name="color-scheme" content="dark light">
 <meta name="theme-color" content="#f3f5f7">
@@ -564,7 +564,10 @@ details > summary { cursor: pointer; }
 @keyframes dlg-in { from { opacity: 0; transform: translateY(8px) scale(.98); } }
 .dlg-h { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 16px 14px 8px 22px; }
 .dlg-b { padding: 6px 22px 18px; overflow: auto; display: grid; gap: 12px; align-content: start; }
-.dlg-f { display: flex; justify-content: flex-end; align-items: center; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--color-hairline); }
+.dlg-b:focus-visible { outline-offset: -2px; border-radius: 0; }
+.dlg-f { display: flex; flex-wrap: wrap; justify-content: flex-end; align-items: center; gap: 8px; padding: 12px 18px; border-top: 1px solid var(--color-hairline); }
+/* En el móvil los botones del pie se reparten en filas a lo ancho: con tres (Novedades) no cabían en una y se salían del diálogo */
+@media (max-width: 559px) { .dlg-f > .btn { flex: 1 1 auto; } }
 .dlg-f .muted { margin-right: auto; }
 .dlg.acerca { width: min(760px, calc(100vw - 24px)); }
 .help { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr)); gap: 4px 20px; }
@@ -1886,10 +1889,13 @@ if (typeof module !== 'undefined') module.exports = { ENTREVISTA, CAT_ENT }; els
 
 /* data/novedades.js */
 /* Novedades por versión, de la más reciente a la más antigua: lo que enseña el aviso «Novedades».
-   Es el resumen del CHANGELOG.md (3–5 puntos por versión, en los dos idiomas). Una prueba comprueba que cada versión
+   Es el resumen del CHANGELOG.md (1–5 puntos por versión, en los dos idiomas; un parche puede tener uno). Una prueba comprueba que cada versión
    de aquí está en el CHANGELOG con la misma fecha y que la primera es APP_VERSION: al publicar, se actualizan los dos. */
 const L7 = (es, en) => ({ es, en });
 const NOVEDADES = [
+  { v: '1.7.3', fecha: '02-12-2026', puntos: [
+    { tipo: 'corregido', t: L7('En el móvil, los botones de esta ventana se salían por el borde. Ahora se reparten en filas.', 'On a phone, the buttons of this window went past the edge. They now wrap into rows.') }
+  ] },
   { v: '1.7.2', fecha: '02-12-2026', puntos: [
     { tipo: 'corregido', t: L7('El ejercicio 1 ya se puede responder en el móvil. Cada vista con ejercicios termina con una tarjeta que dice cómo vas y te lleva a la pregunta.', 'Exercise 1 can now be answered on a phone. Every view with exercises ends with a card that shows your progress and takes you to the question.') },
     { tipo: 'nuevo', t: L7('Tercera semana: el inventario de IA y quién responde de cada sistema (ISO/IEC 42001). La primera corrección llega incompleta y hay que rechazarla.', 'Third week: the AI inventory and who answers for each system (ISO/IEC 42001). The first fix arrives incomplete and you have to reject it.') },
@@ -2116,7 +2122,7 @@ if (typeof module !== 'undefined') module.exports = { NOVEDADES }; else Object.a
 
 /* app/10-estado.js */
 /* Estado, persistencia, integridad (SHA-256) y reglas de la auditoría. Sin DOM: se prueba en Node con vm. */
-const APP_VERSION = '1.7.2', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
+const APP_VERSION = '1.7.3', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
 
 /* SHA-256 en JavaScript puro y síncrono: funciona igual en file://, en el navegador y en Node */
 function sha256(str) {
@@ -3237,7 +3243,7 @@ function ir(vista) {
 function dialogo(titulo, cuerpo, pie, cls = '', alCerrar) {
   const d = $('#dlg');
   d.className = 'dlg ' + cls;
-  d.innerHTML = `<div class="dlg-h"><h2 id="dlg-t" class="h2">${titulo}</h2><button class="ib" data-act="cerrarDlg" aria-label="${LG('Cerrar', 'Close')}">${ic('x')}</button></div><div class="dlg-b">${cuerpo}</div>${pie ? `<div class="dlg-f">${pie}</div>` : ''}`;
+  d.innerHTML = `<div class="dlg-h"><h2 id="dlg-t" class="h2">${titulo}</h2><button class="ib" data-act="cerrarDlg" aria-label="${LG('Cerrar', 'Close')}">${ic('x')}</button></div><div class="dlg-b" tabindex="0" role="region" aria-labelledby="dlg-t">${cuerpo}</div>${pie ? `<div class="dlg-f">${pie}</div>` : ''}`;
   UI.alCerrar = alCerrar || null;
   if (!d.open) d.showModal();
   const p = d.querySelector('[autofocus]') || d.querySelector('.dlg-b input, .dlg-b button, .dlg-f .primary'); if (p) p.focus();
@@ -3267,10 +3273,12 @@ function dlgBienvenida() {
 }
 /* Novedades: una vez por versión a quien vuelve (sola = solo la versión actual) y siempre desde el número de versión (todas) */
 function dlgNovedades(sola) {
+  /* Al volver se enseña todo lo publicado desde la última versión vista; sin ninguna guardada, se vio la 1.7.1 (antes no había novedades) */
+  const previo = S.visto.novedades || '1.7.1', hasta = NOVEDADES.findIndex(n => n.v === previo);
   S.visto.novedades = APP_VERSION; guardar();
   const TIPO = { nuevo: ['Nuevo', 'New', 'ok'], corregido: ['Corregido', 'Fixed', 'warn'] };
-  const vs = sola ? NOVEDADES.slice(0, 1) : NOVEDADES;
-  dialogo(sola ? LG(`Novedades de la ${APP_VERSION}`, `What is new in ${APP_VERSION}`) : LG('Novedades', 'What\'s new'),
+  const vs = sola ? NOVEDADES.slice(0, hasta > 0 ? hasta : 1) : NOVEDADES;
+  dialogo(sola ? (vs.length > 1 ? LG(`Novedades desde la ${previo}`, `What is new since ${previo}`) : LG(`Novedades de la ${APP_VERSION}`, `What is new in ${APP_VERSION}`)) : LG('Novedades', 'What\'s new'),
     `${sola ? `<p class="muted">${LG('Desde tu última visita, RiskManager-Jr ha cambiado. Esto es lo principal:', 'RiskManager-Jr has changed since your last visit. Here is what matters:')}</p>` : ''}
     ${vs.map(n => `<section class="nov" aria-labelledby="nov-${n.v.replace(/\./g, '-')}"><h3 id="nov-${n.v.replace(/\./g, '-')}" class="h4">${ic('sparkles')}${LG('Versión', 'Version')} <span class="num">${n.v}</span> <span class="muted sm num">· ${n.fecha}</span></h3>
       <ul class="nov-l">${n.puntos.map(p => `<li>${chip(LG(TIPO[p.tipo][0], TIPO[p.tipo][1]), TIPO[p.tipo][2])}<span>${esc(tx(p.t))}</span></li>`).join('')}</ul></section>`).join('')}

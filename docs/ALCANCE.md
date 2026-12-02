@@ -35,6 +35,7 @@ La lectura incómoda: casi un tercio del archivo son dos imágenes decorativas. 
 | 1.7.0 | 585 KB | +33 KB | Tercera semana |
 | 1.7.1 | 589,9 KB | +5 KB | Modo demostración y este presupuesto |
 | 1.7.2 | 601,5 KB | +12 KB | Inventario de IA con responsables (una decisión más en la tercera semana), tarjeta del ejercicio en las vistas y «Novedades» |
+| 1.7.3 | 602,5 KB | +1 KB | Parche: pie de los diálogos en el móvil |
 
 Con el motor común (desde la 1.4.0), **una semana cuesta entre 33 y 40 KB** en el HTML, unos 130 textos con su traducción, unas 40 líneas de e2e y unas 12 pantallas en la prueba de idioma.
 
