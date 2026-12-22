@@ -93,7 +93,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
         <img src="docs/assets/stack/pruebas.svg" height="48" alt="node:test">
         <img src="docs/assets/stack/navegador.svg" height="48" alt="Playwright">
         <img src="docs/assets/stack/accesibilidad.svg" height="48" alt="axe-core"><br>
-        <sub><code>node:test 89 · Playwright 271 + 94 · 82 pantallas en inglés · axe-core 0 violaciones</code></sub>
+        <sub><code>node:test 89 · Playwright 271 + 95 · 82 pantallas en inglés · axe-core 0 violaciones</code></sub>
       </td>
       <td valign="top"><code>╰─ ⌁ seguridad:</code><br><br>
         <img src="docs/assets/stack/csp.svg" height="48" alt="CSP">
@@ -104,7 +104,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
   </tbody>
   <tfoot>
     <tr>
-      <td colspan="2"><code>version: 1.8.0&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20 y el 24-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 536 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
+      <td colspan="2"><code>version: 1.8.0&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20 y el 24-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 537 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
     </tr>
   </tfoot>
 </table>
@@ -417,7 +417,7 @@ node --test pruebas/*.test.js      # motor, ruta, semanas, barajado, entrevista,
 cd pruebas && npm install
 npx playwright install chromium
 npm test                           # e2e: 271 comprobaciones con axe, móvil, CSP y red
-npm run interfaz                   # 94 comprobaciones: copias dañadas, importar, buscador, plan, acentos y móvil
+npm run interfaz                   # 95 comprobaciones: copias dañadas, importar, buscador, plan, acentos y móvil
 npm run idioma                     # 82 pantallas en inglés sin restos en español
 ```
 
@@ -441,7 +441,7 @@ flowchart TB
   B --> H[index.html<br/>un solo archivo, connect-src 'none']
   M --> T1[node:test<br/>89 pruebas, ruta completa sin navegador]
   E --> T1
-  H --> T2[Playwright + axe<br/>271 + 94 comprobaciones]
+  H --> T2[Playwright + axe<br/>271 + 95 comprobaciones]
   H --> T3[detector de restos<br/>82 pantallas en inglés]
 ```
 
@@ -566,7 +566,7 @@ El plan está en [ROADMAP.md](ROADMAP.md):
 |---|---|---|
 | Motor y ruta (`node:test`) | 89 | Repertorio de Brisa, variantes de la batería, huellas SHA-256, reglas de hallazgos y correcciones, la ruta completa de 14 ejercicios sin navegador, las tres semanas (puntuación, niveles, bloqueo, estado separado, criterios que existen y respuestas de ejemplo que sacan 2 en los dos idiomas), el barajado al repetir (misma nota con varias semillas y un orden inicial que nunca es el correcto), el saneado de copias (más de 900 combinaciones de campo y valor inesperado), importar y deshacer, el reparto del plan y su `.ics`, la entrevista (respuestas STAR presentadas como proyecto de práctica, enlaces a tareas que existen y ningún contador escrito a mano) y que exista cada icono que usa la interfaz; el modo demostración (abre todo, no toca el progreso, se recuerda y se quita), textos neutros y el presupuesto de tamaño, que coincide con `docs/ALCANCE.md` y detecta cada exceso. |
 | E2E (`pruebas/e2e.js`) | 271 | Primera visita en claro y con el perfil vacío; el ejercicio 1 hecho entero desde un teléfono (el panel no tapa la vista y la vista lleva a la pregunta); las novedades una vez por versión a quien vuelve; los botones del pie de los seis diálogos enteros a 390 px; la ruta y las tres semanas hechas desde la interfaz (la primera, barajada); el modo repaso de las tres semanas; la segunda semana cerrada hasta terminar la primera; el modo demostración desde el candado y desde Inicio (foco, recarga, inglés y móvil); días de la semana sin cortar con el panel abierto; desplegables sin cortar; informe, portafolio y respuestas descargados sin scripts; insignia PNG de 1200×630; entrevista y simulacro; axe en las 16 vistas en oscuro y en claro y en los diálogos; móvil a 390 px sin desbordes, también con fuente ancha y con todos los desplegables abiertos; movimiento reducido; CSP que bloquea un script inyectado; ninguna petición de red y ningún error en la consola. |
-| Interfaz (`pruebas/interfaz.js`) | 94 | Dieciséis estados dañados u hostiles que se pintan sin errores ni HTML ajeno; progreso ilegible, almacenamiento bloqueado y una vista que falla; importar (rechazo, comparación, soltar el archivo, deshacer); buscador con teclado y cada uno de sus resultados; el plan completo; los siete acentos con axe en claro y en oscuro; tema sin parpadeo; ayudas; dos pestañas a la vez; móvil a 390 y a 320 px. |
+| Interfaz (`pruebas/interfaz.js`) | 95 | Dieciséis estados dañados u hostiles que se pintan sin errores ni HTML ajeno; progreso ilegible, almacenamiento bloqueado y una vista que falla; importar (rechazo, comparación, soltar el archivo, deshacer); buscador con teclado y cada uno de sus resultados; el plan completo; los siete acentos con axe en claro y en oscuro; tema sin parpadeo; ayudas; dos pestañas a la vez; móvil a 390 y a 320 px. |
 | Idioma (`pruebas/idioma.js`) | 82 | Con la interfaz en inglés, ninguna pantalla deja restos en español. |
 | Presupuesto (`scripts/presupuesto.mjs`) | 9 límites | Tamaño de `index.html` (y con gzip), imágenes, cada semana, cada archivo de `src/`, número de semanas y líneas del e2e. |
 

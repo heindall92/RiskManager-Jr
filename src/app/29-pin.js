@@ -29,14 +29,14 @@ function abrirBuscador() {
   d.setAttribute('aria-label', LG('Buscar', 'Search'));
   d.innerHTML = `<div class="psearch-f">${ic('search')}<input id="bus-q" role="combobox" aria-expanded="true" aria-controls="bus-l" aria-autocomplete="list" aria-label="${LG('Buscar en el laboratorio', 'Search the lab')}" placeholder="${LG('Un ejercicio, un artículo, una pregunta…', 'An exercise, an article, a question…')}" autocomplete="off" spellcheck="false" maxlength="80"><button class="ib" data-act="busCerrar" aria-label="${LG('Cerrar', 'Close')}">${ic('x')}</button></div>
     <div class="psearch-c" role="group" aria-label="${LG('Tipo de resultado', 'Result type')}">${CAT_BUS.map(([k, es, en]) => `<button data-act="busCat" data-arg="${k}" aria-pressed="false">${LG(es, en)}</button>`).join('')}</div>
-    <p class="psearch-h" role="status" id="bus-n"></p><div class="psearch-r" tabindex="-1"><span class="psearch-m" aria-hidden="true"></span><div id="bus-l" role="listbox" aria-label="${LG('Resultados', 'Results')}"></div><p id="bus-nada" class="muted" hidden>${LG('Nada coincide. Prueba con una sola palabra o con un código: «LLM01», «art. 50», «A.5.18».', 'Nothing matches. Try a single word or a code: «LLM01», «Art. 50», «A.5.18».')}</p></div>
+    <p class="psearch-h" role="status" id="bus-n"></p><div class="psearch-r" id="bus-l" role="listbox" aria-label="${LG('Resultados', 'Results')}"></div><p id="bus-nada" class="muted" hidden>${LG('Nada coincide. Prueba con una sola palabra o con un código: «LLM01», «art. 50», «A.5.18».', 'Nothing matches. Try a single word or a code: «LLM01», «Art. 50», «A.5.18».')}</p>
     <p class="psearch-k muted" aria-hidden="true"><span><kbd>↑↓</kbd> ${LG('moverte', 'move')}</span><span><kbd>${LG('Intro', 'Enter')}</kbd> ${LG('abrir', 'open')}</span><span><kbd>Esc</kbd> ${LG('cerrar', 'close')}</span></p>`;
   d.showModal(); pintarBus(); $('#bus-q').focus();
 }
 function pintarBus() {
   const q = $('#bus-q').value, todos = buscar(BUS.idx, q, BUS.cat); BUS.res = todos.slice(0, 40); BUS.sel = 0;
   $('#bus-n').textContent = !q.trim() && !BUS.cat ? LG('Ir a', 'Go to') : LG(`${todos.length} ${todos.length === 1 ? 'resultado' : 'resultados'}`, `${todos.length} ${todos.length === 1 ? 'result' : 'results'}`);
-  $('#bus-l').innerHTML = BUS.res.map((x, i) => `<div class="psearch-i" role="option" id="bus-${i}" data-act="busIr" data-arg="${i}" aria-selected="false"><span class="psearch-ic">${ic(x.icon)}</span><span><b>${esc(x.t)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ''}</span></div>`).join('');
+  $('#bus-l').innerHTML = '<span class="psearch-m" aria-hidden="true"></span>' + BUS.res.map((x, i) => `<div class="psearch-i" role="option" id="bus-${i}" data-act="busIr" data-arg="${i}" aria-selected="false"><span class="psearch-ic">${ic(x.icon)}</span><span><b>${esc(x.t)}</b>${x.s ? `<small>${esc(x.s)}</small>` : ''}</span></div>`).join('');
   $('#bus-l').hidden = !BUS.res.length; $('#bus-nada').hidden = !!BUS.res.length; $('#bus-q').setAttribute('aria-expanded', String(!!BUS.res.length)); marcarBus(true);
 }
 function marcarBus(quieto) {

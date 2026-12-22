@@ -29,7 +29,7 @@
 
 ### Calidad
 
-- 89 pruebas con `node:test` (13 nuevas), 271 comprobaciones e2e, 94 en la suite nueva `pruebas/interfaz.js` y 82 pantallas en inglés.
+- 89 pruebas con `node:test` (13 nuevas), 271 comprobaciones e2e, 95 en la suite nueva `pruebas/interfaz.js` y 82 pantallas en inglés.
 - Los números del README se habían quedado atrás en varias secciones. Corregidos, y una prueba comprueba la versión y el recuento de `node:test`.
 
 ## 1.7.3 · 02-12-2026
