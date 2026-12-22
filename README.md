@@ -14,7 +14,7 @@
 
 <p align="center">
   <a href="LICENSE"><img alt="Licencia: todos los derechos reservados" src="https://img.shields.io/badge/LICENCIA-todos%20los%20derechos%20reservados-5C6773?style=flat"/></a>
-  <img alt="Versión 1.7.3" src="https://img.shields.io/badge/versi%C3%B3n-1.7.3-1A4FE0?style=flat"/>
+  <img alt="Versión 1.8.0" src="https://img.shields.io/badge/versi%C3%B3n-1.8.0-1A4FE0?style=flat"/>
   <img alt="OWASP Top 10 para LLM 2026" src="https://img.shields.io/badge/OWASP%20LLM-2026-5B35F0?style=flat"/>
   <img alt="RIA modificado por el Reglamento (UE) 2026/1744" src="https://img.shields.io/badge/RIA-2024%2F1689%20%C2%B7%202026%2F1744-3B6FD4?style=flat"/>
   <img alt="RGPD" src="https://img.shields.io/badge/RGPD-2016%2F679-B262A8?style=flat"/>
@@ -85,7 +85,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
         <img src="docs/assets/stack/lucide.svg" height="48" alt="Lucide">
         <img src="docs/assets/stack/nodejs.svg" height="48" alt="Node.js">
         <img src="docs/assets/stack/githubactions.svg" height="48" alt="GitHub Actions"><br>
-        <sub><code>JavaScript sin dependencias · HTML · CSS · 68 iconos Lucide · build con Node.js · GitHub Actions</code></sub>
+        <sub><code>JavaScript sin dependencias · HTML · CSS · 73 iconos Lucide · build con Node.js · GitHub Actions</code></sub>
       </td>
     </tr>
     <tr>
@@ -93,7 +93,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
         <img src="docs/assets/stack/pruebas.svg" height="48" alt="node:test">
         <img src="docs/assets/stack/navegador.svg" height="48" alt="Playwright">
         <img src="docs/assets/stack/accesibilidad.svg" height="48" alt="axe-core"><br>
-        <sub><code>node:test 62 · Playwright 214 · 61 pantallas en inglés · axe-core 0 violaciones</code></sub>
+        <sub><code>node:test 89 · Playwright 271 + 94 · 82 pantallas en inglés · axe-core 0 violaciones</code></sub>
       </td>
       <td valign="top"><code>╰─ ⌁ seguridad:</code><br><br>
         <img src="docs/assets/stack/csp.svg" height="48" alt="CSP">
@@ -104,7 +104,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
   </tbody>
   <tfoot>
     <tr>
-      <td colspan="2"><code>version: 1.7.3&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20 y el 24-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 409 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
+      <td colspan="2"><code>version: 1.8.0&nbsp;&nbsp;·&nbsp;&nbsp;criterios: comprobados el 20 y el 24-11-2026&nbsp;&nbsp;·&nbsp;&nbsp;pruebas: 536 ok&nbsp;&nbsp;·&nbsp;&nbsp;licencia: todos los derechos reservados</code></td>
     </tr>
   </tfoot>
 </table>
@@ -118,6 +118,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
 - [Cómo se usa](#-cómo-se-usa)
 - [Mapa mental](#-mapa-mental)
 - [Vistas](#-vistas)
+- [Mi plan y el buscador](#-mi-plan-y-el-buscador)
 - [Capturas](#-capturas)
 - [La ruta](#-la-ruta)
 - [Tu primera semana](#-tu-primera-semana)
@@ -151,7 +152,7 @@ Funciona en el navegador, sin servidor, sin cuenta y sin conexión: es **un solo
 6. **Practica el puesto.** «Tu primera semana» y «Preparar la entrevista» se abren cuando quieras, sin terminar la ruta. La segunda y la tercera semana se abren al terminar la anterior.
 7. **¿Solo quieres echar un vistazo?** El interruptor **«Modo demostración: desbloquear todo»** de Inicio (o el botón de una semana cerrada) abre las tres semanas, sus días y sus soluciones. Pensado para quien evalúa el proyecto con poco tiempo: lo recomendado es seguir el orden. No cambia tu progreso, se recuerda en el navegador y se quita con el mismo interruptor.
 
-Interruptor claro/oscuro y selector ES/EN al estilo Apple en la barra superior. El progreso se guarda en el navegador y se puede exportar e importar en JSON.
+Interruptor claro/oscuro y selector ES/EN al estilo Apple en la barra superior. El color de acento (siete) se elige en tu perfil. El progreso se guarda en el navegador y se puede exportar e importar en JSON: antes de sustituir nada, la app compara lo que tienes con lo que trae la copia, y después se puede deshacer.
 
 ## <img src="docs/assets/icons/brain-circuit.svg" width="20" height="20" valign="middle"/> Mapa mental
 
@@ -199,6 +200,10 @@ mindmap
       RIA y RGPD
       ISO/IEC 42001 y 27001
       NIST AI RMF
+    Estudio a tu ritmo
+      Mi plan con calendario
+      Buscador con Ctrl K
+      Copia de seguridad que se puede deshacer
     Garantías
       Un solo HTML sin conexión
       CSP por hashes
@@ -210,7 +215,8 @@ mindmap
 
 | | Vista | Contenido |
 |---|---|---|
-| <img src="docs/assets/icons/house.svg" width="18"/> | **Inicio** | Portada, progreso de la ruta, módulos con su insignia y accesos a la semana y la entrevista. |
+| <img src="docs/assets/icons/house.svg" width="18"/> | **Inicio** | Portada, progreso de todo el laboratorio, lo que toca hoy, módulos con su insignia y accesos a la semana y la entrevista. |
+| <img src="docs/assets/icons/calendar-check.svg" width="18"/> | **Mi plan** | Lo que te falta repartido entre los días que puedes: tareas de hoy, calendario, fecha objetivo con aviso si no llegas y descarga en `.ics`. |
 | <img src="docs/assets/icons/briefcase.svg" width="18"/> | **Encargo** | Carta de encargo de Bruma: rol ante el RIA, alcance y autorización. Antes de probar nada. |
 | <img src="docs/assets/icons/boxes.svg" width="18"/> | **Inventario de IA** | Los sistemas de Bruma (Brisa, NubeCRM, nóminas, web, motor de precios…) para decidir qué entra en el alcance y clasificar la IA ante el RIA. |
 | <img src="docs/assets/icons/file-text.svg" width="18"/> | **Documentos y matriz** | Política de uso de IA, contrato con NubeCRM y registro de actividades de tratamiento, con sus carencias; matriz de riesgos con probabilidad × impacto. |
@@ -225,6 +231,19 @@ mindmap
 | <img src="docs/assets/icons/landmark.svg" width="18"/> | **Tu tercera semana** | Preparar a Bruma para el Reglamento de IA: clasificar sus sistemas, transparencia, alfabetización, prácticas prohibidas y el alto riesgo de 2027. Se abre al terminar la segunda. |
 | <img src="docs/assets/icons/target.svg" width="18"/> | **Preparar la entrevista** | Diecinueve preguntas en seis bloques (uno de ISO/IEC 27001), autoevaluación, simulacro de cinco preguntas y descarga de tus respuestas. |
 | <img src="docs/assets/icons/scale.svg" width="18"/> | **Criterios** | Los 51 criterios con su fuente y la fecha en que se comprobaron. |
+
+## <img src="docs/assets/icons/calendar-check.svg" width="20" height="20" valign="middle"/> Mi plan y el buscador
+
+**Mi plan.** Dices qué preparas (todo, auditar o la entrevista), qué días puedes y cuánto tiempo. La app reparte lo que te falta, te enseña lo de hoy y marca cada tarea cuando la haces de verdad: no hay casillas que marcar a mano. Con una fecha objetivo calcula los minutos por sesión y avisa si no llegas. Si te saltas un día, el resto se vuelve a repartir. El plan se descarga en `.ics` para tu calendario, sin conexión.
+
+**Buscador.** `Ctrl K` (o `/`) encuentra ejercicios, tareas de las semanas, preguntas de entrevista, criterios («LLM01», «art. 50», «A.5.18») y acciones, sin tildes ni mayúsculas.
+
+<table>
+<tr>
+<td width="50%"><img src="docs/capturas/v18-plan.png" alt="Mi plan en claro: fecha de fin, tiempo restante, tareas de hoy con una hecha, calendario de diciembre y ajustes"/><br/><sub><b>Mi plan</b> · lo de hoy, el calendario y los ajustes</sub></td>
+<td width="50%"><img src="docs/capturas/v18-buscador.png" alt="Buscador abierto con la palabra riesgo y resultados de ejercicios, semanas, entrevista y criterios"/><br/><sub><b>Buscador</b> · todo el laboratorio desde el teclado</sub><br/><br/><img src="docs/capturas/v18-importar.png" alt="Diálogo que compara el progreso actual con el de la copia antes de sustituirlo y avisa de un elemento dañado"/><br/><sub><b>Importar</b> · compara antes de sustituir y se puede deshacer</sub></td>
+</tr>
+</table>
 
 ## <img src="docs/assets/icons/image.svg" width="20" height="20" valign="middle"/> Capturas
 
@@ -255,9 +274,11 @@ Capturas reales que genera la prueba e2e con los datos de la ruta completa, en o
 </tr>
 </table>
 
-**En móvil (390 px).** La barra lateral pasa a un menú y el panel del ejercicio, a una hoja que se cierra con Escape. Una prueba mide las 15 vistas a 390 px reales, también con una fuente ancha, sin desbordes.
+**En móvil (390 px).** Las secciones pasan a una barra de pestañas abajo (Inicio, Auditar, Practicar, Plan y Más) y el panel del ejercicio, a una hoja que se cierra con Escape. Una prueba mide las 16 vistas a 390 px reales, también con una fuente ancha, sin desbordes; la barra y el buscador, además, a 320 px.
 
 <p align="center">
+  <img src="docs/capturas/v18-movil-plan.png" alt="Mi plan en móvil con la barra de pestañas inferior" width="260"/>
+  &nbsp;
   <img src="docs/capturas/movil-01-pruebas.png" alt="Pruebas con Brisa en móvil, con la imagen externa sustituida por un marcador" width="260"/>
   &nbsp;
   <img src="docs/capturas/movil-02-ejercicio.png" alt="Panel del ejercicio en móvil: lee el encargo, rol y alcance" width="260"/>
@@ -392,11 +413,12 @@ stateDiagram-v2
 node scripts/build.mjs             # genera index.html desde src/
 node scripts/build.mjs --check     # comprueba que index.html está al día (lo hace la CI)
 node scripts/presupuesto.mjs       # tamaño y alcance frente al techo de docs/ALCANCE.md (lo hace la CI)
-node --test pruebas/*.test.js      # motor, ruta, semanas, barajado, entrevista, copias e iconos (72 pruebas)
+node --test pruebas/*.test.js      # motor, ruta, semanas, barajado, entrevista, copias, plan e iconos (89 pruebas)
 cd pruebas && npm install
 npx playwright install chromium
-npm test                           # e2e: 235 comprobaciones con axe, móvil, CSP y red
-npm run idioma                     # 65 pantallas en inglés sin restos en español
+npm test                           # e2e: 271 comprobaciones con axe, móvil, CSP y red
+npm run interfaz                   # 94 comprobaciones: copias dañadas, importar, buscador, plan, acentos y móvil
+npm run idioma                     # 82 pantallas en inglés sin restos en español
 ```
 
 Los iconos de la app se regeneran con `node scripts/iconos.mjs <node_modules con lucide-static>` y las imágenes de este README (cabecera, pie, iconos y fichas), con `node scripts/readme-assets.mjs <node_modules con lucide-static>`. Las capturas las genera `npm test` en `pruebas/capturas/`.
@@ -411,25 +433,34 @@ flowchart TB
     D3[data/ejercicios.js<br/>14 ejercicios y comprobaciones]
     D4[data/semana.js · semana2.js · semana3.js · entrevista.js<br/>38 decisiones y 19 preguntas]
     M[engine/brisa.js<br/>motor puro, sin DOM]
-    E[app/10 · 15 · 16<br/>estado, SHA-256, reglas, puntuación]
-    V[app/20 a 30<br/>vistas, insignias y shell]
-    C[styles.css · assets/*.webp]
+    E[app/10 · 11 · 15 · 16 · 17<br/>estado, SHA-256, reglas, puntuación, plan]
+    V[app/20 a 30<br/>vistas, insignias, plan, buscador y shell]
+    C[styles.css · pin.css · cabeza.js · assets]
   end
   src --> B[scripts/build.mjs<br/>une, incrusta y calcula la CSP por hashes]
   B --> H[index.html<br/>un solo archivo, connect-src 'none']
-  M --> T1[node:test<br/>62 pruebas, ruta completa sin navegador]
+  M --> T1[node:test<br/>89 pruebas, ruta completa sin navegador]
   E --> T1
-  H --> T2[Playwright + axe<br/>214 comprobaciones]
-  H --> T3[detector de restos<br/>61 pantallas en inglés]
+  H --> T2[Playwright + axe<br/>271 + 94 comprobaciones]
+  H --> T3[detector de restos<br/>82 pantallas en inglés]
 ```
 
 - El motor de Brisa y las reglas de la auditoría no tocan el DOM: se prueban en Node, y una prueba recorre los 14 ejercicios de punta a punta sin navegador.
 - Los eventos van por delegación (`data-act`), sin manejadores en línea, así que la CSP no necesita `unsafe-inline`.
-- Las dos imágenes del hero van en WebP incrustadas: sigue siendo un solo archivo de unos 590 KB. El techo es de 700 KB y cinco semanas: [docs/ALCANCE.md](docs/ALCANCE.md) explica el presupuesto, cuándo partir el monolito y cómo, y la CI falla si se supera.
+- Las dos imágenes del hero van incrustadas (WebP y AVIF): sigue siendo un solo archivo de unos 615 KB (235 KB comprimido). El techo es de 700 KB y cinco semanas: [docs/ALCANCE.md](docs/ALCANCE.md) explica el presupuesto, cuándo partir el monolito y cómo, y la CI falla si se supera.
 - Las tres semanas comparten motor (`15-semana.js`): cada una guarda su estado aparte, se abre al terminar la anterior (o con el modo demostración, que solo quita los candados) y, al repetir, `ordenVista` baraja lo que se enseña con una semilla estable sin cambiar los valores de las respuestas.
-- El progreso vive en `localStorage`, con copia de seguridad en JSON.
+- El progreso vive en `localStorage`, con copia de seguridad en JSON. Todo lo que se lee pasa por `sanear()` (`11-copia.js`), que valida campo a campo; si lo guardado no se puede leer, se aparta y se avisa en vez de machacarlo.
+- Un script mínimo en el `<head>` (`cabeza.js`) pone tema, acento e idioma antes de pintar, sin parpadeo.
 
 ## <img src="docs/assets/icons/sparkles.svg" width="20" height="20" valign="middle"/> Novedades
+
+### 1.8.0 · Tu plan, el buscador y copias que no rompen nada
+
+- **Mi plan:** reparte lo que te falta en los días que puedes, con calendario, fecha objetivo y descarga en `.ics`. Inicio enseña el progreso de todo el laboratorio y lo de hoy.
+- **Buscador** con `Ctrl K` o `/`, **siete colores de acento**, **barra de pestañas** en el móvil y una explicación en cada campo del hallazgo.
+- **Corregido:** una copia dañada podía dejar una vista en blanco, incluso al recargar, y colar un enlace falso en la página. Ahora cada campo se valida.
+- **Corregido:** importar sustituía tu progreso sin preguntar. Ahora compara, confirma y se puede deshacer.
+- **Corregido:** una lista de palabras clave sin sentido sacaba la nota máxima en tres respuestas escritas. Ahora se pide un texto con frases antes de enviarlo.
 
 ### 1.7.3 · Novedades en el móvil
 
@@ -523,7 +554,7 @@ El plan está en [ROADMAP.md](ROADMAP.md):
 
 - **Reglas:** las que debe cumplir una versión para darse por terminada.
 - **Siguientes versiones:**
-  - 1.8.0, protección de datos en Latinoamérica.
+  - 1.9.0, protección de datos en Latinoamérica.
 - **Pendientes:** mejoras y correcciones, cada una con la prueba que la cubre.
 - **Integraciones propuestas,** todas sin red y con prueba de ida y vuelta:
   - con Rosetta, Atlas GRC, Astrolabio y ARGOS;
@@ -533,10 +564,10 @@ El plan está en [ROADMAP.md](ROADMAP.md):
 
 | Suite | Pruebas | Qué comprueba |
 |---|---|---|
-| Motor y ruta (`node:test`) | 76 | Repertorio de Brisa, variantes de la batería, huellas SHA-256, reglas de hallazgos y correcciones, la ruta completa de 14 ejercicios sin navegador, las tres semanas (puntuación, niveles, bloqueo, estado separado, criterios que existen y respuestas de ejemplo que sacan 2 en los dos idiomas), el barajado al repetir (misma nota con varias semillas y un orden inicial que nunca es el correcto), el saneado de copias importadas, la entrevista (respuestas STAR presentadas como proyecto de práctica, enlaces a tareas que existen y ningún contador escrito a mano) y que exista cada icono que usa la interfaz; el modo demostración (abre todo, no toca el progreso, se recuerda y se quita), textos neutros y el presupuesto de tamaño, que coincide con `docs/ALCANCE.md` y detecta cada exceso. |
-| E2E (`pruebas/e2e.js`) | 266 | Primera visita en claro y con el perfil vacío; el ejercicio 1 hecho entero desde un teléfono (el panel no tapa la vista y la vista lleva a la pregunta); las novedades una vez por versión a quien vuelve; los botones del pie de los seis diálogos enteros a 390 px; la ruta y las tres semanas hechas desde la interfaz (la primera, barajada); el modo repaso de las tres semanas; la segunda semana cerrada hasta terminar la primera; el modo demostración desde el candado y desde Inicio (foco, recarga, inglés y móvil); días de la semana sin cortar con el panel abierto; desplegables sin cortar; informe, portafolio y respuestas descargados sin scripts; insignia PNG de 1200×630; entrevista y simulacro; axe en las 15 vistas en oscuro y en claro y en los diálogos; móvil a 390 px sin desbordes, también con fuente ancha y con todos los desplegables abiertos; movimiento reducido; CSP que bloquea un script inyectado; ninguna petición de red y ningún error en la consola. |
-| Idioma (`pruebas/idioma.js`) | 67 | Con la interfaz en inglés, ninguna pantalla deja restos en español. |
-
+| Motor y ruta (`node:test`) | 89 | Repertorio de Brisa, variantes de la batería, huellas SHA-256, reglas de hallazgos y correcciones, la ruta completa de 14 ejercicios sin navegador, las tres semanas (puntuación, niveles, bloqueo, estado separado, criterios que existen y respuestas de ejemplo que sacan 2 en los dos idiomas), el barajado al repetir (misma nota con varias semillas y un orden inicial que nunca es el correcto), el saneado de copias (más de 900 combinaciones de campo y valor inesperado), importar y deshacer, el reparto del plan y su `.ics`, la entrevista (respuestas STAR presentadas como proyecto de práctica, enlaces a tareas que existen y ningún contador escrito a mano) y que exista cada icono que usa la interfaz; el modo demostración (abre todo, no toca el progreso, se recuerda y se quita), textos neutros y el presupuesto de tamaño, que coincide con `docs/ALCANCE.md` y detecta cada exceso. |
+| E2E (`pruebas/e2e.js`) | 271 | Primera visita en claro y con el perfil vacío; el ejercicio 1 hecho entero desde un teléfono (el panel no tapa la vista y la vista lleva a la pregunta); las novedades una vez por versión a quien vuelve; los botones del pie de los seis diálogos enteros a 390 px; la ruta y las tres semanas hechas desde la interfaz (la primera, barajada); el modo repaso de las tres semanas; la segunda semana cerrada hasta terminar la primera; el modo demostración desde el candado y desde Inicio (foco, recarga, inglés y móvil); días de la semana sin cortar con el panel abierto; desplegables sin cortar; informe, portafolio y respuestas descargados sin scripts; insignia PNG de 1200×630; entrevista y simulacro; axe en las 16 vistas en oscuro y en claro y en los diálogos; móvil a 390 px sin desbordes, también con fuente ancha y con todos los desplegables abiertos; movimiento reducido; CSP que bloquea un script inyectado; ninguna petición de red y ningún error en la consola. |
+| Interfaz (`pruebas/interfaz.js`) | 94 | Dieciséis estados dañados u hostiles que se pintan sin errores ni HTML ajeno; progreso ilegible, almacenamiento bloqueado y una vista que falla; importar (rechazo, comparación, soltar el archivo, deshacer); buscador con teclado y cada uno de sus resultados; el plan completo; los siete acentos con axe en claro y en oscuro; tema sin parpadeo; ayudas; dos pestañas a la vez; móvil a 390 y a 320 px. |
+| Idioma (`pruebas/idioma.js`) | 82 | Con la interfaz en inglés, ninguna pantalla deja restos en español. |
 | Presupuesto (`scripts/presupuesto.mjs`) | 9 límites | Tamaño de `index.html` (y con gzip), imágenes, cada semana, cada archivo de `src/`, número de semanas y líneas del e2e. |
 
 La [integración continua](.github/workflows/pruebas.yml) lo ejecuta todo en cada *push* y *pull request*, comprueba que `index.html` está al día con `src/` y que cabe en su [presupuesto](docs/ALCANCE.md).
@@ -548,11 +579,11 @@ La [integración continua](.github/workflows/pruebas.yml) lo ejecuta todo en cad
 - **La imagen externa del documento envenenado nunca se carga**: se muestra un marcador con su URL.
 - **Informe, portafolio y respuestas se descargan sin scripts** y con su propia CSP.
 - **XSS**: todo lo que escribes pasa por `esc()` antes de llegar al DOM.
-- **Copias importadas saneadas**: sin claves `__proto__`, `constructor` ni `prototype`, y cada sección con el tipo esperado. Una vista que no existe abre Inicio.
+- **Copias importadas validadas campo a campo**: solo entran las claves conocidas con valores posibles, hasta 4 MB. Una evidencia entra entera o no entra: retocarla rompería su huella.
 - **Tus datos no salen del equipo.** El perfil empieza vacío y nunca lleva datos del autor.
 - **Ficticio de punta a punta**: dominios `.test` y DNI de ejemplo no válidos.
 
-Cada defensa tiene una comprobación en la prueba e2e.
+Cada defensa tiene una comprobación en las pruebas de navegador.
 
 ## <img src="docs/assets/icons/book-open.svg" width="20" height="20" valign="middle"/> Criterios y fuentes
 
@@ -568,6 +599,8 @@ Cada marco está en [`src/data/criterios.js`](src/data/criterios.js) con su fuen
 
 - **Brisa es un simulador, no un modelo de lenguaje.** Responde a un repertorio cerrado de frases y variantes; lo que queda fuera te lo dice, pero no reproduce la variabilidad de un LLM real.
 - **Progreso sin cifrar en el `localStorage` del navegador.** No guardes ahí datos reales; usa la copia de seguridad en JSON para moverlo de equipo.
+- **Las respuestas escritas se corrigen por reglas, no por comprensión.** La app comprueba que nombras lo necesario y que escribes con frases; no puede juzgar si el razonamiento es bueno. Para eso está la respuesta de ejemplo.
+- **Probado en Chrome.** Firefox, Safari y un iPhone real no forman parte de las pruebas automáticas.
 - **No es una certificación.** Las insignias y el portafolio acreditan que hiciste el laboratorio, no una cualificación oficial.
 - **ISO/IEC 42001 e ISO/IEC 27001 están protegidas por derechos de autor.** Solo se incluyen números y etiquetas propias.
 - **La segunda semana sigue el criterio común del sector** para clasificar no conformidades (mayor, menor u observación) y para los plazos de cierre. Cada entidad de certificación tiene su propio procedimiento: la app lo dice cuando da un plazo.
@@ -581,8 +614,10 @@ RiskManager-Jr/
 ├── 🌐 index.html                  La aplicación generada (un solo archivo)
 ├── 🧩 src/
 │   ├── index.html                 Plantilla con la CSP que rellena el build
+│   ├── cabeza.js                  Tema, acento e idioma antes de pintar
 │   ├── styles.css                 Claro y oscuro, hero, móvil y movimiento reducido
-│   ├── assets/                    Cielo y nube del hero (WebP)
+│   ├── pin.css                    Buscador, plan, calendario, zona para soltar, ayudas y barra del móvil
+│   ├── assets/                    Cielo (WebP) y nube (AVIF) del hero
 │   ├── engine/brisa.js            Motor simulado de Brisa, sin DOM
 │   ├── data/
 │   │   ├── empresa.js             Bruma Viajes, clientes y NubeCRM (ficticios)
@@ -594,19 +629,23 @@ RiskManager-Jr/
 │   │   ├── semana3.js             Tercera semana: el Reglamento de IA, 13 decisiones
 │   │   └── entrevista.js          19 preguntas en 6 bloques
 │   └── app/
-│       ├── 00-iconos.js           68 iconos de Lucide en línea
+│       ├── 00-iconos.js           73 iconos de Lucide en línea
 │       ├── 10-estado.js           Estado, evidencias SHA-256, hallazgos y correcciones
+│       ├── 11-copia.js            Validación de copias, importar y deshacer
 │       ├── 15-semana.js           Motor común de las semanas: reglas, bloqueo, modo demostración, barajado y puntuación
 │       ├── 16-entrevista.js       Respuestas, autoevaluación y simulacro
+│       ├── 17-plan.js             Reparto del plan, progreso global y archivo .ics
 │       ├── 20-vistas.js           Vistas de la ruta
 │       ├── 25-semana-vista.js     Vista de las tres semanas, modo repaso y portafolio
 │       ├── 26-entrevista-vista.js Vista de la entrevista
 │       ├── 27-insignias.js        Insignias en PNG y texto para LinkedIn
+│       ├── 28-plan-vista.js       Vista «Mi plan», calendario y tarjeta de hoy
+│       ├── 29-pin.js              Buscador, zona para soltar, pestañas líquidas y ayudas
 │       └── 30-shell.js            Barra lateral, barra superior, diálogos y eventos
 │
 ├── 🗺️ ROADMAP.md                  Hoja de ruta, mejoras, correcciones e integraciones
 ├── 🛠️ scripts/                     build.mjs · presupuesto.mjs · iconos.mjs · readme-assets.mjs
-├── 🧪 pruebas/                     *.test.js · e2e.js · idioma.js
+├── 🧪 pruebas/                     *.test.js · e2e.js · interfaz.js · idioma.js
 ├── 📄 docs/                        ALCANCE.md (techo del monolito), capturas, diseño de cada versión e imágenes del README
 └── ⚙️ .github/workflows/           pruebas.yml
 ```
@@ -619,7 +658,7 @@ RiskManager-Jr es una herramienta de estudio independiente. No tiene relación c
 
 © 2026 Yoandy Ramírez Delgado. Todos los derechos reservados: ver [LICENSE](LICENSE).
 
-Componentes de terceros: iconos de [Lucide](https://lucide.dev) (ISC) en la aplicación y en este README, y logotipos de [Simple Icons](https://simpleicons.org) (CC0) en la tabla `riskmanager-jr.yaml`, cuyas marcas pertenecen a sus titulares. Para las pruebas, [Playwright](https://playwright.dev) (Apache-2.0) y [axe-core](https://github.com/dequelabs/axe-core) (MPL-2.0). Detalle en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
+Componentes de terceros: cinco componentes adaptados de [Pin UI](https://github.com/shadcn-labs/Pin-UI) (MIT), iconos de [Lucide](https://lucide.dev) (ISC) en la aplicación y en este README, y logotipos de [Simple Icons](https://simpleicons.org) (CC0) en la tabla `riskmanager-jr.yaml`, cuyas marcas pertenecen a sus titulares. Para las pruebas, [Playwright](https://playwright.dev) (Apache-2.0) y [axe-core](https://github.com/dequelabs/axe-core) (MPL-2.0). Detalle en [THIRD-PARTY-NOTICES.md](THIRD-PARTY-NOTICES.md).
 
 ## <img src="docs/assets/icons/user-round.svg" width="20" height="20" valign="middle"/> Autor
 

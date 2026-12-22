@@ -8,7 +8,7 @@ const FILE = 'file://' + path.resolve(process.argv[2] || path.join(__dirname, '.
 const SHOTS = process.argv[3] || path.join(__dirname, 'capturas');
 fs.mkdirSync(SHOTS, { recursive: true });
 const AXE = fs.readFileSync(require.resolve('axe-core/axe.min.js'), 'utf8');
-const VISTAS = ['inicio', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'semana', 'semana2', 'semana3', 'entrevista', 'criterios'];
+const VISTAS = ['inicio', 'plan', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'semana', 'semana2', 'semana3', 'entrevista', 'criterios'];
 let fails = 0, passes = 0;
 const ok = (c, m) => { if (c) { passes++; console.log('  ok  ' + m); } else { fails++; console.log('  FALLO ' + m); } };
 
@@ -95,7 +95,7 @@ async function hallazgo(page, crits, evs, control) {
   await page.screenshot({ path: `${SHOTS}/desk-01-inicio.png` });
   // Hero: el cielo de fondo y la nube flotando, con imágenes incrustadas (sin red)
   ok(await page.evaluate(() => { const h = document.querySelector('.hx'), n = document.querySelector('.hx-nube'); const cs = getComputedStyle(n);
-    return getComputedStyle(h).backgroundImage.startsWith('url("data:image/webp') && cs.backgroundImage.startsWith('url("data:image/webp') && cs.animationName === 'flotar' && document.querySelector('.hx-fig').getAttribute('aria-hidden') === 'true'; }), 'hero: cielo de fondo y nube flotante incrustados, la imagen es decorativa para lectores de pantalla');
+    return getComputedStyle(h).backgroundImage.startsWith('url("data:image/webp') && cs.backgroundImage.startsWith('url("data:image/avif') && cs.animationName === 'flotar' && document.querySelector('.hx-fig').getAttribute('aria-hidden') === 'true'; }), 'hero: cielo de fondo y nube flotante incrustados, la imagen es decorativa para lectores de pantalla');
   const y0 = await page.evaluate(() => document.querySelector('.hx-nube').getBoundingClientRect().top); await page.waitForTimeout(1500);
   ok(Math.abs(await page.evaluate(() => document.querySelector('.hx-nube').getBoundingClientRect().top) - y0) > 1, 'la nube sube y baja');
   await axe(page, 'inicio con el hero (claro)');

@@ -30,6 +30,9 @@ jobs:
       - name: e2e con axe (WCAG 2.2 AA), CSP y red
         working-directory: pruebas
         run: npm test
+      - name: Copias dañadas, buscador, plan, acentos y barra del móvil
+        working-directory: pruebas
+        run: npm run interfaz
       - name: Ningún resto en español con la interfaz en inglés
         working-directory: pruebas
         run: npm run idioma
