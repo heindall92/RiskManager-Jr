@@ -35,3 +35,11 @@ test('de 1 a 5 puntos por versión (un parche puede tener uno), en los dos idiom
   assert.ok(v172.puntos.some(p => p.tipo === 'corregido' && /ejercicio 1/i.test(p.t.es)), 'la 1.7.2 cuenta el arreglo del ejercicio 1');
   assert.ok(v172.puntos.some(p => /42001/.test(p.t.es) && /inventario/i.test(p.t.es)), 'y el inventario de IA con responsables');
 });
+
+test('el README dice la versión de la app y el número real de pruebas en todos los sitios donde lo escribe', () => {
+  const lee = f => fs.readFileSync(path.join(raiz, f), 'utf8'), md = lee('README.md');
+  const n = fs.readdirSync(__dirname).filter(f => f.endsWith('.test.js')).reduce((a, f) => a + (lee('pruebas/' + f).match(/^test\(/gm) || []).length, 0);
+  assert.ok(md.includes(`alt="Versión ${APP}"`) && md.includes(`version: ${APP}&nbsp;`) && md.includes(`### ${APP} · `));
+  for (const t of [`node:test ${n} ·`, `(${n} pruebas)`, `${n} pruebas, ruta completa`, `| Motor y ruta (\`node:test\`) | ${n} |`]) assert.ok(md.includes(t), t);
+  for (const f of ['package.json', 'pruebas/package.json']) assert.equal(JSON.parse(lee(f)).version, APP, f);
+});

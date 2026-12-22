@@ -41,29 +41,31 @@ Una versión solo se da por terminada cuando cumple todo esto:
 | ✅ 1.7.1 | Demo en vivo en el README, modo demostración para abrir las semanas sin hacerlas, textos neutros y techo de tamaño y alcance del monolito ([docs/ALCANCE.md](docs/ALCANCE.md)) comprobado en la CI. |
 | ✅ 1.7.2 | El ejercicio 1 se puede responder en el móvil (tarjeta del ejercicio en cada vista) y, en la tercera semana, el inventario de IA con un responsable por sistema, cuya primera corrección hay que rechazar (ISO/IEC 42001 A.3 y A.4). «Novedades» una vez por versión a quien vuelve. |
 | ✅ 1.7.3 | Parche: el pie de «Novedades» cabe en el móvil y quien se salta una versión ve todo lo publicado desde su última visita. |
+| ✅ 1.8.0 | «Mi plan» con calendario y `.ics`, buscador, acentos, barra de pestañas en el móvil y ayudas; copias validadas campo a campo, con comparación previa y deshacer; las palabras clave sueltas ya no puntúan. |
 
 ## Siguientes versiones
 
-### ⏭️ 1.8.0 · Protección de datos en Latinoamérica
+### ⏭️ 1.9.0 · Protección de datos en Latinoamérica
 
 - Variante del caso con un cliente de Bruma en México o en Colombia.
 - Un ejercicio de transferencias internacionales y otro de notificación de incidentes con los plazos locales.
 
+Pasó de la 1.8.0 a la 1.9.0: antes de añadir contenido había que arreglar que una copia dañada dejara la app en blanco.
+
 **Aceptación:** cada norma, con su fuente oficial y la fecha de comprobación en `criterios.js`.
 
-**Antes de empezarla:** cabe en el presupuesto de [docs/ALCANCE.md](docs/ALCANCE.md) (una semana de cinco días y 12–13 decisiones con los cinco tipos de tarea de siempre, ≤ 36 KB y sin imágenes). Con ella el archivo quedará en unos 625 KB; la quinta semana obliga a partir el monolito, empezando por aligerar el hero.
+**Antes de empezarla:** cabe en el presupuesto de [docs/ALCANCE.md](docs/ALCANCE.md) (una semana de cinco días y 12–13 decisiones con los cinco tipos de tarea de siempre, ≤ 36 KB y sin imágenes). Con ella el archivo quedará en unos 650 KB, justo en el aviso: conviene aligerar antes el cielo del hero. La quinta semana obliga a partir el monolito.
 
 ## Mejoras pendientes
 
 | Estado | Mejora | Por qué |
 |---|---|---|
-| 💡 | Progreso global en Inicio: ejercicios, semanas y entrevista en un solo vistazo | Hoy cada parte enseña su progreso por separado. |
 | 💡 | Portafolio de las dos semanas en un solo archivo | Para enseñar el trabajo completo en una entrevista. |
 | 💡 | Repaso imprimible o descargable (HTML sin scripts, como el portafolio) | Para estudiar sin la app abierta. |
-| 💡 | Rúbricas de texto con contraejemplos | Las rúbricas buscan palabras clave: un texto que las nombre sin sentido aún puede puntuar. Se puede mitigar con frases que deben faltar y un mínimo de frases. |
-| 💡 | Hero sin imágenes WebP (SVG o CSS) | Son 165 KB de los 590 KB del archivo: la palanca más barata para ganar margen antes de partir el monolito (ver `docs/ALCANCE.md`). |
-| 💡 | Separar `pruebas/e2e.js` por áreas: ruta, semanas, entrevista, móvil, seguridad | Supera las 400 líneas y una sola sesión de navegador encadena todo. |
-| 💡 | Validación de copias campo a campo (esquema) y límite de tamaño | La 1.4.0 ya quita claves de prototipo y corrige secciones con otro tipo; falta validar cada campo. |
+| 💡 | Rúbricas de texto con contraejemplos | La 1.8.0 rechaza las listas de palabras clave, pero un texto con frases que las nombre sin sentido aún puede puntuar. Faltan frases que no deben aparecer. |
+| 💡 | Cielo del hero en SVG o CSS | La nube ya pasó a AVIF en la 1.8.0 (de 103 a 51 KB). El cielo son otros 30 KB en el archivo. |
+| 💡 | Separar `pruebas/e2e.js` por áreas: ruta, semanas, entrevista, móvil, seguridad | Roza las 600 líneas y una sola sesión de navegador encadena todo. La interfaz nueva ya va aparte (`interfaz.js`). |
+| 💡 | Probar en Firefox y Safari | Las pruebas de navegador solo usan Chrome. |
 | 💡 | Cifrado opcional del progreso con contraseña | El progreso vive sin cifrar en `localStorage`. |
 | 💡 | Revisión de la tercera semana por una persona experta en el RIA y vigilancia de los actos delegados y guías de la Comisión | El contenido sigue el texto de EUR-Lex a 24-11-2026; las guías y los actos delegados pueden matizar la clasificación de algunos casos. |
 | 💡 | Revisión de la segunda semana por una persona auditora jefe de ISO/IEC 27001 | Las clasificaciones de no conformidades se han escrito con criterio común del sector. Conviene contrastarlas con alguien que audite. |
@@ -74,6 +76,14 @@ Una versión solo se da por terminada cuando cumple todo esto:
 
 | Estado | Corrección | Prueba que la cubre |
 |---|---|---|
+| ✅ 1.8.0 | Una copia (o un progreso guardado) con campos inesperados dejaba la vista en blanco, también al recargar. De 14 casos probados con la 1.7.3 fallaban 8. | `copia.test.js`: «con cualquier valor en cualquier campo»; interfaz: «Copias y estado dañados». |
+| ✅ 1.8.0 | Una copia manipulada colaba HTML en cuatro vistas (un enlace falso de «Inicia sesión»). La CSP impedía ejecutar código, no pintarlo. | interfaz: «HTML en una herramienta», «…en un identificador», «…en un hallazgo» y «…en una semana». |
+| ✅ 1.8.0 | Importar sustituía el progreso sin avisar ni poder volver atrás. | interfaz: «Importar»; `copia.test.js`: «importar se puede deshacer». |
+| ✅ 1.8.0 | Un progreso guardado ilegible se machacaba en silencio, y si el navegador no dejaba guardar no se avisaba. | `copia.test.js` e interfaz: «progreso ilegible» y «almacenamiento bloqueado». |
+| ✅ 1.8.0 | Una lista de palabras clave sacaba 2 de 2 en tres respuestas escritas de las semanas. | `copia.test.js`: «una lista de palabras clave no se puede enviar». |
+| ✅ 1.8.0 | Con dos pestañas abiertas, la última en guardar borraba lo de la otra. | interfaz: «Dos pestañas». |
+| ✅ 1.8.0 | La página parpadeaba en claro al abrirla con el tema oscuro. | interfaz: «puestos antes de pintar el cuerpo». |
+| ✅ 1.8.0 | A 320 px la barra superior se salía de la pantalla. | interfaz: «320 px: la barra de arriba y la de abajo caben enteras». |
 | ✅ 1.7.3 | A 390 px, el pie de «Novedades de la versión» (tres botones) se salía del diálogo y «Registro de cambios» quedaba cortado. Lo encontró el autor en la demo. | e2e: «390 px: los botones del pie caben enteros en el diálogo» (seis diálogos, ES y EN). Con la 1.7.2 fallan las dos de novedades. |
 | ✅ 1.7.2 | Por debajo de 1100 px, el ejercicio 1 no dejaba responder: «Dónde se hace» dejaba el panel encima de «Encargo» (sin velo ni Escape), al recargar volvía a taparla y, cerrado el panel, la vista no llevaba a la pregunta. Reportado por un tester. | e2e: «móvil: «Dónde se hace» cierra el panel…», «…solo falta la pregunta», «el ejercicio 1 se completa entero desde el teléfono» y «al recargar, el panel no aparece tapando la vista». Con la 1.7.1 fallan. |
 | ✅ 1.7.1 | La tercera semana cerrada respondía «Termina antes tu primera semana». | `demo.test.js`: «una semana cerrada explica qué semana falta». |

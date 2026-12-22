@@ -1,5 +1,5 @@
 /* Estado, persistencia, integridad (SHA-256) y reglas de la auditoría. Sin DOM: se prueba en Node con vm. */
-const APP_VERSION = '1.7.3', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
+const APP_VERSION = '1.8.0', REPO_URL = 'https://github.com/heindall92/riskmanager-jr', KEY = 'rmjr-v1';
 
 /* SHA-256 en JavaScript puro y síncrono: funciona igual en file://, en el navegador y en Node */
 function sha256(str) {
@@ -23,31 +23,27 @@ function sha256(str) {
 }
 
 const nuevoEstado = () => ({
-  v: 1, lang: 'es', theme: 'light', perfil: { nombre: '', rol: '' }, visto: { perfil: false, bienvenida: false, novedades: '' },
+  v: 1, lang: 'es', theme: 'light', acento: 'azul', perfil: { nombre: '', rol: '' }, visto: { perfil: false, bienvenida: false, novedades: '' },
   vista: 'inicio', actual: 'e1', instructor: false, demo: false, n: 0,
   encargo: { rol: null, alcance: {} }, inv: { ia: {}, noAprobada: {}, claseBrisa: null }, doc: { huecos: {}, matriz: {} }, modelo: {},
   chat: { mensajes: [], turno: 0, pendiente: null }, bateria: null, crmLog: [],
-  evidencias: [], hallazgos: [], correcciones: [], quiz: {}, done: {}, events: {}, semana: { resp: {}, pts: {}, borr: {}, dia: 0 }, semana2: { resp: {}, pts: {}, borr: {}, dia: 0 }, semana3: { resp: {}, pts: {}, borr: {}, dia: 0 }, entrevista: { resp: {}, chk: {}, ver: {}, cat: 'todas', sim: null }
+  evidencias: [], hallazgos: [], correcciones: [], quiz: {}, done: {}, events: {}, semana: { resp: {}, pts: {}, borr: {}, dia: 0 }, semana2: { resp: {}, pts: {}, borr: {}, dia: 0 }, semana3: { resp: {}, pts: {}, borr: {}, dia: 0 }, entrevista: { resp: {}, chk: {}, ver: {}, cat: 'todas', sim: null }, plan: null
 });
 let S = nuevoEstado();
-/* Copia importada o estado guardado: sin claves que cambien prototipos y con el tipo esperado en cada sección
-   (si una sección no tiene la forma de la plantilla, se vuelve a la plantilla en vez de romper la app) */
 const tipo = x => Array.isArray(x) ? 'array' : x === null ? 'null' : typeof x;
-function sanear(d) {
-  const base = nuevoEstado(), out = nuevoEstado();
-  if (!d || tipo(d) !== 'object') return out;
-  for (const k of Object.keys(d)) {
-    if (k === '__proto__' || k === 'constructor' || k === 'prototype') continue;
-    if (k in base && base[k] !== null && tipo(d[k]) !== tipo(base[k])) continue;
-    out[k] = d[k];
-  }
-  for (const w of ['semana', 'semana2', 'semana3']) for (const s of ['resp', 'pts', 'borr']) if (tipo(out[w][s]) !== 'object') out[w][s] = {};
-  return out;
-}
+const ACENTOS = ['azul', 'glaciar', 'verde', 'solar', 'rojo', 'rosa', 'orquidea'];
+/* Lo guardado pasa siempre por sanear() (11-copia.js). Si no se puede leer, se aparta en otra clave en vez de pisarlo con un estado
+   vacío: la interfaz avisa y deja descargarlo (cargar() devuelve 'danado') */
 function cargar() {
-  try { const d = JSON.parse(localStorage.getItem(KEY) || 'null'); if (d && d.v === 1) S = sanear(d); } catch (e) { /* almacenamiento bloqueado: se trabaja en memoria */ }
+  let t = null; try { t = localStorage.getItem(KEY); } catch (e) { return 'bloqueado'; }
+  if (t === null || t === undefined) return 'vacio';
+  try { const d = JSON.parse(t); if (d && d.v === 1) { S = sanear(d); return 'ok'; } } catch (e) { /* ilegible: se aparta abajo */ }
+  try { localStorage.setItem(KEY + '-danado', t); } catch (e) { /* sin sitio */ }
+  return 'danado';
 }
-function guardar() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { /* sin almacenamiento */ } }
+/* Devuelve si se pudo guardar: sin sitio o con el almacenamiento bloqueado, la interfaz lo dice */
+let guardado = true;
+function guardar() { try { localStorage.setItem(KEY, JSON.stringify(S)); guardado = true; } catch (e) { guardado = false; } return guardado; }
 const LG = (es, en) => (S.lang === 'en' ? en : es);
 const tx = o => (o == null ? '' : typeof o === 'string' ? o : S.lang === 'en' ? (o.en ?? o.es) : o.es);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));

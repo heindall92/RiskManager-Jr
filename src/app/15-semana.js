@@ -75,13 +75,21 @@ function puntuar(t, r) {
   const largo = String(r).trim().length >= t.min;
   return { p: !largo ? 0 : cumple.length === t.rubrica.length ? 2 : cumple.length >= t.rubrica.length - 1 ? 1 : 0, cumple, largo };
 }
+/* Una lista de palabras clave no es un texto: la prosa en español o en inglés siempre lleva artículos, preposiciones y verbos
+   auxiliares. Solo se usa ANTES de enviar (la respuesta es definitiva), así que un aviso de más nunca quita puntos. */
+const NEXOS = new Set('a al ante como con cuando de del desde donde e el ella ellos en entre es esta este esto estan fue ha han hasta hay la las le les lo los mas me mi muy nada nadie ni no nos nuestro o para pero por porque puedo que quien se ser si sin sobre son su sus tambien te tras tu u un una uno y ya an and any are as at be been before but by can could for from had has have he her his i if in into is it its me my not of on or our she should so than that the their them then there they this to was we were what when which who will with would you your'.split(' '));
+function esProsa(r) {
+  const ps = norm(r).match(/[a-z]+/g) || [];
+  return ps.filter(p => NEXOS.has(p)).length >= ps.length * 0.18 && new Set(ps).size >= ps.length * 0.3;
+}
 /* ¿Se puede enviar ya esta respuesta? Devuelve null o el motivo */
 function faltaSemana(t, r) {
   if (t.tipo === 'correo') return r == null ? LG('Elige una respuesta.', 'Choose an answer.') : null;
   if (t.tipo === 'ordenar') return null;
   if (t.tipo === 'casillas') return !r || !r.length ? LG('Marca al menos una opción.', 'Tick at least one option.') : t.max && r.length !== t.max ? LG(`Elige exactamente ${t.max}.`, `Choose exactly ${t.max}.`) : null;
   if (t.tipo === 'tabla') return t.filas.some(f => !(r || {})[f.id]) ? LG('Decide todas las filas.', 'Decide every row.') : null;
-  return String(r || '').trim().length < t.min ? LG(`Escribe al menos ${t.min} caracteres.`, `Write at least ${t.min} characters.`) : null;
+  return String(r || '').trim().length < t.min ? LG(`Escribe al menos ${t.min} caracteres.`, `Write at least ${t.min} characters.`)
+    : !esProsa(r) ? LG('Parece una lista de palabras clave. Escribe frases completas, como si lo fuera a leer otra persona.', 'It looks like a list of keywords. Write full sentences, as if someone else were going to read it.') : null;
 }
 /* Respuesta en borrador (la que se ve antes de enviar) */
 function borrador(t) {

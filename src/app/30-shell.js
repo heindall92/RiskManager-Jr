@@ -31,17 +31,37 @@ function htmlSide() {
   return `<div class="brand"><svg class="logo" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="9"/><path d="M9 21V11h5.5a3 3 0 0 1 0 6H9m6 0 4 4m-1-14h5v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     <div><b>RiskManager-Jr</b><button class="vbtn" data-act="novedades" aria-label="${LG(`Novedades de la versión ${APP_VERSION}`, `What is new in version ${APP_VERSION}`)}"><span class="num">v${APP_VERSION}</span>${ic('sparkles')}<span>${LG('Novedades', 'What\'s new')}</span></button></div></div>
   <nav aria-label="${LG('Secciones', 'Sections')}"><ul>${VISTAS.map(v => { const h = v.g !== g && GRUPOS[v.g] ? `<li class="ng" aria-hidden="true">${tx(GRUPOS[v.g])}</li>` : ''; g = v.g; return `${h}<li><button class="nav" data-act="nav" data-arg="${v.id}" ${S.vista === v.id ? 'aria-current="page"' : ''}>${ic(v.icon)}<span>${tx(v)}</span>${v.id === 'evidencias' && S.evidencias.length ? `<span class="cnt num">${S.evidencias.length}</span>` : v.id === 'hallazgos' && S.hallazgos.length ? `<span class="cnt num">${S.hallazgos.length}</span>` : ''}</button></li>`; }).join('')}</ul></nav>
-  <div class="side-f"><button class="nav" data-act="acerca">${ic('info')}<span>${LG('Acerca de', 'About')}</span></button></div>`;
+  <div class="side-f"><button class="nav only-m" data-act="ayuda">${ic('help')}<span>${LG('Cómo funciona', 'How it works')}</span></button><button class="nav" data-act="acerca">${ic('info')}<span>${LG('Acerca de', 'About')}</span></button></div>`;
 }
 function htmlTop() {
   const n = Object.keys(S.done).length;
-  return `<button class="ib only-m" data-act="menu" aria-label="${LG('Abrir el menú', 'Open menu')}" aria-expanded="${UI.side}" aria-controls="side">${ic('menu')}</button>
+  return `<svg class="logo only-m" viewBox="0 0 32 32" aria-hidden="true" focusable="false"><rect x="1" y="1" width="30" height="30" rx="9"/><path d="M9 21V11h5.5a3 3 0 0 1 0 6H9m6 0 4 4m-1-14h5v10" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
   <p class="crumb"><span class="muted">${LG('Auditoría de Brisa', 'Brisa audit')}</span>${ic('chevR', 'sm')}<span>${esc(nombreVista(S.vista))}</span></p><span class="grow"></span>
+  <button class="busb" data-act="buscar" aria-label="${LG('Buscar', 'Search')}" data-tip="${LG('Buscar (Ctrl K)', 'Search (Ctrl K)')}" aria-keyshortcuts="Control+K">${ic('search')}<span class="only-d" aria-hidden="true">${LG('Buscar', 'Search')}</span><kbd class="only-d" aria-hidden="true">Ctrl K</kbd></button>
   <button class="btn sm exbtn" data-act="drawer" aria-expanded="${panelAbierto()}" aria-controls="drawer">${ic('grad')}<span class="only-d">${LG('Ejercicio', 'Exercise')}</span><span class="num">${n}/${EJERCICIOS.length}</span></button>
   <div class="seg" data-v="${S.lang}" role="group" aria-label="${LG('Idioma', 'Language')}"><button data-act="lang" data-arg="es" lang="es" aria-pressed="${S.lang === 'es'}" aria-label="Español">ES</button><button data-act="lang" data-arg="en" lang="en" aria-pressed="${S.lang === 'en'}" aria-label="English">EN</button></div>
   <button class="tsw" role="switch" aria-checked="${S.theme === 'dark'}" data-act="tema" aria-label="${LG('Tema oscuro', 'Dark theme')}"><span class="tsw-i sun" aria-hidden="true">${ic('sun')}</span><span class="tsw-i moon" aria-hidden="true">${ic('moon')}</span><span class="tsw-k" aria-hidden="true"></span></button>
-  <button class="ib" data-act="ayuda" aria-label="${LG('Ayuda', 'Help')}">${ic('help')}</button>
+  <button class="ib only-d" data-act="ayuda" aria-label="${LG('Ayuda', 'Help')}">${ic('help')}</button>
   <button class="user" data-act="perfil" aria-label="${LG('Tu perfil', 'Your profile')}: ${esc(S.perfil.nombre || LG('invitado', 'guest'))}"><span class="av" aria-hidden="true">${S.perfil.nombre ? esc(iniciales(S.perfil.nombre)) : ic('user')}</span><span class="only-d uname">${esc(S.perfil.nombre ? S.perfil.nombre.split(' ')[0] : LG('Invitado', 'Guest'))}</span></button>`;
+}
+
+/* Barra de pestañas del móvil (por debajo de 860 px): cada pestaña vuelve a la última vista de su grupo; «Más» abre el menú completo */
+const DOCK = [['inicio', 'home', 'Inicio', 'Home', v => v === 'inicio'], ['auditar', 'shield', 'Auditar', 'Audit', v => [1, 2, 3].includes(grupoVista(v))], ['practicar', 'calendar', 'Practicar', 'Practise', v => grupoVista(v) === 4], ['plan', 'plan', 'Plan', 'Plan', v => v === 'plan']];
+const grupoVista = v => (VISTAS.find(x => x.id === v) || {}).g;
+function htmlDock() {
+  return `${DOCK.map(([id, icon, es, en, es_]) => `<button data-act="dock" data-arg="${id}" ${es_(S.vista) ? 'aria-current="page"' : ''}>${ic(icon)}<span>${LG(es, en)}</span></button>`).join('')}<button data-act="menu" aria-expanded="${UI.side}" aria-controls="side" ${S.vista === 'criterios' ? 'aria-current="page"' : ''}>${ic('mas')}<span>${LG('Más', 'More')}</span></button>`;
+}
+/* Avisos que no pueden perderse en un toast: no se puede guardar, o lo guardado no se podía leer */
+function avisosGuardado() {
+  return `${guardado ? '' : `<section class="note naviso" aria-label="${LG('Aviso sobre tu progreso', 'Notice about your progress')}">${ic('alert')}<div><p><b>${LG('Tu progreso no se está guardando.', 'Your progress is not being saved.')}</b> ${LG('El navegador lo impide (navegación privada o sin espacio). Descarga una copia antes de cerrar.', 'The browser is preventing it (private browsing or no space). Download a backup before closing.')}</p><button class="btn sm" data-act="exportar">${ic('download')}${LG('Descargar una copia', 'Download a backup')}</button></div></section>`}
+  ${UI.danado ? `<section class="note naviso" aria-label="${LG('Aviso sobre tu progreso', 'Notice about your progress')}">${ic('alert')}<div><p><b>${LG('No se pudo leer el progreso guardado.', 'The saved progress could not be read.')}</b> ${LG('Está apartado, no borrado: descárgalo por si se puede recuperar.', 'It has been set aside, not deleted: download it in case it can be recovered.')}</p><div class="row"><button class="btn sm" data-act="danadoBajar">${ic('download')}${LG('Descargarlo', 'Download it')}</button><button class="btn sm danger" data-act="danadoQuitar">${ic('trash')}${LG('Borrarlo', 'Delete it')}</button></div></div></section>` : ''}`;
+}
+/* Si una vista falla, la app sigue viva: explica qué pasa y deja salir. Antes, un dato inesperado dejaba la página en blanco */
+function vistaSegura() {
+  try { return window['V_' + S.vista]() + htmlExVista(S.vista); } catch (e) {
+    console.error(e);
+    return `${cab(LG('Algo ha fallado', 'Something went wrong'), LG('No se puede mostrar esta sección', 'This section cannot be shown'), LG('Tu progreso sigue guardado. Puedes ir a otra sección o descargar una copia.', 'Your progress is still saved. You can go to another section or download a backup.'))}<div class="card stack"><p><code>${esc(e.message)}</code></p><div class="row"><button class="btn primary" data-act="nav" data-arg="${S.vista === 'inicio' ? 'criterios' : 'inicio'}">${LG('Ir a otra sección', 'Go to another section')}</button><button class="btn" data-act="exportar">${ic('download')}${LG('Descargar una copia', 'Download a backup')}</button><button class="btn danger" data-act="reiniciar">${ic('trash')}${LG('Empezar de cero', 'Start over')}</button></div></div>`;
+  }
 }
 
 /* ---------- Panel del ejercicio ---------- */
@@ -84,22 +104,24 @@ function htmlExVista(v) {
 function claveFoco() {
   const a = document.activeElement; if (!a || a === document.body) return null;
   if (a.id) return '#' + CSS.escape(a.id);
-  for (const k of ['data-bind', 'data-demo', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz', 'data-sem', 'data-semc', 'data-semrow', 'data-entc']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
+  for (const k of ['data-bind', 'data-demo', 'data-acento', 'data-act', 'data-hcrit', 'data-hev', 'data-quiz', 'data-sem', 'data-semc', 'data-semrow', 'data-entc']) if (a.hasAttribute(k)) return `[${k}="${CSS.escape(a.getAttribute(k))}"]` + (a.getAttribute('data-arg') != null ? `[data-arg="${CSS.escape(a.getAttribute('data-arg'))}"]` : '') + (a.hasAttribute('value') && (a.type === 'radio' || a.type === 'checkbox') ? `[value="${CSS.escape(a.getAttribute('value'))}"]` : '');
   return null;
 }
 function render(opts = {}) {
+  if (!VISTAS.some(v => v.id === S.vista)) S.vista = 'inicio'; /* una copia o un estado antiguo no puede pedir una vista que no existe */
   const f = opts.foco === false ? null : claveFoco();
   const html = document.documentElement;
-  html.lang = S.lang; html.dataset.theme = S.theme;
+  html.lang = S.lang; html.dataset.theme = S.theme; html.dataset.accent = S.acento;
   const tc = document.querySelector('meta[name=theme-color]'); if (tc) tc.content = S.theme === 'light' ? '#f3f5f7' : '#08090b';
+  $('#dock').innerHTML = htmlDock(); $('#dock').setAttribute('aria-label', LG('Secciones principales', 'Main sections'));
   document.title = `${nombreVista(S.vista)} · RiskManager-Jr`;
   $('#side').innerHTML = htmlSide(); $('#side').classList.toggle('open', UI.side); $('#side').setAttribute('aria-label', LG('Navegación', 'Navigation'));
   $('#top').innerHTML = htmlTop();
-  if (!VISTAS.some(v => v.id === S.vista)) S.vista = 'inicio'; /* una copia o un estado antiguo no puede pedir una vista que no existe */
-  $('#main').innerHTML = window['V_' + S.vista]() + htmlExVista(S.vista);
+  $('#main').innerHTML = avisosGuardado() + vistaSegura();
   const dr = $('#drawer'), abierto = panelAbierto();
   dr.innerHTML = htmlDrawer(); dr.hidden = !abierto; document.body.classList.toggle('con-panel', abierto);
   $('#scrim').hidden = !(UI.side || (abierto && !ancho()));
+  liquido(); quitarTip();
   document.querySelectorAll('[data-w]').forEach(el => { el.style.width = el.dataset.w + '%'; });
   /* Cronómetro del simulacro: solo cambia el texto del reloj, sin redibujar */
   clearInterval(UI.reloj);
@@ -122,7 +144,7 @@ function avisarNuevos(nuevos) {
 }
 function tras(cambio, opts) { cambio && cambio(); guardar(); const n = actualizarProgreso(); render(opts); avisarNuevos(n); }
 function ir(vista) {
-  S.vista = vista; UI.side = false; if (!ancho()) UI.drawerMovil = false; guardar(); render({ foco: false });
+  S.vista = vista; UI.side = false; const g = grupoVista(vista); if (g) UI.ultima = { ...UI.ultima, [g === 4 ? 'practicar' : g === 5 ? 'ref' : 'auditar']: vista }; if (!ancho()) UI.drawerMovil = false; guardar(); render({ foco: false });
   window.scrollTo(0, 0); const h = $('#h1'); if (h) h.focus({ preventScroll: true });
 }
 
@@ -142,13 +164,33 @@ function dlgPerfil(primera) {
     <form data-form="perfil" id="f-perfil" class="stack"><div class="fld"><label class="lbl" for="pf-nombre">${LG('Nombre y apellidos', 'Full name')}</label><input id="pf-nombre" class="inp" autocomplete="name" maxlength="80" value="${esc(S.perfil.nombre)}" autofocus></div>
     <div class="fld"><label class="lbl" for="pf-rol">${LG('Puesto o lo que estudias (opcional)', 'Role or what you study (optional)')}</label><input id="pf-rol" class="inp" maxlength="80" value="${esc(S.perfil.rol)}"></div>
     <p class="err" id="pf-err" role="alert"></p></form>
-    ${primera ? '' : `<section class="set" aria-labelledby="h-ins"><h3 id="h-ins" class="h4">${ic('award')}${LG('Insignias', 'Badges')}</h3><ul class="badges">${INSIGNIAS().map(b => `<li>${insignia(b, b.ganada)}<span>${esc(b.nombre)}</span><span class="muted sm">${b.ganada ? LG('Conseguida', 'Earned') : LG('Pendiente', 'Pending')}</span>${b.ganada ? `<span class="b-acc"><button class="ib sm" data-act="insPNG" data-arg="${b.id}" aria-label="${LG('Descargar en PNG', 'Download as PNG')}: ${esc(b.nombre)}">${ic('download')}</button><button class="ib sm" data-act="insTexto" data-arg="${b.id}" aria-label="${LG('Copiar texto para LinkedIn', 'Copy text for LinkedIn')}: ${esc(b.nombre)}">${ic('linkedin')}</button></span>` : ''}</li>`).join('')}</ul>
+    ${primera ? '' : `<section class="set" aria-labelledby="h-ac"><h3 id="h-ac" class="h4">${ic('palette')}${LG('Color de acento', 'Accent colour')}</h3><div class="acentos" role="radiogroup" aria-labelledby="h-ac">${ACENTOS.map(a => `<label><input type="radio" name="acento" value="${a}" data-acento="1" ${S.acento === a ? 'checked' : ''}><span class="ac-m" data-accent="${a}" data-theme="${S.theme}">${ic('check')}</span><span>${tx(NOMBRE_ACENTO[a])}</span></label>`).join('')}</div></section>
+    <section class="set" aria-labelledby="h-ins"><h3 id="h-ins" class="h4">${ic('award')}${LG('Insignias', 'Badges')}</h3><ul class="badges">${INSIGNIAS().map(b => `<li>${insignia(b, b.ganada)}<span>${esc(b.nombre)}</span><span class="muted sm">${b.ganada ? LG('Conseguida', 'Earned') : LG('Pendiente', 'Pending')}</span>${b.ganada ? `<span class="b-acc"><button class="ib sm" data-act="insPNG" data-arg="${b.id}" aria-label="${LG('Descargar en PNG', 'Download as PNG')}: ${esc(b.nombre)}">${ic('download')}</button><button class="ib sm" data-act="insTexto" data-arg="${b.id}" aria-label="${LG('Copiar texto para LinkedIn', 'Copy text for LinkedIn')}: ${esc(b.nombre)}">${ic('linkedin')}</button></span>` : ''}</li>`).join('')}</ul>
     <p class="muted sm">${LG('Descarga la insignia en PNG (1200×630) y copia el texto para publicarla. Todo se genera en tu navegador.', 'Download the badge as PNG (1200×630) and copy the text to post it. Everything is generated in your browser.')}</p></section>
     <section class="set" aria-labelledby="h-cp"><h3 id="h-cp" class="h4">${ic('download')}${LG('Copia de seguridad', 'Backup')}</h3><p class="muted sm">${LG('Tu progreso vive en este navegador. Guárdalo en un archivo para llevarlo a otro equipo.', 'Your progress lives in this browser. Save it to a file to take it to another computer.')}</p>
-    <div class="row"><button class="btn sm" data-act="exportar">${ic('download')}${LG('Exportar', 'Export')}</button><label class="btn sm" for="imp">${ic('upload')}${LG('Importar', 'Import')}</label><input id="imp" type="file" accept="application/json,.json" class="vh" data-imp="1">
-    <button class="btn sm danger" data-act="reiniciar">${ic('trash')}${LG('Empezar de cero', 'Start over')}</button></div></section>`}`,
+    <div class="row"><button class="btn sm" data-act="exportar">${ic('download')}${LG('Exportar', 'Export')}</button>${hayAnterior() ? `<button class="btn sm" data-act="deshacerImp">${ic('undo')}${LG('Deshacer la última importación', 'Undo the last import')}</button>` : ''}
+    <button class="btn sm danger" data-act="reiniciar">${ic('trash')}${LG('Empezar de cero', 'Start over')}</button></div>
+    ${zonaSoltar()}</section>`}`,
     `${primera ? `<button class="btn" data-act="ahoraNo">${LG('Ahora no', 'Not now')}</button>` : `<button class="btn" data-act="cerrarDlg">${LG('Cancelar', 'Cancel')}</button>`}<button class="btn primary" type="submit" form="f-perfil">${primera ? LG('Guardar y empezar', 'Save and start') : LG('Guardar', 'Save')}</button>`,
     'perfil-dlg', primera ? () => { S.visto.perfil = true; guardar(); if (!S.visto.bienvenida) setTimeout(dlgBienvenida, 50); } : null);
+}
+const NOMBRE_ACENTO = { azul: { es: 'Azul', en: 'Blue' }, glaciar: { es: 'Glaciar', en: 'Glacier' }, verde: { es: 'Verde', en: 'Green' }, solar: { es: 'Solar', en: 'Solar' }, rojo: { es: 'Rojo', en: 'Red' }, rosa: { es: 'Rosa', en: 'Pink' }, orquidea: { es: 'Orquídea', en: 'Orchid' } };
+/* Importar: primero se lee y se enseña lo que trae, al lado de lo que hay; solo entonces se sustituye */
+const MOTIVO_COPIA = { grande: ['Ese archivo pesa demasiado para ser una copia de RiskManager-Jr.', 'That file is too big to be a RiskManager-Jr backup.'], json: ['Ese archivo no es una copia de RiskManager-Jr: no se puede leer.', 'That file is not a RiskManager-Jr backup: it cannot be read.'], otra: ['Ese archivo no es una copia de RiskManager-Jr.', 'That file is not a RiskManager-Jr backup.'], version: ['Esa copia es de otra versión del formato y no se puede abrir aquí.', 'That backup uses another version of the format and cannot be opened here.'] };
+function archivoCopia(f) {
+  const mal = m => { toast(LG(...MOTIVO_COPIA[m]), 'bad'); const i = $('#imp'); if (i) i.value = ''; };
+  if (f.size > COPIA_MAX) return mal('grande');
+  const rd = new FileReader(); rd.onerror = () => mal('json');
+  rd.onload = () => { const r = leerCopia(String(rd.result)); r.ok ? dlgImportar(r) : mal(r.motivo); };
+  rd.readAsText(f);
+}
+function dlgImportar(r) {
+  UI.copia = r.estado; const a = resumenEstado(S), b = resumenEstado(r.estado);
+  const filas = [['nombre', 'Nombre', 'Name'], ['ejercicios', 'Ejercicios completados', 'Exercises completed'], ['semanas', 'Decisiones de las semanas', 'Week decisions'], ['evidencias', 'Evidencias', 'Evidence'], ['hallazgos', 'Hallazgos', 'Findings'], ['entrevista', 'Respuestas de entrevista', 'Interview answers']];
+  dialogo(LG('¿Sustituir tu progreso por esta copia?', 'Replace your progress with this backup?'), `<div class="tbl-wrap"><table class="tbl mini"><caption class="vh">${LG('Comparación', 'Comparison')}</caption><thead><tr><th scope="col"></th><th scope="col">${LG('Ahora', 'Now')}</th><th scope="col">${LG('En la copia', 'In the backup')}</th></tr></thead><tbody>${filas.map(([k, es, en]) => `<tr><th scope="row">${LG(es, en)}</th><td class="num">${esc(a[k] === '' ? '—' : a[k])}</td><td class="num"><b>${esc(b[k] === '' ? '—' : b[k])}</b></td></tr>`).join('')}</tbody></table></div>
+    ${r.fuera ? `<p class="hint">${ic('alert')}<span>${LG(`${r.fuera === 1 ? 'Un elemento de la copia está dañado y no se importará.' : `${r.fuera} elementos de la copia están dañados y no se importarán.`}`, `${r.fuera === 1 ? 'One item in the backup is damaged and will not be imported.' : `${r.fuera} items in the backup are damaged and will not be imported.`}`)}</span></p>` : ''}
+    <p class="muted sm">${LG('Podrás deshacerlo desde tu perfil hasta la siguiente importación.', 'You can undo it from your profile until the next import.')}</p>`,
+    `<button class="btn" data-act="perfil">${LG('Cancelar', 'Cancel')}</button><button class="btn primary" data-act="importarYa">${ic('upload')}${LG('Sustituir mi progreso', 'Replace my progress')}</button>`, 'imp-dlg');
 }
 function dlgBienvenida() {
   S.visto.bienvenida = true; S.visto.novedades = APP_VERSION; guardar(); /* la primera visita no tiene un «antes»: no se le enseñan novedades */
@@ -179,6 +221,8 @@ function dlgAyuda() {
     <section><h3 class="h4">${ic('bot')}${LG('Brisa es un simulador', 'Brisa is a simulator')}</h3><p>${LG('No es un modelo de lenguaje: responde siempre igual a lo mismo, para que el ejercicio sea justo. Si escribes algo no previsto, te lo dice («fuera del repertorio»): eso no significa que el control funcione.', 'It is not a language model: it always answers the same to the same input, so the exercise is fair. If you write something unexpected, it says so («outside the repertoire»): that does not mean the control works.')}</p></section>
     <section><h3 class="h4">${ic('evid')}${LG('Evidencias íntegras', 'Intact evidence')}</h3><p>${LG('Las crea el sistema con fecha y huella SHA-256. Puedes anotarlas, pero no cambiarlas.', 'The system creates them with date and SHA-256 fingerprint. You can annotate them, not change them.')}</p></section>
     <section><h3 class="h4">${ic('retry')}${LG('Correcciones', 'Fixes')}</h3><p>${LG('Al pedir una corrección, la empresa cambia la configuración de Brisa o de NubeCRM. Vuelve a probar: verifica si el riesgo ya no aparece o recházala si sigue. No te fíes de la primera.', 'When you request a fix, the company changes Brisa\'s or NubeCRM\'s configuration. Retest: verify if the risk no longer shows or reject it if it remains. Do not trust the first one.')}</p></section>
+    <section><h3 class="h4">${ic('plan')}${LG('Tu plan y tus copias', 'Your plan and backups')}</h3><p>${LG('«Mi plan» reparte lo que te falta entre los días que puedes. En tu perfil descargas una copia de tu progreso y la recuperas en otro equipo.', '«My plan» spreads what is left over the days you can study. In your profile you download a backup of your progress and restore it on another computer.')}</p></section>
+    <section><h3 class="h4">${ic('search')}${LG('Encontrar algo rápido', 'Find something fast')}</h3><p>${LG('Pulsa', 'Press')} <kbd>Ctrl K</kbd> ${LG('o', 'or')} <kbd>/</kbd> ${LG('para buscar un ejercicio, un artículo o una pregunta, y', 'to search for an exercise, an article or a question, and')} <kbd>?</kbd> ${LG('para abrir esta ayuda.', 'to open this help.')}</p></section>
     <section><h3 class="h4">${ic('lock')}${LG('Privacidad', 'Privacy')}</h3><p>${LG('Un solo archivo HTML, sin conexión, sin cuentas ni telemetría. Tu progreso se guarda en este navegador.', 'A single HTML file, offline, with no accounts or telemetry. Your progress is saved in this browser.')}</p></section></div>`,
     `<button class="btn" data-act="acerca">${ic('info')}${LG('Acerca de', 'About')}</button><button class="btn primary" data-act="cerrarDlg">${LG('Entendido', 'Got it')}</button>`, 'ayuda');
 }
@@ -220,7 +264,7 @@ function descargarInforme() {
 
 /* ---------- Acciones (data-act) ---------- */
 const hallazgoDe = id => S.hallazgos.find(h => h.id === id);
-const ACT = {
+const ACT = Object.assign(UI_ACT, {
   nav: v => ir(v),
   ex: id => { S.actual = id; if (ancho()) S.drawer = true; else UI.drawerMovil = true; guardar(); render({ foco: false }); const t = $('#dr-t'); if (t) { t.setAttribute('tabindex', '-1'); t.focus(); } },
   /* Desde la tarjeta de la vista: abre el panel directamente en la pregunta */
@@ -286,8 +330,13 @@ const ACT = {
   imprimir: () => window.print(),
   descargar: () => descargarInforme(),
   exportar: () => descargar('riskmanager-jr-copia.json', JSON.stringify(S, null, 1), 'application/json'),
-  reiniciar: () => confirmar(LG('¿Empezar de cero?', 'Start over?'), LG('Se borran tu progreso, evidencias, hallazgos y perfil de este navegador.', 'Your progress, evidence, findings and profile are deleted from this browser.'), LG('Borrar todo', 'Delete everything'), () => { const l = S.lang, t = S.theme; S = nuevoEstado(); S.lang = l; S.theme = t; guardar(); render(); dlgPerfil(true); })
-};
+  reiniciar: () => confirmar(LG('¿Empezar de cero?', 'Start over?'), LG('Se borran tu progreso, evidencias, hallazgos y perfil de este navegador.', 'Your progress, evidence, findings and profile are deleted from this browser.'), LG('Borrar todo', 'Delete everything'), () => { const l = S.lang, t = S.theme, a = S.acento; S = nuevoEstado(); S.lang = l; S.theme = t; S.acento = a; try { localStorage.removeItem(KEY + '-antes'); localStorage.removeItem(KEY + '-danado'); } catch (e) { /* bloqueado */ } UI.danado = false; UI.cal = UI.planF = null; guardar(); render(); dlgPerfil(true); }),
+  dock: id => ir(id === 'auditar' ? (UI.ultima || {}).auditar || (S.done.e1 ? ejercicio(S.actual).donde : 'encargo') : id === 'practicar' ? (UI.ultima || {}).practicar || 'semana' : id),
+  importarYa: () => { const e = UI.copia; if (!e) return; UI.copia = null; UI.cal = null; e.visto.perfil = e.visto.bienvenida = true; e.visto.novedades = APP_VERSION; const d = importarEstado(e); cerrarDlg(); render({ foco: false }); toast(d ? LG('Copia importada. Se puede deshacer desde tu perfil.', 'Backup imported. You can undo it from your profile.') : LG('Copia importada.', 'Backup imported.'), 'ok'); },
+  deshacerImp: () => { const ok = deshacerImportacion(); UI.cal = null; cerrarDlg(); render({ foco: false }); toast(ok ? LG('Has recuperado tu progreso anterior.', 'Your previous progress is back.') : LG('No hay nada que deshacer.', 'There is nothing to undo.'), ok ? 'ok' : 'bad'); },
+  danadoBajar: () => { try { descargar('riskmanager-jr-ilegible.txt', localStorage.getItem(KEY + '-danado') || '', 'text/plain;charset=utf-8'); } catch (e) { /* bloqueado */ } },
+  danadoQuitar: () => { try { localStorage.removeItem(KEY + '-danado'); } catch (e) { /* bloqueado */ } UI.danado = false; render({ foco: false }); $('#h1')?.focus({ preventScroll: true }); }
+});
 function cambiarDemo(on, foco) {
   ponerDemo(on); render({ foco: false });
   toast(on ? LG('Modo demostración activado: todo está abierto. Lo recomendado es seguir el orden.', 'Demo mode on: everything is open. The recommended path is to follow the order.')
@@ -327,12 +376,9 @@ function iniciarEventos() {
     if (t.dataset.semc) { const st = semEstado(), cur = borrador(tareaSemana(t.dataset.semc)); return tras(() => { st.borr[t.dataset.semc] = t.checked ? [...new Set([...cur, t.value])] : cur.filter(x => x !== t.value); }); }
     if (t.dataset.semrow) { const [tid, row] = t.dataset.semrow.split('|'); return tras(() => { semEstado().borr[tid] = { ...borrador(tareaSemana(tid)), [row]: t.value }; }); }
     if (t.dataset.h && t.tagName === 'SELECT') { const h = hallazgoDe(t.dataset.h); return tras(() => { h[t.dataset.f] = num; }); }
-    if (t.dataset.imp) {
-      const f = t.files[0]; if (!f) return;
-      const rd = new FileReader();
-      rd.onload = () => { try { const d = JSON.parse(rd.result); if (!d || d.v !== 1) throw new Error('v'); S = sanear(d); guardar(); cerrarDlg(); render(); toast(LG('Copia importada.', 'Backup imported.'), 'ok'); } catch (e) { toast(LG('Ese archivo no es una copia de RiskManager-Jr.', 'That file is not a RiskManager-Jr backup.'), 'bad'); } };
-      rd.readAsText(f);
-    }
+    if (t.dataset.acento) { S.acento = t.value; guardar(); return render({ foco: false }); }
+    if (t.dataset.planf) { if (t.value && (!esDia(t.value) || t.value <= diaISO())) { toast(LG('Elige una fecha a partir de mañana, o deja el campo vacío.', 'Choose a date from tomorrow on, or leave it empty.'), 'bad'); t.value = planForm().fecha; return; } return cambiarPlan(p => { p.fecha = t.value; }); }
+    if (t.dataset.imp && t.files[0]) archivoCopia(t.files[0]);
   });
   document.addEventListener('input', ev => {
     const t = ev.target;
@@ -362,14 +408,23 @@ function iniciarEventos() {
   $('#scrim').addEventListener('click', () => { UI.side = false; UI.drawerMovil = false; render({ foco: false }); });
   document.addEventListener('keydown', ev => {
     if (ev.key === 'Escape' && !$('#dlg').open && (UI.side || (!ancho() && UI.drawerMovil))) { UI.side = false; UI.drawerMovil = false; render({ foco: false }); }
-    if (ev.key === '?' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$('#dlg').open) dlgAyuda();
+    if (ev.key === '?' && !$('#busca').open && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName) && !$('#dlg').open) dlgAyuda();
   });
+  document.addEventListener('keydown', teclaCalendario);
+  /* Otra pestaña ha guardado: se toma su progreso y se conserva la vista de esta. Sin esto, la última en escribir borraba lo de la otra */
+  window.addEventListener('storage', ev => {
+    if (ev.key !== KEY || !ev.newValue) return;
+    let d; try { d = JSON.parse(ev.newValue); } catch (e) { return; }
+    const { vista, actual } = S; S = sanear(d); S.vista = vista; S.actual = actual; render();
+  });
+  iniciarBuscador(); iniciarSoltar(); iniciarAyudas();
+  window.addEventListener('resize', () => { for (const k in GOTAS) delete GOTAS[k]; document.querySelectorAll('.pltabs').forEach(x => x.remove()); liquido(); });
   window.matchMedia('(min-width: 1100px)').addEventListener('change', () => render({ foco: false }));
 }
 
 /* ---------- Arranque ---------- */
 function iniciar() {
-  cargar();
+  UI.danado = cargar() === 'danado'; try { UI.danado = UI.danado || !!localStorage.getItem(KEY + '-danado'); } catch (e) { /* bloqueado */ }
   if (S.drawer === undefined) S.drawer = true; /* solo cuenta en pantalla ancha: ver panelAbierto */
   iniciarEventos(); render({ foco: false });
   if (!S.visto.perfil) dlgPerfil(true); else if (!S.visto.bienvenida) dlgBienvenida(); else if (S.visto.novedades !== APP_VERSION) dlgNovedades(true);

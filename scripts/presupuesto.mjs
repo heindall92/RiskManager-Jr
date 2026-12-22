@@ -25,7 +25,7 @@ const lista = d => fs.readdirSync(new URL(d, raiz)).map(f => d + f);
 
 export function medir() {
   const html = fs.readFileSync(new URL('index.html', raiz));
-  const src = ['src/app/', 'src/data/', 'src/engine/'].flatMap(lista).concat('src/styles.css', 'src/index.html');
+  const src = ['src/app/', 'src/data/', 'src/engine/'].flatMap(lista).concat('src/styles.css', 'src/pin.css', 'src/cabeza.js', 'src/index.html');
   const semanas = src.filter(f => /^src\/data\/semana\d*\.js$/.test(f));
   const pares = src.filter(f => f.endsWith('.js')).reduce((n, f) => { const t = fs.readFileSync(new URL(f, raiz), 'utf8'); return n + (t.match(/\bLG\(|\ben: ['`]/g) || []).length; }, 0);
   return {

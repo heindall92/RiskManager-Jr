@@ -4,7 +4,7 @@
 const { chromium } = require('playwright');
 const path = require('path');
 const FILE = 'file://' + path.resolve(process.argv[2] || path.join(__dirname, '..', 'index.html'));
-const VISTAS = ['inicio', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'criterios'];
+const VISTAS = ['inicio', 'plan', 'encargo', 'inventario', 'documentos', 'pruebas', 'config', 'crm', 'evidencias', 'hallazgos', 'informe', 'criterios'];
 
 async function restos(page) {
   return page.evaluate(() => {
@@ -79,6 +79,16 @@ async function restos(page) {
   await page.evaluate(() => ACT.entSalir());
   for (const v of VISTAS) { await page.evaluate(v => { ir(v); document.querySelectorAll('details').forEach(d => { d.open = true; }); }, v); await mira('vista ' + v); }
   for (const e of await page.evaluate(() => EJERCICIOS.map(x => x.id))) { await page.evaluate(id => { ACT.ex(id); document.querySelectorAll('#drawer details').forEach(d => { d.open = true; }); }, e); await mira('ejercicio ' + e); }
+  // Plan creado, buscador con y sin resultados, importación con elementos dañados y avisos de guardado
+  await page.evaluate(() => { ir('plan'); UI_ACT.planCrear(); S.plan.fecha = sumaDias(diaISO(), 2); render(); }); await mira('mi plan con ritmo justo');
+  await page.evaluate(() => { S.plan.fecha = ''; UI_ACT.calMes('1'); UI_ACT.calDia(document.querySelector('.pcal-d i').parentElement.dataset.arg); }); await mira('un día del calendario con tareas');
+  await page.evaluate(() => { ir('inicio'); }); await mira('inicio con plan');
+  await page.evaluate(() => abrirBuscador()); await mira('buscador');
+  for (const c of ['ex', 'sem', 'ent', 'crit', 'acc']) { await page.evaluate(c => UI_ACT.busCat(c), c); await mira('buscador: ' + c); }
+  await page.fill('#bus-q', 'zzzz'); await mira('buscador sin resultados'); await page.evaluate(() => document.querySelector('#busca').close());
+  await page.evaluate(() => { const r = leerCopia(JSON.stringify({ ...S, hallazgos: [...S.hallazgos, null] })); dlgImportar(r); }); await mira('vista previa de la importación'); await page.evaluate(() => { ACT.importarYa(); dlgPerfil(false); }); await mira('perfil con deshacer'); await page.evaluate(() => cerrarDlg());
+  await page.evaluate(() => { guardado = false; UI.danado = true; render(); }); await mira('avisos de guardado'); await page.evaluate(() => { guardado = true; UI.danado = false; render(); });
+  await page.evaluate(() => { const v = globalThis.V_crm; globalThis.V_crm = () => { throw new Error('x'); }; ir('crm'); globalThis.V_crm = v; }); await mira('vista con un fallo'); await page.evaluate(() => render());
   for (const [n, f] of [['ayuda', 'dlgAyuda()'], ['acerca de', 'dlgAcerca()'], ['perfil con insignias', 'EJERCICIOS.forEach(e => { S.done[e.id] = 1; }); dlgPerfil(false)'], ['texto para LinkedIn', "Object.defineProperty(navigator, 'clipboard', { configurable: true, value: { writeText: () => Promise.reject(new Error('no')) } }); copiarLinkedIn('m1')"], ['confirmar', "ACT.reiniciar()"]]) { await page.evaluate(f); await page.waitForTimeout(80); await mira(n); await page.evaluate(() => cerrarDlg()); }
   for (const [n, f] of [['aviso', "toast(LG('Guardado.', 'Saved.'))"], ['tema claro', "ACT.tema()"]]) { await page.evaluate(f); await mira(n); }
   await b.close();

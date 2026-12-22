@@ -5,7 +5,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const ORDEN = ['data/empresa.js', 'data/criterios.js', 'data/auditoria.js', 'data/ejercicios.js', 'data/semana.js', 'data/semana2.js', 'data/semana3.js', 'engine/brisa.js', 'app/10-estado.js', 'app/15-semana.js'];
+const ORDEN = ['data/empresa.js', 'data/criterios.js', 'data/auditoria.js', 'data/ejercicios.js', 'data/semana.js', 'data/semana2.js', 'data/semana3.js', 'engine/brisa.js', 'app/10-estado.js', 'app/11-copia.js', 'app/15-semana.js'];
 function lab() {
   const mem = {};
   const ctx = vm.createContext({ console, TextEncoder, localStorage: { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; } } });
@@ -46,7 +46,7 @@ test('la segunda semana está cerrada hasta terminar la primera y no deja respon
   assert.equal(r('semanaAbierta(SEMANAS[1])'), false);
   assert.equal(r(`semEstado(SEMANAS[1]).borr.u3 = 1; responderSemana('u3').ok`), false);
   assert.equal(r(`responderSemana('u3').msg`), 'Termina antes tu primera semana.');
-  hazSemana(r, 0, `t => t.tipo === 'correo' ? t.op.findIndex(o => o.p === 0) : t.tipo === 'ordenar' ? [...t.correcto].reverse() : t.tipo === 'casillas' ? t.items.slice(0, t.max || 1).map(i => i.id) : t.tipo === 'tabla' ? Object.fromEntries(t.filas.map(f => [f.id, f.ok])) : 'x'.repeat(t.min)`);
+  hazSemana(r, 0, `t => t.tipo === 'correo' ? t.op.findIndex(o => o.p === 0) : t.tipo === 'ordenar' ? [...t.correcto].reverse() : t.tipo === 'casillas' ? t.items.slice(0, t.max || 1).map(i => i.id) : t.tipo === 'tabla' ? Object.fromEntries(t.filas.map(f => [f.id, f.ok])) : 'Lo miraré con calma cuando pueda y ya os diré algo, porque ahora no lo tengo claro y prefiero no decir nada más. Seguro que se arregla solo con un poco de paciencia y que nadie se da cuenta de esto. '`);
   assert.equal(r('semanaSuperada(SEMANAS[0])'), false, 'la primera semana, mal hecha');
   assert.equal(r('semanaAbierta(SEMANAS[1])'), true, 'se abre al terminar la primera, con cualquier nota');
 });
@@ -106,7 +106,7 @@ test('saneado de copias: sin claves de prototipo, tipos de la plantilla y vistas
   assert.equal(r(`Object.getPrototypeOf(sanear(JSON.parse('{"v":1,"__proto__":{"pwned":1}}'))) === Object.prototype`), true);
   assert.equal(r(`sanear(JSON.parse('{"v":1,"__proto__":{"pwned":1}}')).pwned`), undefined);
   assert.deepEqual(r(`sanear({ v: 1, semana: 'x', semana2: { resp: [], pts: {} }, hallazgos: {}, perfil: { nombre: 'Ana', rol: '' } })`).semana, { resp: {}, pts: {}, borr: {}, dia: 0 });
-  assert.deepEqual(r(`sanear({ v: 1, semana2: { resp: [], pts: {} } }).semana2`), { resp: {}, pts: {}, borr: {} });
+  assert.deepEqual(r(`sanear({ v: 1, semana2: { resp: [], pts: {} } }).semana2`), { resp: {}, pts: {}, borr: {}, dia: 0 });
   assert.deepEqual(r(`sanear({ v: 1, hallazgos: {} }).hallazgos`), [], 'una sección con otro tipo vuelve a la plantilla');
   assert.equal(r(`sanear({ v: 1, perfil: { nombre: 'Ana', rol: '' } }).perfil.nombre`), 'Ana', 'lo válido se conserva');
   assert.ok(r(`'semana2' in sanear({ v: 1, semana: { resp: {}, pts: {}, borr: {} } })`), 'una copia de la 1.3 recibe la segunda semana vacía');

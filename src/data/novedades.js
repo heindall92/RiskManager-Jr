@@ -3,6 +3,13 @@
    de aquí está en el CHANGELOG con la misma fecha y que la primera es APP_VERSION: al publicar, se actualizan los dos. */
 const L7 = (es, en) => ({ es, en });
 const NOVEDADES = [
+  { v: '1.8.0', fecha: '22-12-2026', puntos: [
+    { tipo: 'nuevo', t: L7('«Mi plan»: di qué días y cuánto tiempo tienes, y reparte lo que te falta en un calendario. También puedes llevarlo al tuyo.', '«My plan»: say which days and how much time you have, and it spreads what is left over a calendar. You can add it to yours too.') },
+    { tipo: 'nuevo', t: L7('Buscador con Ctrl K o «/»: ejercicios, tareas, criterios, preguntas de entrevista y acciones.', 'Search with Ctrl K or «/»: exercises, tasks, criteria, interview questions and actions.') },
+    { tipo: 'nuevo', t: L7('Barra de pestañas en el móvil, siete colores de acento en tu perfil y una explicación en cada campo del hallazgo.', 'Tab bar on phones, seven accent colours in your profile and an explanation on every finding field.') },
+    { tipo: 'corregido', t: L7('Una copia dañada ya no deja la página en blanco, y al importar ves qué trae y puedes deshacerlo.', 'A damaged backup no longer leaves a blank page, and when importing you see what it contains and can undo it.') },
+    { tipo: 'corregido', t: L7('Una lista de palabras clave ya no vale como respuesta escrita en las semanas de práctica.', 'A list of keywords no longer counts as a written answer in the practice weeks.') }
+  ] },
   { v: '1.7.3', fecha: '02-12-2026', puntos: [
     { tipo: 'corregido', t: L7('En el móvil, los botones de esta ventana se salían por el borde. Ahora se reparten en filas.', 'On a phone, the buttons of this window went past the edge. They now wrap into rows.') }
   ] },

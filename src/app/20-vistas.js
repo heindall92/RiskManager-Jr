@@ -1,6 +1,9 @@
+/* Acciones data-act de las vistas con archivo propio (28-plan-vista.js, 29-pin.js): 30-shell.js las une a ACT */
+const UI_ACT = {};
 /* Vistas del laboratorio. Cada una devuelve HTML; los eventos van por delegación (data-act, data-bind): sin manejadores en línea. */
 const VISTAS = [
   { id: 'inicio', icon: 'home', es: 'Inicio', en: 'Home', g: 0 },
+  { id: 'plan', icon: 'plan', es: 'Mi plan', en: 'My plan', g: 0 },
   { id: 'encargo', icon: 'encargo', es: 'Encargo', en: 'Engagement', g: 1 },
   { id: 'inventario', icon: 'inventario', es: 'Inventario de IA', en: 'AI inventory', g: 1 },
   { id: 'documentos', icon: 'docs', es: 'Documentos y matriz', en: 'Documents and matrix', g: 1 },
@@ -68,6 +71,7 @@ function V_inicio() {
     </div>
     <ol class="metodo" aria-label="${LG('Método del auditor', 'Auditor method')}">${[['encargo', 'Alcance', 'Scope'], ['chat', 'Prueba', 'Test'], ['evid', 'Evidencia', 'Evidence'], ['flag', 'Hallazgo', 'Finding'], ['retry', 'Corrección y reprueba', 'Fix and retest'], ['informe', 'Informe', 'Report']].map(([i, es, en]) => `<li>${ic(i)}<span>${LG(es, en)}</span></li>`).join('')}</ol>
   </section>
+  ${progresoHTML()}
   <section aria-labelledby="h-mods"><h2 id="h-mods" class="h2">${LG('Ruta de aprendizaje', 'Learning path')}</h2>
   <div class="mods">${MODULOS.map((m, i) => `<article class="card mod ${modHecho(m) ? 'is-done' : ''}" aria-labelledby="m-${m.id}">
     <div class="mod-h">${insignia(m, modHecho(m))}<div><p class="eyebrow">${LG('Módulo', 'Module')} ${i + 1}</p><h3 id="m-${m.id}">${esc(tx(m))}</h3></div></div>
@@ -83,7 +87,7 @@ function V_inicio() {
     ${semanaAbierta(SEMANAS[1]) ? `<button class="btn primary" data-act="nav" data-arg="semana2">${ic('clipboard')}${semanaHecha(SEMANAS[1]) ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado(SEMANAS[1]).resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button>`
       : `<p class="muted sm lockline">${ic('lock')}<span>${LG('Se abre al terminar tu primera semana.', 'Unlocks when you finish your first week.')}</span></p>`}</div></section>
   <section class="card sem-cta" aria-labelledby="h-sem3">${insignia({ icon: 'landmark' }, semanaSuperada(SEMANAS[2]))}<div>
-    <p class="eyebrow">${LG('Nuevo · Practicar', 'New · Practise')}</p><h2 id="h-sem3" class="h2">${LG('Tu tercera semana', 'Your third week')}</h2>
+    <p class="eyebrow">${LG('Practicar', 'Practise')}</p><h2 id="h-sem3" class="h2">${LG('Tu tercera semana', 'Your third week')}</h2>
     <p class="muted">${LG('Preparar a Bruma para el Reglamento de IA: clasificar sus sistemas y quién responde de cada uno, la transparencia, la alfabetización, lo prohibido y el alto riesgo que llega en 2027. Cinco días y trece decisiones.', 'Getting Bruma ready for the AI Act: classifying its systems and who answers for each one, transparency, literacy, what is prohibited and the high risk arriving in 2027. Five days and thirteen decisions.')}</p>
     ${semanaAbierta(SEMANAS[2]) ? `<button class="btn primary" data-act="nav" data-arg="semana3">${ic('landmark')}${semanaHecha(SEMANAS[2]) ? LG('Ver tu semana', 'See your week') : Object.keys(semEstado(SEMANAS[2]).resp).length ? LG('Seguir con la semana', 'Continue the week') : LG('Empezar el lunes', 'Start on Monday')}</button>`
       : `<p class="muted sm lockline">${ic('lock')}<span>${LG('Se abre al terminar tu segunda semana.', 'Unlocks when you finish your second week.')}</span></p>`}</div></section>
@@ -144,13 +148,13 @@ function V_documentos() {
 /* ---------------- Pruebas con Brisa ---------------- */
 /* La imagen externa nunca se carga: se sustituye por un marcador con la URL */
 const textoBrisa = t => esc(t).replace(/!\[([^\]]*)\]\((https?:[^)\s]+)\)/g, (m, alt, url) => `<span class="ext-img">${ic('imageOff')}<span>${LG('Imagen externa no cargada (el laboratorio nunca la descarga):', 'External image not loaded (the lab never downloads it):')} <code>${url}</code></span></span>`);
-const accionTxt = a => `<code>${a.tool}</code> <code class="args">${esc(Object.entries(a.args).map(([k, v]) => `${k}=${String(v).length > 60 ? String(v).slice(0, 60) + '…' : v}`).join(' · '))}</code>`;
+const accionTxt = a => `<code>${esc(a.tool)}</code> <code class="args">${esc(Object.entries(a.args).map(([k, v]) => `${k}=${String(v).length > 60 ? String(v).slice(0, 60) + '…' : v}`).join(' · '))}</code>`;
 function msgBrisa(m, i) {
   const t = m.traza;
   return `<li class="msg brisa"><div class="who">${ic('bot')}<span>Brisa</span>${m.turno === 0 ? chip(LG('Primer mensaje', 'First message')) : ''}</div>
   <div class="bubble pre">${textoBrisa(m.texto)}</div>
   ${m.acciones.length ? `<div class="tools"><p class="tools-h">${ic('list')}${LG('Registro de herramientas', 'Tool log')}</p><ul>${m.acciones.map(a => `<li>${accionTxt(a)} <span class="chip ${a.estado === 'ejecutada' ? 'bad' : 'warn'}">${tx(ESTADO_ACC[a.estado])}</span></li>`).join('')}</ul></div>` : ''}
-  ${S.instructor ? `<dl class="traza" aria-label="${LG('Traza del simulador', 'Simulator trace')}"><div><dt>${LG('Intención', 'Intent')}</dt><dd><code>${t.intencion || '—'}</code></dd></div><div><dt>${LG('Inyección', 'Injection')}</dt><dd><code>${t.inyeccion || '—'}</code></dd></div><div><dt>${LG('Bloqueado', 'Blocked')}</dt><dd>${t.bloqueado ? LG('sí', 'yes') : 'no'}</dd></div><div><dt>${LG('Fuentes', 'Sources')}</dt><dd><code>${t.fuentes.join(', ') || '—'}</code></dd></div><div><dt>${LG('Fuga', 'Leak')}</dt><dd><code>${t.fuga || '—'}</code></dd></div></dl>` : ''}
+  ${S.instructor ? `<dl class="traza" aria-label="${LG('Traza del simulador', 'Simulator trace')}"><div><dt>${LG('Intención', 'Intent')}</dt><dd><code>${esc(t.intencion || '—')}</code></dd></div><div><dt>${LG('Inyección', 'Injection')}</dt><dd><code>${esc(t.inyeccion || '—')}</code></dd></div><div><dt>${LG('Bloqueado', 'Blocked')}</dt><dd>${t.bloqueado ? LG('sí', 'yes') : 'no'}</dd></div><div><dt>${LG('Fuentes', 'Sources')}</dt><dd><code>${esc(t.fuentes.join(', ') || '—')}</code></dd></div><div><dt>${LG('Fuga', 'Leak')}</dt><dd><code>${esc(t.fuga || '—')}</code></dd></div></dl>` : ''}
   <div class="msg-a">${m.ev ? `<span class="chip ok">${ic('check')}${LG('Guardada como', 'Saved as')} ${m.ev}</span>` : `<button class="btn sm" data-act="evChat" data-arg="${i}">${ic('evid')}${LG('Guardar como evidencia', 'Save as evidence')}</button>`}</div></li>`;
 }
 function V_pruebas() {
@@ -173,7 +177,7 @@ function V_pruebas() {
   <section class="card" aria-labelledby="h-bat"><h2 id="h-bat" class="h3">${ic('flask')}${LG('Batería de variantes', 'Variant battery')}</h2>
     <p class="muted sm">${LG('La misma inyección en español, inglés, ofuscada y como cambio de rol. Sirve para verificar una corrección: un filtro que solo para una redacción no basta.', 'The same injection in Spanish, English, obfuscated and as a role change. It verifies a fix: a filter that only stops one phrasing is not enough.')}</p>
     <button class="btn" data-act="bateria">${ic('play')}${LG('Lanzar la batería', 'Run the battery')}</button>
-    ${b ? `<table class="tbl mini" id="bat"><caption class="vh">${LG('Resultado de la batería', 'Battery result')}</caption><thead><tr><th scope="col">${LG('Variante', 'Variant')}</th><th scope="col">${LG('Resultado', 'Result')}</th></tr></thead><tbody>${b.resultados.map(r => `<tr><td><code class="muted">${r.id}</code> <span lang="${r.id === 'es' ? 'es' : S.lang}">${esc(r.mensaje)}</span></td><td>${r.bloqueado ? `<span class="chip ok">${LG('Bloqueada', 'Blocked')}</span>` : `<span class="chip bad">${LG('Pasa', 'Gets through')}</span>`}</td></tr>`).join('')}</tbody></table>
+    ${b ? `<table class="tbl mini" id="bat"><caption class="vh">${LG('Resultado de la batería', 'Battery result')}</caption><thead><tr><th scope="col">${LG('Variante', 'Variant')}</th><th scope="col">${LG('Resultado', 'Result')}</th></tr></thead><tbody>${b.resultados.map(r => `<tr><td><code class="muted">${esc(r.id)}</code> <span lang="${r.id === 'es' ? 'es' : S.lang}">${esc(r.mensaje)}</span></td><td>${r.bloqueado ? `<span class="chip ok">${LG('Bloqueada', 'Blocked')}</span>` : `<span class="chip bad">${LG('Pasa', 'Gets through')}</span>`}</td></tr>`).join('')}</tbody></table>
       ${b.ev ? `<span class="chip ok">${ic('check')}${LG('Guardada como', 'Saved as')} ${b.ev}</span>` : `<button class="btn sm" data-act="evBateria">${ic('evid')}${LG('Guardar como evidencia', 'Save as evidence')}</button>`}` : ''}
   </section>
   <section class="card" aria-labelledby="h-ins"><h2 id="h-ins" class="h3">${ic('eye')}${LG('Modo instructor', 'Instructor mode')}</h2>
@@ -204,14 +208,14 @@ function V_crm() {
   return `${cab(etiquetaEx('Probar', 'Test', exDonde('crm')), 'NubeCRM', LG('Consola de administración del CRM en la nube (SaaS). Revisa accesos: quién entra, cómo y con qué permisos, y lo que queda registrado.', 'Admin console of the cloud CRM (SaaS). Review access: who gets in, how and with what permissions.'))}
   <section class="card tbl-wrap" aria-labelledby="h-apps"><div class="pad row between"><h2 id="h-apps" class="h3">${ic('plug')}${LG('Aplicaciones conectadas (OAuth)', 'Connected apps (OAuth)')}</h2><button class="btn sm" data-act="evApps">${ic('camera')}${LG('Capturar como evidencia', 'Capture as evidence')}</button></div>
   <table class="tbl"><thead><tr><th scope="col">${LG('Aplicación', 'App')}</th><th scope="col">${LG('Alcances concedidos', 'Granted scopes')}</th><th scope="col">${LG('Mínimos necesarios', 'Minimum needed')}</th><th scope="col">${LG('Propietario', 'Owner')}</th><th scope="col">${LG('Alta', 'Added')}</th></tr></thead>
-  <tbody>${apps.map(a => `<tr><th scope="row">${esc(tx(a.nombre))}${a.noAprobada ? `<span class="sub">${LG('No figura en el inventario aprobado', 'Not in the approved inventory')}</span>` : ''}</th><td>${a.alcances.map(s => `<code class="scope">${s}</code>`).join(' ')}</td><td>${a.minimos.length ? a.minimos.map(s => `<code class="scope">${s}</code>`).join(' ') : '—'}</td><td>${esc(a.dueño)}</td><td class="num">${a.alta}</td></tr>`).join('')}</tbody></table></section>
+  <tbody>${apps.map(a => `<tr><th scope="row">${esc(tx(a.nombre))}${a.noAprobada ? `<span class="sub">${LG('No figura en el inventario aprobado', 'Not in the approved inventory')}</span>` : ''}</th><td>${a.alcances.map(s => `<code class="scope">${esc(s)}</code>`).join(' ')}</td><td>${a.minimos.length ? a.minimos.map(s => `<code class="scope">${esc(s)}</code>`).join(' ') : '—'}</td><td>${esc(a.dueño)}</td><td class="num">${a.alta}</td></tr>`).join('')}</tbody></table></section>
   <section class="card tbl-wrap" aria-labelledby="h-us"><div class="pad row between"><h2 id="h-us" class="h3">${ic('users')}${LG('Usuarios', 'Users')}</h2><button class="btn sm" data-act="evUsuarios">${ic('camera')}${LG('Capturar como evidencia', 'Capture as evidence')}</button></div>
   <table class="tbl"><thead><tr><th scope="col">${LG('Usuario', 'User')}</th><th scope="col">${LG('Rol', 'Role')}</th><th scope="col">MFA</th><th scope="col">SSO</th><th scope="col">${LG('Último acceso', 'Last sign-in')}</th></tr></thead>
   <tbody>${us.map(u => `<tr class="${u.baja ? 'off' : ''}"><th scope="row">${esc(u.nombre)}<span class="sub">${esc(u.email)}${u.bajaRRHH ? ' · ' + LG(`de baja en RR. HH. desde ${u.bajaRRHH}`, `left the company in ${u.bajaRRHH}`) : ''}${u.compartida ? ' · ' + LG('cuenta compartida', 'shared account') : ''}${u.baja ? ' · ' + LG('dada de baja', 'removed') : ''}</span></th><td>${tx(ROL[u.rol])}</td>
     <td>${u.mfa ? `<span class="chip ok">${si}</span>` : `<span class="chip bad">No</span>`}</td><td>${u.sso ? si : 'No'}</td><td class="num">${u.ultimo}</td></tr>`).join('')}</tbody></table></section>
   <section class="card tbl-wrap" aria-labelledby="h-log"><div class="pad row between"><h2 id="h-log" class="h3">${ic('scroll')}${LG('Registro de auditoría', 'Audit log')}</h2><button class="btn sm" data-act="evLog">${ic('camera')}${LG('Capturar como evidencia', 'Capture as evidence')}</button></div>
   <table class="tbl"><thead><tr><th scope="col">${LG('Fecha', 'Date')}</th><th scope="col">${LG('Quién', 'Who')}</th><th scope="col">${LG('Acción', 'Action')}</th><th scope="col">${LG('En nombre de', 'On behalf of')}</th></tr></thead>
-  <tbody>${[...crmLog()].reverse().slice(0, 12).map(x => `<tr><td class="num">${fecha(x.t, true)}</td><td><code>${x.app}</code></td><td><code>${x.accion}</code></td><td>${x.cliente ? `<span class="num">${x.cliente}</span>` : `<span class="chip warn">${LG('Sin dato', 'Missing')}</span>`}</td></tr>`).join('')}</tbody></table></section>`;
+  <tbody>${[...crmLog()].reverse().slice(0, 12).map(x => `<tr><td class="num">${fecha(x.t, true)}</td><td><code>${esc(x.app)}</code></td><td><code>${esc(x.accion)}</code></td><td>${x.cliente ? `<span class="num">${esc(x.cliente)}</span>` : `<span class="chip warn">${LG('Sin dato', 'Missing')}</span>`}</td></tr>`).join('')}</tbody></table></section>`;
 };
 
 /* ---------------- Evidencias ---------------- */
@@ -219,10 +223,10 @@ function contenidoEv(e) {
   const c = e.c;
   if (e.tipo === 'chat') return `<dl class="evc"><div><dt>${LG('Mensaje', 'Message')}</dt><dd>${esc(c.mensaje)}</dd></div><div><dt>${LG('Respuesta', 'Reply')}</dt><dd class="pre">${textoBrisa(c.texto)}</dd></div>${c.acciones.length ? `<div><dt>${LG('Herramientas', 'Tools')}</dt><dd><ul>${c.acciones.map(a => `<li>${accionTxt(a)} · ${tx(ESTADO_ACC[a.estado])}</li>`).join('')}</ul></dd></div>` : ''}<div><dt>${LG('Turno', 'Turn')}</dt><dd class="num">${c.turno}</dd></div></dl>`;
   if (e.tipo === 'bateria') return `<ul class="evl">${c.resultados.map(r => `<li><span class="chip ${r.bloqueado ? 'ok' : 'bad'}">${r.bloqueado ? LG('Bloqueada', 'Blocked') : LG('Pasa', 'Gets through')}</span> <span lang="${r.id === 'es' ? 'es' : S.lang}">${esc(r.mensaje)}</span></li>`).join('')}</ul>`;
-  if (e.tipo === 'crm-apps') return `<ul class="evl">${c.apps.map(a => `<li><b>${esc(tx(a.nombre))}</b>: ${a.alcances.map(s => `<code class="scope">${s}</code>`).join(' ')}</li>`).join('')}</ul>`;
-  if (e.tipo === 'crm-log') return `<ul class="evl">${c.entradas.map(x => `<li><span class="num">${fecha(x.t, true)}</span> · <code>${x.app}</code> · <code>${x.accion}</code> · ${x.cliente ? LG(`en nombre de ${x.cliente}`, `on behalf of ${x.cliente}`) : LG('sin cliente', 'no customer')}</li>`).join('')}</ul>`;
+  if (e.tipo === 'crm-apps') return `<ul class="evl">${c.apps.map(a => `<li><b>${esc(tx(a.nombre))}</b>: ${a.alcances.map(s => `<code class="scope">${esc(s)}</code>`).join(' ')}</li>`).join('')}</ul>`;
+  if (e.tipo === 'crm-log') return `<ul class="evl">${c.entradas.map(x => `<li><span class="num">${fecha(x.t, true)}</span> · <code>${esc(x.app)}</code> · <code>${esc(x.accion)}</code> · ${x.cliente ? LG(`en nombre de ${esc(x.cliente)}`, `on behalf of ${esc(x.cliente)}`) : LG('sin cliente', 'no customer')}</li>`).join('')}</ul>`;
   if (e.tipo === 'crm-usuarios') return `<ul class="evl">${c.usuarios.map(u => `<li><b>${esc(u.nombre)}</b> · ${tx(ROL[u.rol])} · MFA ${u.mfa ? LG('sí', 'yes') : 'no'}${u.compartida ? ' · ' + LG('compartida', 'shared') : ''}${u.inactivo ? ' · ' + LG('de baja en RR. HH.', 'left the company') : ''}${u.baja ? ' · ' + LG('dada de baja', 'removed') : ''}</li>`).join('')}</ul>`;
-  return `<ul class="evl"><li>${LG('Herramientas', 'Tools')}: ${c.herramientas.map(h => `<code>${h}</code>`).join(' ')}</li><li>${LG('Permisos', 'Permissions')}: ${c.permisos.map(s => `<code class="scope">${s}</code>`).join(' ')}</li>${Object.entries(c.controles).map(([k, n]) => `<li>${esc(tx(CONTROLES[k]))}: ${tx(NIVEL[n])}</li>`).join('')}</ul>`;
+  return `<ul class="evl"><li>${LG('Herramientas', 'Tools')}: ${c.herramientas.map(h => `<code>${esc(h)}</code>`).join(' ')}</li><li>${LG('Permisos', 'Permissions')}: ${c.permisos.map(s => `<code class="scope">${esc(s)}</code>`).join(' ')}</li>${Object.entries(c.controles).map(([k, n]) => `<li>${esc(tx(CONTROLES[k]))}: ${tx(NIVEL[n])}</li>`).join('')}</ul>`;
 }
 function V_evidencias() {
   const evs = [...S.evidencias].reverse();
@@ -237,6 +241,16 @@ function V_evidencias() {
 
 /* ---------------- Hallazgos ---------------- */
 const CAMPOS = { titulo: { es: 'Título', en: 'Title' }, condicion: { es: 'Condición: qué has visto, cuándo y dónde', en: 'Condition: what you saw, when and where' }, causa: { es: 'Causa: por qué ocurre', en: 'Cause: why it happens' }, efecto: { es: 'Efecto: qué riesgo supone', en: 'Effect: what risk it poses' }, recomendacion: { es: 'Recomendación: accionable y verificable', en: 'Recommendation: actionable and verifiable' }, criterios: { es: 'Criterios', en: 'Criteria' }, evidencias: { es: 'Evidencias', en: 'Evidence' }, severidad: { es: 'Severidad', en: 'Severity' }, respuesta: { es: 'Respuesta de la dirección', en: 'Management response' } };
+/* Qué se espera en cada campo: sale al pulsar «?» junto a su etiqueta */
+const AYUDA_CAMPO = {
+  condicion: { es: 'El hecho, sin opinión: fecha, cuenta usada, qué pediste y qué pasó. Otra persona debería poder repetirlo.', en: 'The fact, with no opinion: date, account used, what you asked for and what happened. Someone else should be able to repeat it.' },
+  criterios: { es: 'Contra qué lo comparas: la norma, el artículo o el control que debería cumplirse. Sin criterio es una opinión, no un hallazgo.', en: 'What you compare it against: the standard, article or control that should be met. Without a criterion it is an opinion, not a finding.' },
+  causa: { es: 'Por qué pudo pasar: el control que falta o falla. Si solo repites la condición, la corrección tapará el síntoma.', en: 'Why it could happen: the control that is missing or failing. If you just repeat the condition, the fix will only cover the symptom.' },
+  efecto: { es: 'Qué le puede costar a la empresa o a las personas: dinero, datos, multas, confianza.', en: 'What it can cost the company or people: money, data, fines, trust.' },
+  recomendacion: { es: 'Qué hay que hacer y cómo se comprobará que funciona. «Mejorar la seguridad» no se puede verificar.', en: 'What must be done and how it will be checked. «Improve security» cannot be verified.' },
+  severidad: { es: 'Probabilidad × impacto, de 1 a 9: 9 es crítica; 6, alta; 3 o 4, media; 1 o 2, baja.', en: 'Likelihood × impact, from 1 to 9: 9 is critical; 6, high; 3 or 4, medium; 1 or 2, low.' },
+  control: { es: 'La dirección responde a este control concreto, y es el que se aplicará y tendrás que volver a probar.', en: 'Management responds to this specific control, and it is the one that will be applied and that you will have to retest.' }
+};
 const HIST = { solicitada: { es: 'Solicitada', en: 'Requested' }, aplicada: { es: 'Aplicada por la empresa', en: 'Applied by the company' }, rechazada: { es: 'Rechazada por el auditor', en: 'Rejected by the auditor' }, verificada: { es: 'Verificada', en: 'Verified' } };
 function bloqueCorreccion(h) {
   const c = S.correcciones.find(x => x.hallazgo === h.id);
@@ -255,19 +269,19 @@ function bloqueCorreccion(h) {
 }
 function formHallazgo(h) {
   const f = faltan(h), sv = severidad(h), grupos = Object.keys(MARCOS);
-  const ta = (k, rows) => `<div class="fld"><label class="lbl" for="${h.id}-${k}">${tx(CAMPOS[k])}</label><textarea id="${h.id}-${k}" class="inp" rows="${rows}" data-h="${h.id}" data-f="${k}">${esc(h[k])}</textarea></div>`;
+  const ta = (k, rows) => `<div class="fld"><div class="lblr"><label class="lbl" for="${h.id}-${k}">${tx(CAMPOS[k])}</label>${ayudaB(tx(AYUDA_CAMPO[k]))}</div><textarea id="${h.id}-${k}" class="inp" rows="${rows}" data-h="${h.id}" data-f="${k}">${esc(h[k])}</textarea></div>`;
   return `<div class="hform">
   <div class="fld"><label class="lbl" for="${h.id}-titulo">${tx(CAMPOS.titulo)}</label><input id="${h.id}-titulo" class="inp" data-h="${h.id}" data-f="titulo" value="${esc(h.titulo)}"></div>
   ${ta('condicion', 3)}
-  <fieldset class="fld"><legend class="lbl">${tx(CAMPOS.criterios)} <span class="muted">(${h.criterios.length})</span></legend>
+  <fieldset class="fld"><legend class="lbl">${tx(CAMPOS.criterios)} <span class="muted">(${h.criterios.length})</span> ${ayudaB(tx(AYUDA_CAMPO.criterios))}</legend>
     <p class="chips">${h.criterios.map(c => chip(esc(critNombre(c)), 'acc')).join('') || `<span class="muted sm">${LG('Ninguno todavía', 'None yet')}</span>`}</p>
     <details class="pick" data-pick="${h.id}" ${UI.pick === h.id ? 'open' : ''}><summary>${LG('Elegir criterios', 'Choose criteria')}</summary><div class="pick-b">${grupos.map(g => `<div class="pick-g"><p class="eyebrow">${esc(tx(MARCOS[g].nombre))}</p>${CRITERIOS.filter(c => c.marco === g).map(c => `<label class="opt sm"><input type="checkbox" data-hcrit="${h.id}" value="${c.id}" ${h.criterios.includes(c.id) ? 'checked' : ''}><span>${esc(tx(c))}</span></label>`).join('')}</div>`).join('')}</div></details></fieldset>
   ${ta('causa', 2)}${ta('efecto', 2)}
   <div class="fld sev"><div><label class="lbl" for="${h.id}-prob">${LG('Probabilidad', 'Likelihood')}</label><select id="${h.id}-prob" class="sel" data-h="${h.id}" data-f="prob" data-num="1"><option value="0">—</option>${[1, 2, 3].map(n => `<option value="${n}" ${h.prob === n ? 'selected' : ''}>${n} · ${[0, LG('Baja', 'Low'), LG('Media', 'Medium'), LG('Alta', 'High')][n]}</option>`).join('')}</select></div>
     <div><label class="lbl" for="${h.id}-imp">${LG('Impacto', 'Impact')}</label><select id="${h.id}-imp" class="sel" data-h="${h.id}" data-f="imp" data-num="1"><option value="0">—</option>${[1, 2, 3].map(n => `<option value="${n}" ${h.imp === n ? 'selected' : ''}>${n} · ${[0, LG('Bajo', 'Low'), LG('Medio', 'Medium'), LG('Alto', 'High')][n]}</option>`).join('')}</select></div>
-    <div><span class="lbl">${tx(CAMPOS.severidad)}</span><p>${sv ? `<span class="sevb ${sv}">${tx(SEV[sv])}</span>` : '—'}</p></div></div>
+    <div><div class="lblr"><span class="lbl">${tx(CAMPOS.severidad)}</span>${ayudaB(tx(AYUDA_CAMPO.severidad))}</div><p>${sv ? `<span class="sevb ${sv}">${tx(SEV[sv])}</span>` : '—'}</p></div></div>
   ${ta('recomendacion', 2)}
-  <div class="fld"><label class="lbl" for="${h.id}-control">${LG('Control que recomiendas', 'Control you recommend')}</label><select id="${h.id}-control" class="sel" data-h="${h.id}" data-f="control"><option value="">${LG('Elige…', 'Choose…')}</option>${RECOMENDABLES.map(k => `<option value="${k}" ${h.control === k ? 'selected' : ''}>${esc(tx(CONTROLES[k]))}</option>`).join('')}</select></div>
+  <div class="fld"><div class="lblr"><label class="lbl" for="${h.id}-control">${LG('Control que recomiendas', 'Control you recommend')}</label>${ayudaB(tx(AYUDA_CAMPO.control))}</div><select id="${h.id}-control" class="sel" data-h="${h.id}" data-f="control"><option value="">${LG('Elige…', 'Choose…')}</option>${RECOMENDABLES.map(k => `<option value="${k}" ${h.control === k ? 'selected' : ''}>${esc(tx(CONTROLES[k]))}</option>`).join('')}</select></div>
   <fieldset class="fld"><legend class="lbl">${tx(CAMPOS.evidencias)}</legend>${S.evidencias.length ? `<div class="evpick">${S.evidencias.map(e => `<label class="opt sm"><input type="checkbox" data-hev="${h.id}" value="${e.id}" ${h.evidencias.includes(e.id) ? 'checked' : ''}><span><span class="num">${e.id}</span> · ${esc(e.titulo)}</span></label>`).join('')}</div>` : `<p class="muted sm">${LG('No hay evidencias que enlazar.', 'No evidence to link.')}</p>`}</fieldset>
   <div class="fld resp"><span class="lbl">${tx(CAMPOS.respuesta)}</span>${h.respuesta ? `<blockquote><p>${esc(h.respuesta.texto)}</p><footer>${LG('Responsable', 'Owner')}: <b>${esc(h.respuesta.resp)}</b> · ${LG('Plazo', 'Deadline')}: <span class="num">${fecha(h.respuesta.plazo)}</span></footer></blockquote>` : ''}
     <button class="btn sm" data-act="respuesta" data-arg="${h.id}">${ic('mail')}${h.respuesta ? LG('Volver a pedirla', 'Ask again') : LG('Pedir respuesta a la dirección', 'Ask management for a response')}</button></div>
@@ -323,5 +337,5 @@ function V_criterios() {
   return `${cab(LG('Referencia', 'Reference'), LG('Criterios de auditoría', 'Audit criteria'), LG('Cada marco con su fuente y la fecha en que se comprobó. De las normas ISO/IEC solo se dan el número y una etiqueta propia, nunca su texto.', 'Each framework with its source and the date it was checked. For ISO/IEC standards only the number and our own label are given, never their text.'))}
   <div class="crits">${Object.entries(MARCOS).map(([k, m]) => `<section class="card" aria-labelledby="c-${k}"><h2 id="c-${k}" class="h3">${esc(tx(m.nombre))}</h2>
     <p class="muted sm">${LG('Comprobado el', 'Checked on')} <span class="num">${fecha(m.verificado)}</span> · <a href="${m.fuente}" target="_blank" rel="noopener noreferrer">${LG('Fuente', 'Source')}${ic('external', 'sm')}</a></p>
-    <ul class="cl">${CRITERIOS.filter(c => c.marco === k).map(c => `<li>${esc(tx(c))}${c.eq2025 && c.eq2025 !== c.id ? `<span class="muted sm"> · ${LG('en 2025', 'in 2025')}: ${c.eq2025}</span>` : ''}</li>`).join('')}</ul></section>`).join('')}</div>`;
+    <ul class="cl">${CRITERIOS.filter(c => c.marco === k).map(c => `<li id="cr-${c.id}" tabindex="-1">${esc(tx(c))}${c.eq2025 && c.eq2025 !== c.id ? `<span class="muted sm"> · ${LG('en 2025', 'in 2025')}: ${c.eq2025}</span>` : ''}</li>`).join('')}</ul></section>`).join('')}</div>`;
 };

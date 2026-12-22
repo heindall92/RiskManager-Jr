@@ -4,7 +4,7 @@ const assert = require('node:assert/strict');
 const fs = require('fs');
 const path = require('path');
 const vm = require('vm');
-const ORDEN = ['data/empresa.js', 'data/criterios.js', 'data/auditoria.js', 'data/ejercicios.js', 'data/semana.js', 'data/semana2.js', 'data/semana3.js', 'engine/brisa.js', 'app/10-estado.js', 'app/15-semana.js'];
+const ORDEN = ['data/empresa.js', 'data/criterios.js', 'data/auditoria.js', 'data/ejercicios.js', 'data/semana.js', 'data/semana2.js', 'data/semana3.js', 'engine/brisa.js', 'app/10-estado.js', 'app/11-copia.js', 'app/15-semana.js'];
 function lab() {
   const mem = {};
   const ctx = vm.createContext({ console, TextEncoder, localStorage: { getItem: k => mem[k] ?? null, setItem: (k, v) => { mem[k] = v; } } });
@@ -66,7 +66,7 @@ test('semana con malas decisiones: nivel «repite» y no se supera', () => {
   const r = lab();
   r(`for (const t of tareasSemana()) { S.semana.borr[t.id] = t.tipo === 'correo' ? t.op.findIndex(o => o.p === 0) : t.tipo === 'ordenar' ? [...t.correcto].reverse()
       : t.tipo === 'casillas' ? t.items.filter(i => !i.ok).slice(0, t.max || 9).map(i => i.id) : t.tipo === 'tabla' ? Object.fromEntries(t.filas.map(f => [f.id, f.ok === 'revocar' ? 'mantener' : 'revocar']))
-      : 'x'.repeat(t.min); responderSemana(t.id); }`);
+      : 'Lo miraré con calma cuando pueda y ya os diré algo, porque ahora no lo tengo claro y prefiero no decir nada más. Seguro que se arregla solo con un poco de paciencia y que nadie se da cuenta de esto. '; responderSemana(t.id); }`);
   assert.ok(r('semanaHecha()')); assert.equal(r('nivelSemana()'), 'repite'); assert.equal(r('semanaSuperada()'), false);
 });
 

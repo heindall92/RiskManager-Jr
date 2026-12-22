@@ -1,5 +1,37 @@
 # Cambios
 
+## 1.8.0 · 22-12-2026
+
+### Nuevo
+
+- **Mi plan:** eliges qué preparas, qué días puedes y cuánto tiempo, y la app reparte lo que te falta. Tareas de hoy que se marcan solas con el progreso real, calendario que se recorre con el teclado, fecha objetivo con aviso si no llegas y descarga en `.ics`.
+- **Inicio:** progreso de todo el laboratorio (ruta, semanas y entrevista) y lo que toca hoy.
+- **Buscador** (`Ctrl K` o `/`): secciones, ejercicios, tareas, preguntas de entrevista, criterios y acciones.
+- **Barra de pestañas** en el móvil, **siete colores de acento** en el perfil, nombres emergentes en los botones de icono y una explicación «?» en los siete campos del hallazgo.
+- **Zona para soltar** la copia de seguridad.
+
+### Corregido
+
+- Una copia o un progreso con campos inesperados dejaba la vista en blanco, también al recargar. Todo se valida campo a campo y, si aun así una vista falla, la app lo explica y deja salir.
+- Una copia manipulada podía pintar enlaces ajenos en cuatro vistas.
+- Importar sustituía el progreso sin preguntar. Ahora compara lo que hay con lo que trae la copia, pide confirmación y se puede deshacer.
+- Un progreso ilegible se machacaba en silencio: ahora se aparta y se puede descargar. Si el navegador no deja guardar, se avisa.
+- Una lista de palabras clave sacaba la nota máxima en tres respuestas escritas. Se rechaza antes de enviar y nunca resta puntos.
+- Con dos pestañas abiertas, una borraba lo que guardaba la otra.
+- El tema oscuro parpadeaba en claro al abrir, y a 320 px la barra superior se salía de la pantalla.
+- La tercera semana seguía anunciándose como «Nuevo».
+
+### Interno
+
+- `11-copia.js`, `17-plan.js`, `28-plan-vista.js`, `29-pin.js`, `cabeza.js` y `pin.css`. Cinco componentes adaptados de Pin UI (MIT), sin dependencias.
+- La nube del hero pasa de WebP a AVIF: 52 KB menos. `index.html` queda en 615 KB (235 KB con gzip, 25 KB menos que la 1.7.3).
+- La semana de Latinoamérica pasa a la 1.9.0.
+
+### Calidad
+
+- 89 pruebas con `node:test` (13 nuevas), 271 comprobaciones e2e, 95 en la suite nueva `pruebas/interfaz.js` y 82 pantallas en inglés.
+- Los números del README se habían quedado atrás en varias secciones. Corregidos, y una prueba comprueba la versión y el recuento de `node:test`.
+
 ## 1.7.3 · 02-12-2026
 
 ### Corrección
